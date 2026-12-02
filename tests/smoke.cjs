@@ -96,12 +96,13 @@ async function main() {
   assert.match(app.document.querySelector('#main').textContent, /不虚构/);
   assert.ok(!html.includes('\\u0003'), 'Source must not contain an accidental control character');
 
-  go(app, '#/practice');
+  go(app, '#/results');
   assert.equal(app.document.querySelectorAll('.practice-list .course-index a').length, 14);
   app.document.querySelector('[data-use-group="simulation"]').click();
   assert.equal(app.document.querySelectorAll('[data-scenario-group]:not([hidden])').length, 1);
-  assert.equal(app.document.querySelector('#practice-count').textContent, '2 个场景');
-  assert.ok(vm.runInContext('hits("Journal Club").some(x => x.h === "#/practice/journal-club")', app.context));
+  assert.equal(app.document.querySelector('#practice-count').textContent, '2 份成品');
+  assert.ok(vm.runInContext('hits("Journal Club").some(x => x.h === "#/results/journal-club")', app.context));
+  assert.ok(!app.document.querySelector('#main').textContent.includes('完成什么'), '结果层不出现练习式提问');
   go(app, '#/practice/resources');
   assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9);
   assert.equal(app.document.querySelectorAll('.public-course-grid a[target="_blank"]').length, 9);
@@ -114,18 +115,20 @@ async function main() {
   assert.ok(vm.runInContext('hits("两张 Excel").some(x => x.h === "#/case/extract-tables")', app.context));
   assert.ok(vm.runInContext('Object.values(PUBLIC_COURSES).every(c => MED_SCENARIOS.some(s => s.slug === c[5]))', app.context));
   assert.ok(vm.runInContext('MED_SCENARIOS.every(s => s.refs.every(r => scenarioSource(r)?.[1].startsWith("https:")))', app.context));
-  go(app, '#/practice/journal-club');
-  assert.match(app.document.querySelector('.scenario-answer').textContent, /绝对差 -4 个百分点/);
+  go(app, '#/results/journal-club');
+  const storyPage = app.document.querySelector('#main').textContent;
+  assert.ok(app.document.querySelector('.res-table'), '结果页必须直接给出成品表格');
+  assert.match(storyPage, /非随机比较/);
+  assert.match(storyPage, /该看哪三处/);
+  assert.ok(!storyPage.includes('动手步骤'), '结果页不再出现练习步骤');
   app.document.querySelector('#scenario-copy').click();
   await new Promise(resolve => setImmediate(resolve));
-  assert.match(app.getCopied(), /非随机比较/);
-  assert.match(app.getCopied(), /证据表/);
-  go(app, '#/practice/thresholds');
-  assert.match(app.document.querySelector('#threshold-status').textContent, /13 条被判为阳性/);
-  app.document.querySelector('[data-threshold="0.7"]').click();
-  assert.match(app.document.querySelector('#threshold-status').textContent, /5 条被判为阳性/);
-  assert.match(app.document.querySelector('#threshold-body tr:last-child').textContent, /4 \/ 12（33%）/);
-  assert.match(app.document.querySelector('#threshold-body tr:last-child').textContent, /4 \/ 5（80%）/);
+  assert.match(app.getCopied(), /未报告 RR|报到|非随机/);
+  go(app, '#/results/thresholds');
+  const thrRows = app.document.querySelectorAll('.res-table tr').length;
+  assert.ok(thrRows === 6, '阈值表应为表头 + 5 行');
+  assert.match(app.document.querySelector('#main').textContent, /87\.5%/);
+  assert.match(app.document.querySelector('#main').textContent, /37\.5%/);
 
   go(app, '#/agents');
   assert.match(app.document.querySelector('#ag-pat-body').textContent, /ReAct/);
@@ -304,8 +307,8 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/practice', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
-      ...MED_SCENARIOS.map(s => '#/practice/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
+    const routes = ['#/', '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/results', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
+      ...MED_SCENARIOS.map(s => '#/results/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
