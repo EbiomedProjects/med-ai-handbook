@@ -1535,6 +1535,101 @@ body.med-page .shell{display:block;max-width:none}
 .res-wrong:last-child{border-bottom:0}
 .res-wrong b{display:block;font-size:14.5px;font-weight:650;margin-bottom:3px}
 .res-wrong p{margin:0;font-size:14px;color:var(--dim);line-height:1.75}
+
+/* 工作流主线 */
+.wf-home{max-width:1080px}
+.wf-head{margin:6px 0 22px}
+.wf-head h1{font-size:34px;letter-spacing:-.02em;margin:10px 0 8px}
+.wf-head p{color:var(--med-dim);font-size:15px;line-height:1.8;max-width:64ch;margin:0}
+.wf-flow{border-top:1px solid var(--med-line)}
+.wf-row{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:16px;align-items:start;padding:16px 6px;border-bottom:1px solid var(--med-line);text-decoration:none;color:inherit;transition:background .15s}
+.wf-row:hover{background:var(--med-pale);text-decoration:none}
+.wf-row h3{margin:0 0 4px;font-size:17.5px;font-weight:720;letter-spacing:-.01em}
+.wf-row p{margin:0;font-size:14px;line-height:1.65;color:var(--med-dim)}
+.wf-no{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--med-accent);padding-top:4px;letter-spacing:.06em}
+.wf-arrow{color:var(--med-accent);font-size:16px;padding-top:2px;opacity:.5}
+.wf-row:hover .wf-arrow{opacity:1}
+.wf-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.wf-tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--med-dim);border:1px solid var(--med-line);border-radius:20px;padding:1px 8px}
+.wf-foot{margin:16px 0 0;font-size:13.5px;color:var(--med-dim)}
+.wf-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wf-pick{display:flex;flex-direction:column;gap:6px;padding:15px 16px;border:1px solid var(--med-line);border-radius:9px;background:var(--med-paper);text-decoration:none;color:inherit;min-height:132px}
+.wf-pick:hover{border-color:var(--med-accent);background:var(--med-pale);text-decoration:none}
+.wf-pick small{font-family:var(--mono);font-size:10.5px;color:var(--med-accent);letter-spacing:.08em}
+.wf-pick b{font-size:15px;line-height:1.45;font-weight:650}
+.wf-pick span{margin-top:auto;font-size:12.5px;color:var(--med-dim)}
+.wf-role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;border:1px solid var(--med-line);border-radius:10px;overflow:hidden;background:var(--med-line)}
+.wf-role>div{background:var(--med-paper);padding:18px 20px}
+.wf-role b{font-size:16px}
+.wf-role p{margin:6px 0 10px;font-size:14px;line-height:1.7;color:var(--med-dim)}
+.wf-role span{display:flex;gap:14px;flex-wrap:wrap}
+.wf-role a{font-size:13px;color:var(--med-accent);text-decoration:none}
+.wf-role a:hover{text-decoration:underline}
+/* 环节详情页 */
+.wf-page .wf-en{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--acc);margin:0 0 14px}
+.wf-page .wf-lead{font-size:15.5px;line-height:1.9;color:var(--txt);margin:0 0 6px}
+.wf-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wf-box{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 16px;background:var(--surface)}
+.wf-box-no{border-left-color:var(--muted)}
+.wf-box h4{margin:0 0 8px;font-size:13px;font-family:var(--mono);letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
+.wf-box-no h4{color:var(--muted)}
+.wf-list{margin:0;padding-left:18px;display:grid;gap:7px}
+.wf-list li{font-size:14px;line-height:1.7}
+.wf-task{margin:0 0 26px;padding-left:14px;border-left:2px solid var(--line)}
+.wf-task h3{margin:0 0 6px;font-size:16px}
+.wf-when{margin:0 0 10px;font-size:13.5px;color:var(--dim)}
+.wf-prompt{white-space:pre-wrap;font:12.8px/1.75 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:13px 15px;margin:0 0 10px;overflow-x:auto}
+.wf-accept b{display:block;font-size:12.5px;font-family:var(--mono);letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
+.wf-accept ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.wf-accept li{font-size:13.5px;line-height:1.7;color:var(--txt)}
+.wf-traps{border-top:1px solid var(--line)}
+.wf-traps .res-wrong{border-bottom:1px solid var(--line)}
+.wf-traps .res-wrong b{display:block;font-size:14.5px;margin-bottom:3px}
+.wf-traps .res-wrong span{font-size:13.5px;color:var(--dim);line-height:1.7}
+.wf-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wf-tools a{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit}
+.wf-tools a:hover{border-color:var(--acc);background:var(--soft)}
+.wf-tools b{display:block;font-size:14px;margin-bottom:3px}
+.wf-tools span{font-size:12.5px;color:var(--dim);line-height:1.6}
+.wf-next{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.wf-next a{font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--txt)}
+.wf-next a:hover{border-color:var(--acc);color:var(--acc)}
+.wf-pager{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.wf-pager a{text-decoration:none;color:var(--dim)}
+.wf-pager a:hover{color:var(--acc)}
+@media(max-width:860px){
+  .wf-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf-role{grid-template-columns:1fr}
+  .wf-2col,.wf-tools{grid-template-columns:1fr}
+  .wf-row{grid-template-columns:34px minmax(0,1fr) 18px;gap:10px}
+}
+
+/* 页脚：每一页都有下一步 */
+.page-foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.pf-ctx{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--dim)}
+.pf-ctx span{color:var(--acc);margin-right:6px}
+.pf-links{display:flex;flex-wrap:wrap;gap:6px}
+.pf-a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--txt)}
+.pf-a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.pf-a.prev,.pf-a.next{border-color:transparent;color:var(--dim)}
+.pf-a.prev:hover,.pf-a.next:hover{color:var(--acc)}
+@media(max-width:720px){.page-foot{flex-direction:column;align-items:flex-start}}
+
+.wf-rail{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 20px}
+.wf-rail a{font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--dim)}
+.wf-rail a i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--acc);margin-right:5px}
+.wf-rail a:hover{border-color:var(--acc);color:var(--txt)}
+.wf-rail a[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.wf-rail a[aria-current="page"] i{color:rgba(255,255,255,.7)}
+.wf-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--med-line);border:1px solid var(--med-line);border-radius:10px;overflow:hidden;margin:26px 0 0}
+.wf-how>div{background:var(--med-paper);padding:16px 18px}
+.wf-how small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--med-accent)}
+.wf-how b{display:block;margin:5px 0 6px;font-size:15px}
+.wf-how p{margin:0;font-size:13.5px;line-height:1.7;color:var(--med-dim)}
+.wf-stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--med-line)}
+.wf-stats span{font-size:12.5px;color:var(--med-dim)}
+.wf-stats b{font-size:15px;color:var(--med-accent);font-weight:700;margin-right:5px}
+@media(max-width:860px){.wf-how{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1543,14 +1638,15 @@ body.med-page .shell{display:block;max-width:none}
 <header class="topbar">
   <button class="tbtn" id="menuBtn" aria-label="目录" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="#/">
-    <span class="brand-sign" aria-hidden="true"></span><span class="bt">医学开放资源库</span>
+    <span class="brand-sign" aria-hidden="true"></span><span class="bt">医学 AI 工作台</span>
   </a>
   <nav class="top-nav" aria-label="主导航">
+    <a href="#/work" data-topnav="work">七个环节</a>
+    <a href="#/results" data-topnav="practice">成品样本</a>
+    <a href="#/tasks" data-topnav="tasks">完整任务</a>
     <a href="#/library" data-topnav="library">资源目录</a>
-    <a href="#/library/clinical" data-topnav="clinical">临床与指南</a>
-    <a href="#/library/digital" data-topnav="digital">数字医学与 AI</a>
     <a href="#/toolkit" data-topnav="toolkit">数据库与接口</a>
-    <a href="#/map" data-topnav="map">完整目录</a>
+    <a href="#/map" data-topnav="map">全部入口</a>
   </nav>
   <span class="nav-mods" id="navmods" aria-hidden="true"></span>
   <span class="spacer"></span>
@@ -1561,10 +1657,11 @@ body.med-page .shell{display:block;max-width:none}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="sb-top">
-      <a href="#/" data-nav="home">资源库首页</a>
+      <a href="#/" data-nav="home">工作台首页</a>
+      <a href="#/work" data-nav="work">七个工作环节</a>
       <a href="#/library" data-nav="library">医学资源目录</a>
       <a href="#/cases" data-nav="cases">实例对照</a>
-      <a href="#/practice" data-nav="practice">结果样本</a>
+      <a href="#/results" data-nav="practice">成品样本</a>
       <a href="#/agents" data-nav="agents">Agent 实战教程</a>
       <a href="#/toolkit" data-nav="toolkit">数据库与接口</a>
       <a href="#/distill" data-nav="distill">科研协作复盘</a>
@@ -2125,6 +2222,815 @@ function scenarioRoute(slug) { return '#/results/' + slug; }
 function scenarioSource(id) {
   const course = PUBLIC_COURSES[id];
   return course ? [course[1] + ' · ' + course[0], course[4]] : SCENARIO_SOURCES[id];
+}
+
+const WORKFLOWS = [
+ {
+  "id": "read",
+  "no": "01",
+  "name": "读文献与证据",
+  "en": "SEARCH → SCREEN → APPRAISE",
+  "tagline": "把“帮我找几篇”变成一条别人能复跑的检索、一张能追到原句的证据表。",
+  "pain": "导师给的方向有 300 篇候选，关键词改一个，结果全变。读完 20 篇摘要，真能写进综述的不到 3 条；等到写讨论时，已经记不清哪句话出自哪一篇。AI 在这里最大的用处不是“总结”，而是把检索、筛选、抽取三段分别留下可核查的痕迹。",
+  "can": [
+   "把一句话的临床问题翻成 PubMed 字段语法（MeSH、tiab、[pt]、日期、语种），并解释每个字段为什么加",
+   "按你写死的纳排标准做标题/摘要初筛，逐条给“依据原句”，并单列 uncertain",
+   "把摘要拆成 PICO、样本量、效应量与 95%CI、设计类型、主要局限五栏",
+   "核对一条引文的元数据是否真实存在（DOI 能否解析、题名与作者是否对得上）"
+  ],
+  "cannot": [
+   "替你判断这篇值不值得读——这取决于你的问题和你的患者",
+   "保证“摘要没写”等于“研究没做”；缺项只能标“未报告”",
+   "把跨库重复记录去重到 100%，去重数必须人工核",
+   "替你承担漏检责任；检索日期、数据库、检索式三样缺一，结果就不可复跑"
+  ],
+  "tasks": [
+   {
+    "title": "把临床问题写成可复跑的检索式",
+    "when": "开题、写综述、做系统评价的第一步；也是导师问“你怎么检索的”时唯一能拿出来的东西。",
+    "prompt": "我的问题：{老年住院患者} 中 {衰弱} 能否预测 {30 天再入院}。\n请输出一条 PubMed 检索式，要求：\n1) 每个概念给 2–4 个同义词，MeSH 词与 tiab 自由词各写一组，用 OR 连接；\n2) 三个概念之间用 AND；\n3) 限定 2015-01-01 至今、 Humans、英文；\n4) 逐行解释每个字段的作用，不要只给结果；\n5) 最后给我：预计命中量级、复跑步骤（复制到哪里、点哪几个筛选）、以及这条式子的已知漏检风险。",
+    "accept": [
+     "把检索式原样粘进 PubMed，命中数量级与它预估的一致（差 2 倍以上说明字段写错）",
+     "至少含 1 个 MeSH 主题词与 1 组 tiab 同义词，且能看到 [MeSH Terms] 与 [tiab] 标签",
+     "写明检索日期；没有日期的检索式半年后自己都复跑不了"
+    ]
+   },
+   {
+    "title": "20 条题录的初筛表（含依据原句）",
+    "when": "检索回来一堆结果，需要先砍掉明显不相关的，但不能凭标题拍脑袋。",
+    "prompt": "下面是 20 条题录（PMID、题名、摘要）。纳排标准固定为：\n纳入：① 研究对象为 ≥65 岁住院患者；② 暴露或预测因子含衰弱评估；③ 结局含 30 天再入院。\n排除：综述、会议摘要、动物研究、非英文。\n逐条输出表格：PMID｜判定(include/exclude/uncertain)｜命中的标准编号｜依据原句（从摘要原文截取，≤15 词）｜若 uncertain 说明缺哪条信息。\n规则：不得根据题名单独判定；摘要未提及的条目标 uncertain，不要猜。",
+    "accept": [
+     "每一行都有从摘要里截出来的原句，而不是复述",
+     "uncertain 占比不超过 30%；超过说明纳排标准写得不可操作",
+     "没有任何一条因为“看起来不相关”被直接排除而不给理由"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "8 字段证据表 + 可复查检索式",
+   "href": "#/results/journal-club",
+   "note": "成品长什么样：左边是读完一篇摘要就能填完的 8 个字段，右边每个字段都注明“这句话从摘要哪一部分来”。另一份 #/results/pubmed-query 是检索式的成品形态。"
+  },
+  "traps": [
+   {
+    "wrong": "编参考文献：给出格式完美、DOI 打不开的引文",
+    "tell": "把 DOI 丢进 doi.org 解析；再用 Crossref 按题名反查。两步都过不去，就是编的。"
+   },
+   {
+    "wrong": "把“摘要未报告”读成“研究未实施”，于是写成“该研究未评估衰弱”",
+    "tell": "去注册平台（ClinicalTrials.gov）或补充材料里找；找不到就写“未报告”，不要写“未做”。"
+   },
+   {
+    "wrong": "只给关键词不给字段和日期，别人照抄命中数差十倍",
+    "tell": "让同组的人照你的检索式跑一次。数量差一个量级，就是检索式没写成。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "PubMed E-utilities",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK25499/",
+    "note": "官方接口文档；批量拉 PMID、摘要、MeSH 的入口"
+   },
+   {
+    "name": "Europe PMC REST",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/",
+    "note": "跨库检索与全文开放获取，适合做去重前的合并"
+   },
+   {
+    "name": "Crossref REST",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "note": "核引文元数据、查 DOI 是否真实"
+   },
+   {
+    "name": "OpenAlex",
+    "url": "https://openalex.org/",
+    "note": "被引关系与机构、作者消歧，用于找“谁在引用这篇”"
+   }
+  ],
+  "next": [
+   {
+    "label": "检索式成品",
+    "href": "#/results/pubmed-query"
+   },
+   {
+    "label": "PRISMA 数字闭合",
+    "href": "#/results/screening-records"
+   },
+   {
+    "label": "任务：从文献到证据表",
+    "href": "#/t2"
+   },
+   {
+    "label": "进阶：88 篇是怎么读完的",
+    "href": "#/adv/a19"
+   }
+  ]
+ },
+ {
+  "id": "clinic",
+  "no": "02",
+  "name": "指南与病历",
+  "en": "GUIDELINE → RECORD → STRUCTURE",
+  "tagline": "把 80 页指南压成 6 条推荐；把 100 份自由文本变成一张能回查原句的表。",
+  "pain": "指南 PDF 八十页，真正要用的是六条推荐和它们的强度；病历要录进表，字段散在段落里，“计划 4 周后复查”和“4 周后复查过”长得几乎一样。这一环 AI 的产出一旦错一个数字，整张表都要重做，所以重点不是抽得快，而是每一格都能回到原文。",
+  "can": [
+   "按“推荐内容 / 推荐强度 / 证据等级 / 适用人群 / 原文页码”把指南抽成表",
+   "按你给的字段表从自由文本里抽值，并为每格附上证据句与置信度",
+   "识别哪些字段属于直接标识符（姓名、住院号、精确日期），哪些是准标识符",
+   "把 OCR 里不确定的字符单独标出来，而不是替你猜"
+  ],
+  "cannot": [
+   "替你做临床决策或判断某条推荐是否适用于眼前这位患者",
+   "保证 OCR 数字正确（1/7、0/O、小数点最容易错）",
+   "决定这批数据能不能上传到外部服务——这由机构伦理与数据管理规定，不由工具决定",
+   "把“未提及”补成“阴性”，或把“计划做”写成“已经做”"
+  ],
+  "tasks": [
+   {
+    "title": "指南推荐抽取表（带页码）",
+    "when": "值夜班前想快速掌握某病的最新推荐，或写综述要引“指南怎么说”。",
+    "prompt": "给你这份指南 PDF（{病种}，{年份} 版）。请只做抽取，不做解读，输出 5 列表格：\n推荐内容（保留原句主干，不加工）｜推荐强度（强/弱/未分级）｜证据等级（如 1A，照原文）｜适用人群（原文限定语，如“成人住院患者”）｜原文页码与章节号。\n规则：① 找不到的项目写“未报告”，不要推断；② 强弱推荐不要自行换算成 GRADE；③ 同一推荐在不同章节重复出现时只保留信息最全的一条，并注明重复位置。",
+    "accept": [
+     "随机抽 3 条，能翻回 PDF 对应页并逐字对上",
+     "推荐强度与证据等级是两列，没有被合并成“高级别推荐”",
+     "没有一条是你读完之后“总结”出来的观点"
+    ]
+   },
+   {
+    "title": "100 份病历的字段抽取（低置信单独排队）",
+    "when": "做回顾性研究，要把纸质或扫描病历变成可分析的表。",
+    "prompt": "字段表共 8 列：住院号、入院日期、年龄、性别、主诊断、合并症数、出院带药是否含抗凝、随访方式。\n逐份输出 JSON：{字段: {value, evidence（原文片段）, confidence(0-1)}}。\n硬规则：\n1) 日期只填病历里明确写出的日期，“计划 4 周后复查”不得换算成日期，value 填“未记录”；\n2) 否定句必须保留否定（“否认吸烟” → 吸烟=否，evidence 引原句）；\n3) confidence < 0.8 的格子全部进 NEED_REVIEW 列表，不要自行猜测后填满；\n4) 输出前自查：字段数是否等于 8×份数，缺的写 null 并说明原因。",
+    "accept": [
+     "抽 10 份人工复核，逐格一致率 ≥95%，且不一致的格子全部落在 NEED_REVIEW 里",
+     "没有任何一格是把“计划”写成“已做”，或把否定写成肯定",
+     "每格都有 evidence；没有 evidence 的格子等于没有来源"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "自由文本 → 结构化字段表",
+   "href": "#/results/structured-extraction",
+   "note": "成品里每一格都带 evidence 片段和置信度，低置信的单独列出来；交班稿那一份（#/results/sbar-demo）则是把结构化结果再压回人话。"
+  },
+  "traps": [
+   {
+    "wrong": "“计划 4 周后复查”被填成具体日期，随访时间凭空多出 28 天",
+    "tell": "搜所有由相对时间换算来的日期，逐个回原文；换算过的日期必须能指到“某日 + N 周”两处原文。"
+   },
+   {
+    "wrong": "“否认吸烟”被抽成“吸烟：是”，语义反转",
+    "tell": "把字段值分布拉出来看，阳性率异常高（比如吸烟 90%）几乎一定是否定句没处理。"
+   },
+   {
+    "wrong": "OCR 把 1 认成 7、0 认成 O，化验值整列偏移",
+    "tell": "数值列做位数与量级检查：出现 10 倍跳跃、或单位与量级不匹配，回到原图核对那几个格子。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "PhysioNet / MIMIC-IV",
+    "url": "https://physionet.org/content/mimiciv/",
+    "note": "真实结构的学习入口，需完成 CITI 培训与申请，不能直接下载"
+   },
+   {
+    "name": "openFDA",
+    "url": "https://open.fda.gov/apis/",
+    "note": "药品说明书、不良事件，做用药合理性核对"
+   },
+   {
+    "name": "NLM RxNav / RxNorm",
+    "url": "https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html",
+    "note": "药名标准化，解决“同一个药三种写法”"
+   },
+   {
+    "name": "CDC NHANES",
+    "url": "https://www.cdc.gov/nchs/nhanes/index.htm",
+    "note": "公开人口健康数据，练清洗与加权的最好材料"
+   }
+  ],
+  "next": [
+   {
+    "label": "任务：病历照片到结构化表",
+    "href": "#/t4"
+   },
+   {
+    "label": "判定：三类资料能不能交给 AI",
+    "href": "#/results/data-boundaries"
+   },
+   {
+    "label": "进阶：统一口径，让每个结果有出处",
+    "href": "#/adv/a4"
+   }
+  ]
+ },
+ {
+  "id": "data",
+  "no": "03",
+  "name": "数据与统计",
+  "en": "CLEAN → DESCRIBE → MODEL → CHECK",
+  "tagline": "先出体检表，再谈清洗；先定分母，再谈百分比。",
+  "pain": "三张表合并，同名列单位不同；4 行记录其实是 2 个人；缺失值用均值填完，AUC 立刻好看了一截。这一环最危险的不是算错，而是算对了但口径错了——而口径错在结果里看不出来。",
+  "can": [
+   "生成字段字典、缺失率、重复 ID、单位冲突、异常值的体检表，且不动原始文件",
+   "按写死的规则做清洗，并输出每一步的影响行数与日志",
+   "算描述统计、组间比较，并按变量类型选检验方法",
+   "做阈值扫描表，把 TP/FP/FN/TN 与 Se/Sp 一起列出并自校验",
+   "写可复现脚本：固定种子、固定输入、输出可对账"
+  ],
+  "cannot": [
+   "替你判断缺失机制（MCAR/MAR/MNAR），这需要临床与设计知识",
+   "保证内部验证等于外部验证；两者差距才是关键结论",
+   "替你决定“这个 AUC 能不能发”——取决于人群、结局定义与比较基线",
+   "替代统计师复核；模型类结果至少要两条独立路径算过"
+  ],
+  "tasks": [
+   {
+    "title": "清洗之前先出体检表（不改一个格子）",
+    "when": "拿到任何一份新数据的第一步。跳过这步，后面每个结论都建立在未知数据上。",
+    "prompt": "给你 3 个 CSV（clinical / radiomics / rnaseq）。这一步只体检，不改文件，输出：\n1) 每个文件的行数、列数、主键是否唯一、重复 ID 清单（给出具体 ID）；\n2) 每一列的缺失率，缺失率 >20% 的单列；\n3) 同名列在不同文件中的单位与量纲差异（举例：同一指标一处是 mg/dL 一处是 mmol/L）；\n4) 数值列的异常值清单（给出 ID 与原值），并说明你用的判定规则；\n5) 你建议的清洗规则清单，每条写：规则、影响行数、可逆性。\n不要输出已经清洗好的数据。",
+    "accept": [
+     "每个问题都带具体 ID 或行号，不是“存在部分缺失”",
+     "单位冲突单独成节，且给出换算系数",
+     "结尾没有“已完成清洗”这类结论"
+    ]
+   },
+   {
+    "title": "阈值扫描表（每行自己验算一遍）",
+    "when": "写诊断准确性、给临床定 cut-off、或回应审稿人“换个阈值会怎样”。",
+    "prompt": "给你一列预测概率和一列真实标签（阳性 {n1} 例、阴性 {n0} 例）。\n请在 {5 个阈值} 下输出表：阈值｜TP｜FP｜FN｜TN｜敏感度｜特异度｜PPV｜每 100 人误报数。\n硬要求：\n1) 每行 TP+FP+FN+TN 必须等于总样本数，若不等请检查后重算；\n2) 敏感度 = TP/(TP+FN)，特异度 = TN/(TN+FP)，保留一位小数并在表下写明公式；\n3) 最后一行给“阈值升高时 Se/Sp 的变化方向”，用数据说，不要用形容词。",
+    "accept": [
+     "五行四格之和都等于同一个总数",
+     "Se 与 Sp 随阈值单调变化，没有出现两处矛盾",
+     "表下能看到公式与阳性/阴性例数，别人能复算"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "阈值切换表",
+   "href": "#/results/thresholds",
+   "note": "成品是 5 行表，每行四格加起来都是 24（8 阳性 + 16 阴性），Se 从 87.5% 降到 37.5%，Sp 从 37.5% 升到 93.8%——升阈值用敏感度换特异度这件事，只能用这样一张表说清楚。"
+  },
+  "traps": [
+   {
+    "wrong": "数据泄漏：先对全体做标准化/特征筛选，再划分训练与验证",
+    "tell": "看验证集指标是否“好得不像话”（内部 0.95、外部 0.62 就是典型）；检查预处理是否写在划分之前。"
+   },
+   {
+    "wrong": "缺失值一填了之，还把它当“完整数据”报告",
+    "tell": "报告里必须有缺失比例与处理方法；填了却不说，等于篡改分母。"
+   },
+   {
+    "wrong": "分母偷换：只算有随访的人，却写成“队列再入院率”",
+    "tell": "追每个百分比的分母；分母和入组人数对不上，就要在表注里写清排除原因。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "scikit-learn · Common Pitfalls",
+    "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "note": "泄漏与划分错误的官方说明，写方法学部分可直接引"
+   },
+   {
+    "name": "pmsampsize（R）",
+    "url": "https://CRAN.R-project.org/package=pmsampsize",
+    "note": "预测模型最小样本量，别再拿 EPV≥10 交差"
+   },
+   {
+    "name": "lifelines（Python）",
+    "url": "https://lifelines.readthedocs.io/",
+    "note": "生存分析与 Cox，文档里有完整可跑示例"
+   },
+   {
+    "name": "SEER",
+    "url": "https://seer.cancer.gov/data/",
+    "note": "肿瘤登记与生存数据，练生存分析的真实结构"
+   }
+  ],
+  "next": [
+   {
+    "label": "合成队列审计（120 例）",
+    "href": "#/lab"
+   },
+   {
+    "label": "缺失值与运行日志",
+    "href": "#/results/reproducibility"
+   },
+   {
+    "label": "任务：描述表与对账",
+    "href": "#/t1"
+   },
+   {
+    "label": "进阶：审查消融实验",
+    "href": "#/adv/a17"
+   }
+  ]
+ },
+ {
+  "id": "fig",
+  "no": "04",
+  "name": "图与表",
+  "en": "TABLE → FIGURE → RECOMPUTE",
+  "tagline": "三线表要能被复算；图要能被别人用你的数据重画一遍。",
+  "pain": "三线表因为格式被退修三次；图很漂亮，但审稿人要原始数据时拿不出来；误差线画的是 SD 还是 SEM，图注里没写。图表不是“美化”，是把数字变成别人能验的形式。",
+  "can": [
+   "从数据生成 Table 1：分组、n(%)、mean±SD、median(IQR)，并标明检验方法与缺失",
+   "生成可复算的图：脚本 + 数据 + 图注三件套一起给",
+   "逐点比对图与表的数字，输出差异清单（不改数据，只报差异）",
+   "按目标期刊的 figure 要求检查分辨率、字号、线宽、配色可读性"
+  ],
+  "cannot": [
+   "替你确定期刊格式——必须去读该作者指南的最新版",
+   "判断图是否有意误导；这需要按规范自查（坐标轴是否截断、是否有基线）",
+   "替代统计审稿；图上的显著性标记必须能追到检验"
+  ],
+  "tasks": [
+   {
+    "title": "Table 1：每个数字都要有分母",
+    "when": "任何临床研究的第 1 张表，也是审稿人第一眼看的表。",
+    "prompt": "给你 CSV 和分组变量（{group}）。请生成 Table 1：\n列：总体、组 A、组 B。行：年龄、性别、BMI、合并症数、主要化验指标、缺失情况。\n规则：\n1) 连续变量按分布写 mean±SD 或 median(IQR)，并说明你是按什么判定的；\n2) 分类变量写 n(%)，百分比的括号里必须有分子与分母；\n3) 组间比较写明用的检验（t / Wilcoxon / χ² / Fisher），不要只给 P；\n4) P<0.001 就写 <0.001，不要写 0.000；\n5) 输出 Markdown 表 + 一份“这 4 个数字我拿不准，需要你核”的清单。",
+    "accept": [
+     "每个百分比都能还原出分子分母",
+     "检验方法与变量类型一一匹配（连续偏态没用 t 检验）",
+     "表注里写了缺失比例"
+    ]
+   },
+   {
+    "title": "图表一致性核查（只报差异，不改数）",
+    "when": "投稿前最后一关；也是回应“图和文对不上”这类意见的唯一办法。",
+    "prompt": "给你 1 张图和对应数据表。请逐点核对并输出差异清单：\n点位（坐标或组别）｜图上的值｜表里的值｜差异｜可能原因（读错/标错/数据版本不同）。\n要求：不要修改任何数据；不要因为“看起来差不多”就放过；无法判断的写“无法从图中读出”。最后给一句结论：这张图能否由这张表复现（能/不能/部分）。",
+    "accept": [
+     "差异定位到具体点位，不是“整体一致”",
+     "结论三选一，且给出支撑点数",
+     "没有替你改数——改数是作者的事"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "可复现的产物长什么样",
+   "href": "#/results/reproducibility",
+   "note": "成品是一份缺失值盘点表 + 一段能重跑出同样结果的运行日志；图表这条线的完整写法在进阶文章《图表：从数据到最终文件》（#/adv/a7）。"
+  },
+  "traps": [
+   {
+    "wrong": "误差线含义不写：SD、SEM、95%CI 三者在图上长得一样，含义差很远",
+    "tell": "看图注；没有图注的误差线一律按“未说明”处理，不能默认是 SD。"
+   },
+   {
+    "wrong": "坐标轴截断放大差异（从 60 开始画到 90）",
+    "tell": "看轴起点与刻度；截断必须在图注里声明，否则属于误导性呈现。"
+   },
+   {
+    "wrong": "只画显著的亚组，不画全部分组",
+    "tell": "核对分析计划里的亚组数；图上少一组，就要在正文说明为什么。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "CLAIM 2024（影像 AI 报告清单）",
+    "url": "https://www.equator-network.org/reporting-guidelines/claim/",
+    "note": "影像类研究的图表与报告要求"
+   },
+   {
+    "name": "EQUATOR Network",
+    "url": "https://www.equator-network.org/",
+    "note": "按研究类型找对应的报告规范，一次找齐"
+   },
+   {
+    "name": "Nature 图像与 AI 政策",
+    "url": "https://www.nature.com/nature-portfolio/editorial-policies/ai",
+    "note": "图像处理与生成的边界，投稿前必读"
+   },
+   {
+    "name": "MONAI",
+    "url": "https://docs.monai.io/",
+    "note": "医学影像深度学习的官方文档与变换示例"
+   }
+  ],
+  "next": [
+   {
+    "label": "进阶：图表从数据到最终文件",
+    "href": "#/adv/a7"
+   },
+   {
+    "label": "任务：组会汇报",
+    "href": "#/t6"
+   },
+   {
+    "label": "参考标准：CLAIM / STROBE",
+    "href": "#/refs"
+   }
+  ]
+ },
+ {
+  "id": "write",
+  "no": "05",
+  "name": "写与投",
+  "en": "SKELETON → CITE → SUBMIT → REVISE",
+  "tagline": "骨架先立、数字留空、引用可点开、返修可追踪。",
+  "pain": "写综述时每段都想引三篇，却记不清哪篇说过；投稿被退修二十条，改完忘了哪条没改；用了 AI 但不知道声明写到什么颗粒度。写作这一环，AI 最大的价值是“结构与核对”，最危险的是“替你生成看起来很真的句子和文献”。",
+  "can": [
+   "把结果表变成 IMRaD 骨架，每段先写“这段要证明什么”，数字全部留占位",
+   "核对引用：DOI 能否解析、题名与作者是否一致、这句话在原文里是否真有",
+   "把审稿意见拆成可追踪清单（类型/所需数据/负责人/状态）",
+   "按 ICMJE 与目标期刊要求生成 AI 使用声明"
+  ],
+  "cannot": [
+   "替你写出有数据支撑的结论——结论只能来自你的结果",
+   "保证某条引文“支持”你的论断；必须读原文那一段",
+   "决定作者顺序与通讯作者",
+   "替你承担学术责任；用了 AI 就要能说清用在哪一步"
+  ],
+  "tasks": [
+   {
+    "title": "IMRaD 骨架 + 数字占位",
+    "when": "数据齐了但不知道从哪下笔；或写了三千字发现结构不对要重来。",
+    "prompt": "给你结果表（Table 1–3 与主要效应量）。请写一份 IMRaD 骨架，不写正文：\n每段给三样：① 这段要证明的一句话（论点句）；② 需要引用的数据类型（本研究结果/文献/规范）；③ 需要填的数字位置，用 {{待填：Table 2 第 3 行}} 这样的占位，不要填任何具体数值。\n另外单列：Limitations 段至少 3 条真实局限（选择偏倚、测量、外推），每条说明它如何影响结论方向。",
+    "accept": [
+     "全文不出现一个未经你确认的具体数字",
+     "每段都有论点句，删掉任何一段都会缺一块论证",
+     "局限是具体的（哪一步可能偏、偏向哪边），不是“样本量较小”这种套话"
+    ]
+   },
+   {
+    "title": "返修意见 → 可追踪清单 + 回复信",
+    "when": "收到 major revision，二十条意见混在一起，最容易漏改。",
+    "prompt": "下面是审稿意见原文（{n} 条）。请拆成表：编号｜意见摘要（不改写立场）｜类型（补分析/改写/澄清/反驳）｜需要的新数据或文献｜预计工作量｜状态（待办/进行中/已完成）。\n然后给回复信模板：每条意见下留三行——我们做了什么（指向稿件具体位置：页码/行号/图表号）、修改后的原文摘录、如不同意请说明理由与证据。\n规则：不允许出现只写“已修改”而不给位置的回复。",
+    "accept": [
+     "每条意见都有明确动作与稿件位置（页/行/图）",
+     "反驳条目标出了证据（数据或文献）",
+     "状态列可用于每天更新，不漏项"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "可直接贴附录的 AI 使用声明",
+   "href": "#/results/ai-disclosure",
+   "note": "成品按“工具/用途/环节/人工复核方式”四要素写，能被审稿人追问；另有稿件骨架的完整形态在任务 #/t5。"
+  },
+  "traps": [
+   {
+    "wrong": "参考文献由 AI 生成，格式完美但查无此文",
+    "tell": "DOI 全部丢进 doi.org 批量解析；解析失败的逐条 Crossref 反查题名。"
+   },
+   {
+    "wrong": "“显著改善”后面没有数字，或数字与表不符",
+    "tell": "全文搜“显著/明显/大幅”，每个词后面必须紧跟效应量与 CI。"
+   },
+   {
+    "wrong": "AI 声明写成“本文写作过程中使用了 AI 辅助”，无法核对",
+    "tell": "声明必须写清工具名、版本或访问日期、用在哪个环节、谁做了复核。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "ICMJE 作者与 AI 披露准则",
+    "url": "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html",
+    "note": "AI 不能署名的依据，也是声明的写法来源"
+   },
+   {
+    "name": "Crossref REST",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "note": "批量核 DOI 与元数据"
+   },
+   {
+    "name": "EQUATOR Network",
+    "url": "https://www.equator-network.org/",
+    "note": "按研究类型选报告规范（STROBE/PRISMA/TRIPOD/CARE）"
+   },
+   {
+    "name": "TRIPOD+AI",
+    "url": "https://www.tripod-statement.org/",
+    "note": "预测模型类论文的条目清单，写完逐条打勾"
+   }
+  ],
+  "next": [
+   {
+    "label": "任务：稿件骨架",
+    "href": "#/t5"
+   },
+   {
+    "label": "进阶：投稿与返修",
+    "href": "#/adv/a9"
+   },
+   {
+    "label": "进阶：写作十二条硬规矩",
+    "href": "#/adv/a8"
+   },
+   {
+    "label": "参考标准 36 条",
+    "href": "#/refs"
+   }
+  ]
+ },
+ {
+  "id": "teach",
+  "no": "06",
+  "name": "教与交",
+  "en": "JOURNAL CLUB → HANDOVER → PATIENT",
+  "tagline": "十分钟讲清一篇；三句话交清一班；一段话让患者能复述。",
+  "pain": "组会讲十分钟，讲完没人知道这篇能不能用；交班说“还有个事没处理”，接班的人不知道是什么事；给患者讲了五分钟，他点头，复述时全错。这三件事的共同点是：信息必须压缩，但压缩不能丢关键项。",
+  "can": [
+   "把摘要拆成 8 字段证据表（问题/设计/人群/干预/终点/效应量/偏倚/能否用于我的患者）",
+   "把病情压成 SBAR 四句，并把“还没做的事”单列",
+   "把说明书改写到 6 年级阅读水平，并生成 3 个回述问题",
+   "按考点出题，并给每个干扰项写“为什么错”"
+  ],
+  "cannot": [
+   "保证听众真的理解；必须用回述（teach-back）验证",
+   "替代查房判断与上级决策",
+   "保证改写后的患教材料不丢安全信息；涉及剂量与警示必须药师或上级复核",
+   "替你决定这篇文献能不能改变你的实践"
+  ],
+  "tasks": [
+   {
+    "title": "Journal Club 8 字段证据表",
+    "when": "组会讲文献，或自己判断一篇要不要读全文。",
+    "prompt": "给你一篇摘要。填 8 个字段，每格 ≤40 字：\n① 研究问题（PICO 一句话）② 设计 ③ 人群与样本量 ④ 干预/暴露 ⑤ 主要终点 ⑥ 效应量与 95%CI（照抄，不换算）⑦ 至少 2 条具体偏倚 ⑧ 能不能用在我的患者身上，不能的理由。\n最后加一行：这篇最该被追问的一个问题是什么。",
+    "accept": [
+     "效应量带 CI，且与摘要数字逐字一致",
+     "偏倚写到具体环节（如“失访 23% 且未做敏感性分析”），不是“存在偏倚风险”",
+     "第 8 格必须写“不能外推”的理由，而不是“可以借鉴”"
+    ]
+   },
+   {
+    "title": "60 秒 SBAR 交班（缺口单列）",
+    "when": "夜班交班、转科、会诊前口头汇报。",
+    "prompt": "从这份病历摘要写一段 SBAR 交班，要求：\nS：一句，≤25 字，说清“谁、因为什么来的”；\nB：两句，只放影响处理的信息；\nA：一句，写你的判断与依据（可以写“不确定”）；\nR：一句，写明确的请求（谁、做什么、什么时候）。\n另起一行“⚠ 还没做/还不知道”：列 2–3 条，每条写为什么重要。\n禁止使用“情况尚可”“继续观察”这类无法执行的表述。",
+    "accept": [
+     "R 是一个具体请求（找谁、做什么），不是“请关注”",
+     "四段合计不超过 90 字，念出来 ≤60 秒",
+     "缺口行至少 2 条，且每条都能对应一个后续动作"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "SBAR 交班稿 + 患者版改写",
+   "href": "#/results/sbar-demo",
+   "note": "成品带缺口标注，能直接念；患者版那一份（#/results/teachback-demo）是原文/改写/回述问题三行对照。"
+  },
+  "traps": [
+   {
+    "wrong": "只讲结论不讲设计，听众无法判断可信度",
+    "tell": "检查汇报里有没有“多少人、什么设计、随访多久”；缺一项，结论就悬空。"
+   },
+   {
+    "wrong": "SBAR 里塞满正常化验值，真正的异常被淹没",
+    "tell": "数一下正常值占了几行；超过一半就是没做减法。"
+   },
+   {
+    "wrong": "患教材料保留“可能发生罕见严重不良反应”却不给概率与应对",
+    "tell": "每个警示后面必须跟“多常见”和“出现了怎么办”，否则患者只能记住恐惧。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Cochrane Handbook",
+    "url": "https://training.cochrane.org/handbook/current",
+    "note": "判断干预类证据的标准流程，Journal Club 直接用它的偏倚框架"
+   },
+   {
+    "name": "PRISMA 2020",
+    "url": "https://www.prisma-statement.org/prisma-2020",
+    "note": "讲系统评价时的流程图与条目来源"
+   },
+   {
+    "name": "GRADE 相关条目（经 EQUATOR）",
+    "url": "https://www.equator-network.org/",
+    "note": "把证据确定性说清楚，而不是只说“证据级别高”"
+   }
+  ],
+  "next": [
+   {
+    "label": "Journal Club 证据表",
+    "href": "#/results/journal-club"
+   },
+   {
+    "label": "患者版改写与回述",
+    "href": "#/results/teachback-demo"
+   },
+   {
+    "label": "进阶：八个高频场景怎么打",
+    "href": "#/adv/a10"
+   }
+  ]
+ },
+ {
+  "id": "agent",
+  "no": "07",
+  "name": "Agent 与治理",
+  "en": "SCOPE → LOG → VERIFY → DISCLOSE",
+  "tagline": "先给边界，再给任务；先看日志，再信结论。",
+  "pain": "Agent 说“已审计 364 行”，日志里只显示打开了表头；给了工作目录写权限，它顺手改了原始文件；论文要写 AI 使用声明，不知道写到什么颗粒度才算诚实。这一环决定前面六个环节能不能被信任——因为所有“它说做完了”都要在这里被验证。",
+  "can": [
+   "把任务拆成“只读/可写/必须人工确认”三档权限，并写清停止条件",
+   "生成任务书与验收标准（什么算完成、由谁来核）",
+   "读日志判断是否真的执行：读了哪些文件、改了几处、有没有越界",
+   "按 ICMJE / 期刊要求写 AI 使用声明与致谢"
+  ],
+  "cannot": [
+   "保证不越权；权限边界要靠沙箱、只读挂载与审批点来保证",
+   "替代伦理审查与数据合规判断",
+   "替你承担数据泄露或错误结论的责任",
+   "把“计划执行”当成“已经执行”；这一步只能靠日志与产物核对"
+  ],
+  "tasks": [
+   {
+    "title": "任务书 + 三档权限 + 停止条件",
+    "when": "第一次把一件完整的活交给 Agent，尤其是会写文件的活。",
+    "prompt": "任务：{把这 120 份病历整理成一张表并出描述统计}。\n请先不要执行，只输出执行方案：\n1) 需要读取的路径清单（逐个列出，不要用通配）；\n2) 需要写入的路径清单，以及为什么必须写；\n3) 三档权限表：只读 / 可写 / 必须我先确认（逐项列出具体动作）；\n4) 停止条件：出现什么情况必须停下来问我（数据格式不符、行数不符、需要联网、需要删除或覆盖）；\n5) 验收标准：产物是什么文件、用什么检查、谁来核。\n输出完等我确认再动手。",
+    "accept": [
+     "写操作与读操作分开列，且写操作都有理由",
+     "至少 3 条可触发的停止条件，不是“如有问题”",
+     "验收标准里有一条是“行数/字段数对账”"
+    ]
+   },
+   {
+    "title": "用日志判定“它到底做了什么”",
+    "when": "Agent 交活之后，或你怀疑它只读了表头就说读完了。",
+    "prompt": "下面是这次任务的完整日志与最终产物摘要。请逐条判定，每条给证据行：\n① 它是否读了完整文件（而不是只读了表头/前 N 行）；② 它是否修改了原始文件；③ 它一共改了几处、分别在哪；④ 有没有越过授权路径的访问；⑤ 产物能否由日志复现。\n无法判断的写“无法确认”，不要推测。",
+    "accept": [
+     "每条结论后面都能指到具体日志行",
+     "“无法确认”被如实保留，而不是被填成“已完成”",
+     "给出了下一步该补的最小验证动作"
+    ]
+   }
+  ],
+  "artifact": {
+   "label": "三类资料能不能交给 AI：判定表",
+   "href": "#/results/data-boundaries",
+   "note": "成品把资料分成“可直接处理 / 去标识后可处理 / 不可外传”三类，并给出每一类的判断依据；权限与验收的完整练习在 #/agents 与合成数据审计 #/lab。"
+  },
+  "traps": [
+   {
+    "wrong": "把“计划读文件”当成“已经读过”，于是库里多了一堆没读过的总结",
+    "tell": "看日志里有没有实际 read 调用与返回长度；只有计划没有调用，就是没读。"
+   },
+   {
+    "wrong": "权限开到整个磁盘或家目录，一次误写就覆盖原始数据",
+    "tell": "检查挂载与工作目录；任何写操作前先确认备份存在、且写的是副本。"
+   },
+   {
+    "wrong": "AI 声明写成“使用了 AI 辅助”，无法核对也无法复现",
+    "tell": "按“工具/用途/环节/复核人”四要素写；缺一项就会被追问。"
+   }
+  ],
+  "tools": [
+   {
+    "name": "OWASP GenAI · Excessive Agency",
+    "url": "https://genai.owasp.org/",
+    "note": "过度授权的具体风险与缓解措施"
+   },
+   {
+    "name": "NIST AI 600-1",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1",
+    "note": "生成式 AI 风险管理框架，写治理部分可引"
+   },
+   {
+    "name": "WHO 多模态大模型伦理指南",
+    "url": "https://www.who.int/publications/i/item/9789240084759",
+    "note": "健康领域大模型的治理与伦理立场"
+   },
+   {
+    "name": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "note": "工具接入的标准协议，理解权限边界的技术基础"
+   }
+  ],
+  "next": [
+   {
+    "label": "Agent 课程（9 课）",
+    "href": "#/agents"
+   },
+   {
+    "label": "合成数据审计实验",
+    "href": "#/lab"
+   },
+   {
+    "label": "科研协作复盘",
+    "href": "#/distill"
+   },
+   {
+    "label": "参考标准：NIST / WHO / OWASP",
+    "href": "#/refs"
+   }
+  ]
+ }
+];
+
+const wfOf = id => WORKFLOWS.find(w => w.id === id);
+const wfLink = t => String(t).replace(/#\/([a-z0-9\-\/]+)/g, '<a href="#/$1">#$1</a>');
+function renderWorkIndex() {
+  return `<div class="med-wrap wf-home">
+    <header class="wf-head">
+      <a class="med-breadcrumb" href="#/">← 医学生的 AI 工作台</a>
+      <h1>七个工作环节</h1>
+      <p>按你在病房、实验室和投稿系统里真正要做的事排列，不按工具、不按难度。每个环节都写清：AI 能做什么、不能做什么、可直接复制的任务书、做完的成品长什么样、别人在这里翻过什么车。</p>
+      ${medSearchForm('med-home-search')}
+    </header>
+    <div class="wf-flow">${WORKFLOWS.map(w => `<a class="wf-row" href="#/work/${w.id}">
+      <span class="wf-no">${w.no}</span>
+      <span><h3>${w.name}</h3><p>${w.tagline}</p><span class="wf-tags"><span>${w.en}</span><span>${w.tasks.length} 份任务书</span><span>${w.tools.length} 个工具</span></span></span>
+      <span class="wf-arrow" aria-hidden="true">→</span></a>`).join("")}</div>
+    <section class="wf-how">
+      <div><small>STEP 01</small><b>选一个环节</b><p>按你手上正在做的事选，不按章节顺序。七个环节彼此独立，可以只用其中一个。</p></div>
+      <div><small>STEP 02</small><b>抄走任务书</b><p>每个环节给 2 份可直接复制的任务书，含硬规则与验收标准；改掉花括号里的变量即可用。</p></div>
+      <div><small>STEP 03</small><b>对着成品核</b><p>做完去成品样本看同一件事做对了长什么样，再回头看“别人常在哪写错”。</p></div>
+    </section>
+    <p class="wf-foot">七个环节不是课程顺序。哪一步卡住就从哪一步进；每一步都能单独用，也能串起来。</p>
+    <div class="wf-stats">
+      <span><b>${WORKFLOWS.length}</b>环节</span><span><b>${MED_SCENARIOS.length}</b>成品样本</span><span><b>${OPS.length}</b>单个操作</span><span><b>${TASKS.length}</b>完整任务</span><span><b>${TOOLKIT_DATASETS.length}</b>接口</span><span><b>${REFS.length}</b>报告规范</span>
+    </div>
+  </div>`;
+}
+
+function pageFooter(h) {
+  const L = (href, label, dir) => `<a class="pf-a ${dir || ''}" href="${href}">${dir === 'prev' ? '← ' : ''}${label}${dir === 'next' ? ' →' : ''}</a>`;
+  const wrap = (ctx, links) => `<nav class="page-foot" aria-label="接着看"><div class="pf-ctx">${ctx}</div><div class="pf-links">${links}</div></nav>`;
+  let m;
+  if ((m = /^op\/([\d.]+)$/.exec(h))) {
+    const n = +m[1], i = OPS.findIndex(o => String(o.n) === String(n)), o = OPS[i], c = chOf(n);
+    const prev = OPS[i - 1], next = OPS[i + 1];
+    return wrap(`<span>当前</span> 第 ${n} 个操作${c ? " · " + c.name : ""}`,
+      (prev ? L(opHref(prev.n), `${prev.n} ${prev.title}`, "prev") : "") +
+      (next ? L(opHref(next.n), `${next.n} ${next.title}`, "next") : "") +
+      (c ? L(chHref(c.n), "本章目录") : "") + L("#/work", "七个环节") + L("#/results", "成品样本"));
+  }
+  if ((m = /^adv\/(a\d+)$/.exec(h))) {
+    const i = ADV.findIndex(x => x.k === m[1]), a = ADV[i], mo = MODS.find(x => (x.adv || []).includes(a.k));
+    return wrap(`<span>当前</span> 进阶文章${mo ? " · " + mo.name : ""}`,
+      (ADV[i - 1] ? L("#/adv/" + ADV[i - 1].k, advTitle(ADV[i - 1]), "prev") : "") +
+      (ADV[i + 1] ? L("#/adv/" + ADV[i + 1].k, advTitle(ADV[i + 1]), "next") : "") +
+      (mo ? L("#/" + mo.id, "本模块目录") : "") + L("#/adv", "全部进阶文章") + L("#/work", "七个环节"));
+  }
+  if ((m = /^(?:practice|results)\/([a-z0-9-]+)$/.exec(h))) {
+    const i = MED_SCENARIOS.findIndex(x => x.slug === m[1]), it = MED_SCENARIOS[i];
+    if (!it) return "";
+    const g = (SCENARIO_GROUPS.find(pair => pair[0] === it.group) || [])[1] || "";
+    return wrap(`<span>当前</span> 成品样本${g ? " · " + g : ""}`,
+      (MED_SCENARIOS[i - 1] ? L(scenarioRoute(MED_SCENARIOS[i - 1]), MED_SCENARIOS[i - 1].title, "prev") : "") +
+      (MED_SCENARIOS[i + 1] ? L(scenarioRoute(MED_SCENARIOS[i + 1]), MED_SCENARIOS[i + 1].title, "next") : "") +
+      L("#/results", "全部成品") + L("#/tasks", "完整任务") + L("#/work", "七个环节"));
+  }
+  if ((m = /^agents\/([a-z-]+)$/.exec(h))) {
+    const i = AGENT_LESSONS.findIndex(x => x.slug === m[1]);
+    return wrap(`<span>当前</span> Agent 课程 · 第 ${i + 1} / ${AGENT_LESSONS.length} 课`,
+      (AGENT_LESSONS[i - 1] ? L("#/agents/" + AGENT_LESSONS[i - 1].slug, AGENT_LESSONS[i - 1].title, "prev") : "") +
+      (AGENT_LESSONS[i + 1] ? L("#/agents/" + AGENT_LESSONS[i + 1].slug, AGENT_LESSONS[i + 1].title, "next") : "") +
+      L("#/agents", "课程目录") + L("#/work/agent", "07 Agent 与治理"));
+  }
+  if ((m = /^(t\d)$/.exec(h))) {
+    const i = TASKS.findIndex(x => x.id === m[1]);
+    return wrap(`<span>当前</span> 完整任务 · 第 ${i + 1} / ${TASKS.length} 个`,
+      (TASKS[i - 1] ? L("#/" + TASKS[i - 1].id, TASKS[i - 1].title, "prev") : "") +
+      (TASKS[i + 1] ? L("#/" + TASKS[i + 1].id, TASKS[i + 1].title, "next") : "") +
+      L("#/tasks", "任务目录") + L("#/work", "七个环节"));
+  }
+  return "";
+}
+
+function renderWorkflow(w) {
+  const idx = WORKFLOWS.indexOf(w), prev = WORKFLOWS[idx - 1], next = WORKFLOWS[idx + 1];
+  return `<article class="doc wf-page">
+    <div class="crumb"><a href="#/">工作台</a><span>/</span><a href="#/work">七个环节</a><span>/</span><b>${w.no} ${w.name}</b></div>
+    <nav class="wf-rail" aria-label="切换环节">${WORKFLOWS.map(x => `<a href="#/work/${x.id}"${x.id === w.id ? ' aria-current="page"' : ''}><i>${x.no}</i>${x.name}</a>`).join("")}</nav>
+    <h1>${w.name}</h1>
+    <p class="wf-en">${w.en}</p>
+    <p class="wf-lead">${w.pain}</p>
+    <section class="blk">
+      <h2><i>01</i>这个环节，AI 能做到哪一步</h2>
+      <div class="wf-2col">
+        <div class="wf-box"><h4>能做</h4><ul class="wf-list">${w.can.map(x => `<li>${x}</li>`).join("")}</ul></div>
+        <div class="wf-box wf-box-no"><h4>不能做</h4><ul class="wf-list">${w.cannot.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      </div>
+    </section>
+    <section class="blk">
+      <h2><i>02</i>可直接复制的任务书</h2>
+      ${w.tasks.map((t, i) => `<div class="wf-task">
+        <h3>${i + 1}. ${t.title}</h3>
+        <p class="wf-when">用在什么时候：${t.when}</p>
+        <div class="wf-prompt">${esc(t.prompt)}</div>
+        <div class="wf-accept"><b>验收：怎么知道它做对了</b><ul>${t.accept.map(a => `<li>${a}</li>`).join("")}</ul></div>
+      </div>`).join("")}
+    </section>
+    <section class="blk">
+      <h2><i>03</i>做完的成品长什么样</h2>
+      <div class="callout ok"><b>成品</b><p>${wfLink(w.artifact.note)}</p></div>
+      <p><a class="btn" href="${w.artifact.href}">直接看：${w.artifact.label} →</a></p>
+    </section>
+    <section class="blk">
+      <h2><i>04</i>别人常在这里翻车</h2>
+      <div class="wf-traps">${w.traps.map(t => `<div class="res-wrong"><b>${t.wrong}</b><span>怎么认出来：${t.tell}</span></div>`).join("")}</div>
+    </section>
+    <section class="blk">
+      <h2><i>05</i>这一环要用的工具与接口</h2>
+      <div class="wf-tools">${w.tools.map(t => `<a href="${t.url}" target="_blank" rel="noopener"><b>${t.name}</b><span>${t.note}</span></a>`).join("")}</div>
+    </section>
+    <section class="blk">
+      <h2><i>06</i>接着看</h2>
+      <div class="wf-next">${w.next.map(n => `<a href="${n.href}">${n.label} →</a>`).join("")}</div>
+      <div class="wf-pager">${prev ? `<a href="#/work/${prev.id}">← ${prev.no} ${prev.name}</a>` : "<span></span>"}${next ? `<a href="#/work/${next.id}">${next.no} ${next.name} →</a>` : `<a href="#/work">回到七个环节 →</a>`}</div>
+    </section>
+  </article>`;
 }
 
 function renderPractice() {
@@ -3194,7 +4100,7 @@ const MED_LIBRARY = [
     "org": "本站",
     "access": "本站专题",
     "lang": "中文",
-    "url": "#/practice",
+    "url": "#/results",
     "summary": "查证据检索、模拟交班和模型评估等具体做法。",
     "note": "所有患者情境均为虚构或合成。",
     "keywords": "AI 医学 交班 阈值 病历"
@@ -3286,7 +4192,7 @@ function renderResultStory(item) {
       }).join('')}</ul>` : ''}
     </details>
     <div class="btnrow">${item.link ? `<a class="btn" href="${esc(item.link)}">查看详细做法与数据 →</a>` : ''}
-      ${item.slug === 'thresholds' ? '<a class="btn" href="#/practice/thresholds">实时比较阈值 →</a>' : ''}
+      ${item.slug === 'thresholds' ? '<a class="btn" href="#/results/thresholds">实时比较阈值 →</a>' : ''}
       <a class="quiet-link" href="#/cases">看全部实例 ↗</a></div>
   </article>`;
 }
@@ -3316,35 +4222,46 @@ function medFeature(item) {
   </article>`;
 }
 function renderHome() {
-  const picks = ['osu-ap','nhc-files','cochrane','jamovi'];
-  return `<div class="med-wrap">
+  const picks = [["journal-club", "8 字段读完一篇摘要"], ["thresholds", "阈值一变，误报翻几倍"], ["sbar-demo", "60 秒交班稿"], ["ai-disclosure", "能贴附录的 AI 声明"]];
+  return `<div class="med-wrap wf-home">
     <section class="med-hero">
       <div class="med-hero-copy">
-        <span class="med-eyebrow">公共书架 / MEDICAL COMMONS</span>
-        <h1>医学开放资源库</h1>
-        <p>从解剖图谱、临床指南到文献、统计和数据库。按用途找到原文，也看清哪些可以复用、哪些需要申请。</p>
+        <span class="med-eyebrow">AI × 医学 / 按工作环节组织</span>
+        <h1>医学生的 AI 工作台</h1>
+        <p>不按工具、不按难度分。按你在病房、实验室和投稿系统里真正要做的事，分成七个环节；每一环都写清 AI 能做什么、不能做什么、可直接复制的任务书、做完的成品，以及别人在这里翻过的车。</p>
         ${medSearchForm('med-home-search')}
-        <nav class="med-shortcuts" aria-label="常查入口"><span>常查</span><a href="#/library/clinical">临床指南</a><a href="#/library/evidence">文献与循证</a><a href="#/library/research">报告规范</a></nav>
+        <nav class="med-shortcuts" aria-label="常去入口"><span>常去</span><a href="#/work/read">读文献</a><a href="#/work/data">算数据</a><a href="#/work/write">写与投</a></nav>
       </div>
-      <aside class="med-stack" aria-label="资源总览">
-        <div class="med-stack-top"><span>资源总览</span><span>按类查阅</span></div>
-        <a href="#/library"><strong>${MED_LIBRARY.length}</strong><div><b>医学资料与工具</b><span>教材、指南、证据与软件</span></div><span aria-hidden="true">↗</span></a>
-        <a href="#/toolkit"><strong>${TOOLKIT_DATASETS.length}</strong><div><b>数据库与接口</b><span>用途、访问条件、接口说明</span></div><span aria-hidden="true">↗</span></a>
-        <a href="#/map"><strong>${OPS.length}</strong><div><b>AI 实践操作</b><span>保留原有课程、做法和案例</span></div><span aria-hidden="true">↗</span></a>
+      <aside class="med-stack" aria-label="全站规模">
+        <div class="med-stack-top"><span>这里有什么</span><span>都能点开</span></div>
+        <a href="#/work"><strong>${WORKFLOWS.length}</strong><div><b>工作环节</b><span>文献、病历、数据、图表、写作、教学、Agent</span></div><span aria-hidden="true">↗</span></a>
+        <a href="#/results"><strong>${MED_SCENARIOS.length}</strong><div><b>成品样本</b><span>成品表格与文本，不是练习步骤</span></div><span aria-hidden="true">↗</span></a>
+        <a href="#/toolkit"><strong>${TOOLKIT_DATASETS.length}</strong><div><b>数据库与接口</b><span>用途、访问条件、官方文档</span></div><span aria-hidden="true">↗</span></a>
       </aside>
     </section>
     <section class="med-section">
-      <div class="med-section-heading"><div><div class="med-ear">目录</div><h2>按用途找资料</h2></div><a href="#/library">全部资源 ↗</a></div>
-      <div class="med-topics">${MED_LIBRARY_GROUPS.map(([id,title,desc,en]) => `<a href="${medLibraryRoute(id)}">
-        <span>${en}</span><strong>${title}</strong><p>${desc}</p><span class="med-topic-arrow" aria-hidden="true">↗</span></a>`).join('')}</div>
+      <div class="med-section-heading"><div><div class="med-ear">主线</div><h2>七个环节，从哪一步进都行</h2></div><a href="#/work">全部展开 ↗</a></div>
+      <div class="wf-flow">${WORKFLOWS.map(w => `<a class="wf-row" href="#/work/${w.id}">
+        <span class="wf-no">${w.no}</span>
+        <span><h3>${w.name}</h3><p>${w.tagline}</p><span class="wf-tags"><span>${w.en}</span></span></span>
+        <span class="wf-arrow" aria-hidden="true">→</span></a>`).join("")}</div>
     </section>
     <section class="med-section">
-      <div class="med-section-heading"><div><div class="med-ear">推荐入口</div><h2>几份可以直接打开的资料</h2></div><a href="#/library">查权限与语言 ↗</a></div>
-      <div class="med-features">${picks.map(id => medFeature(MED_LIBRARY.find(row => row.id === id))).join('')}</div>
+      <div class="med-section-heading"><div><div class="med-ear">先看成品</div><h2>不写“你应该怎么做”，直接给你做好的那份</h2></div><a href="#/results">14 份成品 ↗</a></div>
+      <div class="wf-picks">${picks.map(([slug, label]) => { const it = MED_SCENARIOS.find(x => x.slug === slug); return it ? `<a class="wf-pick" href="#/results/${slug}"><small>${it.group === 'evidence' ? '循证' : it.group === 'research' ? '科研' : it.group === 'governance' ? '治理' : it.group === 'simulation' ? '临床' : '课堂'}</small><b>${it.title}</b><span>${label} →</span></a>` : ""; }).join("")}</div>
+    </section>
+    <section class="med-section">
+      <div class="med-section-heading"><div><div class="med-ear">按身份</div><h2>你现在最该看哪一块</h2></div></div>
+      <div class="wf-role">
+        <div><b>刚接触 AI</b><p>先学“只读 + 验证”：让它读一份文件，再自己核对它是否真读过。</p><span><a href="#/work/read">01 读文献与证据 →</a><a href="#/results/ai-basics">能力边界对照表 →</a></span></div>
+        <div><b>在见习、实习</b><p>交班、患教、指南抽取三件事每天都要用，且都能当场上手。</p><span><a href="#/work/teach">06 教与交 →</a><a href="#/results/sbar-demo">SBAR 成品 →</a></span></div>
+        <div><b>在做课题</b><p>先出数据体检表，再谈模型；阈值与缺失这两处最容易翻车。</p><span><a href="#/work/data">03 数据与统计 →</a><a href="#/lab">合成队列审计 →</a></span></div>
+        <div><b>在写论文</b><p>骨架先立、数字留空、引用可点开、返修可追踪。</p><span><a href="#/work/write">05 写与投 →</a><a href="#/results/ai-disclosure">AI 声明成品 →</a></span></div>
+      </div>
     </section>
     <section class="med-section med-supplement">
-      <h2>AI 实践资料</h2><p>需要处理文件、写作、核对分析或复查 Agent 输出时，可打开站内原有内容。</p>
-      <div><a href="#/agents">Agent 课程 ↗</a><a href="#/cases">实例对照 ↗</a><a href="#/results">结果样本 ↗</a><a href="#/practice/resources">公开 AI 课程 ↗</a><a href="#/map">完整操作与资料索引 ↗</a></div>
+      <h2>底子：资料、接口与规范</h2><p>七个环节往下挖时用得到的东西，单独收在这里。</p>
+      <div><a href="#/library">医学资源目录 ${MED_LIBRARY.length} 项 ↗</a><a href="#/toolkit">数据库与接口 ${TOOLKIT_DATASETS.length} 个 ↗</a><a href="#/refs">报告规范与 AI 政策 ${REFS.length} 条 ↗</a><a href="#/tasks">完整任务 ${TASKS.length} 个 ↗</a><a href="#/agents">Agent 课程 ↗</a><a href="#/map">全部入口 ↗</a></div>
     </section>
   </div>`;
 }
@@ -3375,6 +4292,7 @@ function renderMedLibrary(key, query) {
 }
 function initMedHome() {
   const form = document.getElementById('med-home-search');
+  if (!form) return;
   form.onsubmit = event => {
     event.preventDefault();
     const query = form.querySelector('input').value.trim();
@@ -3409,7 +4327,7 @@ const LEARNING_PATHS = [
 {id:'research',label:'开展科研任务',eyebrow:'PATH 03 / RESEARCH',title:'从研究问题走到可复核的结果',intro:'适合准备文献综述、数据分析或研究汇报的学习者。每一步先有核验，再进入下一步。',steps:[{title:'定义问题与任务书',desc:'写清目标、数据权限、研究口径、产物和验收方式。',ops:[41,47]},{title:'整理数据并检查来源',desc:'核对样本、变量、缺失、分母和来源；按机构规则处理敏感信息。',ops:[15,43],extra:'#/lab/case/5',extraText:'练习：多模态匹配'},{title:'分析、验证与报告',desc:'避免数据泄漏，保留基线比较与不利结果，并核对可复算性。',ops:[43,50],extra:'#/lab/case/23',extraText:'练习：缺失输入怎么办'},{title:'写作和展示',desc:'让数字、图表和正文对应，检查引用与研究报告规范。',ops:[4,44],extra:'#/lab/case/10',extraText:'练习：先定数据再画图'}]}
 ];
 function renderRoadmap() {
- return `<div class="learning"><div class="learning-intro"><div class="lab-label">按当前阶段参考起步</div><h1>找到你的起点，<br><span>一步一步学会做事。</span></h1><p>选一个与你当前需求最接近的路线作为参考，不限顺序与时长，随时按兴趣跳转到任意操作或实验练习。</p></div><div class="path-switch" role="group" aria-label="选择学习路线">${LEARNING_PATHS.map((p,i)=>`<button data-path="${i}" aria-pressed="${i===0}"><small>0${i+1} / ROUTE</small><b>${p.label}</b><span>查看路线 ↗</span></button>`).join('')}</div><div id="path-panel"></div><div class="path-note"><b>学习之前</b><p>示例仅供练习。研究数据、病历和未公开材料应遵守所在机构的权限和伦理要求；AI 的输出需要由人核验。</p><a href="#/refs">查看官方参考 ↗</a></div></div>`;
+ return `<div class="learning"><div class="learning-intro"><div class="lab-label">按当前阶段参考起步</div><h1>资料导航：找到你的起点</h1><p class="wf-en">LEARNING PATHS</p><p>选一个与你当前需求最接近的路线作为参考，不限顺序与时长，随时按兴趣跳转到任意操作或实验练习。</p></div><div class="path-switch" role="group" aria-label="选择学习路线">${LEARNING_PATHS.map((p,i)=>`<button data-path="${i}" aria-pressed="${i===0}"><small>0${i+1} / ROUTE</small><b>${p.label}</b><span>查看路线 ↗</span></button>`).join('')}</div><div id="path-panel"></div><div class="path-note"><b>学习之前</b><p>示例仅供练习。研究数据、病历和未公开材料应遵守所在机构的权限和伦理要求；AI 的输出需要由人核验。</p><a href="#/refs">查看官方参考 ↗</a></div></div>`;
 }
 function initRoadmap(){let selected=0;const panel=document.getElementById('path-panel');const buttons=[...document.querySelectorAll('[data-path]')];function paint(){const p=LEARNING_PATHS[selected];const all=[...new Set(p.steps.flatMap(s=>s.ops))];const done=all.filter(n=>state.done.has(doneKey(n))).length;panel.innerHTML=`<div class="path-heading"><div><small>${p.eyebrow}</small><h2>${p.title}</h2><p>${p.intro}</p></div></div><div class="path-steps">${p.steps.map((step,i)=>`<article class="path-step"><div class="path-number">${String(i+1).padStart(2,'0')}</div><div><h3>${step.title}</h3><p>${step.desc}</p><div class="path-links">${step.ops.map(n=>{const o=opOf(n);return `<a href="${opHref(n)}"><span>↗</span> ${o.title}</a>`}).join('')}${step.extra?`<a href="${step.extra}"><span>↗</span> ${step.extraText}</a>`:''}</div></div></article>`).join('')}</div>`;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))}buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;paint();buildToc()}));paint()}
 
@@ -3743,7 +4661,7 @@ const modOf = k => (MODS.find(m => m.adv.includes(k)) || MODS[3]).id;
 function modLinks(m) {
   const chs = m.ch.map(n => `<a class="ml ch" href="${chHref(n)}"><small>第 ${n} 章</small><b>${chOf(n).name}</b><span>${OPS.filter(o => o.ch === n).length} 操作 →</span></a>`);
   const advs = m.adv.map(k => { const a = ADV.find(x => x.k === k); return `<a class="ml" href="#/adv/${k}"><small>进阶</small><b>${advTitle(a)}</b><span>${a.preview.slice(0, 40)}…</span></a>`; });
-  const ap = (m.apx || []).map(k => { const a = HB.apx.find(x => x.k === k); return a ? `<a class="ml" href="#/apx/${a.k}"><small>附录</small><b>${a.title}</b><span></span></a>` : ""; });
+  const ap = (m.apx || []).map(k => { const a = HB.apx.find(x => x.k === k); return a ? `<a class="ml" href="#/apx/${encodeURIComponent(a.k)}"><small>附录</small><b>${a.title}</b><span></span></a>` : ""; });
   return chs.concat(advs, ap).join("");
 }
 
@@ -3787,7 +4705,7 @@ function renderModule(m) {
   const idx = MODS.indexOf(m), p = MODS[idx - 1], nx = MODS[idx + 1];
   const chs = m.ch.map(n => `<a class="oprow" href="${chHref(n)}"><span class="opn">${n}</span><span class="opb"><b>${chOf(n).name}</b><span>${OPS.filter(o => o.ch === n).length} 个操作</span></span><span class="opgo">→</span></a>`);
   const advs = m.adv.map(k => { const a = ADV.find(x => x.k === k); return `<a class="oprow" href="#/adv/${k}"><span class="opn">${k.replace("a", "")}</span><span class="opb"><b>${advTitle(a)}</b><span>${a.preview}…</span></span><span class="opgo">→</span></a>`; });
-  const apx = (m.apx || []).map(k => { const a = HB.apx.find(x => x.k === k); return a ? `<a class="oprow" href="#/apx/${a.k}"><span class="opn">${a.k.replace("附录 ", "")}</span><span class="opb"><b>${a.title}</b><span>附录</span></span><span class="opgo">→</span></a>` : ""; }).join("");
+  const apx = (m.apx || []).map(k => { const a = HB.apx.find(x => x.k === k); return a ? `<a class="oprow" href="#/apx/${encodeURIComponent(a.k)}"><span class="opn">${a.k.replace("附录 ", "")}</span><span class="opb"><b>${a.title}</b><span>附录</span></span><span class="opgo">→</span></a>` : ""; }).join("");
   const tk = m.tasks ? `<div class="sub-h"><h3>完整任务</h3><span>输入 → 交付物</span></div><div class="oplist">${TASKS.map(x => `<a class="oprow" href="#/${x.id}"><span class="opn">${x.id.replace("t", "T")}</span><span class="opb"><b>${x.title}</b><span>${x.output || ""}</span></span><span class="opgo">→</span></a>`).join("")}</div>` : "";
   return `
   <article class="doc mod-page" style="--mc:${m.c}">
@@ -4522,7 +5440,7 @@ function render() {
   let html, showMedHome = false;
   const mOp = /^op\/([\d.]+)$/.exec(h), mCh = /^ch\/(\d+)$/.exec(h), mApx = /^apx\/(.+)$/.exec(h);
   const mAdv = /^adv\/(a\d+)$/.exec(h);
-  const mMod = /^m([1-6])$/.exec(h);
+  const mMod = /^m([1-6])$/.exec(h), mWork = /^work\/([a-z-]+)$/.exec(h);
   const mNum = /^\d+$/.exec(h), mL = LS.find(l => l.id === h);
   const tk = TASKS.find(x => x.id === h);
   const agentLesson = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
@@ -4537,9 +5455,9 @@ function render() {
   if (mOp && opOf(+mOp[1])) html = renderOp(+mOp[1]);
   else if (mCh && chOf(+mCh[1])) html = renderChapter(+mCh[1]);
   else if (mApx) html = renderApx(mApx[1]);
-  else if (mAdv) { html = renderAdv(mAdv[1]); }
+  else if (mAdv) { html = renderAdv(mAdv[1]); document.title = (ADV.find(x => x.k === mAdv[1]) ? advTitle(ADV.find(x => x.k === mAdv[1])) : "进阶") + " · 医学开放资源库"; }
   else if (mMod) { html = renderModule(MODS[+mMod[1] - 1]); document.title = MODS[+mMod[1] - 1].name + " · 医学开放资源库"; }
-  else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "案例实验室 · 医学开放资源库"; }
+  else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "合成数据审计 · 医学开放资源库"; }
   else if (h === "distill") { html = renderDistill(); document.title = "科研协作复盘 · 医学开放资源库"; }
   else if (libraryPath) {
     html = renderMedLibrary(libraryGroup, libraryParams.get('q') || '');
@@ -4551,21 +5469,25 @@ function render() {
   else if (h === "practice/resources") { html = renderPublicCourses(); document.title = "公开 AI 课程 · 医学开放资源库"; }
   else if (h === "practice") { html = renderPractice(); document.title = "结果样本 · 医学开放资源库"; }
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学开放资源库"; }
-  else if (h === "agents") { html = renderAgents(); document.title = "AI Agent 实战教程 · 医学开放资源库"; }
-  else if (h === "toolkit") { html = renderToolkit(); document.title = "医学数据库与接口 · 医学开放资源库"; }
+  else if (h === "work") { html = renderWorkIndex(); document.title = "七个工作环节 · 医学开放资源库"; }
+  else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学开放资源库"; }
+  else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个工作环节") + " · 医学开放资源库"; }
+  else if (h === "toolkit") { html = renderToolkit(); document.title = "数据库、接口与科研工具 · 医学开放资源库"; }
   else if (h === "adv") { html = renderAdvIndex(); document.title = "进阶篇 · 医学开放资源库"; }
   else if (tk) { html = renderTask(tk); document.title = tk.title + " · 医学开放资源库"; }
   else if (h === "tasks") { html = renderTasks(); document.title = "任务篇 · 医学开放资源库"; }
   else if (h === "map") html = renderMap();
   else if (h === "open") html = renderOpen();
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学开放资源库"; }
-  else if (h === "roadmap") { html = renderRoadmap(); document.title = "学习路线 · 医学开放资源库"; }
+  else if (h === "roadmap") { html = renderRoadmap(); document.title = "资料导航 · 医学开放资源库"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else { showMedHome = true; html = renderHome(); document.title = "医学开放资源库"; }
-  const medPage = showMedHome || Boolean(libraryPath);
+  const medPage = showMedHome || Boolean(libraryPath) || h === "work" || Boolean(mWork);
   document.body.classList.toggle("med-page", medPage);
-  const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
+  const frontPage = medPage || Boolean(mWork) || h === "work" || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
+  const foot = pageFooter(h);
+  if (foot) html = /<\/article>\s*$/.test(html) ? html.replace(/<\/article>\s*$/, foot + "</article>") : html + foot;
   $("#main").innerHTML = html;
   initDemos();
   if (/^lab(?:\/case\/\d+)?$/.test(h)) initLab();
@@ -4589,6 +5511,7 @@ function render() {
     };
   }
   if (showMedHome) initMedHome();
+  if (h === "work" || mWork) initMedHome();
   if (h === "toolkit") initToolkit();
   if (/^refs(?:\/\d+)?$/.test(h)) initIcmje();
   const id = null;
@@ -4597,11 +5520,11 @@ function render() {
   const isHome = showMedHome;
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "work" && (h === "work" || !!mWork)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "work" && (h === "work" || !!mWork)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);

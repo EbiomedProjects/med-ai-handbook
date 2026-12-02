@@ -36,9 +36,9 @@ function go(app, hash) {
 
 async function main() {
   const app = setup();
-  assert.equal(app.document.querySelectorAll('.med-topics a').length, 6);
-  assert.match(app.document.querySelector('#main h1').textContent, /医学开放资源库/);
-  assert.equal(app.document.querySelectorAll('.med-feature').length, 4);
+  assert.equal(app.document.querySelectorAll('.wf-row').length, 7);
+  assert.match(app.document.querySelector('#main h1').textContent, /医学生的 AI 工作台/);
+  assert.equal(app.document.querySelectorAll('.wf-pick').length, 4);
   assert.ok(app.document.querySelector('.med-supplement a[href="#/agents"]'));
   const form = app.document.querySelector('#med-home-search');
   form.querySelector('input').value = 'PubMed';
@@ -307,14 +307,14 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/results', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
+    const routes = ['#/', '#/work', ...WORKFLOWS.map(w => '#/work/' + w.id), '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/results', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
       ...MED_SCENARIOS.map(s => '#/results/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 261);
+  assert.equal(count, 269);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');
@@ -353,7 +353,7 @@ async function main() {
   assert.equal(clickedDemo._pending.size, 0);
 
   const blocked = setup({ blockedStorage: true });
-  assert.ok(blocked.document.querySelector('.med-topics'), 'Home works when storage is denied');
+  assert.ok(blocked.document.querySelector('.wf-flow'), 'Home works when storage is denied');
   go(blocked, '#/op/1');
   assert.match(blocked.document.querySelector('#main').textContent, /说明读取方式和是否读取完整内容/);
   console.log(`PASS: ${count} routes; minimal sidebar, free exploration, 35 APIs, demonstrations, cases, search and denied storage.`);
