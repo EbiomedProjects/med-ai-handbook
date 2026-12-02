@@ -122,10 +122,10 @@ async function main() {
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(app.getCopied(), 'https://example.test/docs/index.html#/op/1', 'Deployed copy includes the public URL');
   delete app.location.protocol;
-  go(app, '#/log');
-  assert.match(app.document.querySelector('#main').textContent, /当前 v1\.4/);
-  assert.equal(app.document.querySelector('.ringwrap'), null, 'Topbar progress ring removed for free exploration');
   go(app, '#/');
+  assert.equal(app.document.querySelector('a[href="#/log"]'), null, 'Sidebar changelog link removed');
+  assert.equal(app.document.querySelector('#p5'), null, 'Homepage changelog section removed');
+  assert.equal(app.document.querySelector('.ringwrap'), null, 'Topbar progress ring removed for free exploration');
   assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 0, 'Sidebar chapters stay collapsed on home page');
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, 'Sidebar count badges removed');
   go(app, '#/toolkit');
@@ -188,14 +188,14 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv', '#/log',
+    const routes = ['#/', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
       ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 189);
+  assert.equal(count, 188);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');

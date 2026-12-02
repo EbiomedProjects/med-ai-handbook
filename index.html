@@ -977,7 +977,6 @@ h1::after{width:36px;height:1px;background:var(--acc);margin-top:14px}
       <a href="#/adv" data-nav="adv">进阶文章</a>
       <a href="#/refs" data-nav="refs">参考标准</a>
       <a href="#/map" data-nav="map">全部入口</a>
-      <a href="#/log" data-nav="log">更新记录</a>
     </div>
   </aside>
   <main id="main" tabindex="-1"></main>
@@ -1823,19 +1822,6 @@ function renderHome() {
       <div class="acc-i"><span class="no">03</span><div><b><code>cat</code> 配置文件，把明文令牌回显进会话</b><p>本想核对配置是否生效，结果密钥出现在对话日志里。正确做法是只检键名是否存在，不打印值。</p></div></div>
       <div class="acc-i"><span class="no">04</span><div><b>两个同构项目混用，四十分钟作废</b><p>同一机器上存在两个“多模态 + 生存分析”目录，只看了一眼就开始跑。开工前必须先核对绝对路径与内容。</p></div></div>
     </div>
-  </section>
-
-  <section class="part" id="p5">
-    <div class="part-h"><h2>九、最近更新</h2></div>
-    <ul class="log">
-      <li><b>v1.4 · 2026-12</b><span>重塑为静谧极简的学术刊物排版，大幅精简左侧边栏并默认折叠章节树；将医学开放数据库与 REST/GraphQL API 扩充至 35 个（新增 Semantic Scholar、RxNorm、ClinVar、gnomAD、GWAS Catalog、Open Targets、CELLxGENE、HPA、RCSB PDB、Reactome、EBI OLS4、Zenodo）。</span></li>
-      <li><b>v1.3 · 2026-12</b><span>取消时长限制与完成度打卡，支持完全自由探索，并将数据库接口扩充至 23 个。</span></li>
-      <li><b>v1.2 · 2026-12</b><span>彻底去除“AI 模板感”，重塑为档案纸 × 炭黑墨 × 朱砂红的瑞士学术专著排版与方法学标本卡。</span></li>
-      <li><b>v1.1 · 2026-12</b><span>彻底去除不可通用访问外链，新增「实战武器库」（8 大开放医学数据集 + 7 套语法高亮代码配方 + 指南速配器），并升级极光网格 Hero 与控制台趋势微图。</span></li>
-      <li><b>v1.0 · 2026-12</b><span>全面重构前端视觉系统（高级简约开源文档风格 + 亮暗双主题）；新增「382 份蒸馏洞察」旗舰交互页（泄漏图表、模态消融、事件精度模拟器、7 种欺骗雷达、报错修复字典、12 项自检）；扩充至 40 个案例、20 个操作动态演示、18 个权威国际来源及 ICMJE AI 披露声明生成器。</span></li>
-      <li><b>v0.12 · 2026-12</b><span>重做学习入口，加入案例实验室、示例数据和互动练习。</span></li>
-      <li><b>v0.3 · 2026-12</b><span>重构为三栏文档站：单节独立页、右侧本页目录、上一篇 / 下一篇、键盘翻页。</span></li>
-    </ul>
   </section>`;
 }
 
@@ -1905,33 +1891,6 @@ function renderLesson(id) {
       ${nx ? `<a class="pg next" href="${href(nx.id)}"><small>下一节 →</small><b>${nx.title}</b></a>` : `<span class="pg off"></span>`}
     </div>
   </article>`;
-}
-
-/* ================= 更新日志 ================= */
-function renderLog() {
-  return `
-  <div class="doc">
-    <div class="crumb"><a href="#/">手册</a><span>/</span><b>更新日志</b></div>
-    <h1>更新日志</h1>
-    <div class="meta"><span class="chip tag">当前 v1.4</span><span class="chip">${OPS.length} 个操作</span><span class="chip">382 份蒸馏全量整合</span></div>
-    <ul class="log">
-      <li><b>v1.4 · 2026-12-02</b><span>左侧边栏大幅降噪与精简：去除分组编号与密集角标，默认折叠 9 章目录，仅保留核心直达入口；视觉重塑为静谧简约的人类出版物排版（暖白纸底、学者灰蓝单一主色、无模版化大写英文前缀与冗余边框）；将开放医学数据库与 API 接口扩充至 35 个，新收录 Semantic Scholar、NLM RxNorm、ClinVar、gnomAD GraphQL、GWAS Catalog、Open Targets、CZ CELLxGENE Census、Human Protein Atlas、RCSB PDB、Reactome、EBI OLS4 与 Zenodo。</span></li>
-      <li><b>v1.3 · 2026-12-02</b><span>移除全部僵硬的“时长限制”和右上角/页面内“完成度打卡”束缚，回归完全自由探索；柔化生硬的纯黑边框与尖角为温润石色细边与微圆角；将「实战武器库」扩充至 23 个常用医学数据库与 REST API 接口（覆盖 PubMed E-utilities、Europe PMC、OpenAlex、Crossref、bioRxiv/medRxiv、arXiv、ClinicalTrials.gov v2、openFDA、PubChem、ChEMBL、NCI GDC/TCGA、cBioPortal、GEO、Ensembl、UniProt、KEGG、STRING、PhysioNet/MIMIC-IV、TCIA、CDC NHANES、WHO GHO、UK Biobank 与 SEER/CHARLS），支持即时搜索与一键复制接口地址。</span></li>
-      <li><b>v1.2 · 2026-12-02</b><span>视觉重塑为瑞士国际排版 × 学术专著风格：采用温润档案纸底、炭黑墨结构线与朱砂红单一主强调色，衬线标题搭配无衬线正文与等宽数据；彻底去除霓虹渐变、伪 macOS 终端红黄绿点、极光光晕与多余彩色胶囊，并将 Hero 右侧升级为纸墨质感的方法学标本卡与 Tufte 极简折线微图。</span></li>
-      <li><b>v1.1 · 2026-12-02</b><span>移除全部在部分国家/地区可能无法访问的 Claude/Anthropic 外链，全面替换为 28 条全球可访问权威标准与开源文档（NCBI E-utilities、PROBAST、Riley 2020 BMJ、pmsampsize、MONAI、PhysioNet、GDC/TCGA、NHANES、GEO、ClinicalTrials.gov、OpenAlex、lifelines、metafor）；新增「实战武器库」页面（8 大开放医学数据集、7 套带语法高亮科研代码配方、6 类研究设计速配器）；升级极光网格 Hero、微光卡片、学科彩标与控制台实时趋势微图。</span></li>
-      <li><b>v1.0 · 2026-12-02</b><span>前端视觉全面升级为现代开源技术文档风格（统一亮/暗色彩变量、Hero 交互式科研控制台、5 栏指标与蒸馏数字真相预览）；新增「382 份蒸馏洞察」页（C-index 泄漏与种子择优图表、2,094 例模态与消融对比、匹配损耗漏斗与事件精度滑块、7 种 AI 欺骗雷达、Top 8 动作频次与 13 条可筛选报错修复字典、12 项交付门禁）；扩充至 40 个实验室案例、20 个动态对话演示、20 条（18 独立 URL）权威参考，并在官方参考页新增「ICMJE AI 披露声明生成器」。</span></li>
-      <li><b>v0.12 · 2026-12-02</b><span>重做首页与学习路线，新增案例实验室、互动判断题、虚构示例数据和任务书工作台；补充参考来源、核对课程内容，并加入非视觉功能检查。</span></li>
-      <li><b>v0.11 · 2026-12-02</b><span>新增「动态示例」播放器：逐轮对话 + 终端输出 + 文件前后对比。</span></li>
-      <li><b>v0.10 · 2026-12-02</b><span>按六个科研模块重新组织入口，侧栏与进阶目录按模块分组。</span></li>
-      <li><b>v0.9 · 2026-12-02</b><span>新增“进阶篇”${ADV.length} 篇，全站直连入口与搜索同步收录。</span></li>
-      <li><b>v0.7 · 2026-12-02</b><span>重构为开源教材结构：${CHS.length} 章 ${OPS.length} 个操作全量上站。</span></li>
-      <li><b>v0.6 · 2026-12-02</b><span>新增“任务篇”：六个从输入到交付的完整任务。</span></li>
-      <li><b>v0.1 · 2026-12-02</b><span>首版上线：7 章 30 节，卡片式浏览。</span></li>
-    </ul>
-    <div class="blk" style="margin-top:30px"><h2><i>＋</i>怎么加一节</h2>
-      <div class="callout note"><p>课程主要数据位于 <code>HB.ops</code>，编号与章节需要显式维护；示例、旧课程映射和任务关联也可能受影响。请先阅读仓库的 <a href="CONTRIBUTING.md">贡献指南</a>，修改后运行功能检查。</p></div>
-    </div>
-  </div>`;
 }
 
 /* ================= 任务篇 ================= */
@@ -2125,7 +2084,7 @@ function renderMap() {
   const chSecs = CHS.map(c => sec(`<i>${String(c.n).padStart(2, "0")}</i>第 ${c.n} 章 · ${c.name}`, [[`本章总览`, chHref(c.n)]].concat(OPS.filter(o => o.ch === c.n).map(o => [`操作 ${o.n} · ${o.title}`, opHref(o.n)])))).join("");
   const taskSec = sec(`<i>T</i>任务篇`, [["任务总览", "#/tasks"]].concat(TASKS.map((t, i) => [`任务 ${i + 1} · ${t.title}`, "#/" + t.id])));
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
-  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["382 份蒸馏洞察", "#/distill"], ["实战武器库", "#/toolkit"], ["案例实验室", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"], ["更新日志", "#/log"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
+  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["382 份蒸馏洞察", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学生 AI 手册";
   return `
@@ -2450,7 +2409,6 @@ function render() {
   else if (h === "map") html = renderMap();
   else if (h === "open") html = renderOpen();
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学生 AI 手册"; }
-  else if (h === "log") { html = renderLog(); document.title = "更新日志 · 医学生 AI 手册"; }
   else if (h === "roadmap") { html = renderRoadmap(); document.title = "学习路线 · 医学生 AI 手册"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else { html = renderHome(); document.title = "医学生 AI 手册 · " + OPS.length + " 个操作"; }
@@ -2461,7 +2419,7 @@ function render() {
   if (h === "distill") initDistill();
   if (h === "toolkit") initToolkit();
   if (/^refs(?:\/\d+)?$/.test(h)) initIcmje();
-  if (!h || (!mOp && !mCh && !mApx && !mAdv && !mMod && !tk && !/^(lab|distill|toolkit|adv|tasks|map|open|refs|log|roadmap)/.test(h))) initHomeConsole();
+  if (!h || (!mOp && !mCh && !mApx && !mAdv && !mMod && !tk && !/^(lab|distill|toolkit|adv|tasks|map|open|refs|roadmap)/.test(h))) initHomeConsole();
   const id = null;
   $("#tree").innerHTML = buildTree();
   const isTask = h === "tasks" || TASKS.some(x => x.id === h);
