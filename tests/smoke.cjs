@@ -38,7 +38,11 @@ async function main() {
   const app = setup();
   assert.ok(app.document.querySelector('.start-card'), 'Home entry cards');
   assert.ok(app.document.querySelector('.hero-console'), 'Home interactive workflow console');
-  assert.equal(vm.runInContext('new Set(REFS.map(r => r.url)).size', app.context), 28, 'Distinct reference URLs');
+  app.document.querySelector('[data-hc-tab="1"]').click();
+  assert.match(app.document.querySelector('#hc-body').textContent, /主键格式/);
+  assert.equal(app.document.querySelectorAll('.start-card').length, 3);
+  assert.equal(app.document.body.classList.contains('front-page'), true);
+  assert.equal(vm.runInContext('new Set(REFS.map(r => r.url)).size', app.context), 36, 'Distinct reference URLs');
   assert.ok(vm.runInContext('REFS.every(r => /^https:\\/\\//.test(r.url))', app.context), 'Reference URLs use HTTPS');
   assert.ok(!/https?:\/\/[^"'\s<>]*(claude|anthropic)/i.test(html), 'Zero Claude/Anthropic external URLs');
   const remoteAssets = [...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
@@ -68,19 +72,71 @@ async function main() {
   assert.match(app.document.querySelector('#main').textContent, /不虚构/);
   assert.ok(!html.includes('\\u0003'), 'Source must not contain an accidental control character');
 
+  go(app, '#/agents');
+  assert.match(app.document.querySelector('#ag-pat-body').textContent, /ReAct/);
+  app.document.querySelector('[data-ag-pat="1"]').click();
+  assert.match(app.document.querySelector('#ag-pat-body').textContent, /CodeAgent/);
+  app.document.querySelector('[data-ag-sc="5"]').click();
+  assert.match(app.document.querySelector('#ag-sc-body').textContent, /OWASP/);
+  app.document.querySelector('[data-ag-rule="omics"]').click();
+  assert.match(app.document.querySelector('#ag-rule-pre').textContent, /-11A/);
+  assert.ok(vm.runInContext('hits("ReAct").some(x => x.h === "#/agents")', app.context));
+  assert.equal(vm.runInContext('REFS.length', app.context), 36);
+
+  go(app, '#/agents/evals');
+  assert.match(app.document.querySelector('h1').textContent, /回归评估/);
+  assert.equal(app.document.querySelectorAll('.agent-lesson a[target="_blank"]').length, 2);
+  assert.ok(vm.runInContext('hits("回归评估").some(x => x.h === "#/agents/evals")', app.context));
   go(app, '#/lab');
   assert.equal(app.document.querySelectorAll('.lab-case').length, 40);
   assert.ok(vm.runInContext('hits("离线运行前").some(x => x.h === "#/lab/case/28")', app.context));
   assert.match(app.document.querySelector('#build-preview').textContent, /只读取/);
-  assert.match(app.document.querySelector('#sample-explain').textContent, /360 ÷ 非缺失数 5 = 72.0/);
-  app.document.querySelector('[data-sample-group="B"]').click();
-  assert.equal(app.document.querySelectorAll('#sample-rows tr').length, 3);
-  assert.match(app.document.querySelector('#sample-explain').textContent, /210 ÷ 非缺失数 3 = 70.0/);
-  assert.match(vm.runInContext('sampleCsv()', app.context), /S03,A,\r\n/);
+  assert.equal(vm.runInContext('SYNTH_COHORT.clinical.length', app.context), 364);
+  assert.ok(vm.runInContext('SYNTH_COHORT.radiomics.length > 350', app.context));
+  assert.ok(vm.runInContext('SYNTH_COHORT.rnaseq.length > 250', app.context));
+  app.document.querySelector('[data-cohort-tab="rnaseq"]').click();
+  const dirtyChk = app.document.querySelector('#cohort-dirty-only');
+  dirtyChk.checked = true;
+  dirtyChk.dispatchEvent(new app.document.defaultView.Event('change'));
+  assert.ok(app.document.querySelector('#sample-rows').textContent.includes('-11A'));
+  app.document.querySelector('[data-sample-group="Center_GZ"]').click();
+  assert.match(vm.runInContext('sampleCsv()', app.context), /PT-0001/);
   app.document.querySelector('#sample-download').click();
-  assert.match(await app.getDownloadedBlob().text(), /S03,A,\r\n/);
-  assert.match(app.document.querySelector('#sample-status').textContent, /虚构数据/);
+  assert.match(await app.getDownloadedBlob().text(), /PT-0001/);
+  assert.match(app.document.querySelector('#sample-status').textContent, /合成教学数据集/);
   assert.ok(app.document.querySelector('a[href="#/t1"]'), 'Sample links to the descriptive-table task');
+  assert.match(app.document.querySelector('#pipe-verdict').textContent, /共享.+基线后/);
+  app.document.querySelector('#pipe-strict').click();
+  assert.match(app.document.querySelector('#pipe-verdict').textContent, /没有患者重叠/);
+  const strict = vm.runInContext('runCohort({idnorm:true, normal:true, clin:true, groupcv:true, extval:true, baseline:true})', app.context);
+  assert.equal(strict.detail.length, 360);
+  const patient = app.document.querySelector('#pipe-patient');
+  patient.value = 'pt_0019';
+  patient.dispatchEvent(new app.document.defaultView.Event('input'));
+  assert.match(app.document.querySelector('#pipe-patient-status').textContent, /随访时间无效/);
+  assert.ok(strict.detail.every(r => !(r.train && r.validation)));
+  assert.ok(strict.detail.every(r => r.center === 'Center_GZ' ? !r.train && !r.validation : !r.external));
+  assert.ok(strict.detail.filter(r => r.external).length > 25);
+  assert.ok(strict.internalAuc >= 0 && strict.internalAuc <= 1);
+  assert.ok(strict.externalAuc >= 0 && strict.externalAuc <= 1);
+  assert.equal(vm.runInContext('scoreCohort([{x:[0],y:0},{x:[1],y:1}],[{id:"a",x:[0],y:0},{id:"b",x:[1],y:1}])', app.context), .5);
+  app.document.querySelector('#pipe-download').click();
+  const audit = await app.getDownloadedBlob().text();
+  assert.match(audit, /^patient_id,center,matched,known_24m,train,validation,external/);
+  assert.equal(audit.trim().split('\r\n').length, 361);
+  app.document.querySelector('#pipe-reset').click();
+  assert.match(app.document.querySelector('#pipe-verdict').textContent, /共享.+基线后/);
+  app.document.querySelector('[data-cohort-tab="clinical"]').click();
+  app.document.querySelector('[data-sample-group="all"]').click();
+  dirtyChk.checked = false;
+  dirtyChk.dispatchEvent(new app.document.defaultView.Event('change'));
+  app.document.querySelector('#cohort-next').click();
+  assert.match(app.document.querySelector('#cohort-page').textContent, /^2 \/ /);
+  const query = app.document.querySelector('#cohort-query');
+  query.value = 'pt_0008';
+  query.dispatchEvent(new app.document.defaultView.Event('input'));
+  assert.equal(app.document.querySelectorAll('#sample-rows tr').length, 2);
+  assert.match(app.document.querySelector('#cohort-page').textContent, /^1 \/ 1/);
   app.document.querySelector('[data-choice="1"]').click();
   assert.match(app.document.querySelector('#decision-feedback').textContent, /训练折/);
   for (const choice of [1, 1, 0, 2, 0]) {
@@ -92,8 +148,6 @@ async function main() {
   app.document.querySelector('#decision-next').click();
   assert.match(app.document.querySelector('#decision-count').textContent, /1 \/ 6/);
   assert.equal(app.document.querySelector('#decision-next').disabled, true);
-  app.document.querySelector('[data-walk-next]').click();
-  assert.match(app.document.querySelector('#walk-content').textContent, /交集只有 3 人/);
   app.document.querySelector('[data-filter="文献"]').click();
   const visible = [...app.document.querySelectorAll('.lab-case')].filter(card => !card.hidden);
   assert.ok(visible.length > 0 && visible.every(card => card.dataset.tag === '文献'));
@@ -147,11 +201,14 @@ async function main() {
   app.document.querySelector('[data-tk-design="1"]').click();
   assert.match(app.document.querySelector('#tk-match-body').textContent, /CLAIM/);
   go(app, '#/distill');
-  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.759/);
+  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.81/);
+  app.document.querySelector('[data-ds-bar="2"]').click();
+  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /按患者划分/);
+  assert.match(app.document.querySelector('#sim-out').textContent, /30 人/);
   app.document.querySelector('[data-ds-key="seed"]').click();
-  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.8696/);
+  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.86/);
   app.document.querySelector('[data-mod-key="ablation"]').click();
-  assert.match(app.document.querySelector('#ds-mod-body').textContent, /0\.495/);
+  assert.match(app.document.querySelector('#ds-mod-body').textContent, /0\.670/);
   app.document.querySelector('[data-err-cat="编码与字体"]').click();
   const visibleErrs = [...app.document.querySelectorAll('.err-card')].filter(c => !c.hidden);
   assert.ok(visibleErrs.length > 0 && visibleErrs.every(c => c.dataset.errCat === '编码与字体'));
@@ -188,14 +245,14 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
-      ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
+    const routes = ['#/', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
+      ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 188);
+  assert.equal(count, 208);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');
