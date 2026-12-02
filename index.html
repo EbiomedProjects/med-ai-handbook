@@ -4,7 +4,7 @@
 <meta name="handbook-edition" content="medical-commons-20261202">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>医学开放资源库</title>
+<title>医学 AI 学习站</title>
 <meta name="description" content="医学开放资源导航：教材图谱、临床指南、文献与循证、科研统计、数据库和数字医学工具。">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -1518,7 +1518,7 @@ body.med-page .shell{display:block;max-width:none}
 }
 
 
-/* 结果样本层 */
+/* 成品样本层 */
 .res-table{overflow-x:auto;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);margin:0 0 4px}
 .res-table table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65}
 .res-table th,.res-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -1643,6 +1643,37 @@ body.med-page .shell{display:block;max-width:none}
 .sb-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);padding:12px 12px 4px;text-transform:uppercase}
 .sb-wf{font-size:13px!important;padding-left:14px!important}
 .sb-wf:hover{color:var(--acc)}
+
+.home-doc{max-width:940px}
+.hd{padding:34px 0 26px;border-bottom:1px solid var(--med-line)}
+.hd-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--med-accent)}
+.hd h1{font-size:40px;line-height:1.15;letter-spacing:-.03em;margin:10px 0 16px;font-weight:750}
+.hd-lead{font-size:16px;line-height:1.9;color:var(--txt);margin:0 0 10px;max-width:62ch}
+.hd-note{font-size:14px;line-height:1.8;color:var(--med-dim);margin:0 0 18px;max-width:62ch}
+.cat{padding:30px 0 6px}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:6px}
+.cat-head h2{font-size:21px;margin:0;font-weight:720}
+.cat-head span{font-size:12.5px;color:var(--med-dim)}
+.cat-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--med-line)}
+.cat-list li{border-bottom:1px solid var(--med-line)}
+.cat-list a{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:14px;padding:15px 4px;text-decoration:none;color:inherit;align-items:baseline}
+.cat-list a:hover{background:var(--med-pale);text-decoration:none}
+.cat-no{font-family:var(--mono);font-size:12px;color:var(--med-accent);letter-spacing:.05em}
+.cat-main b{display:block;font-size:16.5px;font-weight:700;margin-bottom:3px}
+.cat-main span{display:block;font-size:13.5px;line-height:1.65;color:var(--med-dim)}
+.cat-meta{font-family:var(--mono);font-size:11px;color:var(--med-dim);white-space:nowrap;padding-top:3px}
+.hd-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--med-line);border:1px solid var(--med-line);border-radius:9px;overflow:hidden;margin:30px 0 10px}
+.hd-foot>div{background:var(--med-paper);padding:15px 17px}
+.hd-foot b{font-size:13px;display:block;margin-bottom:5px}
+.hd-foot p{margin:0;font-size:12.8px;line-height:1.7;color:var(--med-dim)}
+.hd-foot a{color:var(--med-accent);text-decoration:none}
+.sb-wf i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--acc);margin-right:7px;opacity:.75}
+@media(max-width:820px){
+  .hd h1{font-size:30px}
+  .cat-list a{grid-template-columns:30px minmax(0,1fr);gap:10px}
+  .cat-meta{display:none}
+  .hd-foot{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -1651,15 +1682,15 @@ body.med-page .shell{display:block;max-width:none}
 <header class="topbar">
   <button class="tbtn" id="menuBtn" aria-label="目录" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="#/">
-    <span class="brand-sign" aria-hidden="true"></span><span class="bt">医学 AI 工作台</span>
+    <span class="brand-sign" aria-hidden="true"></span><span class="bt">医学 AI 学习站</span>
   </a>
   <nav class="top-nav" aria-label="主导航">
     <a href="#/work" data-topnav="work">七个环节</a>
     <a href="#/results" data-topnav="practice">成品样本</a>
     <a href="#/tasks" data-topnav="tasks">完整任务</a>
     <a href="#/library" data-topnav="library">资源目录</a>
-    <a href="#/toolkit" data-topnav="toolkit">数据库与接口</a>
-    <a href="#/map" data-topnav="map">全部入口</a>
+    <a href="#/toolkit" data-topnav="toolkit">数据库</a>
+    <a href="#/map" data-topnav="map">全部</a>
   </nav>
   <span class="nav-mods" id="navmods" aria-hidden="true"></span>
   <span class="spacer"></span>
@@ -1670,28 +1701,22 @@ body.med-page .shell{display:block;max-width:none}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="sb-top">
-      <a href="#/" data-nav="home">工作台首页</a>
-      <div class="sb-label">主线 · 按工作环节</div>
-<span id="sb-work"></span>
-      <div class="sb-label">按需取用</div>
-      <a href="#/results" data-nav="practice">成品样本（14 份）</a>
-      <a href="#/tasks" data-nav="tasks">完整任务（6 个）</a>
-      <a href="#/library" data-nav="library">医学资源目录</a>
-      <a href="#/toolkit" data-nav="toolkit">数据库与接口</a>
-      <a href="#/refs" data-nav="refs">报告规范与 AI 政策</a>
-    </div>
-    <div class="tree-title">章节目录（旧版手册）</div>
-    <nav id="tree"></nav>
-    <div class="sb-top sb-sec">
-      <div class="sb-label">其余板块</div>
-      <a href="#/agents" data-nav="agents">Agent 课程</a>
-      <a href="#/adv" data-nav="adv">进阶文章</a>
-      <a href="#/cases" data-nav="cases">实例对照</a>
-      <a href="#/distill" data-nav="distill">科研协作复盘</a>
+      <a href="#/" data-nav="home">首页</a>
+      <span id="sb-work"></span>
+      <a href="#/results" data-nav="practice">成品样本 · 14</a>
+      <a href="#/tasks" data-nav="tasks">完整任务 · 6</a>
+      <a href="#/ch/0" data-nav="ops">操作手册 · 58</a>
+      <a href="#/agents" data-nav="agents">Agent 课程 · 9</a>
+      <a href="#/adv" data-nav="adv">进阶文章 · 26</a>
+      <a href="#/cases" data-nav="cases">实例对照 · 24</a>
       <a href="#/lab" data-nav="lab">合成数据审计</a>
-      <a href="#/roadmap" data-nav="roadmap">资料导航</a>
+      <a href="#/library" data-nav="library">资源目录 · 32</a>
+      <a href="#/toolkit" data-nav="toolkit">数据库与接口 · 35</a>
+      <a href="#/refs" data-nav="refs">报告规范 · 36</a>
       <a href="#/map" data-nav="map">全部入口</a>
     </div>
+    <div class="tree-title">操作手册 · 章节</div>
+    <nav id="tree"></nav>
   </aside>
   <main id="main" tabindex="-1"></main>
   <aside class="toc">
@@ -2950,8 +2975,8 @@ const wfLink = t => String(t).replace(/#\/([a-z0-9\-\/]+)/g, '<a href="#/$1">#$1
 function renderWorkIndex() {
   return `<div class="med-wrap wf-home">
     <header class="wf-head">
-      <a class="med-breadcrumb" href="#/">← 医学生的 AI 工作台</a>
-      <h1>七个工作环节</h1>
+      <a class="med-breadcrumb" href="#/">← 医学 AI 学习站</a>
+      <h1>七个环节</h1>
       <p>按你在病房、实验室和投稿系统里真正要做的事排列，不按工具、不按难度。每个环节都写清：AI 能做什么、不能做什么、可直接复制的任务书、做完的成品长什么样、别人在这里翻过什么车。</p>
       ${medSearchForm('med-home-search')}
     </header>
@@ -3019,7 +3044,7 @@ function pageFooter(h) {
 function renderWorkflow(w) {
   const idx = WORKFLOWS.indexOf(w), prev = WORKFLOWS[idx - 1], next = WORKFLOWS[idx + 1];
   return `<article class="doc wf-page">
-    <div class="crumb"><a href="#/">工作台</a><span>/</span><a href="#/work">七个环节</a><span>/</span><b>${w.no} ${w.name}</b></div>
+    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/work">七个环节</a><span>/</span><b>${w.no} ${w.name}</b></div>
     <nav class="wf-rail" aria-label="切换环节">${WORKFLOWS.map(x => `<a href="#/work/${x.id}"${x.id === w.id ? ' aria-current="page"' : ''}><i>${x.no}</i>${x.name}</a>`).join("")}</nav>
     <h1>${w.name}</h1>
     <p class="wf-en">${w.en}</p>
@@ -3066,13 +3091,13 @@ function renderPractice() {
   return `<div class="practice-page">
     <div class="lab-intro lab-project-intro">
       <p class="page-label">成品样本 · 不设练习</p>
-      <h1>结果样本</h1>
+      <h1>成品样本</h1>
       <p class="page-lead">十四份做完的东西：一张对照表、一条可复查检索式、一份交班稿、一张闭合表、一段能贴进附录的声明。每份都写清它解决什么、该看哪三处、别人常在哪写错。不用重做一遍，能判断自己手上那份对不对就够了。</p>
       <div class="btnrow"><button type="button" class="btn" data-jump="scenario-list">按用途挑一份 ↓</button><a class="quiet-link" href="#/practice/resources">配套公开课程 ↗</a></div>
     </div>
     <section class="lab-section" id="scenario-list" aria-labelledby="scenario-title">
       <div class="lab-head"><div><h2 id="scenario-title">按用途挑，不按难度挑</h2><p>课堂复习、循证阅读、临床沟通、数据处理、使用合规。每份都可以照着改成自己的。</p></div></div>
-      <div class="lab-filters" role="group" aria-label="筛选结果样本">
+      <div class="lab-filters" role="group" aria-label="筛选成品样本">
         <button type="button" data-use-group="all" aria-pressed="true">全部</button>
         ${SCENARIO_GROUPS.map(([key, title]) => `<button type="button" data-use-group="${key}" aria-pressed="false">${title}</button>`).join('')}
       </div>
@@ -3104,7 +3129,7 @@ function initPractice() {
 function renderPublicCourses() {
   return `<div class="practice-page">
     <div class="lab-intro lab-project-intro">
-      <a class="back-link" href="#/results">← 结果样本</a>
+      <a class="back-link" href="#/results">← 成品样本</a>
       <h1>公开 AI 课程</h1>
       <p class="page-lead">由各机构维护的公开课程。按兴趣打开原站，自行选择章节。</p>
     </div>
@@ -3165,7 +3190,7 @@ function renderMedScenario(item) {
   const group = SCENARIO_GROUPS.find(([key]) => key === item.group);
   const next = MED_SCENARIOS[MED_SCENARIOS.indexOf(item) + 1];
   return `<article class="doc agent-lesson practice-lesson">
-    <a class="back-link" href="#/results">← 结果样本</a>
+    <a class="back-link" href="#/results">← 成品样本</a>
     <p class="page-label">${esc(group[1])} · ${esc(item.deliver)}</p>
     <h1>${esc(item.title)}</h1><p class="page-lead">${esc(item.lead)}</p>
     <section class="blk"><h2>成品</h2>
@@ -3182,7 +3207,7 @@ function renderMedScenario(item) {
       const [title, url] = scenarioSource(id);
       return `<li><a class="back-link" href="${url}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`;
     }).join('')}</ul></section>
-    <div class="btnrow"><a class="btn" href="${next ? scenarioRoute(next.slug) : '#/results'}">${next ? '下一份 · ' + esc(next.title) + ' →' : '回到结果样本 →'}</a><a class="quiet-link" href="#/results">全部成品 ↗</a></div>
+    <div class="btnrow"><a class="btn" href="${next ? scenarioRoute(next.slug) : '#/results'}">${next ? '下一份 · ' + esc(next.title) + ' →' : '回到成品样本 →'}</a><a class="quiet-link" href="#/results">全部成品 ↗</a></div>
   </article>`;
 }
 
@@ -4250,46 +4275,41 @@ function medFeature(item) {
   </article>`;
 }
 function renderHome() {
-  const picks = [["journal-club", "8 字段读完一篇摘要"], ["thresholds", "阈值一变，误报翻几倍"], ["sbar-demo", "60 秒交班稿"], ["ai-disclosure", "能贴附录的 AI 声明"]];
-  return `<div class="med-wrap wf-home">
-    <section class="med-hero">
-      <div class="med-hero-copy">
-        <span class="med-eyebrow">AI × 医学 / 按工作环节组织</span>
-        <h1>医学生的 AI 工作台</h1>
-        <p>不按工具、不按难度分。按你在病房、实验室和投稿系统里真正要做的事，分成七个环节；每一环都写清 AI 能做什么、不能做什么、可直接复制的任务书、做完的成品，以及别人在这里翻过的车。</p>
-        ${medSearchForm('med-home-search')}
-        <nav class="med-shortcuts" aria-label="常去入口"><span>常去</span><a href="#/work/read">读文献</a><a href="#/work/data">算数据</a><a href="#/work/write">写与投</a></nav>
-      </div>
-      <aside class="med-stack" aria-label="全站规模">
-        <div class="med-stack-top"><span>这里有什么</span><span>都能点开</span></div>
-        <a href="#/work"><strong>${WORKFLOWS.length}</strong><div><b>工作环节</b><span>文献、病历、数据、图表、写作、教学、Agent</span></div><span aria-hidden="true">↗</span></a>
-        <a href="#/results"><strong>${MED_SCENARIOS.length}</strong><div><b>成品样本</b><span>成品表格与文本，不是练习步骤</span></div><span aria-hidden="true">↗</span></a>
-        <a href="#/toolkit"><strong>${TOOLKIT_DATASETS.length}</strong><div><b>数据库与接口</b><span>用途、访问条件、官方文档</span></div><span aria-hidden="true">↗</span></a>
-      </aside>
+  const cat = [
+    ...WORKFLOWS.map(w => ({ no: w.no, title: w.name, href: "#/work/" + w.id, desc: w.tagline, meta: w.en })),
+    { no: "08", title: "成品样本", href: "#/results", desc: "不写“你应该怎么做”，直接给做完的那一份：表、检索式、交班稿、声明。", meta: "14 份" },
+    { no: "09", title: "完整任务", href: "#/tasks", desc: "从一份真实文件出发，走到一个能交出去的产物，中间带核对步骤。", meta: "6 个" },
+    { no: "10", title: "操作手册", href: "#/ch/0", desc: "一次只练一个动作，每个动作都写“它怎么骗你、你怎么验”。旧版手册保留，按章可查。", meta: "9 章 58 个操作" },
+    { no: "11", title: "Agent 课程", href: "#/agents", desc: "工具调用、上下文、权限、验收：把公开教程里能用上的部分压成 9 课。", meta: "9 课 + 9 门公开课" },
+    { no: "12", title: "进阶文章", href: "#/adv", desc: "口径表、独立复算、审计编制、图表验收、投稿返修，写给已经开始做项目的人。", meta: "26 篇" },
+    { no: "13", title: "实例对照", href: "#/cases", desc: "同一件事，错的做法和做对的样子并排放，看差在哪一步。", meta: "24 个" },
+    { no: "14", title: "合成数据审计", href: "#/lab", desc: "120 例合成队列，三张脏表加一条防泄漏流水线，练习“先查再信”。", meta: "可下载数据" },
+    { no: "15", title: "资源目录", href: "#/library", desc: "教材、指南、证据库、软件文档，标明许可与访问条件。", meta: "32 项" },
+    { no: "16", title: "数据库与接口", href: "#/toolkit", desc: "35 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。", meta: "35 个" },
+    { no: "17", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" }
+  ];
+  return `<div class="med-wrap home-doc">
+    <header class="hd">
+      <span class="hd-eyebrow">MEDICAL AI · 开放学习站</span>
+      <h1>医学 AI 学习站</h1>
+      <p class="hd-lead">这门课没人在教：临床上怎么让 AI 帮你读文献、抽病历、算数据、写稿子，出了问题又怎么发现。这里按工作环节把它拆开，每一段都给能直接用的任务书、做好的成品和验收标准。</p>
+      <p class="hd-note">不必从头读。带着你现在手上的那件事进来，找到对应的一段就行；每一段都能单独用。</p>
+      ${medSearchForm('med-home-search')}
+    </header>
+    <section class="cat" aria-label="目录">
+      <div class="cat-head"><h2>目录</h2><span>17 个模块 · 每一条都能直接打开</span></div>
+      <ol class="cat-list">
+        ${cat.map(it => `<li><a href="${it.href}">
+          <span class="cat-no">${it.no}</span>
+          <span class="cat-main"><b>${it.title}</b><span>${it.desc}</span></span>
+          <span class="cat-meta">${it.meta}</span>
+        </a></li>`).join("")}
+      </ol>
     </section>
-    <section class="med-section">
-      <div class="med-section-heading"><div><div class="med-ear">主线</div><h2>七个环节，从哪一步进都行</h2></div><a href="#/work">全部展开 ↗</a></div>
-      <div class="wf-flow">${WORKFLOWS.map(w => `<a class="wf-row" href="#/work/${w.id}">
-        <span class="wf-no">${w.no}</span>
-        <span><h3>${w.name}</h3><p>${w.tagline}</p><span class="wf-tags"><span>${w.en}</span></span></span>
-        <span class="wf-arrow" aria-hidden="true">→</span></a>`).join("")}</div>
-    </section>
-    <section class="med-section">
-      <div class="med-section-heading"><div><div class="med-ear">先看成品</div><h2>不写“你应该怎么做”，直接给你做好的那份</h2></div><a href="#/results">14 份成品 ↗</a></div>
-      <div class="wf-picks">${picks.map(([slug, label]) => { const it = MED_SCENARIOS.find(x => x.slug === slug); return it ? `<a class="wf-pick" href="#/results/${slug}"><small>${it.group === 'evidence' ? '循证' : it.group === 'research' ? '科研' : it.group === 'governance' ? '治理' : it.group === 'simulation' ? '临床' : '课堂'}</small><b>${it.title}</b><span>${label} →</span></a>` : ""; }).join("")}</div>
-    </section>
-    <section class="med-section">
-      <div class="med-section-heading"><div><div class="med-ear">按身份</div><h2>你现在最该看哪一块</h2></div></div>
-      <div class="wf-role">
-        <div><b>刚接触 AI</b><p>先学“只读 + 验证”：让它读一份文件，再自己核对它是否真读过。</p><span><a href="#/work/read">01 读文献与证据 →</a><a href="#/results/ai-basics">能力边界对照表 →</a></span></div>
-        <div><b>在见习、实习</b><p>交班、患教、指南抽取三件事每天都要用，且都能当场上手。</p><span><a href="#/work/teach">06 教与交 →</a><a href="#/results/sbar-demo">SBAR 成品 →</a></span></div>
-        <div><b>在做课题</b><p>先出数据体检表，再谈模型；阈值与缺失这两处最容易翻车。</p><span><a href="#/work/data">03 数据与统计 →</a><a href="#/lab">合成队列审计 →</a></span></div>
-        <div><b>在写论文</b><p>骨架先立、数字留空、引用可点开、返修可追踪。</p><span><a href="#/work/write">05 写与投 →</a><a href="#/results/ai-disclosure">AI 声明成品 →</a></span></div>
-      </div>
-    </section>
-    <section class="med-section med-supplement">
-      <h2>底子：资料、接口与规范</h2><p>七个环节往下挖时用得到的东西，单独收在这里。</p>
-      <div><a href="#/library">医学资源目录 ${MED_LIBRARY.length} 项 ↗</a><a href="#/toolkit">数据库与接口 ${TOOLKIT_DATASETS.length} 个 ↗</a><a href="#/refs">报告规范与 AI 政策 ${REFS.length} 条 ↗</a><a href="#/tasks">完整任务 ${TASKS.length} 个 ↗</a><a href="#/agents">Agent 课程 ↗</a><a href="#/map">全部入口 ↗</a></div>
+    <section class="hd-foot">
+      <div><b>这是什么</b><p>一个医学生整理的开源学习站：把本地实践和公开资料压成“能照着做”的段落，代码与文本全部公开，可自己部署。</p></div>
+      <div><b>这不是什么</b><p>不是工具测评，不推荐具体产品；不替代临床判断、统计复核和伦理审查。涉及患者的数据一律为合成或虚构。</p></div>
+      <div><b>怎么参与</b><p>纠错、补一份成品、补一个操作。<a href="#/open">许可与贡献 →</a></p></div>
     </section>
   </div>`;
 }
@@ -4297,7 +4317,7 @@ function renderMedLibrary(key, query) {
   const group = medGroup(key);
   const entries = group ? MED_LIBRARY.filter(item => item.group === key) : MED_LIBRARY;
   return `<div class="med-wrap med-directory"><header class="med-library-intro">
-    <a class="med-breadcrumb" href="#/">← 医学开放资源库</a>
+    <a class="med-breadcrumb" href="#/">← 医学 AI 学习站</a>
     <h1>${group ? group[1] : '资源目录'}</h1><p>${group ? group[2] : '按主题、关键词和访问条件查找医学教材、指南、证据、数据库和工具。'}</p>
     ${medSearchForm('med-library-search', query)}
     <nav class="med-filter" aria-label="按领域切换">${[['','全部资源'], ...MED_LIBRARY_GROUPS].map(([id,label]) =>
@@ -4366,7 +4386,7 @@ function renderLesson(id) {
   const n = seqOf(id), dn = state.done.has(id);
   const p = FLAT[n - 2], nx = FLAT[n];
   const k = EX[l.id] ? 1 : 0;
-  document.title = l.title + " · 医学开放资源库";
+  document.title = l.title + " · 医学 AI 学习站";
   return `
   <article class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><span>${c.name}</span><span>/</span><b>第 ${n} 节</b></div>
@@ -4505,7 +4525,7 @@ function renderTask(t) {
 function renderChapter(n) {
   const c = chOf(n), ops = OPS.filter(o => o.ch === n);
   const dn = ops.filter(o => state.done.has(doneKey(o.n))).length;
-  document.title = `第 ${n} 章 ${c.name} · 医学开放资源库`;
+  document.title = `第 ${n} 章 ${c.name} · 医学 AI 学习站`;
   return `
   <article class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><b>第 ${n} 章</b></div>
@@ -4537,7 +4557,7 @@ function renderOp(n) {
   const lid = Object.keys(LMAP).find(k => LMAP[k] === n);
   const l = lid ? LS.find(x => x.id === lid) : null;
   const oi = OPS.indexOf(o), p = OPS[oi - 1], nx = OPS[oi + 1];
-  document.title = `操作 ${n} ${o.title} · 医学开放资源库`;
+  document.title = `操作 ${n} ${o.title} · 医学 AI 学习站`;
   storeSet("medai.lastop", n);
   COPYTXT[n] = o.say;
   return `
@@ -4585,7 +4605,7 @@ function related(n) {
 function renderApx(k) {
   const a = HB.apx.find(x => x.k === decodeURIComponent(k)) || HB.apx.find(x => x.k.endsWith(k));
   if (!a) return renderMap();
-  document.title = a.k + " " + a.title + " · 医学开放资源库";
+  document.title = a.k + " " + a.title + " · 医学 AI 学习站";
   return `
   <article class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><b>${a.k}</b></div>
@@ -4609,12 +4629,12 @@ function renderMap() {
   const taskSec = sec(`<i>T</i>任务篇`, [["任务总览", "#/tasks"]].concat(TASKS.map((t, i) => [`任务 ${i + 1} · ${t.title}`, "#/" + t.id])));
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
-  const practiceSec = sec('结果样本', [['成品目录', '#/results'], ['公开 AI 课程', '#/practice/resources']].concat(MED_SCENARIOS.map(item => [esc(item.title), scenarioRoute(item.slug)])));
+  const practiceSec = sec('成品样本', [['成品目录', '#/results'], ['公开 AI 课程', '#/practice/resources']].concat(MED_SCENARIOS.map(item => [esc(item.title), scenarioRoute(item.slug)])));
   const librarySec = sec('医学开放资源', [['全部资源','#/library']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
   const resultSec = sec('实例对照', [['全部实例','#/cases']].concat(RESULT_STORIES.map(item => [esc(item.title),'#/case/' + item.slug])));
   const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室 (360 例队列)", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
   COPYTXT.all = all.map(u => base + u).join("\n");
-  document.title = "全部直连入口 · 医学开放资源库";
+  document.title = "全部直连入口 · 医学 AI 学习站";
   return `
   <div class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><b>全部直连入口</b></div>
@@ -4631,7 +4651,7 @@ function renderMap() {
 
 /* ================= 开源页 ================= */
 function renderOpen() {
-  document.title = "开源 · 许可 · 贡献 · 医学开放资源库";
+  document.title = "开源 · 许可 · 贡献 · 医学 AI 学习站";
   const publicUrl = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "请填写实际公开地址";
   return `
   <div class="doc">
@@ -4718,7 +4738,7 @@ function renderAdvIndex() {
 function renderAdv(k) {
   const a = ADV.find(x => x.k === k); if (!a) return renderAdvIndex();
   const i = ADV.indexOf(a), p = ADV[i - 1], nx = ADV[i + 1];
-  document.title = a.title + " · 医学开放资源库";
+  document.title = a.title + " · 医学 AI 学习站";
   return `
   <article class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><a href="#/adv">进阶篇</a><span>/</span><b>${a.k.replace("a", "")}</b></div>
@@ -4756,7 +4776,7 @@ function renderModule(m) {
   </article>`;
 }
 const sbw = document.getElementById("sb-work");
-if (sbw) sbw.outerHTML = WORKFLOWS.map(w => '<a class="sb-wf" href="#/work/' + w.id + '">' + w.no + ' ' + w.name + '</a>').join("");
+if (sbw) sbw.outerHTML = WORKFLOWS.map(w => '<a class="sb-wf" href="#/work/' + w.id + '"><i>' + w.no + '</i>' + w.name + '</a>').join("");
 document.getElementById("navmods").innerHTML = MODS.map(m => '<a href="#/' + m.id + '" data-nav="' + m.id + '" style="--mc:' + m.c + '" title="' + m.name + '">' + m.n + ' ' + m.name + '</a>').join("");
 
 /* ================= 动态示例 ================= */
@@ -5490,33 +5510,33 @@ function render() {
   if (mOp && opOf(+mOp[1])) html = renderOp(+mOp[1]);
   else if (mCh && chOf(+mCh[1])) html = renderChapter(+mCh[1]);
   else if (mApx) html = renderApx(mApx[1]);
-  else if (mAdv) { html = renderAdv(mAdv[1]); document.title = (ADV.find(x => x.k === mAdv[1]) ? advTitle(ADV.find(x => x.k === mAdv[1])) : "进阶") + " · 医学开放资源库"; }
-  else if (mMod) { html = renderModule(MODS[+mMod[1] - 1]); document.title = MODS[+mMod[1] - 1].name + " · 医学开放资源库"; }
-  else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "合成数据审计 · 医学开放资源库"; }
-  else if (h === "distill") { html = renderDistill(); document.title = "科研协作复盘 · 医学开放资源库"; }
+  else if (mAdv) { html = renderAdv(mAdv[1]); document.title = (ADV.find(x => x.k === mAdv[1]) ? advTitle(ADV.find(x => x.k === mAdv[1])) : "进阶") + " · 医学 AI 学习站"; }
+  else if (mMod) { html = renderModule(MODS[+mMod[1] - 1]); document.title = MODS[+mMod[1] - 1].name + " · 医学 AI 学习站"; }
+  else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "合成数据审计 · 医学 AI 学习站"; }
+  else if (h === "distill") { html = renderDistill(); document.title = "科研协作复盘 · 医学 AI 学习站"; }
   else if (libraryPath) {
     html = renderMedLibrary(libraryGroup, libraryParams.get('q') || '');
-    document.title = (medGroup(libraryGroup)?.[1] || "资源目录") + " · 医学开放资源库";
+    document.title = (medGroup(libraryGroup)?.[1] || "资源目录") + " · 医学 AI 学习站";
   }
-  else if (resultStory) { html = renderResultStory(resultStory); document.title = resultStory.title + " · 医学开放资源库"; }
-  else if (resultCasePage) { html = renderResultCases(h.split("/")[1]); document.title = "实例对照 · 医学开放资源库"; }
-  else if (scenario) { html = renderMedScenario(scenario); document.title = scenario.title + " · 医学开放资源库"; }
-  else if (h === "practice/resources") { html = renderPublicCourses(); document.title = "公开 AI 课程 · 医学开放资源库"; }
-  else if (h === "practice") { html = renderPractice(); document.title = "结果样本 · 医学开放资源库"; }
-  else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学开放资源库"; }
-  else if (h === "work") { html = renderWorkIndex(); document.title = "七个工作环节 · 医学开放资源库"; }
-  else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学开放资源库"; }
-  else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个工作环节") + " · 医学开放资源库"; }
-  else if (h === "toolkit") { html = renderToolkit(); document.title = "数据库、接口与科研工具 · 医学开放资源库"; }
-  else if (h === "adv") { html = renderAdvIndex(); document.title = "进阶篇 · 医学开放资源库"; }
-  else if (tk) { html = renderTask(tk); document.title = tk.title + " · 医学开放资源库"; }
-  else if (h === "tasks") { html = renderTasks(); document.title = "任务篇 · 医学开放资源库"; }
+  else if (resultStory) { html = renderResultStory(resultStory); document.title = resultStory.title + " · 医学 AI 学习站"; }
+  else if (resultCasePage) { html = renderResultCases(h.split("/")[1]); document.title = "实例对照 · 医学 AI 学习站"; }
+  else if (scenario) { html = renderMedScenario(scenario); document.title = scenario.title + " · 医学 AI 学习站"; }
+  else if (h === "practice/resources") { html = renderPublicCourses(); document.title = "公开 AI 课程 · 医学 AI 学习站"; }
+  else if (h === "practice") { html = renderPractice(); document.title = "成品样本 · 医学 AI 学习站"; }
+  else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学 AI 学习站"; }
+  else if (h === "work") { html = renderWorkIndex(); document.title = "七个环节 · 医学 AI 学习站"; }
+  else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学 AI 学习站"; }
+  else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个环节") + " · 医学 AI 学习站"; }
+  else if (h === "toolkit") { html = renderToolkit(); document.title = "数据库、接口与科研工具 · 医学 AI 学习站"; }
+  else if (h === "adv") { html = renderAdvIndex(); document.title = "进阶篇 · 医学 AI 学习站"; }
+  else if (tk) { html = renderTask(tk); document.title = tk.title + " · 医学 AI 学习站"; }
+  else if (h === "tasks") { html = renderTasks(); document.title = "任务篇 · 医学 AI 学习站"; }
   else if (h === "map") html = renderMap();
   else if (h === "open") html = renderOpen();
-  else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学开放资源库"; }
-  else if (h === "roadmap") { html = renderRoadmap(); document.title = "资料导航 · 医学开放资源库"; }
+  else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学 AI 学习站"; }
+  else if (h === "roadmap") { html = renderRoadmap(); document.title = "资料导航 · 医学 AI 学习站"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
-  else { showMedHome = true; html = renderHome(); document.title = "医学开放资源库"; }
+  else { showMedHome = true; html = renderHome(); document.title = "医学 AI 学习站"; }
   const medPage = showMedHome || Boolean(libraryPath) || h === "work" || Boolean(mWork);
   document.body.classList.toggle("med-page", medPage);
   const frontPage = medPage || Boolean(mWork) || h === "work" || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
@@ -5635,7 +5655,7 @@ function hits(q) {
   const courses = AGENT_LESSONS.filter(l => (l.title + l.intro + l.steps.join(" ")).toLowerCase().includes(q))
     .map(l => ({ h: "#/agents/" + l.slug, no: "课程", title: l.title, meta: l.level, sub: l.intro }));
   const practice = MED_SCENARIOS.filter(item => [item.title, item.lead, item.deliver, ...item.notes.map(n => n.join(' '))].join(' ').toLowerCase().includes(q))
-    .map(item => ({ h: scenarioRoute(item.slug), no: "成品", title: item.title, meta: "结果样本", sub: item.lead }));
+    .map(item => ({ h: scenarioRoute(item.slug), no: "成品", title: item.title, meta: "成品样本", sub: item.lead }));
   const openCourses = Object.values(PUBLIC_COURSES).filter(row => row.slice(0, 4).join(' ').toLowerCase().includes(q))
     .map(row => ({ h: "#/practice/resources", no: "公开课", title: row[0], meta: row[1], sub: row[3] }));
   const results = RESULT_STORIES.filter(item => (item.title + " " + item.lead + " " + item.after).toLowerCase().includes(q))

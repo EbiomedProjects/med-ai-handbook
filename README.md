@@ -1,6 +1,6 @@
-# 医学开放资源库 · Med Open Commons
+# 医学 AI 学习站 · Med AI Handbook
 
-> 按临床与科研的七个环节组织的 AI 学习站，附开放资料目录与成品库。32 项医学资源、35 个数据库与接口、58 个 AI 操作、14 份结果样本，全部在一个单文件静态站里，可离线打开。
+> 按临床与科研的七个环节组织的开源学习站：任务书、成品样本、可核查的来源。32 项医学资源、35 个数据库与接口、58 个 AI 操作、14 份结果样本，全部在一个单文件静态站里，可离线打开。
 
 **线上**：https://ebiomedprojects.github.io/med-ai-handbook/
 **本地**：打开本目录下的 `index.html`（无构建、无依赖、无外链脚本）。
@@ -9,7 +9,7 @@
 
 查一份资料要跑十几个站点：教材、指南、数据库、统计软件文档、AI 工具说明。这个站按“用途”把它们收在一处，并且给出**做完的样子**——不是练习指引，而是成品：一张对照表、一条可复查检索串、一份闭合的 PRISMA 数字表、一段能贴进附录的声明。
 
-| 层 | 是什么 | 数量 | 入口 |
+| 模块 | 是什么 | 数量 | 入口 |
 |---|---|---|---|
 | 工作环节 | 按临床/科研真实流程分七段，每段含边界、任务书、成品、翻车点、工具 | 7 段 | `#/work` |
 | 结果样本 | 直接可看的成品，配“该看哪三处”和“别人常在哪写错” | 14 份 | `#/results` |
@@ -28,7 +28,7 @@ github-repo/
   index.html          单文件站点（HTML + CSS + JS，无构建步骤）
   tests/smoke.cjs     非视觉冒烟检查（269 条路由、搜索、复制、存储降级）
   package.json        只用于跑检查，站点本身不需要 npm
-src/                  按站点结构拆出的分节 Markdown（151 个文件，见 src/README.md）
+src/                  按站点结构拆出的分节 Markdown（152 个文件，见 src/README.md）；src/手册v2/ 为重构版草稿（12 章 40 题）
 tools/                拆分与校验脚本（extract-mds.cjs / check-src.cjs）
 README.md             本文件
 ```
@@ -47,6 +47,8 @@ README.md             本文件
 ```bash
 node tools/extract-mds.cjs --force   # 从 index.html 重新拆分（会覆盖手改）
 node tools/check-src.cjs             # 校验 frontmatter 与本地相对链接
+node tools/build-v2.cjs              # 生成重构版 src/手册v2/
+node tools/check-v2.cjs              # 校验重构版：章号、篇幅、合并覆盖、链接
 ```
 
 ## 本地检查
@@ -84,3 +86,4 @@ git add -A && git commit -m "update" && git push
 - 代码片段：CC0 1.0
 
 会话中出现过的密钥、令牌、账号一律只记“存在性”，仓库内不复现任何凭据。
+

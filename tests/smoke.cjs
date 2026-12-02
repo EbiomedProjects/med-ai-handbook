@@ -36,10 +36,11 @@ function go(app, hash) {
 
 async function main() {
   const app = setup();
-  assert.equal(app.document.querySelectorAll('.wf-row').length, 7);
-  assert.match(app.document.querySelector('#main h1').textContent, /医学生的 AI 工作台/);
-  assert.equal(app.document.querySelectorAll('.wf-pick').length, 4);
-  assert.ok(app.document.querySelector('.med-supplement a[href="#/agents"]'));
+  assert.equal(app.document.querySelectorAll('.cat-list li').length, 17);
+  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 学习站/);
+  assert.equal(app.document.querySelectorAll('.cat-list a[href="#/work/read"]').length, 1);
+  assert.equal(app.document.querySelectorAll('.sb-top a').length >= 12, true);
+  assert.ok(app.document.querySelector('.cat-list a[href="#/agents"]'));
   const form = app.document.querySelector('#med-home-search');
   form.querySelector('input').value = 'PubMed';
   form.onsubmit({preventDefault() {}});
@@ -353,7 +354,7 @@ async function main() {
   assert.equal(clickedDemo._pending.size, 0);
 
   const blocked = setup({ blockedStorage: true });
-  assert.ok(blocked.document.querySelector('.wf-flow'), 'Home works when storage is denied');
+  assert.ok(blocked.document.querySelector('.cat-list'), 'Home works when storage is denied');
   go(blocked, '#/op/1');
   assert.match(blocked.document.querySelector('#main').textContent, /说明读取方式和是否读取完整内容/);
   console.log(`PASS: ${count} routes; minimal sidebar, free exploration, 35 APIs, demonstrations, cases, search and denied storage.`);
