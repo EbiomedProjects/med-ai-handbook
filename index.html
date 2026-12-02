@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-<meta name="handbook-edition" content="field-guide-20261202">
+<meta name="handbook-edition" content="field-guide-20261202-practice">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医学生 AI 手册 · 开源学习与实践</title>
@@ -1345,6 +1345,37 @@ body{font-size:16px;line-height:1.75}
 .chart-track{background:var(--line);height:6px;border-radius:4px;overflow:hidden}
 .chart-track i{display:block;height:100%;background:var(--acc);border-radius:4px}
 .chart-rows b{font-variant-numeric:tabular-nums;text-align:right}
+
+.practice-page{padding-bottom:56px}
+.practice-page>.lab-intro>.back-link{display:inline-block;margin-bottom:15px}
+.practice-count{color:var(--dim);font-size:13px;margin:0 0 13px}
+.practice-list{display:grid;gap:24px}
+.practice-list>section[hidden]{display:none}
+.practice-list h3{font:650 17px/1.5 var(--sans);color:var(--acc);margin:0 0 9px}
+.practice-list .course-index a{grid-template-columns:minmax(0,1fr) auto;gap:13px;padding-inline:10px}
+.public-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.public-course-grid article{display:flex;flex-direction:column;background:var(--surface);padding:17px;border:1px solid var(--line-strong);border-radius:9px;min-width:0}
+.public-course-grid small{font-size:12px;font-weight:650;color:var(--acc)}
+.public-course-grid h3{font:650 17px/1.45 var(--sans);margin:8px 0 6px;overflow-wrap:anywhere}
+.public-course-grid p{font-size:14px;margin:0 0 16px;line-height:1.65;color:var(--dim);flex:1}
+.course-actions{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+.practice-lesson .scenario-answer p{font-size:16px}
+#scenario-copy-status{margin-inline-start:10px;color:var(--dim);font-size:14px}
+.threshold-panel{border:1px solid var(--line-strong);background:var(--surface);border-radius:9px;padding:16px}
+.threshold-scroll{overflow:auto}
+.threshold-panel table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+.threshold-panel caption{text-align:left;font-weight:650;margin-bottom:5px}
+.threshold-panel th,.threshold-panel td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.threshold-panel [role=status]{font-size:14px;color:var(--dim)}
+.threshold-panel .lab-disclosure{margin-bottom:0}
+@media(max-width:1050px){.public-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .public-course-grid,.practice-list .course-index a{grid-template-columns:1fr}
+  .practice-list .course-index a{gap:4px}
+  .practice-list .course-level{grid-column:1}
+  .threshold-panel{padding:12px}
+}
+
 </style>
 </head>
 <body>
@@ -1357,6 +1388,7 @@ body{font-size:16px;line-height:1.75}
   </a>
   <nav class="top-nav" aria-label="主导航">
     <a href="#/roadmap" data-topnav="roadmap">学习路线</a>
+    <a href="#/practice" data-topnav="practice">医学生实战</a>
     <a href="#/agents" data-topnav="agents">Agent 教程</a>
     <a href="#/lab" data-topnav="lab">案例实验室</a>
     <a href="#/tasks" data-topnav="tasks">任务与操作</a>
@@ -1371,6 +1403,7 @@ body{font-size:16px;line-height:1.75}
   <aside class="sidebar" id="sidebar">
     <div class="sb-top">
       <a href="#/" data-nav="home">手册首页</a>
+      <a href="#/practice" data-nav="practice">医学生实战</a>
       <a href="#/agents" data-nav="agents">Agent 实战教程</a>
       <a href="#/toolkit" data-nav="toolkit">数据库与接口</a>
       <a href="#/distill" data-nav="distill">真实案例蒸馏</a>
@@ -1774,6 +1807,574 @@ const AGENT_LESSONS = [
     sources: [['LangGraph · Orchestrator-worker 与并行模式', 'https://docs.langchain.com/oss/python/langgraph/workflows-agents'], ['Microsoft · 多代理与规划课程目录', 'https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/README.md']]
   }
 ];
+
+const PUBLIC_COURSES = {
+  "helsinki": [
+    "Elements of AI",
+    "赫尔辛基大学与 MinnaLearn",
+    "免费公开课",
+    "不需要编程。先读 AI 的定义、局限与分类，再用三个例子区分生成、预测和自动化。",
+    "https://www.elementsofai.com/",
+    "ai-basics"
+  ],
+  "ms-genai": [
+    "Generative AI for Beginners",
+    "Microsoft",
+    "MIT 课程仓库 · 简体中文",
+    "先学负责任使用和提示设计。有编程基础，再尝试检索、结构化输出或应用课。",
+    "https://github.com/microsoft/generative-ai-for-beginners/blob/main/translations/zh-CN/README.md",
+    "flashcards"
+  ],
+  "ms-agents": [
+    "AI Agents for Beginners",
+    "Microsoft",
+    "公开课程仓库 · 简体中文",
+    "先读工具调用，再看规划与测试。尝试让 Agent 在合成表上做一次可审查的只读操作。",
+    "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/README.md",
+    "reproducibility"
+  ],
+  "hf": [
+    "LLM Course",
+    "Hugging Face",
+    "Apache 2.0 课程",
+    "有 Python 基础后，从分词、模型推理和输入输出开始。试试改变同义写法，记录输出是否稳定。",
+    "https://huggingface.co/learn/llm-course/en/chapter1/1",
+    "structured-extraction"
+  ],
+  "datawhale": [
+    "Happy-LLM",
+    "Datawhale",
+    "中文公开课程仓库",
+    "想读懂大模型原理，可从 NLP 基础和 Transformer 开始，再按代码课推进。",
+    "https://github.com/datawhalechina/happy-llm",
+    "ai-basics"
+  ],
+  "google-ml": [
+    "Machine Learning Crash Course",
+    "Google for Developers",
+    "公开教程 · 可切换中文",
+    "优先学分类、阈值、混淆矩阵与数据拆分，再做站内阈值和分组练习。",
+    "https://developers.google.com/machine-learning/crash-course?hl=zh-cn",
+    "thresholds"
+  ],
+  "cs50": [
+    "CS50 AI with Python",
+    "Harvard CS50",
+    "OpenCourseWare",
+    "适合已有 Python 基础的读者。先看不确定性和机器学习，再尝试编程作业。认证与课程材料的访问条件可能不同。",
+    "https://cs50.harvard.edu/ai/",
+    "prediction-paper"
+  ],
+  "fastai": [
+    "Practical Deep Learning for Coders",
+    "fast.ai",
+    "免费公开课",
+    "有编码经验后按课程的非医学数据先做分类。复盘误分类，再写出将流程迁移到医学影像要补的验证。",
+    "https://course.fast.ai/",
+    "prediction-paper"
+  ],
+  "carpentries": [
+    "Programming with Python",
+    "The Carpentries",
+    "公开科研编程教材",
+    "从读取表、多文件分析到防御式编程。完成每一节后留下一段别人能重跑的脚本。",
+    "https://swcarpentry.github.io/python-novice-inflammation/",
+    "reproducibility"
+  ]
+};
+const SCENARIO_SOURCES = {
+  "aamc": [
+    "AAMC · 医学教育中的负责任 AI 使用",
+    "https://www.aamc.org/about-us/mission-areas/medical-education/principles-ai-use"
+  ],
+  "aamc-competency": [
+    "AAMC · 医学学习阶段的 AI 能力",
+    "https://www.aamc.org/about-us/medical-education/cbme/publication/ai-competencies-across-learning-continuum"
+  ],
+  "openstax": [
+    "OpenStax · 心动周期教材章节",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle"
+  ],
+  "nbme": [
+    "NBME · 医学试题编写指南（指南需按其页面申领）",
+    "https://www.nbme.org/institutions/nbme-item-writing-guide/"
+  ],
+  "pubmed": [
+    "NLM · PubMed 使用说明",
+    "https://pubmed.ncbi.nlm.nih.gov/help/"
+  ],
+  "mesh": [
+    "NLM · PubMed MeSH 进阶课程",
+    "https://www.nlm.nih.gov/oet/ed/pubmed/mesh/index.html"
+  ],
+  "cochrane-search": [
+    "Cochrane Handbook · 检索和研究筛选",
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04"
+  ],
+  "cochrane-interpret": [
+    "Cochrane Handbook · 解释结果",
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15"
+  ],
+  "prisma": [
+    "PRISMA 2020 · 报告指南",
+    "https://www.prisma-statement.org/prisma-2020"
+  ],
+  "sbar": [
+    "AHRQ TeamSTEPPS · SBAR 沟通框架",
+    "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html"
+  ],
+  "teachback": [
+    "AHRQ · Teach-back 回述确认",
+    "https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html"
+  ],
+  "tripod": [
+    "TRIPOD+AI · 临床预测模型报告指南",
+    "https://pubmed.ncbi.nlm.nih.gov/38626949/"
+  ],
+  "sklearn": [
+    "scikit-learn · 常见问题与数据泄漏",
+    "https://scikit-learn.org/stable/common_pitfalls.html"
+  ],
+  "icmje": [
+    "ICMJE · 作者责任和 AI 辅助披露",
+    "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+  ]
+};
+const SCENARIO_GROUPS = [
+  [
+    "learn",
+    "课堂与复习"
+  ],
+  [
+    "evidence",
+    "循证与文献"
+  ],
+  [
+    "simulation",
+    "临床教学模拟"
+  ],
+  [
+    "research",
+    "数据与科研"
+  ],
+  [
+    "governance",
+    "披露与治理"
+  ]
+];
+const MED_SCENARIOS = [
+  {
+    "slug": "ai-basics",
+    "group": "learn",
+    "title": "分清生成、预测与自动化",
+    "time": "15 分钟 · 无代码",
+    "scene": "同学说“能根据病史生成解释，就说明模型能够估计风险”。用三个任务把能力边界说清楚。",
+    "input": "A：把一段课件解释成两种难度。\nB：根据虚构队列估计某个二分类结果的概率。\nC：按规则重命名 20 个练习文件。",
+    "steps": [
+      "先自行判断每个任务的输入、产出和核验方式。",
+      "让 AI 逐项说明它需要什么证据，并质疑“给出百分比就等于会预测”。",
+      "比较两份表，在每行补一个失败示例和明确的停止条件。"
+    ],
+    "prompt": "仅用 A/B/C 三个虚构任务做对照。对每项给出类型、输入、输出和验证方法。若缺少训练与验证资料，不能从语言流畅度推断预测性能。",
+    "worked": "A 可通过与课件逐句对照验收；B 需独立验证预测性能；C 的新旧文件名映射可按规则逐项检查。自然语言生成的百分比只是文字，尚无预测证据。",
+    "refs": [
+      "helsinki",
+      "datawhale",
+      "aamc-competency"
+    ],
+    "next": "#/agents/first-run"
+  },
+  {
+    "slug": "flashcards",
+    "group": "learn",
+    "title": "用教材做能自测的复习卡",
+    "time": "20 分钟 · 无代码",
+    "scene": "心动周期复习时，先做需要回忆或解释的题，再核对教材定位。",
+    "input": "选用 OpenStax 第 19.3 节。先自己写出“房室瓣为什么会关闭？”的答案，再打开教材找证据。",
+    "steps": [
+      "自己先确定三个学习目标，例如瓣膜、压力差和心音。",
+      "让 AI 输出每张卡的问题、答案、常见混淆和章节定位，无法定位就留空。",
+      "遮住答案口头作答，回到教材检查解释，最后删掉一眼抄到答案的卡片。"
+    ],
+    "prompt": "根据我选定的公开教材小节拟 5 张复习卡。每张只测试一个判断，附证据定位。将你没看到的图或段落标为待核查，不猜图号。",
+    "worked": "合格卡示例：问“心室开始收缩、且室内压力刚超过心房压力时，哪一类瓣膜会关闭？”答“房室瓣”。再结合教材核对压力差推动瓣膜开闭的原因。至少一张卡要求解释原因。",
+    "refs": [
+      "openstax",
+      "ms-genai"
+    ],
+    "next": "#/op/5"
+  },
+  {
+    "slug": "question-audit",
+    "group": "learn",
+    "title": "给 AI 出的选择题挑错",
+    "time": "20 分钟 · 无代码",
+    "scene": "用 AI 拟练习题后，从测什么、选项能否区分、答案证据在哪里三方面审题。",
+    "input": "坏题：“下列关于心动周期，哪个说法正确？”A. 房室瓣可开闭 B. 心室存在收缩期 C. 都可能正确 D. 以上都不是。",
+    "steps": [
+      "先写测试目标，限定一个可以从教材确认的判断。",
+      "逐个解释为什么每个选项成立或不成立，检查是否存在多个可辩护答案。",
+      "请同学盲答并说理由，对照教材修订，只保留一个可证最佳答案。"
+    ],
+    "prompt": "审查这道自拟练习题。先指出题干和选项的歧义，再根据我给的学习目标给一题替代版。列出各选项成立所需的证据，不模仿受保护考试题。",
+    "worked": "原题 A、B 均可成立，C 又重复含义。改为“心室刚开始收缩且室内压力超过心房压力、尚未超过大动脉压力时，哪一类瓣膜由开转为闭？”A 房室瓣，B 半月瓣，C 两类，D 两类都没有。A 最佳，教材核对点是心室等容收缩阶段。",
+    "refs": [
+      "nbme",
+      "openstax",
+      "aamc"
+    ],
+    "next": "#/op/5"
+  },
+  {
+    "slug": "pubmed-query",
+    "group": "evidence",
+    "title": "把临床疑问变成可复查的 PubMed 检索",
+    "time": "25 分钟 · 无代码",
+    "scene": "练习把问题拆成可检索的概念，记录实际执行的检索式。",
+    "input": "课堂题：成人住院教学场景中，使用回述法（teach-back）对理解健康信息有何证据？仅为检索练习。",
+    "steps": [
+      "先写研究对象、方法及关心结局，第一轮检索可先用核心概念，让同学找一篇已知相关文献。",
+      "在 PubMed 中确认自动映射与 MeSH，再查看标题摘要词能否补进新近记录。",
+      "记录日期、检索式、检索转换、命中和人工核对的 PMID。保存词表变化。"
+    ],
+    "prompt": "给这个问题做检索词表，标明候选 MeSH、自由词和同义词。只给候选，不编造命中数和 PMID。随后根据我真实执行的结果解释如何提高查全率。",
+    "worked": "产物有可复制检索式和检索日期。可从候选查询 teach-back[tiab] OR teachback[tiab] 开始，手动查看 Search Details，再按实际命中加入同义词或验证 MeSH。过早加上结局词可能漏掉相关研究。保留实际运行的日期、查询与人工核验记录。",
+    "refs": [
+      "pubmed",
+      "mesh",
+      "cochrane-search"
+    ],
+    "next": "#/t3"
+  },
+  {
+    "slug": "journal-club",
+    "group": "evidence",
+    "title": "Journal Club：拆开原文和解读",
+    "time": "25 分钟 · 无代码",
+    "scene": "用结构化证据表，防止把置信区间、绝对效应或研究设计说错。",
+    "input": "虚构摘要：研究为非随机比较；两组分别 100 人，30 天事件分别 8 和 12。摘要没有报告调整结果和区间。",
+    "steps": [
+      "先摘录研究设计、组别人数、随访期和原文位置。",
+      "独立复算两组比例和绝对差，给作者解释与自己解读分列。",
+      "让 AI 挑出可能混杂与缺失信息，再核对全文。保留无法确认的条目。"
+    ],
+    "prompt": "只按所给摘要做一页证据表。分开写原文事实、手算结果和需要核实的信息。不要添加调整效应、置信区间或因果结论。",
+    "worked": "两组事件率 8% 与 12%，绝对差 -4 个百分点。摘要没有给置信区间、调整结果或足够的因果证据。台上要说明这些限制。",
+    "refs": [
+      "cochrane-interpret",
+      "aamc-competency"
+    ],
+    "next": "#/t2"
+  },
+  {
+    "slug": "screening-records",
+    "group": "evidence",
+    "title": "做一次小样本双人筛选复盘",
+    "time": "25 分钟 · 无代码",
+    "scene": "AI 可以整理提取结果，你要保留独立判定、分歧和排除理由。",
+    "input": "虚构纳入条件：成人、前瞻性比较、报告预先指定结局。A 成人前瞻性比较且报告该结局。B 成人研究，摘要未说明是否有比较。C 仅儿童。",
+    "steps": [
+      "先由两人独立筛摘要并留存判定。",
+      "让 AI 对每份记录定位支持语句，先标候选类别；遇到缺信息标全文核查。",
+      "对照分歧，记下最终决定、排除主因与依据，区分处理阶段。"
+    ],
+    "prompt": "按预设纳入标准，为 A/B/C 生成“记录、支持证据、候选判定、待核实”四列。禁止把未报告当作没有做。",
+    "worked": "A 保留进入下一阶段，B 待查全文，C 因人群排除。AI 候选和人工最终判定分别存档；复核阶段能指出每条理由。",
+    "refs": [
+      "cochrane-search",
+      "prisma"
+    ],
+    "next": "#/t3"
+  },
+  {
+    "slug": "sbar-demo",
+    "group": "simulation",
+    "title": "模拟交班：用 SBAR 整理信息",
+    "time": "20 分钟 · 无代码",
+    "scene": "只用教学情境练习 60 秒交班，重点是把事实、判断和请求说清楚。",
+    "input": "模拟病区情境：A 床的教学病例有一项尚未回报的检查；下午已经交接了一次；带教老师要求你确认责任人和复查时间。无真实身份、诊断或处置数据。",
+    "steps": [
+      "自己写四段交班，再让 AI 扮演接班者逐项提问。",
+      "将已知事实和待确认事项分开。角色扮演时只用提供的信息，不补化验、诊断、处方或人员身份。",
+      "由同伴复述任务、负责人和截止时间，在模拟环境核对是否闭环。"
+    ],
+    "prompt": "你扮演带教小组中的模拟接班者，按 SBAR 检查我提供的四句。缺信息先提问，不添加诊断或治疗建议。帮我明确下一步给谁、何时回报。",
+    "worked": "合格请求示例：“请和带教老师确认谁查结果以及何时回报，并在模拟交班表记录。”原文没有时间和责任人，保留待确认。",
+    "refs": [
+      "sbar",
+      "aamc-competency"
+    ],
+    "next": "#/t4"
+  },
+  {
+    "slug": "teachback-demo",
+    "group": "simulation",
+    "title": "患者沟通练习：把信息改成明白话",
+    "time": "20 分钟 · 无代码",
+    "scene": "用非诊疗的模拟说明，练习问患者能否用自己的话复述重点。",
+    "input": "教学材料：“请于周四上午带纸质转诊单，在门诊大厅服务台核对预约。”日期时间、携带物、地点三项均为虚构。",
+    "steps": [
+      "将说明改写成短句，每句一个动作，保留日期、物件和地点。",
+      "让 AI 分别模拟顺利复述和漏掉一项，练习邀请复述与再次解释。",
+      "请同伴对照输入打分。把检查理解的责任放在解释者身上。"
+    ],
+    "prompt": "把教学说明改成易懂短句，不补事项。再写一句自然的回述问题，让对方能复述时间、带什么、到哪里。只使用给定信息。",
+    "worked": "例如：“请用自己的话说说你哪天来、带什么、到了先去哪里？这样我能确认自己有没有说清楚。”漏掉纸质转诊单就单独解释，再请对方复述。",
+    "refs": [
+      "teachback",
+      "aamc-competency"
+    ],
+    "next": "#/op/10"
+  },
+  {
+    "slug": "structured-extraction",
+    "group": "research",
+    "title": "从模拟记录提取字段并标明证据",
+    "time": "25 分钟 · 无代码可做",
+    "scene": "把自由文本放进表格，同时区分正式记录、拟定计划、明确否定和未填写。",
+    "input": "虚构记录：“随访计划：4 周后评估。实际随访日期未记录。志愿者自述本周无头痛。是否完成量表：待核对。”",
+    "steps": [
+      "先写字段定义：计划、实际、症状、完成状态。分别允许“未记录”“明确无”和“未知”。",
+      "让 AI 为每个值附上证据短语，另列无法定位或有冲突的值。",
+      "手动复核全部练习条目。加入第二条“距离上次 4 周”测试是否误填实际日期。"
+    ],
+    "prompt": "按字典提取四字段，逐项附原文定位和缺失类型。禁止把 4 周后拟定计划填成实际随访日期。不要输入真实记录。",
+    "worked": "计划 = 4 周后；实际日期 = 未记录；头痛 = 明确无；量表 = 待核对。四种状态不能合并成一个空值。",
+    "refs": [
+      "hf",
+      "aamc-competency"
+    ],
+    "next": "#/t4"
+  },
+  {
+    "slug": "reproducibility",
+    "group": "research",
+    "title": "让 Agent 做一份能重跑的科研表",
+    "time": "30 分钟 · 可用 Python",
+    "scene": "从合成 CSV 制作缺失值盘点，记录处理规则和运行证据。",
+    "input": "虚构数据：P1=0，P2=空，P3=4，P3=4；四条均为原始记录，P3 有重复。自行决定患者级示例按相同值去重并如实记录。",
+    "steps": [
+      "分别计算原始记录数和唯一编号数，写清空值规则。",
+      "用只读脚本生成独立报告，保留命令、输入文件名和异常明细。",
+      "用另一个工具手算并比较；把空行改成 0 再运行，检查结果是否能检出差异。"
+    ],
+    "prompt": "只读输入。给出行级统计与患者级统计，保留数值 0 和空值区别。P3 重复但一致，保存去重的审计记录；遇到重复冲突则暂停患者级汇总。",
+    "worked": "4 条原始记录，3 个患者。去重后有 2 个非缺失分数，均值 (0+4)/2=2，缺失 1 人。把空白误当 0 会改分母。",
+    "refs": [
+      "carpentries",
+      "ms-agents"
+    ],
+    "next": "#/lab"
+  },
+  {
+    "slug": "thresholds",
+    "group": "research",
+    "title": "切换阈值，读懂敏感度和误报",
+    "time": "20 分钟 · 无代码",
+    "scene": "在同一套虚构记录上改变分类阈值，检查总体和两个组的结果。",
+    "input": "下方演示有 24 条合成记录，已知标签，分成 A/B 两组。分数大于等于阈值时分类为阳性。",
+    "steps": [
+      "先用 0.50，抄下每组真阳性、假阳性和分母。",
+      "换到 0.70，查看哪些数量下降，解释敏感度与误报为什么可能同时下降。",
+      "最后用 0.35，说明一套固定阈值为何仍可能对两组表现不同。"
+    ],
+    "prompt": "按我记录的表计算 TP、FP、FN、TN、敏感度和阳性预测值。说明每个分母，分母为 0 时写不可计算。不要为真实临床流程选阈值。",
+    "worked": "敏感度分母是所有真实阳性；阳性预测值分母是所有预测阳性。组间比较应带分母和样本背景。这些小样本合成记录只用于理解指标。",
+    "refs": [
+      "google-ml",
+      "tripod"
+    ],
+    "next": "#/lab"
+  },
+  {
+    "slug": "prediction-paper",
+    "group": "research",
+    "title": "用一张表审读医学 AI 论文",
+    "time": "30 分钟 · 无代码",
+    "scene": "看到模型 AUC 先问在哪测、怎么切、对谁适用，再看分数。",
+    "input": "虚构摘要：“模型在 900 张图像上 AUC 0.91。按图片随机切分。部分病人有多张影像。未描述外部验证。”",
+    "steps": [
+      "列出预测任务、输入时点、实际样本单位和真实划分单位。",
+      "逐条找同患者跨集、训练折外拟合和独立验证的证据。",
+      "写下报告已给的信息、无法判断的问题和作者需要补的材料。"
+    ],
+    "prompt": "按研究目标、纳入人群、划分单位、预处理、验证人群、区分度与校准整理证据表。区分“有证据的问题”和“未报告”。不要从 AUC 推断可用于临床。",
+    "worked": "按图切分提示可能有患者重叠，具体是否重叠仍待核验。外部验证标作未报告。补问患者数、患者级划分、校准和留出人群表现。",
+    "refs": [
+      "tripod",
+      "sklearn",
+      "cs50",
+      "fastai"
+    ],
+    "next": "#/lab"
+  },
+  {
+    "slug": "data-boundaries",
+    "group": "governance",
+    "title": "分辨哪些资料能交给 AI",
+    "time": "15 分钟 · 无代码",
+    "scene": "开工前核对数据来源、授权、工具能力和输出去向。",
+    "input": "A 自己编的练习表。B 从医院导出的仅删了姓名和住院号的记录。C 公开论文的图，要放进公开课件。",
+    "steps": [
+      "先标明资料所有者、允许用途、能否外传和输出受众。",
+      "分别判断数据授权与素材许可。有编号替换也不能自动认定真实记录可上传。",
+      "把条件不明的标作暂停与待确认，改用合成输入推进练习。"
+    ],
+    "prompt": "用 A/B/C 做一张访问与用途矩阵。为每项列出需核验的协议或机构要求。你无法确认时写待确认，不发送或上传任何文件。",
+    "worked": "A 可作为本练习输入；B 需要机构规则与协议确认；C 查对应图的版权、署名和使用条件。公开可读不等于可在任何场景改编转载。",
+    "refs": [
+      "aamc",
+      "aamc-competency"
+    ],
+    "next": "#/open"
+  },
+  {
+    "slug": "ai-disclosure",
+    "group": "governance",
+    "title": "写好作业和稿件的 AI 使用记录",
+    "time": "15 分钟 · 无代码",
+    "scene": "把辅助范围、人工核查和使用日期留在过程记录里。",
+    "input": "虚构记录：使用 AI 列提纲和润色两段；未参与抽取研究结果；作者逐句核对事实和引用。",
+    "steps": [
+      "先看目标课程或期刊的实际规定，分别确认允许范围和披露位置。",
+      "记录工具、用途、使用时间与人工核对，避免写入真实数据或访问凭据。",
+      "把描述和实际过程对一遍，守住作者责任。保留足以复查的变更记录。"
+    ],
+    "prompt": "根据我提供的真实过程日志，写一段范围准确的披露草稿，不补工具型号、日期或未发生的使用。把期刊或课程未确认的要求列出来。",
+    "worked": "示例：“作者使用 AI 辅助列提纲和润色两段表述。作者核对事实与引用，并对最终内容负责。”工具名、版本、披露位置按实际情况和规则补充。",
+    "refs": [
+      "icmje",
+      "aamc"
+    ],
+    "next": "#/refs"
+  }
+];
+
+function scenarioRoute(slug) { return '#/practice/' + slug; }
+
+function scenarioSource(id) {
+  const course = PUBLIC_COURSES[id];
+  return course ? [course[1] + ' · ' + course[0], course[4]] : SCENARIO_SOURCES[id];
+}
+
+function renderPractice() {
+  return `<div class="practice-page">
+    <div class="lab-intro lab-project-intro">
+      <p class="page-label">按任务学习</p>
+      <h1>医学生 AI 实战</h1>
+      <p class="page-lead">课堂复习、循证检索、模拟沟通、科研和使用披露。每项练习都有原始材料、操作步骤和可独立核对的答案示例。</p>
+      <div class="btnrow"><button type="button" class="btn" data-jump="scenario-list">挑一个场景 ↓</button><a class="quiet-link" href="#/practice/resources">选一门公开课程 ↗</a></div>
+    </div>
+    <section class="lab-section" id="scenario-list" aria-labelledby="scenario-title">
+      <div class="lab-head"><div><h2 id="scenario-title">你现在要完成什么？</h2><p>练习可以直接在课内完成，或把任务指令交给手边的 AI 工具再对照答案。</p></div></div>
+      <div class="lab-filters" role="group" aria-label="筛选实战场景">
+        <button type="button" data-use-group="all" aria-pressed="true">全部</button>
+        ${SCENARIO_GROUPS.map(([key, title]) => `<button type="button" data-use-group="${key}" aria-pressed="false">${title}</button>`).join('')}
+      </div>
+      <p class="practice-count" id="practice-count" role="status">${MED_SCENARIOS.length} 个场景</p>
+      <div class="practice-list">
+        ${SCENARIO_GROUPS.map(([key, title]) => `<section data-scenario-group="${key}">
+          <h3>${title}</h3>
+          <div class="course-index">${MED_SCENARIOS.filter(item => item.group === key).map(item => `
+            <a href="${scenarioRoute(item.slug)}"><span class="scenario-info"><strong>${esc(item.title)}</strong><small>${esc(item.scene)}</small></span><span class="course-level">${esc(item.time)} <span aria-hidden="true">→</span></span></a>`).join('')}</div>
+          </section>`).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+function initPractice() {
+  wireSectionJumps();
+  const buttons = [...document.querySelectorAll('[data-use-group]')];
+  const groups = [...document.querySelectorAll('[data-scenario-group]')];
+  for (const button of buttons) button.onclick = () => {
+    const selected = button.dataset.useGroup;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+    for (const group of groups) group.hidden = selected !== 'all' && group.dataset.scenarioGroup !== selected;
+    const count = MED_SCENARIOS.filter(item => selected === 'all' || item.group === selected).length;
+    $('#practice-count').textContent = count + ' 个场景';
+  };
+}
+
+function renderPublicCourses() {
+  return `<div class="practice-page">
+    <div class="lab-intro lab-project-intro">
+      <a class="back-link" href="#/practice">← 医学生 AI 实战</a>
+      <h1>公开 AI 课程</h1>
+      <p class="page-lead">从不需要编程的 AI 入门，到提示设计、模型评估和科研编程。每个资源都给出建议起点与配套医学练习。</p>
+    </div>
+    <section class="lab-section" aria-labelledby="public-course-title">
+      <div class="lab-head"><div><h2 id="public-course-title">选择适合你的课程</h2><p>课程正文公开可读，部分习题、认证或模型调用可能有额外条件。转载和改编请查看原站许可。</p></div></div>
+      <div class="public-course-grid">${Object.values(PUBLIC_COURSES).map(([title, org, access, use, url, scenario]) => `<article>
+        <small>${esc(org)} · ${esc(access)}</small><h3>${esc(title)}</h3><p>${esc(use)}</p>
+        <div class="course-actions"><a class="back-link" href="${url}" target="_blank" rel="noopener noreferrer">读原课程 ↗</a><a class="back-link" href="${scenarioRoute(scenario)}">做站内练习 →</a></div>
+      </article>`).join('')}</div>
+    </section>
+  </div>`;
+}
+
+function renderThresholdDemo() {
+  return `<section class="blk" aria-labelledby="threshold-title">
+    <h2 id="threshold-title">比较三个分类阈值</h2>
+    <div class="threshold-panel">
+      <div class="lab-filters" role="group" aria-label="设置分类阈值">
+        ${[.35, .50, .70].map(value => `<button type="button" data-threshold="${value}" aria-pressed="${value === .5}">${value.toFixed(2)}</button>`).join('')}
+      </div>
+      <div class="threshold-scroll" role="region" aria-label="混淆矩阵计数，可横向滚动" tabindex="0">
+        <table><caption>合成分类记录的分组结果</caption>
+          <thead><tr><th scope="col">样本</th><th scope="col">真阳性</th><th scope="col">假阳性</th><th scope="col">假阴性</th><th scope="col">真阴性</th><th scope="col">敏感度</th><th scope="col">阳性预测值</th></tr></thead>
+          <tbody id="threshold-body"></tbody>
+        </table>
+      </div>
+      <p id="threshold-status" role="status"></p>
+      <details class="lab-disclosure"><summary>查看生成计数的全部分数</summary><pre class="agent-prompt">${THRESHOLD_GROUPS.map(([name, pos, neg]) => name + ' · 真实阳性 ' + pos.join(', ') + '\n' + name + ' · 真实阴性 ' + neg.join(', ')).join('\n\n')}</pre></details>
+    </div>
+  </section>`;
+}
+
+const THRESHOLD_GROUPS = [
+  ['A 组', [.91, .82, .72, .64, .53, .38], [.71, .55, .45, .32, .18, .08]],
+  ['B 组', [.86, .69, .58, .49, .40, .27], [.64, .56, .51, .46, .31, .14]]
+];
+
+function initThresholdDemo() {
+  const buttons = [...document.querySelectorAll('[data-threshold]')];
+  function paint(threshold) {
+    const counts = THRESHOLD_GROUPS.map(([name, pos, neg]) => ({
+      name, tp: pos.filter(x => x >= threshold).length, fp: neg.filter(x => x >= threshold).length,
+      fn: pos.filter(x => x < threshold).length, tn: neg.filter(x => x < threshold).length
+    }));
+    const total = { name: '合计', tp: 0, fp: 0, fn: 0, tn: 0 };
+    for (const group of counts) for (const key of ['tp', 'fp', 'fn', 'tn']) total[key] += group[key];
+    const ratio = (n, d) => d ? n + ' / ' + d + '（' + Math.round(n / d * 100) + '%）' : '不可计算';
+    $('#threshold-body').innerHTML = [...counts, total].map(row =>
+      `<tr><th scope="row">${row.name}</th><td>${row.tp}</td><td>${row.fp}</td><td>${row.fn}</td><td>${row.tn}</td><td>${ratio(row.tp, row.tp + row.fn)}</td><td>${ratio(row.tp, row.tp + row.fp)}</td></tr>`).join('');
+    $('#threshold-status').textContent = '阈值 ' + threshold.toFixed(2) + '：24 条记录中有 ' + (total.tp + total.fp) + ' 条被判为阳性。';
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.threshold) === threshold)));
+  }
+  buttons.forEach(button => button.onclick = () => paint(Number(button.dataset.threshold)));
+  paint(.50);
+}
+
+function renderMedScenario(item) {
+  const group = SCENARIO_GROUPS.find(([key]) => key === item.group);
+  const next = MED_SCENARIOS[MED_SCENARIOS.indexOf(item) + 1];
+  return `<article class="doc agent-lesson practice-lesson">
+    <a class="back-link" href="#/practice">← 医学生 AI 实战</a>
+    <p class="page-label">${esc(group[1])} · ${esc(item.time)}</p>
+    <h1>${esc(item.title)}</h1><p class="page-lead">${esc(item.scene)}</p>
+    <section class="blk"><h2>练习材料</h2><pre class="agent-prompt">${esc(item.input)}</pre></section>
+    <section class="blk"><h2>动手步骤</h2><ol>${item.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></section>
+    ${item.slug === 'thresholds' ? renderThresholdDemo() : ''}
+    <section class="blk"><h2>可以这样交代 AI</h2><pre class="agent-prompt">${esc(item.prompt)}</pre><button class="btn ghost" type="button" id="scenario-copy">复制练习指令</button><span role="status" id="scenario-copy-status"></span></section>
+    <section class="blk"><h2>核对你的产出</h2><details class="lab-disclosure scenario-answer"><summary>展开参考答案与验收</summary><p>${esc(item.worked)}</p></details></section>
+    <section class="blk"><h2>延伸阅读</h2><ul>${item.refs.map(id => {
+      const [title, url] = scenarioSource(id);
+      return `<li><a class="back-link" href="${url}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`;
+    }).join('')}</ul></section>
+    <div class="btnrow"><a class="btn" href="${next ? scenarioRoute(next.slug) : '#/practice'}">${next ? '下一项练习 →' : '回到场景目录 →'}</a><a class="quiet-link" href="${item.next}">站内相关教程 ↗</a></div>
+  </article>`;
+}
 
 function renderAgentLesson(lesson) {
   const next = AGENT_LESSONS[AGENT_LESSONS.indexOf(lesson) + 1];
@@ -2370,7 +2971,7 @@ function renderHome() {
           <p class="lead">从第一次交代任务，到复核一套多中心队列。学会用 Agent 读文件、查资料、写代码，并留下别人能复查的证据。</p>
           <div class="btnrow">
             <a class="btn" href="#/roadmap">按路线开始 <span aria-hidden="true">→</span></a>
-            <a class="quiet-link" href="#/lab">直接进入实验室 <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="#/practice">找一个医学场景 <span aria-hidden="true">↗</span></a>
             ${opOf(Number(storeGet("medai.lastop"))) ? `<a class="quiet-link" href="${opHref(lastOperation())}">继续上次</a>` : ""}
           </div>
         </div>
@@ -2395,6 +2996,8 @@ function renderHome() {
       <div class="part-h"><h2>手册与参考</h2></div>
       <div class="resource-list">
         ${[
+          ["#/practice", "医学生场景练习", "复习、循证、模拟交班、模型评估与披露"],
+          ["#/practice/resources", "找公开 AI 课程", "从 AI 素养、提示设计到模型开发"],
           ["#/tasks", "按任务找教程", "从基线表、证据表、系统评价到组会汇报"],
           ["#/distill", "复盘常见错误", "拆解数据泄漏、伪造结果和交付失败"],
           ["#/toolkit", "找数据库与工具", "检索医学数据库、接口和科研代码配方"],
@@ -2662,6 +3265,7 @@ function renderMap() {
   const taskSec = sec(`<i>T</i>任务篇`, [["任务总览", "#/tasks"]].concat(TASKS.map((t, i) => [`任务 ${i + 1} · ${t.title}`, "#/" + t.id])));
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
+  const practiceSec = sec('医学生 AI 实战', [['场景目录', '#/practice'], ['公开 AI 课程', '#/practice/resources']].concat(MED_SCENARIOS.map(item => [esc(item.title), scenarioRoute(item.slug)])));
   const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室 (360 例队列)", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学生 AI 手册";
@@ -3526,6 +4130,8 @@ function render() {
   const mNum = /^\d+$/.exec(h), mL = LS.find(l => l.id === h);
   const tk = TASKS.find(x => x.id === h);
   const agentLesson = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
+  const scenario = MED_SCENARIOS.find(item => h === "practice/" + item.slug);
+  const practicePage = h === "practice" || h === "practice/resources" || Boolean(scenario);
   if (mOp && opOf(+mOp[1])) html = renderOp(+mOp[1]);
   else if (mCh && chOf(+mCh[1])) html = renderChapter(+mCh[1]);
   else if (mApx) html = renderApx(mApx[1]);
@@ -3533,6 +4139,9 @@ function render() {
   else if (mMod) { html = renderModule(MODS[+mMod[1] - 1]); document.title = MODS[+mMod[1] - 1].name + " · 医学生 AI 手册"; }
   else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "案例实验室 · 医学生 AI 手册"; }
   else if (h === "distill") { html = renderDistill(); document.title = "科研协作复盘 · 医学生 AI 手册"; }
+  else if (scenario) { html = renderMedScenario(scenario); document.title = scenario.title + " · 医学生 AI 手册"; }
+  else if (h === "practice/resources") { html = renderPublicCourses(); document.title = "公开 AI 课程 · 医学生 AI 手册"; }
+  else if (h === "practice") { html = renderPractice(); document.title = "医学生 AI 实战 · 医学生 AI 手册"; }
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学生 AI 手册"; }
   else if (h === "agents") { html = renderAgents(); document.title = "AI Agent 实战教程 · 医学生 AI 手册"; }
   else if (h === "toolkit") { html = renderToolkit(); document.title = "医学数据库与接口 · 医学生 AI 手册"; }
@@ -3545,7 +4154,7 @@ function render() {
   else if (h === "roadmap") { html = renderRoadmap(); document.title = "学习路线 · 医学生 AI 手册"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else { html = renderHome(); document.title = "医学生 AI 手册 · " + OPS.length + " 个操作"; }
-  const frontPage = !h || h === "roadmap" || h === "agents" || /^lab(?:\/case\/\d+)?$/.test(h);
+  const frontPage = !h || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   $("#main").innerHTML = html;
   initDemos();
@@ -3557,20 +4166,29 @@ function render() {
     const ok = await copyText(agentLesson.prompt);
     $("#lesson-copy-status").textContent = ok ? "已复制" : "可选中文字手动复制";
   };
+  if (h === "practice") initPractice();
+  if (scenario) {
+    const status = $("#scenario-copy-status");
+    $("#scenario-copy").onclick = async () => {
+      const ok = await copyText(scenario.input + "\n\n" + scenario.prompt);
+      status.textContent = ok ? "已复制练习材料和指令" : "可选中文字手动复制";
+    };
+    if (scenario.slug === "thresholds") initThresholdDemo();
+  }
   if (h === "toolkit") initToolkit();
   if (/^refs(?:\/\d+)?$/.test(h)) initIcmje();
-  if (!h || (!mOp && !mCh && !mApx && !mAdv && !mMod && !tk && !/^(agents|lab|distill|toolkit|adv|tasks|map|open|refs|roadmap)/.test(h))) initHomeConsole();
+  if (!h || (!mOp && !mCh && !mApx && !mAdv && !mMod && !tk && !/^(agents|lab|distill|toolkit|adv|tasks|map|open|refs|roadmap|practice)/.test(h))) initHomeConsole();
   const id = null;
   $("#tree").innerHTML = buildTree();
   const isTask = h === "tasks" || TASKS.some(x => x.id === h);
-  const isHome = !mOp && !mCh && !mApx && !isTask && !/^(map|open|refs|log|roadmap|agents|lab|distill|toolkit|apx|adv|m[1-6])/.test(h);
+  const isHome = !practicePage && !mOp && !mCh && !mApx && !isTask && !/^(map|open|refs|log|roadmap|agents|lab|distill|toolkit|apx|adv|m[1-6])/.test(h);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
@@ -3644,7 +4262,11 @@ function hits(q) {
   const f5 = TOOLKIT_DESIGNS.filter(dg => (dg.name + dg.guide + dg.bias + dg.traps).toLowerCase().includes(q)).map(dg => ({h: "#/toolkit", no: "指南速配", title: dg.name, meta: dg.guide, sub: dg.bias}));
   const courses = AGENT_LESSONS.filter(l => (l.title + l.intro + l.steps.join(" ")).toLowerCase().includes(q))
     .map(l => ({ h: "#/agents/" + l.slug, no: "课程", title: l.title, meta: l.level, sub: l.intro }));
-  return courses.concat(f0, f3, f4, f5, f1, f2, d, e, b, c, a).slice(0, 14);
+  const practice = MED_SCENARIOS.filter(item => [item.title, item.scene, item.input, ...item.steps].join(' ').toLowerCase().includes(q))
+    .map(item => ({ h: scenarioRoute(item.slug), no: "医学场景", title: item.title, meta: "医学生实战", sub: item.scene }));
+  const openCourses = Object.values(PUBLIC_COURSES).filter(row => row.slice(0, 4).join(' ').toLowerCase().includes(q))
+    .map(row => ({ h: "#/practice/resources", no: "公开课", title: row[0], meta: row[1], sub: row[3] }));
+  return practice.concat(openCourses, courses, f0, f3, f4, f5, f1, f2, d, e, b, c, a).slice(0, 14);
 }
 function paintSearch() {
   const q = $("#sq").value;

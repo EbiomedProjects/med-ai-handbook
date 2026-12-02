@@ -72,6 +72,29 @@ async function main() {
   assert.match(app.document.querySelector('#main').textContent, /不虚构/);
   assert.ok(!html.includes('\\u0003'), 'Source must not contain an accidental control character');
 
+  go(app, '#/practice');
+  assert.equal(app.document.querySelectorAll('.practice-list .course-index a').length, 14);
+  app.document.querySelector('[data-use-group="simulation"]').click();
+  assert.equal(app.document.querySelectorAll('[data-scenario-group]:not([hidden])').length, 1);
+  assert.equal(app.document.querySelector('#practice-count').textContent, '2 个场景');
+  assert.ok(vm.runInContext('hits("Journal Club").some(x => x.h === "#/practice/journal-club")', app.context));
+  go(app, '#/practice/resources');
+  assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9);
+  assert.ok(vm.runInContext('Object.values(PUBLIC_COURSES).every(c => MED_SCENARIOS.some(s => s.slug === c[5]))', app.context));
+  assert.ok(vm.runInContext('MED_SCENARIOS.every(s => s.refs.every(r => scenarioSource(r)?.[1].startsWith("https:")))', app.context));
+  go(app, '#/practice/journal-club');
+  assert.match(app.document.querySelector('.scenario-answer').textContent, /绝对差 -4 个百分点/);
+  app.document.querySelector('#scenario-copy').click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(app.getCopied(), /非随机比较/);
+  assert.match(app.getCopied(), /证据表/);
+  go(app, '#/practice/thresholds');
+  assert.match(app.document.querySelector('#threshold-status').textContent, /13 条被判为阳性/);
+  app.document.querySelector('[data-threshold="0.7"]').click();
+  assert.match(app.document.querySelector('#threshold-status').textContent, /5 条被判为阳性/);
+  assert.match(app.document.querySelector('#threshold-body tr:last-child').textContent, /4 \/ 12（33%）/);
+  assert.match(app.document.querySelector('#threshold-body tr:last-child').textContent, /4 \/ 5（80%）/);
+
   go(app, '#/agents');
   assert.match(app.document.querySelector('#ag-pat-body').textContent, /ReAct/);
   app.document.querySelector('[data-ag-pat="1"]').click();
@@ -245,14 +268,14 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
-      ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
+    const routes = ['#/', '#/practice', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
+      ...MED_SCENARIOS.map(s => '#/practice/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 208);
+  assert.equal(count, 224);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');
