@@ -943,6 +943,31 @@ h1::after{width:36px;height:1px;background:var(--acc);margin-top:14px}
 .lab-quick-copy{border:1px solid var(--line-strong);background:var(--bg);color:var(--txt);font-size:12px;padding:4px 10px;border-radius:4px;cursor:pointer;transition:.14s}
 .lab-quick-copy:hover{border-color:var(--acc);color:var(--acc)}
 
+/* ---------- 内页书籍式净版阅读 ---------- */
+.doc{max-width:740px;padding:44px 48px 88px}
+h1::after{display:none}
+.blk h2{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.blk h2 i{display:none}
+.callout,.callout.warn,.callout.tip,.callout.note,.callout.ok,.callout.refc{
+  background:transparent;padding:2px 0 2px 16px;border-left:2px solid var(--line-strong);margin:16px 0
+}
+.callout.warn{border-left-color:var(--warn)}
+.callout.ok,.callout.tip,.callout.refc{border-left-color:var(--acc)}
+.callout b{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--txt);margin-bottom:4px}
+.callout.warn b{color:var(--warn)}
+.say{background:var(--bg2);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:14.5px;line-height:1.82}
+.blk .copy{border-color:var(--line-strong);border-radius:4px;font-family:var(--sans);font-size:12.5px}
+.pair > div,.pbad,.pgood{background:var(--surface)!important;border:1px solid var(--line);border-top:1px solid var(--line)!important;border-radius:6px;padding:16px}
+.pair b{font-family:var(--sans);font-size:12.5px;letter-spacing:0;font-weight:600}
+ol.steps li{padding-left:26px}
+ol.steps li::before{content:counter(s) ".";font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);top:2px}
+.pager{margin-top:34px}
+.pg{border-top:1px solid var(--line)}
+.dm-body{border-color:var(--line-strong);border-radius:6px}
+.dm-btn{border-color:var(--line-strong);border-radius:4px}
+.dm-btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+@media(max-width:900px){.doc{padding-left:20px;padding-right:20px}}
+
 </style>
 </head>
 <body>
@@ -2023,36 +2048,32 @@ function renderOp(n) {
   return `
   <article class="doc">
     <div class="crumb"><a href="#/">手册</a><span>/</span><a href="${chHref(o.ch)}">第 ${o.ch} 章 ${c.name}</a><span>/</span><b>操作 ${n}</b></div>
-    <div class="opnum">操作 ${n} · ${c.name}</div>
     <h1>${o.title}</h1>
     <div class="meta"><span class="chip tag">${stars(o.stars)}</span><button class="chip lnk" data-lnk>复制本页链接</button></div>
-    ${o.say ? `<div class="blk" id="say"><h2><i>01</i>你说（可直接复制）</h2><div class="say">${o.say}</div>
+    ${o.say ? `<div class="blk" id="say"><h2>直接发给 AI 的话</h2><div class="say">${o.say}</div>
       <button class="copy" data-copytxt="${n}">复制这句话</button></div>` : ""}
     ${demoHTML(n)}
-    <div class="blk"><h2><i>02</i>它做什么、怎么骗你、你怎么验</h2><div class="hb">${o.html}</div></div>
-    ${l ? `<div class="blk"><h2><i>03</i>精讲 · 分步与验收</h2>
+    <div class="blk"><h2>原理解析与核对</h2><div class="hb">${o.html}</div></div>
+    ${l ? `<div class="blk"><h2>分步实操</h2>
       <p class="lede">${l.does}</p>
       ${B[l.id] ? `<p class="needline"><b>前置</b>${B[l.id].need}</p>
       <ol class="steps">${B[l.id].steps.map(s => `<li>${s}</li>`).join("")}</ol>
-      <div class="callout ok"><b>做完你应该看到</b><p>${B[l.id].after}</p></div>` : ""}
+      <div class="callout ok"><b>预期结果</b><p>${B[l.id].after}</p></div>` : ""}
       ${EX[l.id] ? `${EX[l.id].bad ? `<div class="pair">
-        <div class="pbad"><b>这样问</b><p>${EX[l.id].bad}</p></div>
-        <div class="pgood"><b>改成这样</b><p>${EX[l.id].good}</p></div></div>` : ""}
+        <div class="pbad"><b>常见写法</b><p>${EX[l.id].bad}</p></div>
+        <div class="pgood"><b>更稳妥的写法</b><p>${EX[l.id].good}</p></div></div>` : ""}
       ${EX[l.id].code ? `<div class="codewrap"><div class="codebar"><span>${EX[l.id].lang || "可直接复制"}</span><button class="copy" data-copy="${l.id}">复制</button></div>
         <pre class="code">${esc(EX[l.id].code)}</pre></div>` : ""}
       ${EX[l.id].note ? `<p class="exnote">${EX[l.id].note}</p>` : ""}` : ""}
-      <div class="callout warn"><b>会错在这里</b><p>${l.trick}</p></div>
-      <div class="callout tip"><b>把这句话丢回去</b><p>${l.verify}</p></div>
-      <div class="callout note"><b>来自本机会话</b><p>${l.real}</p></div>
+      <div class="callout warn"><b>常见失误</b><p>${l.trick}</p></div>
+      <div class="callout tip"><b>复核提问</b><p>${l.verify}</p></div>
+      <div class="callout note"><b>实际案例备注</b><p>${l.real}</p></div>
     </div>` : ""}
     ${REFS.filter(r => lid && r.lessons.indexOf(lid) >= 0).map(r => `
-    <div class="blk"><h2><i>04</i>官方怎么说</h2>
+    <div class="blk"><h2>相关规范</h2>
       <div class="callout refc"><b>${r.org}</b><p>${r.gist}</p>
       <p style="margin-top:8px"><a class="src" href="${r.url}" target="_blank" rel="noopener">${r.title} ↗</a></p></div></div>`).join("")}
     ${related(n)}
-    <div class="finish">
-      <span class="hint">自由探索模式 · 键盘 ← → 翻页 · / 搜索</span>
-    </div>
     <div class="pager">
       ${p ? `<a class="pg prev" href="${opHref(p.n)}"><small>← 操作 ${p.n}</small><b>${p.title}</b></a>` : `<a class="pg prev" href="${chHref(o.ch)}"><small>←</small><b>第 ${o.ch} 章 ${c.name}</b></a>`}
       ${nx ? `<a class="pg next" href="${opHref(nx.n)}"><small>操作 ${nx.n} →</small><b>${nx.title}</b></a>` : `<a class="pg next" href="#/tasks"><small>接下来 →</small><b>任务篇</b></a>`}
@@ -2251,7 +2272,7 @@ function esc2(s) { return String(s == null ? "" : s).replace(/[&<>]/g, c => ({"&
 function demoHTML(n, title) {
   const st = demoSteps(n); if (!st || !st.length) return "";
   return `<div class="blk demo" id="demo-${String(n).replace(".", "_")}" data-steps='${esc2(JSON.stringify(st)).replace(/'/g, "&#39;")}'>
-    <h2><i>▶</i>${title || "动态示例 · 点「下一步」看一遍"}<span class="dm-count" aria-live="polite">0 / ${st.length}</span></h2>
+    <h2>${title || "对话与运行演示"}<span class="dm-count" aria-live="polite">0 / ${st.length}</span></h2>
     <div class="dm-ctl"><button class="dm-btn" data-dm="play" aria-pressed="false">▶ 自动播放</button><button class="dm-btn pri" data-dm="next">下一步 →</button><button class="dm-btn" data-dm="reset">重来</button></div>
     <div class="dm-body"><div class="dm-chat"><div class="dm-empty">左边是你说的，右边是它回的。右侧展示模拟终端与文件变化。</div></div>
       <div class="dm-side"><div class="dm-tab"><button type="button" class="on" data-tab="term" aria-pressed="true">终端</button><button type="button" data-tab="file" aria-pressed="false">文件</button></div><pre class="dm-term">$ （等待第一步）</pre><pre class="dm-file" style="display:none"></pre></div></div>
