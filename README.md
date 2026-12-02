@@ -1,8 +1,8 @@
-# 开源 AI 手册
+# 医学开放资源库
 
-[在线网站](https://ebiomedprojects.github.io/med-ai-handbook/)面向有不同任务的读者，呈现文件办公、写作资料、数据科研、Agent 自动化和医学应用。首页可以按用途浏览，也可以直接搜索需要的做法。
+[在线网站](https://ebiomedprojects.github.io/med-ai-handbook/)按用途汇集医学教材与图谱、临床指南与沟通、文献与循证、科研统计、公卫数据、数字医学工具。打开[资源目录](https://ebiomedprojects.github.io/med-ai-handbook/#/library)可按领域、关键词和访问条件筛选 32 项资源。每项标注来源、主要用途、语言以及可读、许可或申请条件。外部资料的许可与使用条件以原站为准。
 
-[实例对照](https://ebiomedprojects.github.io/med-ai-handbook/#/cases)有 24 项前后对照，有需要时可点进详细操作和出处。
+[数据库与接口](https://ebiomedprojects.github.io/med-ai-handbook/#/toolkit)提供 35 个入口的分类、用途、访问说明、接口地址和科研工具。原有 AI 课程、案例和详细操作保留在数字医学专题及完整目录中。
 
 ## 目录
 

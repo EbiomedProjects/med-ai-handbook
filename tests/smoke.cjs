@@ -25,7 +25,7 @@ function setup({ hash = '#/', blockedStorage = false, reducedMotion = true } = {
   const navigator = { clipboard: { async writeText(value) { copied = value; } } };
   let downloadedBlob = null;
   const URL = { createObjectURL(blob) { downloadedBlob = blob; return 'blob:sample'; }, revokeObjectURL() {} };
-  const context = vm.createContext({ document, window, location, localStorage, navigator, IntersectionObserver, Blob, URL, setTimeout, clearTimeout, console });
+  const context = vm.createContext({ document, window, location, localStorage, navigator, IntersectionObserver, Blob, URL, URLSearchParams, setTimeout, clearTimeout, console });
   vm.runInContext(script, context, { timeout: 10000 });
   return { document, location, memory, context, getDownloadedBlob: () => downloadedBlob, getCopied: () => copied };
 }
@@ -36,15 +36,35 @@ function go(app, hash) {
 
 async function main() {
   const app = setup();
-  assert.ok(app.document.querySelector('.start-card'), 'Home entry cards');
-  assert.ok(app.document.querySelector('.hero-console'), 'Home interactive workflow console');
-  app.document.querySelector('[data-hc-tab="1"]').click();
-  assert.match(app.document.querySelector('#hc-body').textContent, /80 份样本/);
-  assert.equal(app.document.querySelectorAll('.entry-card').length, 6);
-  assert.match(app.document.querySelector('#main h1').textContent, /先看结果/);
-  app.document.querySelector('[data-hc-tab="1"]').click();
-  assert.match(app.document.querySelector('#hc-body').textContent, /80 份样本/);
-  assert.ok(app.document.querySelector('.resource-list a[href="#/practice/resources"]'));
+  assert.equal(app.document.querySelectorAll('.med-topics a').length, 6);
+  assert.match(app.document.querySelector('#main h1').textContent, /医学开放资源库/);
+  assert.equal(app.document.querySelectorAll('.med-feature').length, 4);
+  assert.ok(app.document.querySelector('.med-supplement a[href="#/agents"]'));
+  const form = app.document.querySelector('#med-home-search');
+  form.querySelector('input').value = 'PubMed';
+  form.onsubmit({preventDefault() {}});
+  assert.equal(app.location.hash, '#/library?q=PubMed');
+  go(app, '#/library');
+  assert.equal(app.document.querySelector('#med-count').textContent, '32 项资源');
+  assert.equal(app.document.querySelectorAll('[data-med-resource]').length, 32);
+  go(app, '#/library/clinical');
+  assert.match(app.document.querySelector('h1').textContent, /临床指南与沟通/);
+  assert.equal(app.document.querySelector('#med-count').textContent, '8 项资源');
+  const field = app.document.querySelector('#med-library-search input');
+  field.value = '患者教育';
+  field.oninput();
+  assert.equal(app.document.querySelector('#med-count').textContent, '1 项资源');
+  assert.equal(app.document.querySelector('[data-med-resource="medline-cn"]').hidden, false);
+  go(app, '#/library/data');
+  const access = app.document.querySelector('#med-access');
+  Object.defineProperty(access,'value',{value:'需申请',configurable:true});
+  access.onchange();
+  assert.equal(app.document.querySelector('#med-count').textContent, '1 项资源');
+  assert.equal(app.document.querySelector('[data-med-resource="mimic"]').hidden, false);
+  go(app, '#/library/evidence?item=pubmed&q=PubMed');
+  assert.ok(app.document.querySelector('#med-pubmed').hasAttribute('tabindex'));
+  assert.ok(vm.runInContext('hits("虚拟切片").some(r => r.h.startsWith("#/library/"))', app.context));
+  go(app, '#/');
   assert.equal(app.document.body.classList.contains('front-page'), true);
   assert.equal(vm.runInContext('new Set(REFS.map(r => r.url)).size', app.context), 36, 'Distinct reference URLs');
   assert.ok(vm.runInContext('REFS.every(r => /^https:\\/\\//.test(r.url))', app.context), 'Reference URLs use HTTPS');
@@ -284,14 +304,14 @@ async function main() {
   assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
 
   const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/practice', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
+    const routes = ['#/', '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/practice', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
       ...MED_SCENARIOS.map(s => '#/practice/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
       ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 254);
+  assert.equal(count, 261);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');
@@ -330,7 +350,7 @@ async function main() {
   assert.equal(clickedDemo._pending.size, 0);
 
   const blocked = setup({ blockedStorage: true });
-  assert.ok(blocked.document.querySelector('.start-card'), 'Home works when storage is denied');
+  assert.ok(blocked.document.querySelector('.med-topics'), 'Home works when storage is denied');
   go(blocked, '#/op/1');
   assert.match(blocked.document.querySelector('#main').textContent, /说明读取方式和是否读取完整内容/);
   console.log(`PASS: ${count} routes; minimal sidebar, free exploration, 35 APIs, demonstrations, cases, search and denied storage.`);

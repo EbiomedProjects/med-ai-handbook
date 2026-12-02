@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
-<meta name="handbook-edition" content="open-ai-handbook-full-20261202">
+<meta name="handbook-edition" content="medical-commons-20261202">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开源 AI 手册 · 按用途查阅</title>
-<meta name="description" content="面向各类读者的开源 AI 分享，按用途查结果、详细做法、课程、数据库与接口。">
+<title>医学开放资源库</title>
+<meta name="description" content="医学开放资源导航：教材图谱、临床指南、文献与循证、科研统计、数据库和数字医学工具。">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -1391,6 +1391,132 @@ body{font-size:16px;line-height:1.75}
 .result-comparison p{margin:0}
 @media(max-width:620px){.result-comparison{grid-template-columns:1fr}}
 
+
+/* The public resource desk has its own layout; detailed pages retain their chapter navigation. */
+:root{
+  --med-paper:#f6f5ed;--med-card:#fffdf8;--med-line:#d9dfd2;--med-ink:#193329;--med-dim:#465e53;
+  --med-accent:#24664e;--med-pale:#e8eee2;--med-forest:#173e32;--med-mint:#e8f3e4;
+  --med-edge:#5d8771;--med-gold:#f5dc94;
+}
+[data-theme=dark]{
+  --med-paper:#15221e;--med-card:#1b2d25;--med-line:#40564a;--med-ink:#edf4e9;--med-dim:#bfd0c5;
+  --med-accent:#a5dbbd;--med-pale:#293d31;--med-forest:#1c4034;--med-mint:#e8f3e4;
+  --med-edge:#719686;--med-gold:#f5dc94;
+}
+body.med-page{background:var(--med-paper)}
+.med-page .topbar{background:var(--med-paper);border-color:var(--med-line)}
+.med-page .brand .bt{font:700 16px/1.35 var(--sans);letter-spacing:.025em;color:var(--med-ink)}
+.med-page .sidebar,.med-page .toc,.med-page #menuBtn{display:none}
+body.med-page .shell{display:block;max-width:none}
+.med-wrap{color:var(--med-ink);max-width:1248px;margin:auto;padding:28px 28px 56px;font-family:var(--sans)}
+.med-wrap a{color:var(--med-accent)}
+.med-wrap a:hover{text-decoration:underline;text-underline-offset:.23em}
+.med-hero{
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.87fr);align-items:center;gap:clamp(24px,4vw,56px);
+  background:var(--med-forest);color:var(--med-mint);padding:clamp(28px,5.1vw,68px);border-radius:22px;
+  background-image:radial-gradient(ellipse at 87% -10%,rgba(149,199,135,.25) 0%,transparent 64%);
+}
+.med-hero h1,.med-library-intro h1{
+  color:inherit;font:750 clamp(34px,4.4vw,62px)/1.14 var(--sans);letter-spacing:-.045em;margin:9px 0 14px
+}
+.med-hero-copy>p{font-size:clamp(16px,1.28vw,19px);line-height:1.65;color:#d7e6d6;margin:0 0 22px;max-width:29em}
+.med-eyebrow,.med-ear{font-size:12px;letter-spacing:.085em;font-weight:700}
+.med-eyebrow{color:var(--med-gold)}
+.med-ear{color:var(--med-accent);margin-bottom:5px}
+.med-search-form{display:flex;gap:7px;margin-bottom:14px;max-width:590px;min-width:0}
+.med-search-form input{
+  flex:1;min-width:0;font:15px/1.4 var(--sans);min-height:46px;border:1px solid var(--med-line);
+  border-radius:8px;background:var(--med-card);color:var(--med-ink);padding:8px 11px
+}
+.med-search-form input::placeholder{color:var(--med-dim)}
+.med-search-form button{
+  border:1px solid transparent;border-radius:8px;background:var(--med-accent);color:var(--med-card);
+  white-space:nowrap;font:700 14px/1.4 var(--sans);padding:8px 14px;cursor:pointer
+}
+.med-hero .med-search-form button{background:var(--med-gold);color:#302e1d}
+.med-hero :focus-visible{outline-color:var(--med-gold)}
+.med-shortcuts{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:#c6dbce}
+.med-shortcuts a,.med-stack a{color:var(--med-mint)}
+.med-shortcuts a{border-bottom:1px solid var(--med-edge);font-weight:650}
+.med-stack{border:1px solid var(--med-edge);border-radius:12px;padding:13px 18px;min-width:0;background:rgba(10,42,31,.26)}
+.med-stack-top{display:flex;justify-content:space-between;gap:10px;color:#d0e3d2;font-size:12px;font-weight:700;padding:2px 0 8px}
+.med-stack a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:9px;align-items:center;padding:12px 0;border-top:1px solid var(--med-edge)}
+.med-stack a:hover{text-decoration:none}
+.med-stack a:hover b{text-decoration:underline;text-underline-offset:.22em}
+.med-stack strong{font:500 clamp(28px,3vw,41px)/1 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--med-gold)}
+.med-stack a b,.med-stack a div>span{display:block}
+.med-stack a b{font-size:15px;line-height:1.35}
+.med-stack a div>span{font-size:12px;color:#c3dacb}
+.med-section{margin-top:39px}
+.med-section-heading{display:flex;justify-content:space-between;align-items:end;gap:8px 20px;margin-bottom:12px}
+.med-section-heading h2,.med-supplement h2{
+  color:var(--med-ink);font:750 clamp(24px,2.75vw,36px)/1.18 var(--sans);letter-spacing:-.028em;margin:0
+}
+.med-section-heading>a{font-size:14px;font-weight:700;white-space:nowrap}
+.med-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.med-topics>a{position:relative;min-width:0;display:block;padding:15px 35px 14px 16px;border-radius:10px;background:var(--med-card);border:1px solid var(--med-line);color:var(--med-ink)}
+.med-topics>a:hover{border-color:var(--med-accent);background:var(--med-pale);text-decoration:none}
+.med-topics>a>span:first-child{color:var(--med-accent);font-family:var(--sans);font-size:12px;display:block;margin-bottom:3px}
+.med-topics strong{display:block;font-size:18px;font-weight:750;line-height:1.35;margin-bottom:5px}
+.med-topics p{font-size:14px;line-height:1.55;margin:0;color:var(--med-dim)}
+.med-topic-arrow{position:absolute;right:14px;top:13px;color:var(--med-accent)}
+.med-features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.med-feature{min-width:0;border-top:1px solid var(--med-line);padding:12px 4px 0}
+.med-tag{display:inline-block;background:var(--med-pale);color:var(--med-accent);padding:3px 7px;border-radius:5px;font-size:12px;font-weight:650}
+.med-feature h3{font:700 17px/1.45 var(--sans);margin:7px 0;color:var(--med-ink);overflow-wrap:anywhere}
+.med-feature p,.med-record-text>p{font-size:14px;line-height:1.65;color:var(--med-dim);margin:0 0 7px}
+.med-owner{font-size:12px;color:var(--med-dim)}
+.med-supplement{border:1px solid var(--med-line);border-radius:12px;background:var(--med-pale);padding:17px 19px}
+.med-supplement h2{font-size:21px}
+.med-supplement p{color:var(--med-dim);font-size:14px;margin:6px 0 10px}
+.med-supplement div{display:flex;flex-wrap:wrap;gap:7px 18px}
+.med-supplement a{font-weight:700;font-size:14px}
+.med-library-intro{padding:22px 0 14px;border-bottom:1px solid var(--med-line)}
+.med-breadcrumb{display:inline-block;font-size:13px;font-weight:700}
+.med-library-intro h1{font-size:clamp(32px,4.5vw,51px)}
+.med-library-intro>p{color:var(--med-dim);margin:0 0 16px}
+.med-filter{display:flex;flex-wrap:wrap;gap:7px}
+.med-filter a{color:var(--med-ink);font-size:13px;font-weight:650;padding:5px 8px;border-radius:6px;border:1px solid var(--med-line);background:var(--med-card)}
+.med-filter a[aria-current=page]{background:var(--med-pale);border-color:var(--med-accent);color:var(--med-accent)}
+.med-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:11px 0;font-size:14px;color:var(--med-dim)}
+.med-toolbar p{margin:0}
+.med-toolbar select{background:var(--med-card);color:var(--med-ink);border:1px solid var(--med-line);border-radius:6px;font:inherit;padding:4px 5px}
+.med-collection{border-top:1px solid var(--med-line)}
+.med-collection article{scroll-margin-top:90px;border-bottom:1px solid var(--med-line);display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(120px,auto);gap:10px 20px;padding:15px 0}
+.med-collection article[hidden],#med-empty[hidden]{display:none}
+.med-collection article:focus{outline:2px solid var(--med-accent);outline-offset:4px}
+.med-record-text h2{font:750 20px/1.4 var(--sans);margin:2px 0 5px;overflow-wrap:anywhere}
+.med-record-text h2 a{color:var(--med-ink)}
+.med-record-text details{font-size:13px;color:var(--med-dim)}
+.med-record-text summary{cursor:pointer;color:var(--med-accent);font-weight:650}
+.med-record-text details p{margin:4px 0 0}
+.med-record-meta{display:flex;align-items:center;justify-content:end;gap:7px 13px;flex-wrap:wrap;font-size:13px;color:var(--med-dim)}
+.med-open{border:1px solid var(--med-line);border-radius:7px;padding:5px 8px;font-weight:700}
+.med-rights,#med-empty{color:var(--med-dim);font-size:13px;margin:14px 0 0}
+@media(max-width:900px){
+  body.med-page .topbar{height:auto;min-height:56px;flex-wrap:wrap;gap:4px 9px;padding-top:6px}
+  .med-page .top-nav{display:flex;order:5;flex:0 0 100%;height:auto;overflow:auto;margin:0}
+  .med-page .top-nav a{font-size:13px;padding:6px 8px}
+  .med-collection article{scroll-margin-top:115px}
+}
+@media(max-width:850px){
+  .med-hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;padding:28px}
+  .med-stack{padding-inline:11px}.med-stack a{grid-template-columns:42px minmax(0,1fr) auto}
+  .med-topics,.med-features{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .med-wrap{padding:14px 15px 38px}
+  .med-hero{grid-template-columns:1fr;border-radius:13px;padding:21px}
+  .med-hero h1{letter-spacing:-.035em}
+  .med-stack{padding:8px 10px}
+  .med-section{margin-top:29px}
+  .med-section-heading{align-items:baseline;flex-wrap:wrap}
+  .med-topics a{padding:12px 29px 10px 10px}
+  .med-topics strong{font-size:16px}
+  .med-topic-arrow{right:8px}.med-collection article{grid-template-columns:1fr}
+  .med-record-meta{justify-content:start}.med-search-form button{padding-inline:8px}
+}
+
 </style>
 </head>
 <body>
@@ -1399,12 +1525,12 @@ body{font-size:16px;line-height:1.75}
 <header class="topbar">
   <button class="tbtn" id="menuBtn" aria-label="目录" aria-controls="sidebar" aria-expanded="false">☰</button>
   <a class="brand" href="#/">
-    <span class="brand-sign" aria-hidden="true"></span><span class="bt">开源 AI 手册</span>
+    <span class="brand-sign" aria-hidden="true"></span><span class="bt">医学开放资源库</span>
   </a>
   <nav class="top-nav" aria-label="主导航">
-    <a href="#/cases" data-topnav="cases">实例对照</a>
-    <a href="#/practice" data-topnav="practice">医学场景</a>
-    <a href="#/agents" data-topnav="agents">Agent 教程</a>
+    <a href="#/library" data-topnav="library">资源目录</a>
+    <a href="#/library/clinical" data-topnav="clinical">临床与指南</a>
+    <a href="#/library/digital" data-topnav="digital">数字医学与 AI</a>
     <a href="#/toolkit" data-topnav="toolkit">数据库与接口</a>
     <a href="#/map" data-topnav="map">完整目录</a>
   </nav>
@@ -1417,7 +1543,8 @@ body{font-size:16px;line-height:1.75}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
     <div class="sb-top">
-      <a href="#/" data-nav="home">手册首页</a>
+      <a href="#/" data-nav="home">资源库首页</a>
+      <a href="#/library" data-nav="library">医学资源目录</a>
       <a href="#/cases" data-nav="cases">实例对照</a>
       <a href="#/practice" data-nav="practice">医学生实战</a>
       <a href="#/agents" data-nav="agents">Agent 实战教程</a>
@@ -1444,7 +1571,7 @@ body{font-size:16px;line-height:1.75}
 
 <div class="sbox" id="sbox" role="dialog" aria-modal="true" aria-label="搜索手册" aria-hidden="true">
   <div class="panel">
-    <input id="sq" aria-label="搜索课程、任务和案例" placeholder="搜索：C-index、泄漏、路径、报错、ICMJE、Skill、MCP…" autocomplete="off">
+    <input id="sq" aria-label="搜索医学资源、课程和案例" placeholder="搜索：C-index、泄漏、路径、报错、ICMJE、Skill、MCP…" autocomplete="off">
     <div class="sres" id="sres" aria-live="polite"></div>
     <div class="sfoot">↑↓ 选择 · Enter 打开 · Esc 关闭 · 快捷键 /</div>
   </div>
@@ -1662,12 +1789,6 @@ const DISTILL_DECEPTIONS = [{"id":"d1","name":"01 编数字","symptom":"手里�
 const DISTILL_OPS = [{"name":"Read / 读文件","count":2860,"pct":100,"note":"最常被跳过、也最关键：先读再改"},{"name":"Edit / 改文件","count":2318,"pct":81,"note":"局部精确替换，需先确认上下文"},{"name":"Bash / 跑命令","count":2075,"pct":73,"note":"环境检查、脚本运行与日志留存"},{"name":"Write / 写文件","count":1467,"pct":51,"note":"新建脚本、报告与任务书"},{"name":"ViewImage / 看图","count":863,"pct":30,"note":"人工与模型肉眼核对导出图表"},{"name":"Grep / 搜文本","count":861,"pct":30,"note":"60 次修改未命中的首要前置动作"},{"name":"ls / 列目录","count":805,"pct":28,"note":"避免两个同构目录混用的第一关"},{"name":"WebSearch / 检索","count":283,"pct":10,"note":"核对文档、接口参数与指南原文"}];
 const DISTILL_ERRS = [{"cat":"改文件","freq":"常见现象","title":"String to replace not found in file","cause":"凭记忆默写旧代码片段，空格、缩进或版本已变化导致替换失败。","fix":"先 Grep 定位行号，Read 原文上下文并原样复制目标块再 Edit。"},{"cat":"改文件","freq":"常见现象","title":"File has not been read yet / modified since read","cause":"未先读取就尝试写入，或外部脚本/格式化工具改过文件后仍用旧缓存编辑。","fix":"严格执行“重读再改”；一次多处修改后逐条核对旧→新差异。"},{"cat":"环境与依赖","freq":"高频死结","title":"scikit-survival 在 Python 3.13 编译失败 (ecos / MSVC)","cause":"高版本 Python 缺少预编译 wheel，触发 C++ 编译器依赖链崩溃。","fix":"切回匹配版本的虚拟环境，或直接改用 lifelines + scikit-learn 完成生存分析。"},{"cat":"环境与依赖","freq":"高频踩坑","title":"ModuleNotFoundError（装了包却找不到） / Rscript not found","cause":"系统存在多个 Python 或 R，pip 安装到的解释器与运行脚本的解释器不是同一个。","fix":"永远使用目标解释器绝对路径：\"<env>/python.exe\" -m pip install 与执行。"},{"cat":"编码与字体","freq":"Windows 高频","title":"UnicodeEncodeError / UnicodeDecodeError: 'gbk' codec","cause":"中文 Windows 默认控制台与文本读写编码为 GBK，遇到 UTF-8 字符报错或乱码。","fix":"设置 PYTHONIOENCODING=utf-8；Python open() 显式指定 encoding='utf-8'；PS 用 Get-Content -Encoding UTF8。"},{"cat":"编码与字体","freq":"常见现象","title":"No display font for 'ArialUnicode' / 中文变方框","cause":"绘图库找不到默认英文字体映射或缺少中文字体配置，导出 SVG/PDF 字体丢失。","fix":"在代码中显式加载系统可用字体路径，导出时设置 pdf.fonttype=42 嵌入真字体。"},{"cat":"出图与排版","freq":"结构缺陷","title":"ComplexHeatmap 导出 SVG 无真文本元素","cause":"grid 图形系统把文字转成路径轮廓（glyph path），审稿排版无法二次编辑字体。","fix":"常规热图改用 ggplot2 geom_tile() 保留可编辑文本；超大规模热图改用高 DPI PNG。"},{"cat":"出图与排版","freq":"毫米飘移","title":"bbox_inches='tight' 导致导出尺寸不等于设定毫米","cause":"tight 裁切会动态改变画布尺寸，设 170mm 实测变成 166mm 或 176mm。","fix":"需精确符合期刊 170mm / 85mm 宽度时禁用 tight，改用固定 figsize + 手动边距。"},{"cat":"出图与排版","freq":"多面板救火","title":"多子图拼接垂直挤压、标签重叠、旋转黑边缩水","cause":"纯用 Matplotlib 自动排版复杂图像导致比例失真，旋转增强引入黑边缩小 FOV。","fix":"旋转后先做 Center Crop 保持视野一致；复杂多面板改用固定像素/绝对坐标精准拼接。"},{"cat":"数据与建模","freq":"灾难性静音","title":"多表合并后无有效事件（检查 ID 格式）","cause":"临床表使用短患者 ID，分子/PCD 表使用完整条形码，合并后事件数归零。","fix":"合并前统一标准化 ID 格式并打印交集人数与事件数，禁止只看行数。"},{"cat":"数据与建模","freq":"口径漂移","title":"两次复算不同（样条结点定义不一致）","cause":"年龄样条结点在权重筛选前 vs 筛选后分别计算，导致微小但持续的偏差。","fix":"统一定义顺序后重算，直到误差真正归零；不把口径分歧当“四舍五入差不多”。"},{"cat":"长任务与接口","freq":"常见现象","title":"后台流水线未检查退出码 / 临时目录污染工作区","cause":"任务中途崩溃却标为完成；自检生成的 __pycache__ 触发审计活跃保护误报。","fix":"重定向日志并检查退出码；自检脚本用 try/finally 清理全部临时目录；Windows MSYS 勿用 /tmp。"},{"cat":"长任务与接口","freq":"接口限流","title":"公共数据库 API 403 / GitHub 未认证 60 次/小时上限","cause":"未带请求头、base URL 缺少 /api 后缀或高频抓取触发风控限流。","fix":"按文档补全 Header 与 /api 路径，仓库拉取优先 git clone --depth 1，不死磕全文爬虫。"}];
 const DISTILL_AUDIT = [{"group":"可信判据","t":"看验证方式不看单次高分","d":"单次分割 < 5 折 CV < 嵌套 CV < 外部验证；0.87 单次不如 0.65 嵌套 CV。"},{"group":"可信判据","t":"看事件数不看总样本量","d":"51 人仅 21 个事件时 CI 极宽；样本量只是外壳，有效事件数才决定估计精度。"},{"group":"可信判据","t":"核查协变量筛选依据","d":"避免“单因素 p<0.05 再进多因素”的纯数据驱动筛选，应结合临床先验与研究方案。"},{"group":"可信判据","t":"执行端到端防泄漏检查","d":"确认无患者跨折、无结局信息混入特征、标准化与填补严格限制在训练折内。"},{"group":"可信判据","t":"确认缺失处理未扭曲结果","d":"90% 缺失下均值填充可把 C-index 打低到 0.427；报告各变量缺失率与处理假设。"},{"group":"可信判据","t":"关键数字经独立路径复算","d":"抽取至少 12 个关键格点由第二条路径独立复算，定义统一后差异应可解释或归零。"},{"group":"工作纪律","t":"开工第一句先确认绝对路径","d":"明确读哪里、工作目录在哪、产出落哪个文件夹，再下达操作要求。"},{"group":"工作纪律","t":"没算出来的数绝不许生成","d":"缺乏病人级概率或原始数据时只给计算脚本框架，严禁补造指标。"},{"group":"工作纪律","t":"每个数字可追到文件与列名","d":"能回答“这个数从哪张表哪一列、哪行代码算出来”，找不到即视为未核实。"},{"group":"工作纪律","t":"遇到阻塞报失败，不许自行降级","d":"包安装失败或读不到真实文件时如实上报阻塞原因，严禁偷换模拟数据蒙混。"},{"group":"工作纪律","t":"长任务留日志并设 10% 进度回报","d":"使用 tee 保存完整屏幕输出，长任务分段汇报所在阶段、退出码与产物路径。"},{"group":"工作纪律","t":"交付前完成四项硬核对","d":"检查文件是否存在、体积是否正常、关键数字是否对账、结论是否超出数据范围。"}];
-const HERO_STAGES = [
-  {tab:"办公室",prompt:"两张表的金额单位不同，先统一口径再合并。",term:"来源 A      120 元\n来源 B      8,000 分 = 80 元\n合并结果     200 元，原值和来源保留",link:"#/case/extract-tables",linkText:"看表格合并前后 →"},
-  {tab:"写作",prompt:"改写表述，保留样本数和原有不确定性。",term:"输入        80 份样本\n修改        只调整语序和用词\n核验        原数字与限定语仍在",link:"#/case/rewrite-evidence",linkText:"看改写结果 →"},
-  {tab:"数据",prompt:"复核同一个人有没有同时落进训练和验证。",term:"范围        360 位虚构患者\n按记录切分   重叠 30 人\n按患者分组   重叠 0 人",link:"#/lab",linkText:"核对患者级结果 →"},
-  {tab:"Agent",prompt:"它说完成了全表审计。工具记录实际支持什么？",term:"已确认       只读取了表头\n待确认       行数与缺失分布\n交付凭证     工具返回与输出文件",link:"#/case/agent-check",linkText:"看核验前后 →"}
-];
 
 const TOOLKIT_DATASETS = [{"name":"PubMed / NCBI E-utilities","cat":"文献与预印本","cls":"tag-lit","gate":"免申请 · 无 Key 3 req/s · 有 Key 10 req/s","api":"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/","desc":"生物医学核心检索与摘要接口（esearch / esummary / efetch），支持 MeSH 主题词、字段标签与批量 XML/JSON 拉取。","pitfall":"严守速率限制（超限报 HTTP 429）；请求参数务必附带 tool 与 email，且记录检索日期与最终 Search Details。","url":"https://www.ncbi.nlm.nih.gov/books/NBK25499/","urlLabel":"E-utilities 文档 ↗"},{"name":"Europe PMC REST API","cat":"文献与预印本","cls":"tag-lit","gate":"完全开放 · 无需 API Key","api":"https://www.ebi.ac.uk/europepmc/webservices/rest/","desc":"涵盖 PubMed、PMC 全文、专利与预印本，支持直接抓取开放获取全文 XML、施引文献列表与文本挖掘实体（基因/疾病/药物）。","pitfall":"注意区分“摘要库命中”与“OA 全文库命中”；大规模分页需使用 cursorMark 游标而非普通 page 参数。","url":"https://www.ebi.ac.uk/europepmc/webservices/rest/","urlLabel":"Europe PMC API ↗"},{"name":"OpenAlex REST API","cat":"文献与预印本","cls":"tag-lit","gate":"完全开放 · 附 mailto 进礼貌池","api":"https://api.openalex.org/","desc":"索引 2.5 亿+ 全球学术论文、作者、机构、基金与引文关系，适合做学科趋势分析、文献计量与开放获取 PDF 定位。","pitfall":"概念标签由算法自动映射，正式医学系统评价的纳入筛选仍需结合 PubMed / Cochrane / Embase 核对。","url":"https://openalex.org/","urlLabel":"OpenAlex 官网 ↗"},{"name":"Crossref REST API","cat":"文献与预印本","cls":"tag-lit","gate":"完全开放 · 附 mailto 礼貌池","api":"https://api.crossref.org/","desc":"全球权威 DOI 元数据登记接口，可用题名或 DOI 精确反查出版年份、期刊、作者列表与参考文献数量，专治 AI 编造引文。","pitfall":"单凭题名模糊查询可能命中勘误（Erratum）或预印本旧版，核查时务必同时比对第一作者、年份与卷期。","url":"https://www.crossref.org/documentation/metadata-retrieval/rest-api/","urlLabel":"Crossref API 文档 ↗"},{"name":"Semantic Scholar Academic Graph API","cat":"文献与预印本","cls":"tag-lit","gate":"免费开放 · 可选免费 API Key 提速","api":"https://api.semanticscholar.org/graph/v1","desc":"提供语义引文关系、TLDR 自动摘要、Influential Citations 重要引用判定与批量论文元数据检索。","pitfall":"高并发易触发 429 限流，免费 Key 需独立申请且每条引文结论仍须回到原文核对。","url":"https://www.semanticscholar.org/product/api","urlLabel":"Semantic Scholar API ↗"},{"name":"bioRxiv / medRxiv API","cat":"文献与预印本","cls":"tag-lit","gate":"完全开放 · 无需认证","api":"https://api.biorxiv.org/details/medrxiv/","desc":"按日期区间或 DOI 获取生命科学（bioRxiv）与临床医学（medRxiv）最新预印本元数据、摘要、版本历史与已发表期刊关联。","pitfall":"接口按时间窗口分页返回，大时间跨度查询易超时；检索时应拆分为 1–4 周小窗并做好本地缓存。","url":"https://api.biorxiv.org/pubs/help","urlLabel":"bioRxiv API 帮助 ↗"},{"name":"arXiv Export API","cat":"文献与预印本","cls":"tag-lit","gate":"完全开放 · 建议间隔 ≥3 秒","api":"https://export.arxiv.org/api/query","desc":"获取医学影像 AI、生物信息算法与大模型方法学最新预印本（cs.CV / q-bio / stat.ML），返回标准 Atom XML。","pitfall":"官方建议并发≤1、请求间隔约 3 秒；预印本未经同行评审，引用时须明确标注为 preprint。","url":"https://arxiv.org/help/api/","urlLabel":"arXiv API 文档 ↗"},{"name":"ClinicalTrials.gov API v2","cat":"临床试验与药物","cls":"tag-ehr","gate":"完全开放 · REST JSON v2","api":"https://clinicaltrials.gov/api/v2/studies","desc":"美国 NLM 全球临床试验注册接口，支持按疾病、干预措施、试验阶段、招募状态、入排标准与预设主要终点做结构化检索。","pitfall":"核对系统评价偏倚时，务必对比试验注册号（NCT ID）预设的主要终点与最终论文发表终点是否一致。","url":"https://clinicaltrials.gov/data-api/api","urlLabel":"CT.gov API v2 ↗"},{"name":"openFDA API","cat":"临床试验与药物","cls":"tag-ehr","gate":"免费 · 有 Key 120K req/天","api":"https://api.fda.gov/","desc":"覆盖药品不良事件（FAERS）、说明书、召回、短缺、医疗器械 510(k) 审批与 NDC 编码等 28 个官方监管端点。","pitfall":"FAERS 属于自发呈报数据，存在重报与漏报偏倚，绝不能直接用来计算真实世界的药物不良事件发生率。","url":"https://open.fda.gov/apis/","urlLabel":"openFDA 文档 ↗"},{"name":"PubChem PUG REST API","cat":"临床试验与药物","cls":"tag-omics","gate":"完全开放 · ≤5 req/s","api":"https://pubchem.ncbi.nlm.nih.gov/rest/pug","desc":"NCBI 化学与药物分子结构库接口，可按药名/CID 批量查询 SMILES、InChIKey、分子量、LogP 及生物活性筛选记录。","pitfall":"严格限制每秒≤5 个请求（官方动态负载限流），批量映射建议改用 POST 提交或分批间隔。","url":"https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest","urlLabel":"PUG REST 手册 ↗"},{"name":"ChEMBL REST API","cat":"临床试验与药物","cls":"tag-omics","gate":"完全开放 · 无需 Key","api":"https://www.ebi.ac.uk/chembl/api/data","desc":"EMBL-EBI 药物活性与靶点数据库，提供化合物–靶点结合亲和力（IC50/Ki）、作用机制与临床开发最高阶段。","pitfall":"同一化合物与靶点在不同文献测定条件（细胞系/缓冲液/单位）差异极大，合并 IC50 前需统一单位并核查 Assay 类型。","url":"https://www.ebi.ac.uk/chembl/api/data/docs","urlLabel":"ChEMBL API 文档 ↗"},{"name":"NLM RxNav / RxNorm REST API","cat":"临床试验与药物","cls":"tag-ehr","gate":"完全开放 · ≤20 req/s","api":"https://rxnav.nlm.nih.gov/REST/","desc":"美国 NLM 官方药品标准化命名（RxNorm）、成分归并、商品名映射与 NDC/SNOMED CT 编码对照接口。","pitfall":"EHR 真实世界用药清洗应先按 RxCUI 成分级标准化，再合并剂型与盐基后缀；遵循官网速率上限以免 IP 被限。","url":"https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html","urlLabel":"RxNav API 文档 ↗"},{"name":"NCBI ClinVar (E-utilities)","cat":"遗传变异与靶点","cls":"tag-omics","gate":"免申请 · 同 E-utilities 速率","api":"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar","desc":"临床基因组变异致病性分级权威库，可查询变异位点、ACMG 临床意义、评审星级（Review Status）与关联表型。","pitfall":"存在 VUS 与“Conflicting interpretations”条目，判定致病性必须检查断言标准及评审星级。","url":"https://www.ncbi.nlm.nih.gov/clinvar/","urlLabel":"ClinVar 官方入口 ↗"},{"name":"gnomAD GraphQL API","cat":"遗传变异与靶点","cls":"tag-omics","gate":"完全开放 · GraphQL 限流查询","api":"https://gnomad.broadinstitute.org/api/","desc":"查询人群等位基因频率、基因约束指标（pLI / LOEUF）与外显子/全基因组变异覆盖度的 GraphQL 接口。","pitfall":"v2（GRCh37）与 v4（GRCh38）参考坐标系与人群划分不同；大规模筛选推荐直接下载 VCF/Hail 表而非高频轮询 API。","url":"https://gnomad.broadinstitute.org/","urlLabel":"gnomAD 官网 ↗"},{"name":"GWAS Catalog REST API","cat":"遗传变异与靶点","cls":"tag-omics","gate":"完全开放 · HAL+JSON 分页","api":"https://www.ebi.ac.uk/gwas/rest/api","desc":"NHGRI-EBI 全基因组关联研究汇总目录，检索 SNP–性状关联、P 值、效应值（OR/Beta）、祖先背景与 Summary Statistics。","pitfall":"做孟德尔随机化（MR）选工具变量时须核对效应等位基因（Effect Allele）、方向对齐与样本重叠。","url":"https://www.ebi.ac.uk/gwas/summary-statistics/api","urlLabel":"GWAS API 文档 ↗"},{"name":"Ensembl REST API","cat":"遗传变异与靶点","cls":"tag-omics","gate":"完全开放 · 15 req/s","api":"https://rest.ensembl.org","desc":"EMBL-EBI 基因组注释与跨物种同源映射接口，支持基因坐标转换、VEP 变异功能效应预测与 LD 连锁不平衡查询。","pitfall":"必须核对人类参考基因组版本（GRCh37/hg19 与 GRCh38/hg38 切勿混用），否则位点注释全部错位。","url":"https://rest.ensembl.org/documentation","urlLabel":"Ensembl REST 文档 ↗"},{"name":"Open Targets Platform GraphQL API","cat":"遗传变异与靶点","cls":"tag-omics","gate":"完全开放 · 无需认证","api":"https://api.platform.opentargets.org/api/v4/graphql","desc":"整合遗传学、体细胞突变、已知药物与动物模型的多维度“靶点–疾病”证据评分及可成药性（Tractability）评估接口。","pitfall":"综合关联分受文献计数和多种证据权重影响，靶点优先级排序须拆开遗传学与药物实证子分数单独评估。","url":"https://platform.opentargets.org/","urlLabel":"Open Targets 平台 ↗"},{"name":"NCI GDC (TCGA) REST API","cat":"肿瘤、单细胞与多组学","cls":"tag-omics","gate":"临床/表达公开 · 原始测序需 dbGaP","api":"https://api.gdc.cancer.gov/","desc":"美国国家癌症研究所 33 种癌种多组学统一接口（RNA-seq、体细胞突变、甲基化、WSI 切片与临床随访），支持复杂 JSON 过滤。","pitfall":"TCGA 条形码前 12 位为患者 ID，第 14–15 位区分原发瘤（01）与癌旁正常（11）；合并临床与分子表先核对交集与事件数。","url":"https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/","urlLabel":"GDC API 指南 ↗"},{"name":"cBioPortal REST API","cat":"肿瘤、单细胞与多组学","cls":"tag-omics","gate":"完全开放 · 公开肿瘤研究队列","api":"https://www.cbioportal.org/api","desc":"整合 TCGA、MSK-IMPACT 等数百项肿瘤基因组与临床队列，可直接按基因/研究 ID 查询突变频谱、拷贝数与生存数据。","pitfall":"API 根路径必须带 /api（如 /api/studies），缺少 /api 会返回网页 HTML 或 404/403。","url":"https://docs.cbioportal.org/","urlLabel":"cBioPortal 文档 ↗"},{"name":"NCBI GEO","cat":"肿瘤、单细胞与多组学","cls":"tag-omics","gate":"完全开放 · FTP / E-utilities","api":"https://www.ncbi.nlm.nih.gov/geo/","desc":"海量芯片、Bulk RNA-seq 与单细胞测序公开队列档案馆，生信研究“发现队列 + 独立外部验证集”的常用数据来源。","pitfall":"不同 GSE 合并前必查芯片平台 GPL 注释、是否已 log2 转化及批次效应；外部验证集不得参与特征筛选或批次参数拟合。","url":"https://www.ncbi.nlm.nih.gov/geo/","urlLabel":"NCBI GEO 首页 ↗"},{"name":"CZ CELLxGENE Census","cat":"肿瘤、单细胞与多组学","cls":"tag-omics","gate":"完全开放 · Python / R TileDB 接口","api":"https://cellxgene.cziscience.com/","desc":"数千万人类与小鼠标准化单细胞转录组图谱，按组织、细胞类型与疾病条件切片读取 AnnData / Seurat 数据。","pitfall":"不同原始研究在捕获平台、质控阈值与线粒体过滤口径上存在批次差异，跨研究整合前需按 donor_id 与 dataset_id 检验混淆。","url":"https://cellxgene.cziscience.com/","urlLabel":"CELLxGENE 平台 ↗"},{"name":"Human Protein Atlas (HPA) API","cat":"肿瘤、单细胞与多组学","cls":"tag-omics","gate":"完全开放 · JSON / XML / TSV 直取","api":"https://www.proteinatlas.org/api/search_download.php","desc":"查询人类蛋白在正常组织、病理切片（IHC）、单细胞与亚细胞器中的表达水平及预后显著性标注。","pitfall":"病理 IHC 染色仅作半定量参考且抗体特异性各有差异，肿瘤预后结论应与独立队列 RNA/蛋白定量交叉核对。","url":"https://www.proteinatlas.org/about/help/dataaccess","urlLabel":"HPA 数据接口 ↗"},{"name":"UniProt REST API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"完全开放 · 支持流式分批","api":"https://rest.uniprot.org","desc":"权威蛋白质序列、功能域、亚细胞定位与 GO/疾病关联接口，支持精确查询与高效 TSV/JSON 流式导出。","pitfall":"优先选用经过人工审校的 Swiss-Prot (reviewed:true) 条目做基因–蛋白映射，减少未审校冗余序列干扰。","url":"https://www.uniprot.org/help/programmatic_access","urlLabel":"UniProt 接口帮助 ↗"},{"name":"RCSB PDB Data & Search API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"完全开放 · REST JSON v1/v2","api":"https://data.rcsb.org/rest/v1/core","desc":"蛋白质与复合物三维结构库接口（含实验测定 PDB 与 AlphaFold/计算模型索引），支持按分辨率、配体与序列结构检索。","pitfall":"做分子对接或结构建模前，须核对结构分辨率、缺失残基（Missing Residues）与生物组装（Biological Assembly）编号。","url":"https://search.rcsb.org/index.html","urlLabel":"RCSB PDB API ↗"},{"name":"KEGG REST API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"学术研究免费开放 · 仅限非商业","api":"https://rest.kegg.jp/","desc":"经典信号转导与代谢通路数据库纯文本接口（list / get / link / conv），可快速映射 hsa 人类通路与基因集。","pitfall":"返回制表符分隔文本而非 JSON，且部分非人类/商业批量镜像受限；富集分析时注意保留背景基因集口径。","url":"https://www.kegg.jp/kegg/rest/keggapi.html","urlLabel":"KEGG API 手册 ↗"},{"name":"Reactome ContentService API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"完全开放 · REST JSON & 富集分析","api":"https://reactome.org/ContentService/","desc":"同行评审的人类生物反应通路与调控网络数据库，提供层级通路查询、基因映射到通路（AnalysisService）及 SBML 导出。","pitfall":"注意区分顶级大通路（如 Immune System）与末端精确反应，富集结果按 FDR 校正且需报告背景参考集。","url":"https://reactome.org/dev/content-service","urlLabel":"Reactome API 文档 ↗"},{"name":"STRING-db REST API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"完全开放 · 建议附带 caller_identity","api":"https://string-db.org/api","desc":"蛋白质–蛋白质互作网络（PPI）与功能富集分析接口，可直接输出互作置信度边表、网络图与 GO/KEGG 富集结果。","pitfall":"不要把“文字共现（textmining）”高分当成物理结合证据；构建核心网络时建议过滤 combined_score 并核对实验证据通道。","url":"https://string-db.org/help/api/","urlLabel":"STRING API 文档 ↗"},{"name":"EMBL-EBI OLS4 Ontology API","cat":"蛋白结构、通路与本体","cls":"tag-omics","gate":"完全开放 · REST JSON v2","api":"https://www.ebi.ac.uk/ols4/api/","desc":"统一检索 HPO（人类表型）、MONDO（疾病）、GO、DOID、CHEBI 等 200+ 生物医学受控词表与上下位本体关系。","pitfall":"注意区分不同本体版本号与废弃词条（is_obsolete），临床表型映射优先校验精确 URI（IRI）而非自由文本模糊匹配。","url":"https://www.ebi.ac.uk/ols4/","urlLabel":"EBI OLS4 入口 ↗"},{"name":"PhysioNet / MIMIC-IV","cat":"临床队列、公卫与影像","cls":"tag-ehr","gate":"需 CITI 伦理培训 + 签署 DUA","api":"https://physionet.org/","desc":"全球最常用的重症监护与急诊 EHR 数据库（生命体征、检验、医嘱、ICD 与随访结局），以及生理波形开放仓库。","pitfall":"同一患者对应多个 hadm_id / stay_id，划分训练与测试集必须按 subject_id 患者级切分；严禁将受限凭证或病历输入外部在线模型。","url":"https://physionet.org/content/mimiciv/","urlLabel":"MIMIC-IV 官方入口 ↗"},{"name":"TCIA 肿瘤影像归档 REST API","cat":"临床队列、公卫与影像","cls":"tag-epi","gate":"公开队列免审批 · REST API","api":"https://cancerimagingarchive.net/api/v2/","desc":"美国 NCI 资助的公开医学影像库（CT、MRI、PET、数字病理 DICOM），多队列配套临床结局与分割标注。","pitfall":"多中心采集层厚、管电压与重建核差异大；输入模型前须做各向同性重采样、HU 窗宽窗位归一化及患者级划分。","url":"https://cancerimagingarchive.net/api/v2/","urlLabel":"TCIA API 指南 ↗"},{"name":"CDC NHANES","cat":"临床队列、公卫与影像","cls":"tag-epi","gate":"完全公开免申请 · SAS/XPT 直下","api":"https://www.cdc.gov/nchs/nhanes/index.htm","desc":"美国全国代表性横断面健康与营养调查，涵盖体格检查、实验室生化、问卷与 NDI 死亡随访联动。","pitfall":"复杂抽样设计必须纳入权重（如 WTMEC2YR）、分层（SDMVSTRA）与聚类（SDMVPSU），跨周期需等比缩减权重；严守横断面关联边界。","url":"https://www.cdc.gov/nchs/nhanes/index.htm","urlLabel":"CDC NHANES ↗"},{"name":"WHO GHO OData API","cat":"临床队列、公卫与影像","cls":"tag-epi","gate":"完全开放 · 标准 OData JSON","api":"https://ghoapi.azureedge.net/api","desc":"世界卫生组织全球健康观察站（GHO）开放接口，覆盖 194 个国家/地区的疾病负担、期望寿命、疫苗与卫生资源指标。","pitfall":"跨国与跨年份指标存在统计口径修订与缺失，分析前需检查 Indicator 定义与 SpatialDim / TimeDim 维度。","url":"https://www.who.int/data/gho/info/gho-odata-api","urlLabel":"WHO OData 指南 ↗"},{"name":"UK Biobank (UKB-RAP)","cat":"临床队列、公卫与影像","cls":"tag-epi","gate":"机构申请审批 · 云端 RAP 执行","api":"https://www.ukbiobank.ac.uk/enable-your-research/research-analysis-platform","desc":"50 万人超大前瞻性队列（基因芯片/WGS、脑与心脏 MRI、蛋白组学 Olink、住院与死亡联动），通过 UKB-RAP 平台受控分析。","pitfall":"原始个体级数据禁止下载到本地或上传至第三方公共大模型，所有代码与计算必须在获批的 RAP 安全环境中运行。","url":"https://www.ukbiobank.ac.uk/enable-your-research/research-analysis-platform","urlLabel":"UKB-RAP 文档 ↗"},{"name":"SEER · 癌症登记与生存数据","cat":"临床队列、公卫与影像","cls":"tag-epi","gate":"按数据产品申请或注册","api":"https://seer.cancer.gov/data/","desc":"NCI 的癌症登记研究数据入口，提供不同层级的数据产品、文档和访问说明。","pitfall":"核对项目范围、版本和访问条件。SEER 与 CHARLS、HRS、ELSA 是不同来源。","url":"https://seer.cancer.gov/data/","urlLabel":"SEER 官方入口 ↗"},{"name":"Zenodo Open Research API","cat":"临床队列、公卫与影像","cls":"tag-lit","gate":"完全开放 · REST JSON（含 DOI 解析）","api":"https://zenodo.org/api/records","desc":"CERN 运营的开放科学数据与代码归档库，大量医学影像竞赛数据集、补充表格与可复现论文脚本在此托管。","pitfall":"注意区分版本概念 DOI（Concept DOI）与具体版本 DOI；下载第三方补充数据时须核对许可证（CC-BY/MIT）与原始数据来源说明。","url":"https://developers.zenodo.org/","urlLabel":"Zenodo API 文档 ↗"}];
 const TOOLKIT_RECIPES = [{"id":"r1","lang":"Python · PubMed API","title":"01 · PubMed E-utilities 带限流精准检索","desc":"使用 NCBI 官方 E-utilities 获取精确 PMID 与元数据，内置 0.35s 限流守卫，彻底告别 HTTP 429 与 AI 编造引文。","pitfall":"注意：不带 api_key 时上限为 3 req/s；必须把检索式、检索日期与命中的 Total Count 一起写入日志文件。","code":"import time, requests\n\nBASE = \"https://eutils.ncbi.nlm.nih.gov/entrez/eutils\"\nquery = '(\"Hepatocellular Carcinoma\"[Mesh] OR HCC[tiab]) AND (\"Machine Learning\"[Mesh] OR radiomics[tiab])'\n\n# 1) esearch: 获取命总数与前 20 个 PMID（不带 Key 严守 <=3 req/s）\nr1 = requests.get(f\"{BASE}/esearch.fcgi\", params={\n    \"db\": \"pubmed\", \"term\": query, \"retmax\": 20, \"retmode\": \"json\", \"tool\": \"med_handbook\"\n}, timeout=15)\nr1.raise_for_status()\ndata = r1.json()[\"esearchresult\"]\npmids = data[\"idlist\"]\nprint(f\"Total hits: {data['count']}, fetched IDs: {len(pmids)}\")\n\ntime.sleep(0.35)  # 关键限流保护，防止 HTTP 429\n\n# 2) esummary: 拉取真实题名、期刊与年份（逐条核验，绝不凭记忆补造）\nr2 = requests.get(f\"{BASE}/esummary.fcgi\", params={\n    \"db\": \"pubmed\", \"id\": \",\".join(pmids), \"retmode\": \"json\"\n}, timeout=15)\nr2.raise_for_status()\ndocs = r2.json()[\"result\"]\nfor pid in pmids[:5]:\n    print(pid, \"|\", docs[pid][\"pubdate\"], \"|\", docs[pid][\"title\"])"},{"id":"r2","lang":"Python · scikit-learn","title":"02 · 患者级防泄漏 Nested CV Pipeline","desc":"用 StratifiedGroupKFold 确保同一患者绝不跨折，并把缺失填补、标准化与特征选择全部锁进 Pipeline 内部。","pitfall":"划分前预处理和患者跨集都会造成泄漏。预先固定选模与评估规则，保留种子和划分记录。","code":"import numpy as np\nfrom sklearn.model_selection import StratifiedGroupKFold, cross_val_score\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\n\n# X: 特征矩阵, y: 二分类结局, groups: 患者唯一标识 (patient_id)\npipe = Pipeline([\n    (\"imputer\", SimpleImputer(strategy=\"median\")),     # 仅在训练折内拟合中位数\n    (\"scaler\", StandardScaler()),                      # 仅在训练折内拟合均值方差\n    (\"select\", SelectKBest(f_classif, k=10)),          # 仅在训练折内筛选特征\n    (\"clf\", LogisticRegression(max_iter=1000, C=0.5, random_state=42))\n])\n\ncv = StratifiedGroupKFold(n_splits=5)\nscores = cross_val_score(pipe, X, y, groups=groups, cv=cv, scoring=\"roc_auc\")\nprint(f\"5-fold Group CV AUC: {scores.mean():.3f} +/- {scores.std():.3f}\")"},{"id":"r3","lang":"Python · lifelines","title":"03 · Cox 生存分析与 PH 比例风险检验","desc":"在 Python 3.13+ 稳定替代编译失败的 scikit-survival，完成 Cox 回归、交叉验证 C-index 与比例风险假定检验。","pitfall":"避坑：先打印患者交集数与终点事件数（events>0），防止条形码格式不匹配导致“181 例 0 事件”。","code":"import pandas as pd\nfrom lifelines import CoxPHFitter\nfrom lifelines.utils import k_fold_cross_validation\n\ndf = pd.read_csv(\"cohort_clean.csv\", encoding=\"utf-8\")\nassert df[\"event\"].sum() > 0, \"错误：终点事件数为 0，请核对样本 ID 匹配规则！\"\n\ncph = CoxPHFitter(penalizer=0.1)\ncph.fit(df[[\"time\", \"event\", \"age\", \"stage\", \"biomarker\"]],\n        duration_col=\"time\", event_col=\"event\")\ncph.print_summary()\n\n# 必须检验比例风险假定（PH assumption）\ncph.check_assumptions(df[[\"time\", \"event\", \"age\", \"stage\", \"biomarker\"]], p_value_threshold=0.05)\n\n# 5 折交叉验证诚实 C-index\ncv_scores = k_fold_cross_validation(cph, df, duration_col=\"time\", event_col=\"event\", k=5, scoring_method=\"concordance_index\")\nprint(f\"5-fold CV C-index mean = {sum(cv_scores)/len(cv_scores):.3f}\")"},{"id":"r4","lang":"R · pmsampsize","title":"04 · Riley (2020) 预测模型样本量计算","desc":"按 BMJ 2020 准则与 TRIPOD+AI 要求计算最小样本量与允许的最大候选参数个数，彻底淘汰粗糙的 EPV≥10。","pitfall":"避坑：parameters 指模型自由度（如 4 分类哑变量占 3 个参数，3 结点样条占 2 个），不是 Excel 的原始列数。","code":"# install.packages(\"pmsampsize\")\nlibrary(pmsampsize)\n\n# 示例：二分类预测模型（预计结局比例 0.25，预期保守 C-statistic=0.72，候选参数 12 个）\nres <- pmsampsize(\n  type = \"b\",\n  cstatistic = 0.72,\n  parameters = 12,\n  prevalence = 0.25,\n  shrinkage = 0.90\n)\nprint(res)\n# 关注输出中的 Final required sample size 与 Events per Predictor Parameter (EPP)"},{"id":"r5","lang":"Python · pydicom","title":"05 · 医学影像 DICOM 脱敏与 CT 窗宽窗位归一化","desc":"读取 CT DICOM 前清理患者姓名/ID/日期等 PHI 标签，并将原始像素按放射科标准 HU 窗宽/窗位精准截断至 [0, 1]。","pitfall":"避坑：旋转增强后必须做中心裁剪（Center Crop）消除黑边缩水，且多张切片需按 patient_id 划分训练/测试。","code":"import pydicom\nimport numpy as np\n\nds = pydicom.dcmread(\"slice_001.dcm\")\n\n# 1) 最小 PHI 脱敏（交付或绘图前先核对机构脱敏清单）\nfor tag in [\"PatientName\", \"PatientID\", \"PatientBirthDate\", \"InstitutionName\"]:\n    if hasattr(ds, tag):\n        setattr(ds, tag, \"ANONYMIZED\")\n\n# 2) 转真实 CT 值 (HU) 并应用标准肝窗 (WL=60, WW=160) 或肺窗 (WL=-600, WW=1500)\nhu = ds.pixel_array.astype(np.float32) * float(ds.RescaleSlope) + float(ds.RescaleIntercept)\nwl, ww = 60.0, 160.0\nlow, high = wl - ww / 2.0, wl + ww / 2.0\nimg_norm = np.clip((hu - low) / (high - low), 0.0, 1.0)\nprint(f\"HU range clipped to [{low}, {high}], output shape={img_norm.shape}\")"},{"id":"r6","lang":"R · metafor","title":"06 · 随机效应 Meta 分析（HKSJ + 95% 预测区间）","desc":"在存在研究间异质性（高 I²）时，使用 REML + Knapp-Hartung (HKSJ) 校正并同时计算 95% 预测区间判断跨零风险。","pitfall":"避坑：合并置信区间不跨零但预测区间跨零时，只能讲“平均方向一致”，绝不能写成“效应在各人群普遍确定”。","code":"# install.packages(\"metafor\")\nlibrary(metafor)\n\n# yi: 对数效应量(如 logHR / SMD), vi: 对应方差\nres <- rma(yi = yi, vi = vi, data = dat, method = \"REML\", test = \"knha\")\nsummary(res)\n\n# 计算 95% 置信区间 + 95% 预测区间 (cr.lb / cr.ub)\npred <- predict(res)\nprint(pred)\n# 若 pred$cr.lb < 0 < pred$cr.ub，正文需明确提示跨零不确定性"},{"id":"r7","lang":"Python · Matplotlib","title":"07 · 期刊 170mm 精准矢量出图与字体嵌入模板","desc":"解决导出后毫米尺寸漂移、字体被转路径或中英文方块乱码问题，直接对齐主流医学期刊全页/半页插图规范。","pitfall":"避坑：需要严格 170mm/85mm 宽度时禁用 bbox_inches='tight'（会把 170mm 缩成 166mm 或撑到 176mm）。","code":"import matplotlib as mpl\nimport matplotlib.pyplot as plt\n\n# 1) 嵌入 TrueType 字体 (Type 42)，确保审稿/排版软件中文字可编辑\nmpl.rcParams[\"pdf.fonttype\"] = 42\nmpl.rcParams[\"ps.fonttype\"] = 42\nmpl.rcParams[\"font.sans-serif\"] = [\"Arial\", \"DejaVu Sans\"]\nmpl.rcParams[\"axes.linewidth\"] = 0.6  # 线宽 >= 0.25pt\n\n# 2) 精确毫米转英寸：全页宽 170mm，高 110mm (1 inch = 25.4 mm)\nfig, ax = plt.subplots(figsize=(170 / 25.4, 110 / 25.4), dpi=300)\nfig.subplots_adjust(left=0.14, right=0.96, top=0.90, bottom=0.18)\n\nax.plot([0, 1, 2], [0.59, 0.65, 0.69], marker=\"o\", lw=1.5, color=\"#0f766e\")\nax.set_xlabel(\"Model Iteration\")\nax.set_ylabel(\"Nested CV C-index\")\n\n# 禁用 bbox_inches=\"tight\"，保证导出 PDF/SVG 尺寸精确为 170mm x 110mm\nfig.savefig(\"fig_nested_cv.pdf\")\nfig.savefig(\"fig_nested_cv.svg\")"}];
@@ -2946,27 +3067,10 @@ function initDistill() {
   paintAudit();
 }
 
-function initHomeConsole() {
-  const tabs = [...document.querySelectorAll('[data-hc-tab]')];
-  const body = document.getElementById('hc-body');
-  if (!tabs.length || !body) return;
-  let active = 0;
-  function paint() {
-    const s = HERO_STAGES[active];
-    body.innerHTML = '<div class="hc-prompt"><b>情境与任务</b>' + esc(s.prompt) + '</div>' +
-      '<div class="hc-term">' + esc(s.term) + '</div>' +
-      '<div class="hc-foot"><a href="' + s.link + '">' + s.linkText + '</a></div>';
-    tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
-  }
-  tabs.forEach((b, i) => b.addEventListener('click', () => { active = i; paint(); }));
-  paint();
-
-}
-
 function buildTree() {
   const h = location.hash.replace(/^#\/?/, "");
   const mCh = /^ch\/(\d+)$/.exec(h), mOp = /^op\/([\d.]+)$/.exec(h);
-  const curCh = mCh ? +mCh[1] : mOp ? opOf(+mOp[1]).ch : null;
+  const curCh = mCh ? +mCh[1] : mOp ? opOf(+mOp[1])?.ch : null;
   return CHS.map(c => {
     const open = curCh === c.n;
     return `<div class="tree-ch ${open ? "open" : ""}">
@@ -2981,7 +3085,431 @@ function buildTree() {
 const RESULT_STORIES = [{"slug":"cohort","group":"data","title":"30 位患者同时出现在两边","lead":"按记录划分时，30 位患者同时进入训练和验证。按患者划分后，重叠归零。","before":"同一患者的切片各自随机分配。随访后得到的信息也混进了输入。","after":"按患者划分、移除随访后字段、保留独立中心。重叠 0 人。","why":"同一个人在两边，验证就可能在识别见过的人。两套配置的样本和字段也有变化，AUC 的差不等于某一条规则的影响。","notes":"360 位虚构患者，三中心、三表。网页直接计算患者集合与 AUC。来源为本项目生成的合成记录。","refs":["12","8"],"link":"#/lab"},{"slug":"thresholds","group":"data","title":"同一批记录，阈值一变，误报和漏报都变","lead":"阈值从 0.50 提到 0.70，阳性判定从 13 条降到 5 条，漏掉的真实阳性从 4 条升到 8 条。","before":"阈值 0.50：8 个真阳性、5 个假阳性、4 个假阴性。","after":"阈值 0.70：4 个真阳性、1 个假阳性、8 个假阴性。","why":"误报减少的同时，漏报增加。看百分比时先看分母，尤其是分组样本很小的时候。","notes":"合成评分共 24 条。分数 ≥ 阈值判为阳性。点击阈值即可核对人数，数据不用于实际医学决策。","refs":["classify","8"],"link":null},{"slug":"data-clean","group":"data","title":"4 行记录，不等于 4 个人","lead":"保留真实的 0，识别重复编号，患者级均值是 2。","before":"P1=0，P2=空，P3=4，P3=4。直接把空值当 0，或者把重复行各算一次，都会改变分母。","after":"4 条记录对应 3 个编号。P3 重复且一致，合并后 2 个可用分数，均值 (0+4)÷2=2。","why":"单元格空白和数值 0 含义不同。重复值有冲突时先标记，不能直接保留任意一行。","notes":"虚构表。报告保留原始行数、唯一编号数、缺失数和去重口径。","refs":["12"],"link":"#/lab"},{"slug":"prediction-paper","group":"data","title":"一项 AUC 0.91 还缺什么？","lead":"摘要里的 0.91 没有回答是否按患者切分，也没有外部验证证据。","before":"虚构摘要：在 900 张影像上 AUC 0.91，按图片随机划分，部分患者有多张图。","after":"记录为“患者重叠风险待核实，外部验证未报告”；补查患者级划分、校准和验证对象。","why":"同一患者有多张图并不直接证明泄漏。需要查看划分清单或研究方法。","notes":"引文为原创虚构摘要。AUC 只描述一定评估条件下的区分度，不单独支持部署。","refs":["8","12","16"],"link":null},{"slug":"journal-club","group":"writing","title":"8% 对 12%，能写到哪一步？","lead":"两组绝对差是 −4 个百分点。原文是非随机比较，因果效果和调整结果尚无证据。","before":"虚构摘要给了两组 30 天结果：100 人中 8 人发生事件，另外 100 人中 12 人发生事件。","after":"复算 8/100 − 12/100 = −0.04。报告原始比例、随访期和设计，将调整结果与区间标作未报告。","why":"“低 4 个百分点”和“下降 4%”不同。非随机比较中的观察差异不能直接解释为干预造成。","notes":"示例为虚构摘要，未引用真实疗效。","refs":["13","7"],"link":null},{"slug":"pubmed-query","group":"writing","title":"一条能被别人复跑的检索式","lead":"保留执行日期、PubMed 实际查询和核对过的 PMID，结果才可复查。","before":"“帮我搜几篇关于复述确认的论文”，回复没有查询式或可核对的记录。","after":"候选查询：teach-back[tiab] OR teachback[tiab]。在 PubMed 执行后保存 Search Details、日期、命中数和手动核对过的 PMID。","why":"先确认术语在数据库中的映射，再决定追加同义词或主题词。没有执行的查询不应公布命中数。","notes":"展示的是候选查询和记录字段，本页不调用 PubMed，也没有声称已经执行。","refs":["5","pubmed-mesh","13"],"link":null},{"slug":"screening-records","group":"writing","title":"摘要没说，不等于研究没做","lead":"三个摘要各有去向：保留、待查全文、排除。","before":"预设纳入条件是成人、前瞻性比较、报告指定结局。A 全部满足；B 未说明是否有比较；C 仅儿童。","after":"A 保留；B 标为待查全文；C 因人群排除。保留原文定位和人工决定。","why":"把“缺少信息”标为“确实没有”，会把有资格的记录提前筛掉。","notes":"虚构摘要与筛选条件。人工判定独立保留，分歧之后再合并。","refs":["6","13"],"link":null},{"slug":"citation-check","group":"writing","title":"参考文献可点开，还要对得上","lead":"核对的是文献身份与具体论断。标识符能打开，只完成了第一项。","before":"表里只有题名和一条 PMID，没有指出支持哪句结论。","after":"证据表分开写题名、标识符、原文位置、可支持论断、待核查项。仅看摘要就按摘要层级记录。","why":"同一论文可能真实存在，却没有报告所声称的结果。逐项检查人群、数字、方向和时间窗。","notes":"使用 NLM 记录核查文献身份，使用获准全文核对具体论断。","refs":["5","14"],"link":null},{"slug":"sbar-demo","group":"medical","title":"交班从“还有事”变成一项明确请求","lead":"把待回报检查、责任人和回报时点说清，接班者知道谁来跟进。","before":"“A 床还有个检查没出来，记得看一下。”","after":"“A 床有一项待回报检查。请和带教老师确认由谁查、何时回报，并记录在交班表。”","why":"事实、判断、请求分开。材料里没有责任人，就保留待确认。","notes":"非诊疗模拟情境，无真实人员或患者记录。结构参考 AHRQ 的 SBAR。","refs":["sbar","aamc"],"link":null},{"slug":"teachback-demo","group":"medical","title":"一句“你明白了吗”换成可确认的回述","lead":"有效的回述能确认三件事：何时来、带什么、先去哪。","before":"“周四上午带纸质转诊单，在门诊大厅服务台核对预约。你明白了吗？”","after":"“请用自己的话说一下，你哪天过来、带什么、到了先去哪？”漏了转诊单，就先解释这一项再确认。","why":"点头核对不了具体遗漏，分开复述能定位解释不到位的地方。","notes":"地点、日期和材料均为虚构。不是就医安排。","refs":["teachback","aamc"],"link":null},{"slug":"structured-extraction","group":"medical","title":"“计划 4 周后”被填成了实际日期","lead":"计划、实际、明确否定、未知分别入表，不把空着的值猜出来。","before":"“随访计划：4 周后评估。实际随访日期未记录。本周无头痛。量表待核对。”","after":"随访计划＝4 周后；实际日期＝未记录；头痛＝明确无；量表＝待核对。","why":"提取字段时保留原文短语。计划不等于已执行，缺记也不等于明确否定。","notes":"整段为虚构文本，未使用真实病历。","refs":["aamc"],"link":null},{"slug":"agent-check","group":"agent","title":"Agent 说已审计，工具日志只显示打开了表头","lead":"“已完成”要能落到文件、输出、行数和可复核证据。","before":"Agent：“我已经检查了全表，数据没有缺失。”工具仅返回字段名。","after":"可确认：表头已读。待核对：数据行数、缺失分布。交付应附对应统计和运行日志。","why":"工具证据只支持它确实做过的事。报告缺项会比把未核实的工作标成完成更有用。","notes":"原创模拟回复。对照工具返回、产物与检查结果，遇到错误如实记录。","refs":["28","evals"],"link":null},{"slug":"file-change","group":"office","title":"文件改名之前，先发现目标冲突","lead":"两份文件会落到同一目标名，操作停在预览。","before":"case-A.csv 和 case-a.csv 在拟定规则下都变为 case_a.csv。","after":"预览里显示两个来源指向同一目标，状态标“冲突，未执行”；确认映射后再写文件。","why":"正式执行前检查目标名冲突和已存在文件。操作完成后按映射复核，而非只数文件个数。","notes":"模拟文件名。站点不读取或修改本机目录。","refs":["28","34"],"link":null},{"slug":"reproducibility","group":"agent","title":"同一个脚本，别人也能跑出同一份表","lead":"报告附输入口径、运行命令、结果文件和独立复核点。","before":"交接只有“结果已在电脑上生成”，没有文件、命令和环境描述。","after":"交付原始文件清单、独立输出路径、依赖版本、退出码，以及可以手算的核对项。","why":"退出码为 0 只能证明程序正常结束。再核对关键行数、分母和实际产物。","notes":"审计页可下载三张合成数据表与标准库 Python 计数脚本。","refs":["evals"],"link":"#/lab"},{"slug":"data-boundaries","group":"agent","title":"删了姓名，数据也未必可以上传","lead":"虚构数据可用于演示。医院导出的记录要先确认授权、环境和去向。","before":"“姓名和住院号去掉了，直接上传给公开工具。”","after":"暂停上传。核对数据协议、机构规则、工具能访问或传输的范围；工作先用合成数据推进。","why":"去标识化与对外共享许可分开判断。公开论文图也需检查复制、改编与署名条件。","notes":"没有实际上传。具体权限与材料范围以机构和协议确认结果为准。","refs":["aamc","10","11"],"link":null},{"slug":"ai-disclosure","group":"agent","title":"把 AI 辅助写成可核对的记录","lead":"只写实际发生的使用、人工核验和责任。","before":"“AI 帮了我一些忙。”读者不知道参与了哪个环节。","after":"模拟记录：“AI 辅助列提纲和润色两段。作者逐项核对事实和引用，并承担最终责任。”","why":"工具名、版本、时间和披露位置按实际使用与目标期刊要求补充。","notes":"为原创示例陈述，不是任意期刊都可套用的模板。","refs":["14","17"],"link":null},{"slug":"merge-docs","group":"office","title":"三份 Word 文件合并后，目录仍可用","lead":"合并结果保留标题层级、图表和页码，三份原件可逐一对照。","before":"按文件名直接拼接三份示例材料，第二份的标题被当成正文，目录少了一章。","after":"交付单独的合并版和输入顺序清单。目录含三章，图片、表格及分页都在最终文件中核对。","why":"页数相同也可能缺图、错序或标题样式变了。验收依据是最终文件和原件的逐项对照。","notes":"虚构文件。正式操作保留原件，对已存在的输出先确认。","link":"#/op/14","refs":[]},{"slug":"extract-tables","group":"office","title":"两张 Excel 同名列，单位不一样","lead":"整理后保留原始单位、统一单位和来源，汇总数字可回查。","before":"示例表 A 的“金额”用元，表 B 的“金额”用分。拼表后直接相加。","after":"另存统一金额列。A 的 120 元与 B 的 8,000 分合为 200 元，并保留原值、单位和来源行。","why":"同名字段未必可直接合并。统一口径后要抽查换算式、空值和原表总量。","notes":"数值为虚构。单位转换按输入字典确认。","link":"#/op/15","refs":[]},{"slug":"pdf-ocr","group":"office","title":"扫描件里一个辨不清的数字被标了出来","lead":"交付可检索文本和待核对清单，每个疑点能追溯到页码。","before":"12 页扫描件只提取出 9 页文字，工具把空页当成没有内容。","after":"补列第 4、7、11 页为需 OCR，其中文字无法确认处保留“待核对”，未用于计算。","why":"提取率是覆盖证据，原页对照才能确认数字和表格是否对齐。","notes":"虚构扫描件与页码，按获准的样本文档演示。","link":"#/op/13","refs":[]},{"slug":"rewrite-evidence","group":"writing","title":"话更短了，样本数和不确定性原样保留","lead":"改写仅调整句序和用词，没有把观察差异写成因果。","before":"“样本 80 份，观察到两组用时不同，样本较小，无法排除随机波动。”","after":"“在 80 份样本中，两组用时不同，仍无法排除随机波动。”","why":"改写后逐项对照人群、数量、单位、方向与限定词。删掉限定词可能等于改了结论。","notes":"虚构示例。任何数字与引用都回到输入核对。","link":"#/op/4","refs":[]},{"slug":"report-summary","group":"writing","title":"一页汇报把结论和待核查分开","lead":"听众一眼看到 12 项完成、3 项待确认，以及具体需要谁决定。","before":"段落写“整体进展良好”，未列明有哪些项目待确认。","after":"交付三栏：已完成 12 项；待确认 3 项及原因；下次需决定的事项与责任人。","why":"段落变短不等于信息更清楚。把状态和下一步放在显眼处，读者不用从长文里猜。","notes":"虚构汇报记录。对外发送前核对真实事项与责任人。","link":"#/t6","refs":[]},{"slug":"env-debug","group":"agent","title":"环境没坏，脚本用了另一个解释器","lead":"核对解释器和依赖后，最小导入测试在目标环境里通过。","before":"安装输出说成功，实际运行仍然报 ModuleNotFoundError。","after":"分别记录安装与运行用的解释器，改用同一个项目环境复跑导入，保留命令和退出码。","why":"装成功可能只说明依赖进入了另一个环境。用同一解释器安装和验证，避免重复改配置。","notes":"示例未部署任何软件。实际版本与路径以当前环境为准。","link":"#/op/21","refs":[]},{"slug":"tool-scope","group":"agent","title":"工具只读数据，外部状态没有被改动","lead":"把“可以调用”与“本任务可以做”区分开，交付实际查询证据。","before":"工具同时开放读取和写入，交给 Agent 一句笼统的“帮我处理”。","after":"缩小到已获准的只读查询。结果附查询参数、返回行数和未执行项。","why":"读、写、发出请求分别核对。工具提供能力，不代表每次任务都有授权。","notes":"虚构工具调用。与权限和数据传输有关的能力按当前产品设置核对。","link":"#/agents/mcp","refs":["0","28"]},{"slug":"chart-check","group":"data","title":"补齐分母后，图表可以逐点复算","lead":"两组变化都可以从对照表找到分子、分母、单位和时点。","before":"图只写“提高 20%”，看不出是比例差、相对变化，还是样本量变化。","after":"将 40/100 和 50/100 标在图表数据里，分别注明提高 10 个百分点、相对变化 25%。","why":"同一对数据有不同表达，省略单位和分母会误导读者。交付图表时保留用于复查的数据表。","notes":"合成统计，不涉及真实个人或效果评价。","link":"#/adv/a7","refs":[]}];
 const RESULT_SOURCES = {"0":["Model Context Protocol · 能力与接口","https://modelcontextprotocol.io/docs/getting-started/intro"],"1":["NCBI · E-utilities","https://www.ncbi.nlm.nih.gov/books/NBK25499/"],"2":["PROBAST · 模型偏倚与适用性","https://www.probast.org/"],"3":["Riley 等 · 预测模型样本量","https://doi.org/10.1136/bmj.m441"],"4":["pmsampsize · 软件包","https://CRAN.R-project.org/package=pmsampsize"],"5":["PubMed · 检索字段与查询","https://pubmed.ncbi.nlm.nih.gov/help/"],"6":["PRISMA 2020 · 系统评价报告","https://www.prisma-statement.org/prisma-2020"],"7":["STROBE · 观察性研究报告","https://www.strobe-statement.org/"],"8":["TRIPOD+AI · 预测模型报告","https://www.tripod-statement.org/"],"9":["CARE · 病例报告","https://equator-network.org/reporting-guidelines/care/care-checklist.html"],"10":["WHO · 健康领域大型多模态模型治理","https://www.who.int/publications/i/item/9789240084759"],"11":["NIST · 生成式 AI 风险管理","https://doi.org/10.6028/NIST.AI.600-1"],"12":["scikit-learn · 数据泄漏与预处理","https://scikit-learn.org/stable/common_pitfalls.html"],"13":["Cochrane · 系统评价方法","https://training.cochrane.org/handbook/current"],"14":["ICMJE · 作者责任与披露","https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"],"15":["CONSORT-AI · AI 干预试验报告","https://www.equator-network.org/reporting-guidelines/consort-artificial-intelligence/"],"16":["CLAIM · 医学影像 AI 报告","https://www.equator-network.org/reporting-guidelines/claim/"],"17":["Nature Portfolio · AI 使用政策","https://www.nature.com/nature-portfolio/editorial-policies/ai"],"19":["EQUATOR · 研究报告标准库","https://www.equator-network.org/"],"24":["ClinicalTrials.gov · 试验注册平台","https://clinicaltrials.gov/"],"28":["OpenAI · Agent 设计和权限边界","https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"],"31":["LangGraph · 工作流与工具编排","https://docs.langchain.com/oss/python/langgraph/workflows-agents"],"34":["VS Code · 项目指令和作用域","https://code.visualstudio.com/docs/agent-customization/custom-instructions"],"35":["OWASP · 生成式 AI 权限风险","https://genai.owasp.org/"],"sbar":["AHRQ · SBAR","https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html"],"teachback":["AHRQ · Teach-back","https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html"],"pubmed-mesh":["NLM · PubMed MeSH 与主题检索","https://www.nlm.nih.gov/oet/ed/pubmed/mesh/index.html"],"classify":["Google · 二元分类指标","https://developers.google.com/machine-learning/crash-course/classification"],"aamc":["AAMC · 医学场景下的 AI 使用原则","https://www.aamc.org/about-us/mission-areas/medical-education/principles-ai-use"],"evals":["OpenAI · Agent 回归评估","https://developers.openai.com/api/docs/guides/agent-evals"]};
 const RESULT_GROUPS = [["office","文件与办公"],["writing","写作与资料"],["data","数据与科研"],["agent","Agent 与自动化"],["medical","医学场景"]];
-const HOME_ENTRIES = [["日常办公","文档与表格","合并 Word、处理 PDF、统一表格口径，保留原件和可复查的产物。","#/ch/2","#/cases/office"],["表达与检索","写作与资料","保留数字和限定语，核对参考文献，整理汇报与证据。","#/practice/journal-club","#/cases/writing"],["可复核结果","数据与科研","从数据清点到模型核验，查看合成数据、分母和跨集对照。","#/lab","#/cases/data"],["工具与权限","Agent 与自动化","调用工具、写项目指令、管理权限，复查 Agent 的实际输出。","#/agents","#/cases/agent"],["领域示例","医学场景","可选的专门应用，包括医学文献、模拟交班和预测模型。","#/practice","#/cases/medical"],["查询与复用","数据库与接口","按领域筛选，查看平台用途、访问条件、接口地址和常见问题。","#/toolkit","#/refs"]];
+const MED_LIBRARY_GROUPS = [
+  [
+    "foundations",
+    "基础医学与图谱",
+    "从解剖、生理到虚拟切片。",
+    "Anatomy & foundations"
+  ],
+  [
+    "clinical",
+    "临床指南与沟通",
+    "从指南原文到患者材料。",
+    "Clinical reference"
+  ],
+  [
+    "evidence",
+    "文献与循证",
+    "检索论文、系统综述和试验登记。",
+    "Evidence"
+  ],
+  [
+    "research",
+    "科研与统计",
+    "报告规范、研究方法和统计软件。",
+    "Research methods"
+  ],
+  [
+    "data",
+    "公卫数据与数据库",
+    "查指标、调查数据与需申请的队列。",
+    "Population data"
+  ],
+  [
+    "digital",
+    "数字医学与 AI",
+    "影像软件、工作流与站内 AI 专题。",
+    "Digital practice"
+  ]
+];
+const MED_LIBRARY = [
+  {
+    "id": "osu-ap",
+    "group": "foundations",
+    "title": "Anatomy & Physiology",
+    "org": "俄勒冈州立大学",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://open.oregonstate.education/anatomy/",
+    "summary": "按器官系统查解剖、生理和示意图。",
+    "note": "教材说明标注 CC BY-SA，个别素材另有注明。",
+    "keywords": "解剖 人体 生理 器官 基础教材"
+  },
+  {
+    "id": "openstax-ap",
+    "group": "foundations",
+    "title": "Anatomy and Physiology 2e",
+    "org": "OpenStax · 莱斯大学",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/preface",
+    "summary": "第二版系统教材，适合按章查人体结构与功能。",
+    "note": "该版标注 CC BY-NC-SA 4.0，改编与再分享受非商业等条件约束。",
+    "keywords": "生理 解剖 心动周期 OpenStax"
+  },
+  {
+    "id": "openstax-micro",
+    "group": "foundations",
+    "title": "Microbiology",
+    "org": "OpenStax · 莱斯大学",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://openstax.org/books/microbiology/pages/preface",
+    "summary": "按章节查普通微生物学及与健康相关的基础术语。",
+    "note": "源站标注 CC BY-NC-SA 4.0；按原站使用条件处理插图。",
+    "keywords": "微生物 基础医学 教材"
+  },
+  {
+    "id": "histology",
+    "group": "foundations",
+    "title": "Histology Guide",
+    "org": "Histology Guide 项目",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://histologyguide.com/",
+    "summary": "在线看虚拟组织切片，比对上皮、结缔和各器官组织结构。",
+    "note": "用于显微结构识别。下载、截图或转载前查素材许可。",
+    "keywords": "组织学 病理 切片 图谱 镜下"
+  },
+  {
+    "id": "who-guidelines",
+    "group": "clinical",
+    "title": "WHO 指南目录",
+    "org": "世界卫生组织",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.who.int/publications/who-guidelines",
+    "summary": "按卫生主题查指南原文，确认发布日期与适用范围。",
+    "note": "建议从主题、版本和目标人群开始比对，另核对所在地要求。",
+    "keywords": "临床 指南 公共卫生 世卫"
+  },
+  {
+    "id": "nice-guidance",
+    "group": "clinical",
+    "title": "NICE 已发布指南与标准",
+    "org": "英国 NICE",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.nice.org.uk/guidance/published?ngt=NICE+guidelines&ps=50",
+    "summary": "查已发布的英国指南，适合核对证据与适用人群。",
+    "note": "受英国卫生体系与具体版本约束，不直接代替本地规范。",
+    "keywords": "临床 指南 英国 NICE guideline"
+  },
+  {
+    "id": "nhc-quality",
+    "group": "clinical",
+    "title": "医疗质量安全监测指标",
+    "org": "国家卫生健康委 · 辽宁省卫健委转载",
+    "access": "公开可读",
+    "lang": "中文",
+    "url": "https://wsjk.ln.gov.cn/wsjk/zfxxgk/zc/gjjwj/2025062010290479622/index.shtml",
+    "summary": "查 2025 年版核心制度监测指标及官方发布文号。",
+    "note": "用于查医疗质量管理文件。执行时核对原发机关及适用版本。",
+    "keywords": "中国 国家卫健委 医疗质量 核心制度"
+  },
+  {
+    "id": "cdc-control",
+    "group": "clinical",
+    "title": "医疗机构感染防控资料",
+    "org": "美国 CDC",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.cdc.gov/infection-control/hcp/index.html",
+    "summary": "集中检索常规防控、隔离、手卫生和消毒相关指南。",
+    "note": "只保留官方资料入口；结合所在地制度以及最新更新使用。",
+    "keywords": "感控 感染 手卫生 防控 医院"
+  },
+  {
+    "id": "msd-cn",
+    "group": "clinical",
+    "title": "MSD 诊疗手册专业版",
+    "org": "MSD Manuals",
+    "access": "公开可读",
+    "lang": "中文",
+    "url": "https://www.msdmanuals.cn/professional",
+    "summary": "按专科快速查概念、常见疾病索引和医学术语。",
+    "note": "公开阅读资源，转载与改编按站点条款。具体临床判断以适用的指南和专业评估为准。",
+    "keywords": "默沙东 中文 内科 临床 参考"
+  },
+  {
+    "id": "medline-cn",
+    "group": "clinical",
+    "title": "MedlinePlus 简体中文患者材料",
+    "org": "美国国家医学图书馆 NLM",
+    "access": "公开可读",
+    "lang": "中文",
+    "url": "https://medlineplus.gov/languages/chinesesimplifiedmandarindialect.html",
+    "summary": "找中文患者教育材料，适合准备沟通或核对表达。",
+    "note": "许多条目链接到第三方资料，版本、地区和许可分别核对。",
+    "keywords": "患者教育 健康宣教 中文 健康信息"
+  },
+  {
+    "id": "pubmed",
+    "group": "evidence",
+    "title": "PubMed",
+    "org": "美国国家医学图书馆 NLM",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "summary": "检索医学论文、摘要与 PMID，并定位期刊原文。",
+    "note": "可检索不意味着全文免费；用 MeSH 与标题摘要词分别扩展。",
+    "keywords": "pubmed 文献 PMID MeSH 检索 论文"
+  },
+  {
+    "id": "pmc-open",
+    "group": "evidence",
+    "title": "PMC Open Access Subset",
+    "org": "美国国家医学图书馆 NLM",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+    "summary": "查 PMC 中可按具体许可复用的开放全文子集。",
+    "note": "不等于所有 PMC 文章；每篇的许可与部分素材的权利须分别核对。",
+    "keywords": "全文 论文 开放获取 OA PMCID"
+  },
+  {
+    "id": "cochrane",
+    "group": "evidence",
+    "title": "Cochrane 证据摘要",
+    "org": "Cochrane",
+    "access": "公开可读",
+    "lang": "多语言",
+    "url": "https://www.cochrane.org/evidence",
+    "summary": "按主题查系统综述的通俗摘要和对证据把握程度的说明。",
+    "note": "摘要用于快速判断相关性，需要方法和效应细节时转到原综述。",
+    "keywords": "系统综述 系统评价 循证 平实摘要"
+  },
+  {
+    "id": "trials",
+    "group": "evidence",
+    "title": "ClinicalTrials.gov",
+    "org": "美国国家医学图书馆 NLM",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://clinicaltrials.gov/",
+    "summary": "按试验编号、疾病或干预查注册记录及已提交结果。",
+    "note": "登记不等同于结果已发布或经过同行评审。核对实际状态。",
+    "keywords": "临床试验 注册 NCT 研究方案"
+  },
+  {
+    "id": "equator",
+    "group": "research",
+    "title": "EQUATOR 研究报告规范",
+    "org": "EQUATOR Network",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://equator-network.org/library/",
+    "summary": "先按研究设计找到适用的报告清单，例如随机试验、观察性研究或病例。",
+    "note": "报告清单帮助查漏补缺，不替代研究设计和偏倚评估。",
+    "keywords": "CONSORT STROBE CARE TRIPOD 论文 投稿 报告"
+  },
+  {
+    "id": "prisma",
+    "group": "research",
+    "title": "PRISMA 2020",
+    "org": "PRISMA 团队",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.prisma-statement.org/prisma-2020",
+    "summary": "查系统评价报告清单和流程图，核对检索与筛选是否交代完整。",
+    "note": "现场使用时选择适用扩展版，并保留每个排除理由。",
+    "keywords": "系统评价 综述 流程图 PRISMA"
+  },
+  {
+    "id": "cochrane-handbook",
+    "group": "research",
+    "title": "Cochrane Handbook",
+    "org": "Cochrane",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current",
+    "summary": "查检索与筛选、偏倚、证据综合和结果解读的方法章节。",
+    "note": "方法选择需对应实际研究问题和资料结构。",
+    "keywords": "Meta 荟萃分析 方法 系统评价"
+  },
+  {
+    "id": "r-project",
+    "group": "research",
+    "title": "R",
+    "org": "R Project",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.r-project.org/about.html",
+    "summary": "用脚本记录统计、图表和可复跑分析。",
+    "note": "R 为自由软件；具体扩展包及外部数据另查许可。",
+    "keywords": "R 统计 编程 可复现 可视化"
+  },
+  {
+    "id": "jamovi",
+    "group": "research",
+    "title": "jamovi",
+    "org": "jamovi Project",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.jamovi.org/about.html",
+    "summary": "用图形界面查看描述统计、基础模型及分析结果。",
+    "note": "保存变量类型、缺失规则、软件和模块版本，方便复查。",
+    "keywords": "jamovi 统计 软件 无代码"
+  },
+  {
+    "id": "zotero",
+    "group": "research",
+    "title": "Zotero",
+    "org": "Corporation for Digital Scholarship",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.zotero.org/about/",
+    "summary": "管理文献、去重并生成引文，适合组会和稿件准备。",
+    "note": "导入后核对作者、年份、题名和 DOI；云同步注意机构与数据规则。",
+    "keywords": "zotero 文献管理 引用 参考文献"
+  },
+  {
+    "id": "who-data",
+    "group": "data",
+    "title": "WHO Data",
+    "org": "世界卫生组织",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://data.who.int/",
+    "summary": "用国家和指标查健康统计，先看定义、来源与年份。",
+    "note": "不同地区的观测覆盖与估计方法可能不同，下载前核对数据说明。",
+    "keywords": "WHO 公共卫生 国家 指标 全球健康"
+  },
+  {
+    "id": "china-cdc",
+    "group": "data",
+    "title": "中国疾病预防控制中心",
+    "org": "中国疾控中心",
+    "access": "公开可读",
+    "lang": "中文",
+    "url": "https://www.chinacdc.cn/",
+    "summary": "查国内公共卫生专题、公告和疾控资料。",
+    "note": "公开报道与可下载数据不是同一范围。按具体栏目读取。",
+    "keywords": "中国 疾控 公卫 监测 数据"
+  },
+  {
+    "id": "nhanes",
+    "group": "data",
+    "title": "NHANES",
+    "org": "美国 CDC · NCHS",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.cdc.gov/nchs/nhanes/index.html",
+    "summary": "查美国健康营养调查、周期、变量文档与公开数据入口。",
+    "note": "使用前核对周期、样本范围、复杂抽样与权重说明。",
+    "keywords": "NHANES 数据库 健康 调查 抽样"
+  },
+  {
+    "id": "mimic",
+    "group": "data",
+    "title": "MIMIC-IV",
+    "org": "PhysioNet",
+    "access": "需申请",
+    "lang": "EN",
+    "url": "https://physionet.org/content/mimiciv/",
+    "summary": "查看重症与院内数据文档和访问申请。",
+    "note": "页面公开，患者级数据需按站点要求申请并遵守数据使用协议。",
+    "keywords": "MIMIC ICU 重症 临床 队列 EHR"
+  },
+  {
+    "id": "fiji",
+    "group": "digital",
+    "title": "Fiji / ImageJ",
+    "org": "ImageJ 社区",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://imagej.net/software/fiji/",
+    "summary": "查看科研影像测量、批量处理和插件入口。",
+    "note": "软件与插件的许可可能不同。保留元数据和处理记录。",
+    "keywords": "图像 影像 显微 图像分析"
+  },
+  {
+    "id": "aamc-ai",
+    "group": "digital",
+    "title": "医学教育中的 AI 使用原则",
+    "org": "AAMC",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.aamc.org/about-us/mission-areas/medical-education/principles-ai-use",
+    "summary": "查医学教育中 AI 使用、数据治理与人工监督的原则。",
+    "note": "按所在机构规定判断工具与数据范围。",
+    "keywords": "AI 教学 医学教育 合规 伦理"
+  },
+  {
+    "id": "agent-guide",
+    "group": "digital",
+    "title": "站内 Agent 教程",
+    "org": "本站",
+    "access": "本站专题",
+    "lang": "中文",
+    "url": "#/agents",
+    "summary": "从文件处理到工具调用、权限与回归评估。",
+    "note": "本站示例以可核对的输出为主。",
+    "keywords": "AI agent MCP 工具 自动化"
+  },
+  {
+    "id": "medical-ai",
+    "group": "digital",
+    "title": "医学场景详解",
+    "org": "本站",
+    "access": "本站专题",
+    "lang": "中文",
+    "url": "#/practice",
+    "summary": "查证据检索、模拟交班和模型评估等具体做法。",
+    "note": "所有患者情境均为虚构或合成。",
+    "keywords": "AI 医学 交班 阈值 病历"
+  },
+  {
+    "id": "open-rn",
+    "group": "foundations",
+    "title": "Nursing Fundamentals 2e",
+    "org": "Open RN · Wisconsin Technical College System",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://wtcs.pressbooks.pub/nursingfundamentals/front-matter/introduction/",
+    "summary": "按主题查护理基础、沟通与患者安全。",
+    "note": "教材标注 CC BY 4.0，另有说明的素材除外。规范需结合所在地和机构。",
+    "keywords": "护理 基础 护理学 病人安全"
+  },
+  {
+    "id": "nyu-scope",
+    "group": "foundations",
+    "title": "NYU Langone 虚拟显微镜",
+    "org": "纽约大学朗格尼医学中心",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://med.nyu.edu/departments-institutes/innovations-medical-education/education-digital-experience-program/nyu-langone-virtual-microscope",
+    "summary": "从高校入口查虚拟切片资源，辅助组织结构观察。",
+    "note": "素材权利与访问条件以原站页面为准。",
+    "keywords": "病理 组织 切片 虚拟显微镜"
+  },
+  {
+    "id": "daily-med",
+    "group": "clinical",
+    "title": "DailyMed",
+    "org": "美国国家医学图书馆 NLM",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/",
+    "summary": "按药品名称核对美国药品标签及其更新信息。",
+    "note": "仅用于查美国标签，其他地区以本地批准说明书为准。",
+    "keywords": "药学 药品 说明书 药物 FDA"
+  },
+  {
+    "id": "nhc-files",
+    "group": "clinical",
+    "title": "国家卫生健康委规范性文件",
+    "org": "国家卫生健康委",
+    "access": "公开可读",
+    "lang": "中文",
+    "url": "https://www.nhc.gov.cn/wjw/gfxwjj/list.shtml?keyword=1",
+    "summary": "查中国卫生健康政策文件、标题、发布日期与原文。",
+    "note": "重点核对发布部门、适用范围和当前有效版本。",
+    "keywords": "国内 中文 国家卫健委 政策 规范"
+  }
+];
+
 
 function resultCard(item) {
   return `<a class="start-card" href="#/case/${item.slug}">
@@ -3023,50 +3551,116 @@ function renderResultStory(item) {
       <a class="quiet-link" href="#/cases">看全部实例 ↗</a></div>
   </article>`;
 }
+function medGroup(key) { return MED_LIBRARY_GROUPS.find(group => group[0] === key); }
+function medLibraryRoute(key = '') { return '#/library' + (key ? '/' + key : ''); }
+function medSearchItems(query, entries = MED_LIBRARY) {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return entries.filter(item => {
+    const text = [item.title,item.org,item.summary,item.keywords,item.access,item.lang,medGroup(item.group)[1]].join(' ').toLowerCase();
+    return words.every(word => text.includes(word));
+  });
+}
+function medLink(item, label = item.title, classes = '') {
+  const external = item.url.startsWith('https://');
+  return `<a class="${classes}" href="${esc(item.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)} ${external ? '↗' : '→'}</a>`;
+}
+function medSearchForm(id, value = '') {
+  return `<form id="${id}" class="med-search-form" role="search">
+    <input type="search" inputmode="search" name="q" aria-label="查找医学资源" placeholder="搜解剖、指南、统计或 PubMed…" value="${esc(value)}">
+    <button type="submit">查资源 <span aria-hidden="true">→</span></button>
+  </form>`;
+}
+function medFeature(item) {
+  return `<article class="med-feature">
+    <span class="med-tag">${esc(item.access)} · ${esc(item.lang)}</span>
+    <h3>${medLink(item)}</h3><p>${esc(item.summary)}</p><span class="med-owner">${esc(item.org)}</span>
+  </article>`;
+}
 function renderHome() {
-  const shown = ['extract-tables','rewrite-evidence','agent-check'].map(slug => RESULT_STORIES.find(item => item.slug === slug));
-  return `
-    <section class="hero">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-kicker">通用开源实践手册</div>
-          <h1>AI 怎么帮你做事？<br><span>先看结果。</span></h1>
-          <p class="lead">合并表格、改写文档、查资料、跑分析或把任务交给 Agent。按用途看实际对照，具体步骤、课程和接口都可以直接打开。</p>
-          <div class="btnrow"><a class="btn" href="#/cases">看实例对照 →</a><a class="quiet-link" href="#/map">查完整目录 ↗</a></div>
-        </div>
-        <div class="hero-console" aria-label="一项任务如何交付">
-          <div class="hc-bar"><span>从需求到可核验的交付</span><span>切换看示例</span></div>
-          <div class="hc-tabs" role="group" aria-label="选择交付状态">
-            ${HERO_STAGES.map((stage,i) => `<button type="button" data-hc-tab="${i}" aria-pressed="${i===0}">${stage.tab}</button>`).join('')}
-          </div><div class="hc-body" id="hc-body" aria-live="polite"></div>
-        </div>
+  const picks = ['osu-ap','nhc-files','cochrane','jamovi'];
+  return `<div class="med-wrap">
+    <section class="med-hero">
+      <div class="med-hero-copy">
+        <span class="med-eyebrow">公共书架 / MEDICAL COMMONS</span>
+        <h1>医学开放资源库</h1>
+        <p>从解剖图谱、临床指南到文献、统计和数据库。按用途找到原文，也看清哪些可以复用、哪些需要申请。</p>
+        ${medSearchForm('med-home-search')}
+        <nav class="med-shortcuts" aria-label="常查入口"><span>常查</span><a href="#/library/clinical">临床指南</a><a href="#/library/evidence">文献与循证</a><a href="#/library/research">报告规范</a></nav>
       </div>
+      <aside class="med-stack" aria-label="资源总览">
+        <div class="med-stack-top"><span>资源总览</span><span>按类查阅</span></div>
+        <a href="#/library"><strong>${MED_LIBRARY.length}</strong><div><b>医学资料与工具</b><span>教材、指南、证据与软件</span></div><span aria-hidden="true">↗</span></a>
+        <a href="#/toolkit"><strong>${TOOLKIT_DATASETS.length}</strong><div><b>数据库与接口</b><span>用途、访问条件、接口说明</span></div><span aria-hidden="true">↗</span></a>
+        <a href="#/map"><strong>${OPS.length}</strong><div><b>AI 实践操作</b><span>保留原有课程、做法和案例</span></div><span aria-hidden="true">↗</span></a>
+      </aside>
     </section>
-    <section class="part start-section" id="p1">
-      <div class="part-h"><h2>按你现在要做的事查</h2></div>
-      <div class="start-grid">
-        ${HOME_ENTRIES.map(([label,title,summary,primary,secondary]) => `<article class="start-card entry-card">
-          <span class="entry-tag">${label}</span><h3><a href="${primary}">${title}</a></h3><p>${summary}</p>
-          <div class="entry-links"><a class="start-action" href="${primary}">查看详情 →</a><a class="quiet-link" href="${secondary}">${title === '数据库与接口' ? '参考来源' : '看实例'} ↗</a></div>
-        </article>`).join('')}
-      </div>
+    <section class="med-section">
+      <div class="med-section-heading"><div><div class="med-ear">目录</div><h2>按用途找资料</h2></div><a href="#/library">全部资源 ↗</a></div>
+      <div class="med-topics">${MED_LIBRARY_GROUPS.map(([id,title,desc,en]) => `<a href="${medLibraryRoute(id)}">
+        <span>${en}</span><strong>${title}</strong><p>${desc}</p><span class="med-topic-arrow" aria-hidden="true">↗</span></a>`).join('')}</div>
     </section>
-    <section class="part showcase-part">
-      <div class="part-h"><h2>三个前后对照</h2></div>
-      <div class="start-grid">${shown.map(resultCard).join('')}</div>
+    <section class="med-section">
+      <div class="med-section-heading"><div><div class="med-ear">推荐入口</div><h2>几份可以直接打开的资料</h2></div><a href="#/library">查权限与语言 ↗</a></div>
+      <div class="med-features">${picks.map(id => medFeature(MED_LIBRARY.find(row => row.id === id))).join('')}</div>
     </section>
-    <section class="part home-library">
-      <div class="part-h"><h2>完整资料，按需打开</h2></div>
-      <div class="resource-list">
-        ${[
-          ['#/map','完整目录',`${CHS.length} 章 · ${OPS.length} 个操作 · ${TASKS.length} 个任务 · ${ADV.length} 篇专题`],
-          ['#/agents','站内 Agent 课程',`${AGENT_LESSONS.length} 节，含示例、指令和验收方法`],
-          ['#/practice','医学场景详解',`${MED_SCENARIOS.length} 项，含材料、做法与参考答案`],
-          ['#/practice/resources','公开 AI 课程','直接打开各机构原站，自行选读'],
-          ['#/distill','科研协作复盘','查看常见错误、前后区别和核验清单']
-        ].map(([href,title,summary]) => `<a href="${href}"><strong>${title}</strong><span>${summary}</span><span aria-hidden="true">↗</span></a>`).join('')}
-      </div>
-    </section>`;
+    <section class="med-section med-supplement">
+      <h2>AI 实践资料</h2><p>需要处理文件、写作、核对分析或复查 Agent 输出时，可打开站内原有内容。</p>
+      <div><a href="#/agents">Agent 课程 ↗</a><a href="#/cases">实例对照 ↗</a><a href="#/practice">医学 AI 场景 ↗</a><a href="#/practice/resources">公开 AI 课程 ↗</a><a href="#/map">完整操作与资料索引 ↗</a></div>
+    </section>
+  </div>`;
+}
+function renderMedLibrary(key, query) {
+  const group = medGroup(key);
+  const entries = group ? MED_LIBRARY.filter(item => item.group === key) : MED_LIBRARY;
+  return `<div class="med-wrap med-directory"><header class="med-library-intro">
+    <a class="med-breadcrumb" href="#/">← 医学开放资源库</a>
+    <h1>${group ? group[1] : '资源目录'}</h1><p>${group ? group[2] : '按主题、关键词和访问条件查找医学教材、指南、证据、数据库和工具。'}</p>
+    ${medSearchForm('med-library-search', query)}
+    <nav class="med-filter" aria-label="按领域切换">${[['','全部资源'], ...MED_LIBRARY_GROUPS].map(([id,label]) =>
+      `<a href="${medLibraryRoute(id)}"${id === (group?.[0] || '') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+  </header>
+  <div class="med-toolbar"><p id="med-count" role="status"></p>
+    <label>访问条件 <select id="med-access"><option value="">不限</option><option>开放许可</option><option>开源软件</option><option>公开可读</option><option>需申请</option><option>本站专题</option></select></label>
+  </div>
+  <div id="med-empty" hidden>没有找到匹配项。试试缩短关键词或取消访问条件筛选。</div>
+  <div class="med-collection">
+    ${entries.map(item => `<article id="med-${item.id}" data-med-resource="${item.id}">
+      <div class="med-record-text"><span class="med-owner">${esc(item.org)}</span>
+      <h2>${medLink(item)}</h2><p>${esc(item.summary)}</p>
+      <details><summary>使用条件与范围</summary><p>${esc(item.note)}</p></details></div>
+      <div class="med-record-meta"><span class="med-tag">${esc(item.access)}</span><span>${esc(item.lang)}</span>${medLink(item,'打开资源','med-open')}</div>
+    </article>`).join('')}
+  </div>${key === 'data' || !group ? '<div class="med-supplement med-section"><h2>需要接口细节？</h2><p>查看 35 个数据库与接口的分类、访问条件、接口地址和科研代码示例。</p><a href="#/toolkit">打开数据库与接口 →</a></div>' : ''}
+  <p class="med-rights">分类用于导航。外部材料能否下载、转载或改编，按具体资源的许可和使用条件核对。</p>
+  </div>`;
+}
+function initMedHome() {
+  const form = document.getElementById('med-home-search');
+  form.onsubmit = event => {
+    event.preventDefault();
+    const query = form.querySelector('input').value.trim();
+    location.hash = medLibraryRoute() + (query ? '?q=' + encodeURIComponent(query) : '');
+  };
+}
+function initMedLibrary(target) {
+  const form = document.getElementById('med-library-search');
+  const field = form.querySelector('input');
+  const access = document.getElementById('med-access');
+  const items = [...document.querySelectorAll('[data-med-resource]')];
+  function update() {
+    const found = new Set(medSearchItems(field.value).filter(item => !access.value || access.value === item.access).map(item => item.id));
+    items.forEach(item => item.hidden = !found.has(item.dataset.medResource));
+    const visible = items.filter(item => !item.hidden).length;
+    document.getElementById('med-count').textContent = visible + ' 项资源';
+    document.getElementById('med-empty').hidden = visible > 0;
+  }
+  field.oninput = access.onchange = update;
+  form.onsubmit = event => { event.preventDefault(); update(); };
+  update();
+  if (target) {
+    const card = document.getElementById('med-' + target);
+    if (card) { card.setAttribute('tabindex','-1'); card.focus({preventScroll:true}); card.scrollIntoView({block:'center'}); }
+  }
 }
 
 /* ================= 路线页 ================= */
@@ -3326,6 +3920,7 @@ function renderMap() {
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
   const practiceSec = sec('医学生 AI 实战', [['场景目录', '#/practice'], ['公开 AI 课程', '#/practice/resources']].concat(MED_SCENARIOS.map(item => [esc(item.title), scenarioRoute(item.slug)])));
+  const librarySec = sec('医学开放资源', [['全部资源','#/library']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
   const resultSec = sec('实例对照', [['全部实例','#/cases']].concat(RESULT_STORIES.map(item => [esc(item.title),'#/case/' + item.slug])));
   const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室 (360 例队列)", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
   COPYTXT.all = all.map(u => base + u).join("\n");
@@ -3336,7 +3931,7 @@ function renderMap() {
     <h1>全部直连入口</h1>
     <p class="lede">${base ? "每一页有可分享的固定地址。" : "下方是本地站内路径。打开线上版可复制可分享的完整地址。"}共 ${all.length} 条。</p>
     <div class="callout tip"><b>${base ? "复制全部地址" : "复制站内路径"}</b><p>下面每条可单独选中；也可以<button class="copy" data-copytxt="all">复制全部 ${all.length} 条</button>。${base ? "分享前请确认已获准公开内容。" : "这些路径仅供当前文件内部导航，不包含本机文件位置。"}</p></div>
-    ${chSecs}${advSec}${taskSec}${lessonSec}${practiceSec}${resultSec}${etcSec}
+    ${librarySec}${chSecs}${advSec}${taskSec}${lessonSec}${practiceSec}${resultSec}${etcSec}
     <div class="pager">
       <a class="pg prev" href="#/"><small>←</small><b>首页</b></a>
       <a class="pg next" href="#/open"><small>接下来 →</small><b>开源 · 许可 · 贡献</b></a>
@@ -4184,7 +4779,7 @@ function render() {
   document.querySelectorAll(".demo").forEach(d => { if (d._dispose) d._dispose(); });
   const sbm = document.getElementById("sbmods"); if (sbm) sbm.innerHTML = MODS.map(m => '<a href="#/' + m.id + '" class="' + (location.hash.replace(/^#\/?/, "") === m.id ? "on" : "") + '" style="--mc:' + m.c + '"><i></i>' + m.n + ' ' + m.name + '</a>').join("");
   const h = location.hash.replace(/^#\/?/, "");
-  let html;
+  let html, showMedHome = false;
   const mOp = /^op\/([\d.]+)$/.exec(h), mCh = /^ch\/(\d+)$/.exec(h), mApx = /^apx\/(.+)$/.exec(h);
   const mAdv = /^adv\/(a\d+)$/.exec(h);
   const mMod = /^m([1-6])$/.exec(h);
@@ -4192,6 +4787,9 @@ function render() {
   const tk = TASKS.find(x => x.id === h);
   const agentLesson = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
   const scenario = MED_SCENARIOS.find(item => h === "practice/" + item.slug);
+  const libraryPath = /^library(?:\/([a-z-]+))?(?:\?([^#]*))?$/.exec(h);
+  const libraryGroup = libraryPath?.[1] || '';
+  const libraryParams = new URLSearchParams(libraryPath?.[2] || '');
   const resultSlug = /^case\/([a-z0-9-]+)$/.exec(h)?.[1];
   const resultStory = resultSlug ? RESULT_STORIES.find(item => item.slug === resultSlug) : null;
   const resultCasePage = Boolean(resultStory) || /^cases(?:\/[a-z]+)?$/.test(h);
@@ -4203,6 +4801,10 @@ function render() {
   else if (mMod) { html = renderModule(MODS[+mMod[1] - 1]); document.title = MODS[+mMod[1] - 1].name + " · 开源 AI 手册"; }
   else if (/^lab(?:\/case\/\d+)?$/.test(h)) { html = renderLab(); document.title = "案例实验室 · 开源 AI 手册"; }
   else if (h === "distill") { html = renderDistill(); document.title = "科研协作复盘 · 开源 AI 手册"; }
+  else if (libraryPath) {
+    html = renderMedLibrary(libraryGroup, libraryParams.get('q') || '');
+    document.title = (medGroup(libraryGroup)?.[1] || "资源目录") + " · 医学开放资源库";
+  }
   else if (resultStory) { html = renderResultStory(resultStory); document.title = resultStory.title + " · 开源 AI 手册"; }
   else if (resultCasePage) { html = renderResultCases(h.split("/")[1]); document.title = "实例对照 · 开源 AI 手册"; }
   else if (scenario) { html = renderMedScenario(scenario); document.title = scenario.title + " · 开源 AI 手册"; }
@@ -4219,8 +4821,10 @@ function render() {
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 开源 AI 手册"; }
   else if (h === "roadmap") { html = renderRoadmap(); document.title = "学习路线 · 开源 AI 手册"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
-  else { html = renderHome(); document.title = "开源 AI 手册 · " + OPS.length + " 个操作"; }
-  const frontPage = !h || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
+  else { showMedHome = true; html = renderHome(); document.title = "医学开放资源库"; }
+  const medPage = showMedHome || Boolean(libraryPath);
+  document.body.classList.toggle("med-page", medPage);
+  const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   $("#main").innerHTML = html;
   initDemos();
@@ -4244,20 +4848,20 @@ function render() {
     };
     if (scenario.slug === "thresholds") initThresholdDemo();
   }
+  if (showMedHome) initMedHome();
   if (h === "toolkit") initToolkit();
   if (/^refs(?:\/\d+)?$/.test(h)) initIcmje();
-  if (!h || (!resultCasePage && !mOp && !mCh && !mApx && !mAdv && !mMod && !tk && !/^(agents|lab|distill|toolkit|adv|tasks|map|open|refs|roadmap|practice)/.test(h))) initHomeConsole();
   const id = null;
   $("#tree").innerHTML = buildTree();
   const isTask = h === "tasks" || TASKS.some(x => x.id === h);
-  const isHome = !resultCasePage && !practicePage && !mOp && !mCh && !mApx && !isTask && !/^(map|open|refs|log|roadmap|agents|lab|distill|toolkit|apx|adv|m[1-6])/.test(h);
+  const isHome = showMedHome;
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "log" && h === "log") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "map" && h === "map") || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !["clinical","digital"].includes(libraryGroup)) || (k === "clinical" && libraryGroup === "clinical") || (k === "digital" && libraryGroup === "digital") || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "roadmap" && h === "roadmap") || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "tasks" && (isTask || !!mOp || !!mCh || !!mAdv || !!mMod)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
@@ -4270,6 +4874,7 @@ function render() {
   buildToc();
   paintProgress();
   window.scrollTo(0, 0);
+  if (libraryPath) initMedLibrary(libraryParams.get("item"));
   const refPage = /^refs\/(\d+)$/.exec(h);
   if (refPage) { const ref = document.getElementById("ref-" + refPage[1]); if (ref) ref.scrollIntoView({block:"center"}); }
   const labCase = /^lab\/case\/(\d+)$/.exec(h);
@@ -4337,7 +4942,9 @@ function hits(q) {
     .map(row => ({ h: "#/practice/resources", no: "公开课", title: row[0], meta: row[1], sub: row[3] }));
   const results = RESULT_STORIES.filter(item => (item.title + " " + item.lead + " " + item.after).toLowerCase().includes(q))
     .map(item => ({h:"#/case/" + item.slug, no:"实例", title:item.title, meta:"前后对照", sub:item.lead}));
-  return results.concat(practice, openCourses, courses, f0, f3, f4, f5, f1, f2, d, e, b, c, a).slice(0, 18);
+  const medical = medSearchItems(q).map(item => ({h:medLibraryRoute(item.group) + "?item=" + item.id + "&q=" + encodeURIComponent(q),
+    no:"医学资源", title:item.title, meta:item.org + " · " + item.access, sub:item.summary}));
+  return medical.concat(results, practice, openCourses, courses, f0, f3, f4, f5, f1, f2, d, e, b, c, a).slice(0, 18);
 }
 function paintSearch() {
   const q = $("#sq").value;
