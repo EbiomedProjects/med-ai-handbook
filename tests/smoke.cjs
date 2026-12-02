@@ -36,11 +36,22 @@ function go(app, hash) {
 
 async function main() {
   const app = setup();
-  assert.equal(app.document.querySelectorAll('.cat-list li').length, 17);
+  assert.equal(app.document.querySelectorAll('.cat-list li').length, 18);
   assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 学习站/);
   assert.equal(app.document.querySelectorAll('.cat-list a[href="#/work/read"]').length, 1);
   assert.equal(app.document.querySelectorAll('.sb-top a').length >= 12, true);
   assert.ok(app.document.querySelector('.cat-list a[href="#/agents"]'));
+  assert.equal(app.document.querySelectorAll('.cat-list a[href="#/v2"]').length, 1);
+  go(app, '#/v2');
+  assert.match(app.document.querySelector('#main h1').textContent, /手册 · 重构版/);
+  assert.equal(app.document.querySelectorAll('#main .cards a').length, 12);
+  go(app, '#/v2/10.3');
+  assert.match(app.document.querySelector('#main h1').textContent, /本地模型/);
+  assert.ok(app.document.querySelector('#main table.v2-table'));
+  go(app, '#/v2/ch/9');
+  assert.match(app.document.querySelector('#main h1').textContent, /合规、伦理与边界/);
+  assert.ok(vm.runInContext('hits("去标识化").some(r => r.h === "#/v2/9.1")', app.context));
+  go(app, '#/');
   const form = app.document.querySelector('#med-home-search');
   form.querySelector('input').value = 'PubMed';
   form.onsubmit({preventDefault() {}});
@@ -310,12 +321,12 @@ async function main() {
   const count = vm.runInContext(`(() => {
     const routes = ['#/', '#/work', ...WORKFLOWS.map(w => '#/work/' + w.id), '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/results', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
       ...MED_SCENARIOS.map(s => '#/results/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
-      ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), ...TASKS.map(t => '#/' + t.id),
+      ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), '#/v2', ...HB2.chapters.map(c => '#/v2/ch/' + c.n), ...HB2.topics.map(t => '#/v2/' + t.n), ...TASKS.map(t => '#/' + t.id),
       ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
     for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
     return routes.length;
   })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 269);
+  assert.equal(count, 322);
   const animated = setup({ hash: '#/t1', reducedMotion: false });
   const animatedDemo = animated.document.querySelector('#demo-t1');
   const playButton = animatedDemo.querySelector('[data-dm="play"]');
@@ -361,3 +372,5 @@ async function main() {
   console.log('Non-visual checks only: inspect layouts and assistive technology in a real browser.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
+
+
