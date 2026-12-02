@@ -3112,11 +3112,11 @@ function renderLab() {
         </div>
         <p id="sample-status" role="status"></p>
       </div>
-      <p class="lab-foot">进阶练习：先把 3 个 CSV 和审计脚本下载到电脑同一目录，再用下方“Agent 指令生成器”让本地编码 Agent 自动查出所有埋藏脏行。<a href="#/t1">查看任务 1：完整基线表制作流程 ↗</a></p>
+      <p class="lab-foot">进阶练习：先把 3 个 CSV 和审计脚本下载到电脑同一目录，再用下方的任务指令让本地 Agent 复查，并对照患者级审计记录。<a href="#/t1">查看任务 1：完整基线表制作流程 ↗</a></p>
     </section>
 
     <section class="lab-section" id="lab-pipeline" aria-labelledby="pipe-title">
-      <div class="lab-head"><div><h2 id="pipe-title">运行对照实验</h2><p>先比较两个预设，再单独切换一条规则。观察样本交集、训练与验证重叠、以及同一验证口径下的 AUC。</p></div></div>
+      <div class="lab-head"><div><h2 id="pipe-title">运行对照实验</h2><p>先比较两个预设，再单独切换一条规则。观察样本交集、训练与验证重叠，以及当前规则下的 AUC。切换规则可能改变评估人群。</p></div></div>
       <div class="pipe-actions"><button type="button" class="btn" id="pipe-strict">启用审计规则</button><button type="button" class="btn ghost" id="pipe-reset">恢复未审计流程</button><button type="button" class="btn ghost" id="pipe-download">下载患者级审计表 ↓</button><span id="pipe-export-status" role="status"></span></div>
       <div class="pipe-box">
         <div class="pipe-switches" role="group" aria-label="实验规则">
@@ -3161,7 +3161,7 @@ function renderLab() {
           <div class="builder-bar"><span>可以直接复制发给本地 AI / Agent</span><span>本地实时生成</span></div>
           <pre id="build-preview" aria-live="polite"></pre>
           <div class="builder-actions"><button id="build-copy">复制这句话</button><span id="build-status" role="status"></span></div>
-          <p>切记：仅对脱敏/合成练习表测试；处理医院真实数据时严禁把含患者姓名/住院号的原始文件粘贴到外部公网对话中。</p>
+          <p>这个练习使用合成数据。处理真实数据前，先核对数据协议、机构授权和允许使用的工具环境。</p>
         </div>
       </div>
     </section>
