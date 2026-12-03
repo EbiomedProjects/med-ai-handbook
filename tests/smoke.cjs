@@ -42,11 +42,15 @@ async function main() {
   const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
 
   /* ---------- 首页与导航 ---------- */
-  assert.equal(app.document.querySelectorAll('.cat-list li').length, 13, '首页目录：6 个主题 + 7 个保留栏目');
+  assert.equal(app.document.querySelectorAll('.cat-list li').length, 0, '首页目录已移除');
+  assert.ok(app.document.querySelector('.latest-home .latest-empty'), '首页改为最新推送占位');
+  assert.match(app.document.querySelector('.latest-home').textContent, /最新推送/);
+  assert.match(app.document.querySelector('.latest-home').textContent, /敬请期待/);
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="latest"]'), '顶部导航有全部推文');
+  assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏有全部推文');
+  assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
   assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
   for (const th of themes) {
-    assert.equal(app.document.querySelectorAll('.cat-list a[href="#/' + th.id + '"]').length, 1, th.name + ' 出现在首页目录');
-    assert.equal(app.document.querySelectorAll('.cat-list a[href="#/' + th.id + '"]')[0].querySelector('.cat-no').textContent, th.no);
     assert.ok(app.document.querySelector('.top-nav a[data-topnav="' + th.id + '"]'), '顶部导航有 ' + th.name);
     assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);
   }
@@ -145,6 +149,15 @@ async function main() {
     assert.equal(prevHash, '#/' + art.theme + '/' + art.slug);
   }
   assert.equal(articles.length, vm.runInContext('Object.keys(MED_ARTICLES).length', ctx), '文章数与数据表一致');
+  const caseCounts = vm.runInContext('RESULT_STORIES.reduce((m, x) => (m[x.target] = (m[x.target] || 0) + 1, m), {})', ctx);
+  assert.equal(Object.values(caseCounts).reduce((a, b) => a + b, 0), 24, '24 条实例已分配到文章');
+  for (const [slug, count] of Object.entries(caseCounts)) {
+    const art = articles.find(a => a.slug === slug);
+    assert.ok(art, '实例目标文章存在：' + slug);
+    go(app, '#/' + art.theme + '/' + slug);
+    assert.equal(app.document.querySelectorAll('#main .inline-case').length, count, slug + ' 嵌入对应实例');
+    assert.ok(app.document.querySelector('#main .inline-case .ic-take'), slug + ' 实例有可迁移结论');
+  }
 
   /* ---------- 旧栏目路径重定向 ---------- */
   const redirects = { '#/work': '#/clinical', '#/work/read': '#/clinical', '#/v2': '#/evidence', '#/v2/10.3': '#/evidence', '#/tasks': '#/clinical', '#/t1': '#/clinical', '#/results': '#/clinical', '#/lab': '#/imaging', '#/lab/case/3': '#/imaging' };
@@ -173,8 +186,14 @@ async function main() {
   assert.match(app.document.querySelector('#ref-7').textContent, /STROBE/);
   go(app, '#/library');
   assert.equal(app.document.querySelector('#med-count').textContent, '50 项资源');
+  go(app, '#/latest');
+  assert.match(app.document.querySelector('#main h1').textContent, /全部推文/);
+  assert.match(app.document.querySelector('#main').textContent, /敬请期待/);
   go(app, '#/cases');
-  assert.ok(app.document.querySelector('.start-grid'));
+  assert.equal(app.location.hash, '#/latest', '旧实例目录回落到全部推文');
+  const oldCase = setup({ hash: '#/case/cohort' });
+  vm.runInContext('render()', oldCase.context, { timeout: 10000 });
+  assert.equal(oldCase.location.hash, '#/imaging/prediction-target-and-timing', '旧实例条目落到对应文章');
   go(app, '#/distill');
   assert.equal(app.document.querySelectorAll('.medv-item').length, 6, '科研协作复盘成为第六个主题');
   assert.match(app.document.querySelector('#main h1').textContent, /科研协作复盘/);

@@ -32,8 +32,8 @@ function render(hash) {
 const ROUTES = [
   '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
-  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/practice/resources', '#/library/sources', '#/toolkit?d=5',
-  '#/case/sbar-and-notes', '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',
+  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/latest', '#/practice/resources', '#/library/sources', '#/toolkit?d=5',
+  '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',
   '#/distill/prediction-project-postmortem', '#/distill/audit-into-checklist', '#/distill/environment-and-path',
   '#/distill/long-task-recovery', '#/distill/figure-version-lock', '#/distill/project-handover-memory'
 ];
