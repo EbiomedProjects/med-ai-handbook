@@ -2261,6 +2261,10 @@ kbd{box-shadow:0 1px 0 var(--line-strong)}
 
 /* Agent popular-science guide */
 .ag-loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.agent-guide-doc{max-width:1040px;width:100%;margin-inline:auto}
+.doc{margin-inline:auto}
+.return-bar{margin-inline:auto}
+.return-bar:has(+ .agent-guide-doc){max-width:1040px}
 .ag-loop-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
 .ag-loop-step small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc);margin-bottom:6px}
 .ag-loop-step b{display:block;font-size:15.5px;margin-bottom:6px;color:var(--txt)}
@@ -3889,7 +3893,7 @@ function wireSectionJumps() {
 }
 
 function renderAgentGuide() {
-  return `<article class="doc">
+  return `<article class="doc agent-guide-doc">
     <div class="crumb"><a href="#/">首页</a><span>/</span><b>认识 AI Agent</b></div>
     <h1>认识 AI Agent：先搞懂它怎么干活，再学具体操作</h1>
     <div class="meta"><span class="chip tag">核心科普 · 操作前置</span><span class="chip">零基础必读</span><span class="chip">约 8 分钟读完</span></div>
@@ -5469,7 +5473,7 @@ function renderV2Index() {
 function renderV2Chapter(n) {
   const c = v2ChOf(n), list = V2T.filter(t => t.ch === n);
   document.title = `第 ${n} 章 ${c.name} · 操作手册`;
-  return `<article class="doc">
+  return `<article class="doc agent-guide-doc">
     <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">操作手册</a><span>/</span><b>第 ${n} 章</b></div>
     <h1>第 ${n} 章 · ${esc(c.name)}</h1>
     <div class="meta"><span class="chip">${c.count} 题</span><button class="chip lnk" data-lnk>复制本章链接</button></div>
@@ -5487,7 +5491,7 @@ function renderV2Chapter(n) {
 function renderV2Topic(n) {
   const t = v2Of(n), c = v2ChOf(t.ch), i = V2T.indexOf(t), p = V2T[i - 1], nx = V2T[i + 1];
   document.title = `${t.n} ${t.title} · 操作手册`;
-  return `<article class="doc">
+  return `<article class="doc agent-guide-doc">
     <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">操作手册</a><span>/</span><a href="#/v2/ch/${t.ch}">第 ${t.ch} 章 ${esc(c.name)}</a><span>/</span><b>${t.n}</b></div>
     <h1>${esc(t.title)}</h1>
     <div class="meta"><span class="chip">第 ${t.ch} 章 · ${esc(c.name)}</span><button class="chip lnk" data-lnk>复制本页链接</button></div>
@@ -6469,7 +6473,7 @@ function render() {
   else { showMedHome = true; html = renderHome(); document.title = "医学 AI 学习站"; }
   const medPage = showMedHome || Boolean(libraryPath) || h === "work" || Boolean(mWork);
   document.body.classList.toggle("med-page", medPage);
-  const frontPage = medPage || Boolean(mWork) || h === "work" || (resultCasePage && !resultStory) || h === "roadmap" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
+  const frontPage = medPage || Boolean(mWork) || h === "work" || (resultCasePage && !resultStory) || h === "roadmap" || h === "agent-guide" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   const foot = pageFooter(h);
   if (foot) html = /<\/article>\s*$/.test(html) ? html.replace(/<\/article>\s*$/, foot + "</article>") : html + foot;
