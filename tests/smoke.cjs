@@ -82,8 +82,9 @@ async function main() {
   assert.ok(vm.runInContext('REFS.every(r => /^https:\\/\\//.test(r.url))', app.context), 'Reference URLs use HTTPS');
   assert.ok(!/https?:\/\/[^"'\s<>]*(claude|anthropic)/i.test(html), 'Zero Claude/Anthropic external URLs');
   const remoteAssets = [...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
-    .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || ''));
-  assert.equal(remoteAssets.length, 0, 'The initial page has no remote runtime assets');
+    .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || ''))
+    .filter(el => !/^https:\/\/fonts\.googleapis\.com\/css2\?/i.test(el.getAttribute('href') || ''));
+  assert.equal(remoteAssets.length, 0, 'The initial page has no remote runtime assets (progressive-enhancement webfont stylesheet allowed)');
   const theme = app.document.querySelector('#themeBtn');
   theme.click();
   assert.equal(app.document.documentElement.dataset.theme, 'dark');

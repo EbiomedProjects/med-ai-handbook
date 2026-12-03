@@ -3,6 +3,9 @@
 <head>
 <meta name="handbook-edition" content="medical-commons-20261202">
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医学 AI 学习站</title>
 <meta name="description" content="医学开放资源导航：教材图谱、临床指南、文献与循证、科研统计、数据库和数字医学工具。">
@@ -1744,7 +1747,16 @@ body{line-height:1.8}
 .dm-body{border-radius:12px;overflow:hidden;border-color:var(--line-strong);background:var(--line-strong)}
 .dm-u{background:var(--bg2);color:var(--txt);border-radius:14px 14px 4px 14px}
 .dm-a{border-radius:14px 14px 14px 4px}
-.hb code{border-radius:5px}</style>
+.hb code{border-radius:5px}
+:root{
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,"SimSun",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.hd h1{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
+.chcard h3,.card h3,.start-card h3{font-family:var(--serif);font-weight:600;letter-spacing:.005em}
+.brand .bt{font-family:var(--serif);font-weight:700}
+.hero-kicker,.lab-label,.hd-eyebrow{font-family:var(--mono);font-weight:500}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -6010,6 +6022,7 @@ render();
 </script>
 </body>
 </html>
+
 
 
 
