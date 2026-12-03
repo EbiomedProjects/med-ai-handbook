@@ -51,7 +51,7 @@ assert.equal(search.getAttribute('aria-label'), '筛选本目录');
 go(app, '#/');
 const actions = [...app.document.querySelectorAll('.home-actions a')];
 assert.equal(actions.length, 3);
-assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit']);
+assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=0']);
 
 /* Disclosure generator starts blank and does not assert unconfirmed facts. */
 go(app, '#/refs');
@@ -103,11 +103,42 @@ assert.match(byId.r10.code, /空组/);
 assert.match(byId.r10.code, /raise SystemExit/);
 assert.match(byId.r13.code, /norm_id\(split\["patient_id"\]\)/);
 assert.match(byId.r13.code, /overlap/);
+assert.match(byId.r13.code, /ALLOWED/);
+assert.match(byId.r13.code, /validation/);
+assert.match(byId.r13.code, /空组/);
+assert.match(byId.r13.code, /unassigned/);
+assert.match(byId.r16.code, /bad_outcome/);
+assert.match(byId.r16.code, /实际插补字段/);
+assert.match(byId.r16.code, /meth\[setdiff/);
+assert.match(byId.r16.code, /完整病例/);
+assert.match(byId.r21.code, /min_answered/);
+assert.match(byId.r21.code, /complete\.cases/);
+assert.match(byId.r21.code, /dat\[dat\$eligible/);
+assert.match(byId.r26.code, /write_new/);
+assert.match(byId.r26.code, /skipped/);
+assert.doesNotMatch(byId.r26.code, /\.write_text\(readme\)/);
+
+/* Library category links keep the current route and point at a real section. */
+go(app, '#/library/sources');
+const srcJumps = [...app.document.querySelectorAll('.src-jump a')];
+assert.equal(srcJumps.length, 10, 'ten source-category jumps');
+assert.ok(srcJumps.every(a => /^#\/library\/sources\?sec=s\d+$/.test(a.getAttribute('href'))), 'category links stay on the source page');
+assert.ok(!app.document.querySelector('.src-jump a[href^="#src-"]'), 'no bare hash jumps');
 
 /* Forest plot is present and carries the constructed-data caption. */
 go(app, '#/evidence/systematic-review-forest');
 assert.ok(app.document.querySelector('figure.forest-figure svg'));
 assert.match(app.document.querySelector('figure.forest-figure figcaption').textContent, /构造数据算例/);
 assert.match(app.document.querySelector('figure.forest-figure figcaption').textContent, /0\.647/);
+const forestRows = [...app.document.querySelectorAll('.forest-values tbody tr')];
+assert.equal(forestRows.length, 5, 'four studies plus pooled row');
+assert.match(forestRows[1].textContent, /0\.60 \(0\.35–1\.02\)/);
+assert.match(forestRows[0].textContent, /27\.6%/);
+assert.match(app.document.querySelector('figure.forest-figure svg').textContent, /0\.60 \(0\.35–1\.02\)/);
+const squares = [...app.document.querySelectorAll('figure.forest-figure svg rect')].map(r => r.getAttribute('width'));
+assert.ok(new Set(squares).size > 1, 'square areas encode different weights');
+
+/* The route scanner must fail CI, not just print problems. */
+assert.match(fs.readFileSync(path.join(__dirname, 'scan.cjs'), 'utf8'), /process\.exitCode = 1/);
 
 console.log('REGRESSIONS OK: TOC, filter escaping, home entry, disclosure defaults, 27 recipes + six categories, forest plot');

@@ -74,7 +74,7 @@ npm test
 `npm test` 依次运行：
 
 - `tests/smoke.cjs`：结构、路由、旧链接、课程与资源；
-- `tests/scan.cjs`：32 条主路由与站内锚点；
+- `tests/scan.cjs`：34 条主路由与站内锚点，发现问题时以非零码退出；
 - `tests/i18n.cjs`：88 条路由英文覆盖与侧栏语言一致性；
 - `tests/regressions.cjs`：文章目录、搜索转义、首页入口、披露默认值、模板标题、森林图。
 

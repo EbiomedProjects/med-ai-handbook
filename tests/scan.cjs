@@ -32,7 +32,7 @@ function render(hash) {
 const ROUTES = [
   '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
-  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/latest', '#/practice/resources', '#/library/sources', '#/toolkit?d=5',
+  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?sec=s1', '#/toolkit?d=5', '#/toolkit?r=0',
   '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',
   '#/distill/prediction-project-postmortem', '#/distill/audit-into-checklist', '#/distill/environment-and-path',
   '#/distill/long-task-recovery', '#/distill/figure-version-lock', '#/distill/project-handover-memory'
@@ -64,4 +64,9 @@ for (const href of seen) {
   if (href === '#/practice/resources') continue; // 保留栏目：公开 AI 课程
   if (/^#\/(practice|results|tasks|work|v2|lab|op|ch|apx)\b/.test(href)) problems.push('仍存在旧栏目直链 ' + href);
 }
-console.log(problems.length ? 'PROBLEMS\n' + problems.join('\n') : 'SCAN OK: ' + ROUTES.length + ' routes, ' + seen.size + ' distinct internal anchors');
+if (problems.length) {
+  console.error('PROBLEMS\n' + problems.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log('SCAN OK: ' + ROUTES.length + ' routes, ' + seen.size + ' distinct internal anchors');
+}

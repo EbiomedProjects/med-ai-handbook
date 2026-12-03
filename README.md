@@ -25,7 +25,7 @@
 index.html         单文件站点（HTML + CSS + JS + 中英词典）
 tests/             非视觉检查
   smoke.cjs        结构、路由、旧链接、课程与资源
-  scan.cjs         32 条主路由与站内锚点
+  scan.cjs         34 条主路由与站内锚点，发现问题时以非零码退出
   i18n.cjs         88 条路由的英文覆盖与侧栏语言一致性
   regressions.cjs  文章目录、搜索转义、首页入口、披露默认值、模板标题、森林图
 package.json       只用于跑检查；站点本身不需要 npm
@@ -41,7 +41,7 @@ npm ci
 npm test
 ```
 
-`npm test` 依次运行 `smoke`、`scan`、`i18n`、`regressions`。检查覆盖 DOM、路由、英文替换与关键交互，不替代真实浏览器、键盘与窄屏测试。
+`npm test` 依次运行 `smoke`、`scan`、`i18n`、`regressions`。检查覆盖 DOM、路由、英文替换与关键交互，不替代真实浏览器、键盘与窄屏测试。`scan` 发现问题时会返回非零退出码，避免错误版本直接通过发布检查。
 
 ## 内容口径
 
