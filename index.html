@@ -3968,37 +3968,53 @@ function renderAgentGuide() {
     </section>
 
     <section class="blk"><h2><i>03A</i>不要搞混：AI 大模型（大脑） vs AI Agent（带手脚的系统）</h2>
-      <p>很多新手容易把 <strong>DeepSeek、Kimi、千问、豆包</strong> 和 <strong>ZCode、WorkBuddy、Pi、Cursor</strong> 混为一谈。其实它们处于完全不同的两层：</p>
+      <p>很多新手容易把 <strong>DeepSeek、Kimi、千问、豆包</strong> 和 <strong>DeepSeek/Kimi CLI、ZCode、WorkBuddy、Pi、Cursor</strong> 混为一谈。其实它们处于完全不同的两层：</p>
       <ul>
         <li><strong>AI 大模型（LLM）= “大脑 / 发动机”</strong>：负责理解语言、逻辑推理、写代码与总结。你在网页版和它聊天时，它主要在“出主意”；同时它也提供 API，给下面的 Agent 当大脑用。</li>
         <li><strong>AI Agent（智能体工具）= “带手脚与工具箱的驾驶舱”</strong>：它把大模型接进来，再挂载上<strong>本地文件读写、终端命令执行、外部数据库（MCP）</strong>。真正能帮你打开医院脱敏表格、跑 Python、看报错重改的，是 Agent 工具。</li>
       </ul>
 
-      <h4>第一类 · 底层主力：主流 AI 大模型平台官网（负责推理、写作与提供 API 底座）</h4>
+      <h4>第一类 · 底层主力：主流 AI 大模型平台官网（11 家 · 负责推理、写作与提供 API 底座）</h4>
       <div class="tbl-wrap"><table>
         <thead><tr><th>大模型平台</th><th>核心优势与特点</th><th>适合医学生的用法</th><th>官网直达</th></tr></thead>
         <tbody>
-          <tr><td><strong>DeepSeek（深度求索）</strong></td><td>数学/逻辑推理与代码能力突出，开源权重支持本地部署，API 极高性价比</td><td>写复杂统计脚本、排查代码报错、接入开源 Agent 作后端大脑</td><td><a class="src" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer">deepseek.com ↗</a></td></tr>
+          <tr><td><strong>DeepSeek（深度求索）</strong></td><td>数学/逻辑推理（R1）与代码能力突出，开源权重支持本地部署，API 极高性价比</td><td>复杂统计脚本编写、生信报错分析、接入开源 Agent 作后端大脑</td><td><a class="src" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer">deepseek.com ↗</a></td></tr>
           <tr><td><strong>通义千问（Qwen）</strong></td><td>中文理解与长文档稳定，Qwen 开源模型家族在本地显卡部署生态极全</td><td>中文文献梳理、用 Qwen 开源模型作院内本地化推理底座</td><td><a class="src" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener noreferrer">tongyi.aliyun.com ↗</a></td></tr>
           <tr><td><strong>Kimi（月之暗面）</strong></td><td>超长上下文读取能力强，支持同时上传多篇长 PDF 文献对照</td><td>一次性通读多篇英文指南/文献、对比研究方法差异</td><td><a class="src" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer">kimi.moonshot.cn ↗</a></td></tr>
           <tr><td><strong>豆包（Doubao）</strong></td><td>响应快、语音与移动端交互流畅，日常资料总结门槛极低</td><td>课堂概念速查、英文口语/医患沟通对练、日常笔记整理</td><td><a class="src" href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer">doubao.com ↗</a></td></tr>
-          <tr><td><strong>OpenAI ChatGPT / Google Gemini</strong></td><td>英文学术润色、跨模态图表理解与复杂推理综合能力成熟</td><td>英文论文语法润色、复杂统计方法学拆解、多语言文献核对</td><td><a class="src" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">chatgpt.com ↗</a> · <a class="src" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com ↗</a></td></tr>
+          <tr><td><strong>智谱清言（GLM）</strong></td><td>中英文双语与代码/工具调用生态完善，提供 GLM 系列开放 API</td><td>文献摘要整理、配合 ZCode/Agent 工具调用执行科研脚本</td><td><a class="src" href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer">chatglm.cn ↗</a></td></tr>
+          <tr><td><strong>讯飞星火（Spark）</strong></td><td>中文语音识别与医疗/教育行业知识生态积累深厚</td><td>语音转写笔记整理、医学课堂知识问答与概念梳理</td><td><a class="src" href="https://xinghuo.xfyun.cn/" target="_blank" rel="noopener noreferrer">xinghuo.xfyun.cn ↗</a></td></tr>
+          <tr><td><strong>文心一言（ERNIE）</strong></td><td>中文百科检索与长文生成生态丰富，支持文档问答</td><td>中文资料综述初稿梳理与格式整理</td><td><a class="src" href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer">yiyan.baidu.com ↗</a></td></tr>
+          <tr><td><strong>MiniMax 海螺 AI</strong></td><td>长文本与多模态交互响应快，开放 API 性价比高</td><td>英文长文阅读辅助、API 接入本地 Agent</td><td><a class="src" href="https://hailuoai.com/" target="_blank" rel="noopener noreferrer">hailuoai.com ↗</a></td></tr>
+          <tr><td><strong>OpenAI ChatGPT / GPT</strong></td><td>英文学术润色、复杂方法学推理与跨模态图表分析综合能力成熟</td><td>英文论文语法润色、复杂统计方案拆解、多语言文献核对</td><td><a class="src" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">chatgpt.com ↗</a></td></tr>
+          <tr><td><strong>Google Gemini</strong></td><td>原生超长上下文与多模态理解（视频/PDF/图表），生态工具完善</td><td>一次性分析超长 PDF 指南、跨模态数据核对与研究辅助</td><td><a class="src" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">gemini.google.com ↗</a></td></tr>
+          <tr><td><strong>Meta Llama（开源底座）</strong></td><td>全球最主流开源大模型家族，可配合 Ollama/vLLM 完全离线部署</td><td>医院内网受控机器本地离线跑脱敏病历结构化抽取</td><td><a class="src" href="https://llama.meta.com/" target="_blank" rel="noopener noreferrer">llama.meta.com ↗</a></td></tr>
         </tbody>
       </table></div>
 
-      <h4>第二类 · 真正动手干活：主流 AI Agent 工具官网（挂载工具、读写文件、执行闭环）</h4>
+      <h4>第二类 · 真正动手干活：主流 AI Agent 工具官网（16 款 · 挂载工具、读写文件、执行闭环）</h4>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>AI Agent 工具</th><th>运行形态与定位</th><th>特点与适合医学生的场景</th><th>官网直达</th></tr></thead>
+        <thead><tr><th>AI Agent 工具</th><th>运行形态与定位</th><th>特点与适合医学生的场景</th><th>官网 / 开源主页</th></tr></thead>
         <tbody>
-          <tr><td><strong>WorkBuddy（腾讯）</strong></td><td>桌面办公 AI Agent 工作空间</td><td>面向非程序员的桌面 Agent，直接在工作空间里联动处理文档、表格与汇报材料</td><td><a class="src" href="https://www.workbuddy.ai/" target="_blank" rel="noopener noreferrer">workbuddy.ai ↗</a></td></tr>
+          <tr><td><strong>DeepSeek 开放平台 / Agent 生态</strong></td><td>开放 API + 各类兼容 CLI/IDE Agent</td><td>通过官方 API 接入 Cline / Aider / Roo Code 等终端 Agent，以极低成本驱动整套科研自动化流水线</td><td><a class="src" href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">platform.deepseek.com ↗</a></td></tr>
+          <tr><td><strong>Kimi Code CLI（月之暗面）</strong></td><td>官方终端 AI 编程 Agent</td><td>Kimi 官方推出的命令行 Agent，直接在终端读写项目文件、跑脚本与执行多步工具调用</td><td><a class="src" href="https://github.com/MoonshotAI/kimi-code" target="_blank" rel="noopener noreferrer">MoonshotAI/kimi-code ↗</a></td></tr>
+          <tr><td><strong>Qwen Code（阿里千问）</strong></td><td>官方开源终端编程 Agent</td><td>千问团队开源的命令行 Agent，支持复杂多步工具调用、代码排查与本地环境执行</td><td><a class="src" href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener noreferrer">QwenLM/qwen-code ↗</a></td></tr>
+          <tr><td><strong>Trae（字节跳动）</strong></td><td>AI 原生代码 IDE + Agent</td><td>中文界面友好，内置 Builder 模式可直接规划多文件改动、跑终端命令与预览结果</td><td><a class="src" href="https://www.trae.ai/" target="_blank" rel="noopener noreferrer">trae.ai ↗</a></td></tr>
+          <tr><td><strong>WorkBuddy（腾讯）</strong></td><td>桌面办公 AI Agent 工作空间</td><td>面向非程序员的桌面 Agent，直接在工作空间里联动处理 Word/Excel/PDF 与汇报材料</td><td><a class="src" href="https://www.workbuddy.ai/" target="_blank" rel="noopener noreferrer">workbuddy.ai ↗</a></td></tr>
           <tr><td><strong>ZCode（智谱）</strong></td><td>Agentic 编程开发环境</td><td>面向 GLM 模型生态的 Agentic 开发环境，支持多步代码编写、终端执行与工具调用</td><td><a class="src" href="https://zcode.z.ai/" target="_blank" rel="noopener noreferrer">zcode.z.ai ↗</a></td></tr>
           <tr><td><strong>Pi（Pi Agent）</strong></td><td>极简终端命令行 Agent</td><td>轻量开源的 CLI 编码 Agent，架构清晰、支持工具与技能扩展，适合跑自动化脚本</td><td><a class="src" href="https://pi.dev/" target="_blank" rel="noopener noreferrer">pi.dev ↗</a></td></tr>
           <tr><td><strong>VS Code Agent Mode</strong></td><td>开源编辑器内置 Agent + MCP</td><td>直接在工作区读写代码、跑终端并挂载外部 MCP 工具，最推荐作医学科研主力环境</td><td><a class="src" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">code.visualstudio.com ↗</a></td></tr>
-          <tr><td><strong>Cursor / Windsurf</strong></td><td>AI 原生代码 IDE</td><td>深度项目索引与多文件协同修改，适合搭建复杂多模态机器学习与可视化项目</td><td><a class="src" href="https://www.cursor.com/" target="_blank" rel="noopener noreferrer">cursor.com ↗</a> · <a class="src" href="https://windsurf.com/" target="_blank" rel="noopener noreferrer">windsurf.com ↗</a></td></tr>
-          <tr><td><strong>Cline（开源 IDE 插件）</strong></td><td>可自由换大脑的开源 Agent</td><td>在 VS Code 里按步授权运行，可自由接入 DeepSeek / 通义千问 / 本地 Ollama 模型</td><td><a class="src" href="https://cline.bot/" target="_blank" rel="noopener noreferrer">cline.bot ↗</a></td></tr>
+          <tr><td><strong>Cursor</strong></td><td>AI 原生代码 IDE</td><td>深度项目索引与多文件协同修改，适合搭建复杂多模态机器学习与可视化项目</td><td><a class="src" href="https://www.cursor.com/" target="_blank" rel="noopener noreferrer">cursor.com ↗</a></td></tr>
+          <tr><td><strong>Windsurf</strong></td><td>AI 原生 IDE（Cascade Agent）</td><td>擅长跨文件上下文感知与终端联动执行，适合大型数据分析仓库维护</td><td><a class="src" href="https://windsurf.com/" target="_blank" rel="noopener noreferrer">windsurf.com ↗</a></td></tr>
+          <tr><td><strong>Cline</strong></td><td>可自由换大脑的开源 IDE Agent</td><td>在 VS Code 里按步授权运行，可自由接入 DeepSeek / Kimi / Qwen / 本地 Ollama 模型</td><td><a class="src" href="https://cline.bot/" target="_blank" rel="noopener noreferrer">cline.bot ↗</a></td></tr>
+          <tr><td><strong>Roo Code</strong></td><td>开源多角色 IDE Agent</td><td>支持自定义不同角色模式（如“只读审计”“脚本编写”），可接入任意模型 API</td><td><a class="src" href="https://roocode.com/" target="_blank" rel="noopener noreferrer">roocode.com ↗</a></td></tr>
+          <tr><td><strong>Aider</strong></td><td>开源终端 Git 协同 Agent</td><td>专注于命令行下的代码修改与自动 Git 提交留痕，适合严谨的可复现脚本迭代</td><td><a class="src" href="https://aider.chat/" target="_blank" rel="noopener noreferrer">aider.chat ↗</a></td></tr>
+          <tr><td><strong>OpenHands</strong></td><td>开源自主软件工程 Agent 平台</td><td>支持沙盒容器执行终端、浏览网页与批量复现实验脚本</td><td><a class="src" href="https://docs.all-hands.dev/" target="_blank" rel="noopener noreferrer">docs.all-hands.dev ↗</a></td></tr>
+          <tr><td><strong>OpenAI Codex CLI</strong></td><td>OpenAI 官方终端编码 Agent</td><td>轻量命令行 Agent，在本地目录直接读文件、跑测试与执行代码任务</td><td><a class="src" href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">openai/codex ↗</a></td></tr>
+          <tr><td><strong>Gemini CLI</strong></td><td>Google 官方开源终端 Agent</td><td>在命令行调用 Gemini 超长上下文处理本地代码库、文档检索与 MCP 工具</td><td><a class="src" href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">google-gemini/gemini-cli ↗</a></td></tr>
         </tbody>
       </table></div>
-      <div class="callout tip"><b>搭配思路</b><p>你完全可以用 <strong>Cline / Pi / VS Code</strong> 这类 Agent 工具作“手脚”，在后台接入 <strong>DeepSeek / Qwen / 本地模型</strong> 作“大脑”；如果不想折腾代码编辑器、主要处理日常 Word/Excel/PDF 整理，可以直接用 <strong>WorkBuddy</strong> 等桌面办公 Agent。</p></div>
+      <div class="callout tip"><b>搭配思路</b><p>你完全可以用 <strong>Kimi Code CLI / Qwen Code / Cline / Pi / VS Code</strong> 这类 Agent 工具作“手脚”，在后台接入 <strong>DeepSeek / Kimi / 千问 / 本地模型</strong> 作“大脑”；如果不想折腾代码编辑器、主要处理日常 Word/Excel/PDF 整理，可以直接用 <strong>WorkBuddy</strong> 等桌面办公 Agent。</p></div>
     </section>
 
     <section class="blk"><h2><i>04</i>用好 Agent 必须吃透的 6 个核心概念</h2>
@@ -5083,6 +5099,222 @@ const MED_LIBRARY = [
     "summary": "查中国卫生健康政策文件、标题、发布日期与原文。",
     "note": "重点核对发布部门、适用范围和当前有效版本。",
     "keywords": "国内 中文 国家卫健委 政策 规范"
+  },
+  {
+    "id": "teachmeanatomy",
+    "group": "foundations",
+    "title": "TeachMeAnatomy",
+    "org": "TeachMeSeries",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://teachmeanatomy.info/",
+    "summary": "按人体系统组织的医学解剖学精讲与高清晰度示意图，附临床关联要点。",
+    "note": "网页正文公开可读，适合医学生快速复习局部解剖结构与神经血管走行。",
+    "keywords": "解剖 临床解剖 图谱 血管 神经"
+  },
+  {
+    "id": "histology-guide",
+    "group": "foundations",
+    "title": "Histology Guide（虚拟组织学图谱）",
+    "org": "University of Minnesota 等共建",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://histologyguide.com/",
+    "summary": "免费在线高倍虚拟显微镜切片库，覆盖全身正常器官组织学结构标注。",
+    "note": "开放教学资源，支持无插件在浏览器缩放观察细胞与组织切片。",
+    "keywords": "组织学 虚拟切片 显微镜 病理基础"
+  },
+  {
+    "id": "statpearls",
+    "group": "foundations",
+    "title": "StatPearls (NCBI Bookshelf)",
+    "org": "美国国家医学图书馆 · NCBI",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+    "summary": "同行评审的开放获取医学百科全书，覆盖基础医学、药理与各临床专科疾病综述。",
+    "note": "按 CC BY-NC-ND 4.0 开放阅读，引用具体诊疗标准前仍须对照最新临床指南。",
+    "keywords": "医学百科 病理 药理 临床疾病 NCBI"
+  },
+  {
+    "id": "radiopaedia",
+    "group": "clinical",
+    "title": "Radiopaedia（开放放射学百科与病例库）",
+    "org": "Radiopaedia.org",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://radiopaedia.org/",
+    "summary": "全球最大开放放射影像百科与脱敏教学病例库，涵盖 CT、MRI 与 X 线阅片征象。",
+    "note": "内容多采用 CC BY-NC-SA 许可；病例影像均经脱敏处理，适合影像特征学习。",
+    "keywords": "放射学 影像 CT MRI 阅片 病例"
+  },
+  {
+    "id": "cochrane-library",
+    "group": "evidence",
+    "title": "Cochrane Library（系统评价总库）",
+    "org": "Cochrane 协作网",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.cochranelibrary.com/",
+    "summary": "全球循证医学干预评价权威库，全部系统评价摘要与通俗语言总结（PLS）免费开放。",
+    "note": "摘要与 PLS 免费公开；部分国家/地区提供全文国家许可，非开放文章全文需机构订阅。",
+    "keywords": "系统评价 Meta 分析 循证医学 Cochrane"
+  },
+  {
+    "id": "prospero",
+    "group": "evidence",
+    "title": "PROSPERO（系统评价前瞻性注册平台）",
+    "org": "约克大学 CRD / NIHR",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://www.crd.york.ac.uk/prospero/",
+    "summary": "国际前瞻性系统评价与 Meta 分析注册库，立项查重与方案透明披露必用。",
+    "note": "公开检索他人已注册方案；提交新方案注册需免费注册账号并符合纳排要求。",
+    "keywords": "PROSPERO 系统评价 注册 查重 Meta"
+  },
+  {
+    "id": "equator-network",
+    "group": "evidence",
+    "title": "EQUATOR Network（国际报告规范总库）",
+    "org": "EQUATOR Network",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://www.equator-network.org/",
+    "summary": "汇总 CONSORT、STROBE、PRISMA、TRIPOD+AI、CLAIM 等数百条医学研究报告规范。",
+    "note": "全部清单与指引文件免费开放获取，投稿前按研究设计对照核查。",
+    "keywords": "EQUATOR 报告规范 清单 投稿"
+  },
+  {
+    "id": "retraction-watch",
+    "group": "evidence",
+    "title": "Retraction Watch Database（撤稿核查库）",
+    "org": "Center for Scientific Integrity / Crossref",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://retractiondatabase.org/",
+    "summary": "全球学术撤稿与更正论文追踪数据库，写综述与引文核验时用于排查已被撤稿文献。",
+    "note": "免费在线检索；批量机器访问可通过 Crossref 集成数据获取。",
+    "keywords": "撤稿 学术诚信 引文核查 Retraction"
+  },
+  {
+    "id": "harrell-bbr",
+    "group": "research",
+    "title": "Biostatistics for Biomedical Research",
+    "org": "Frank Harrell · 范德堡大学",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://hbiostat.org/bbr/",
+    "summary": "经典生物医学统计学开放教材，深入浅出讲清假设检验误区、样本量与生存分析。",
+    "note": "作者免费公开发布在线电子书及配套 R 代码讲义。",
+    "keywords": "生物统计 生存分析 样本量 Harrell"
+  },
+  {
+    "id": "harrell-rms",
+    "group": "research",
+    "title": "Regression Modeling Strategies (RMS)",
+    "org": "Frank Harrell · 范德堡大学",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://hbiostat.org/rmsc/",
+    "summary": "临床预测模型开发、限制性立方样条、Bootstrap 内部验证与校准度评估权威教材。",
+    "note": "在线课程讲义与 rms R 包实战示例完全公开。",
+    "keywords": "预测模型 校准度 样条 验证 RMS"
+  },
+  {
+    "id": "r4ds",
+    "group": "research",
+    "title": "R for Data Science (2e)",
+    "org": "Hadley Wickham 等",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://r4ds.hadley.nz/",
+    "summary": "R 语言 Tidyverse 数据清洗、表格重塑、缺失值排查与 ggplot2 可视化开源经典教材。",
+    "note": "在线电子书采用 CC BY-NC-ND 许可免费阅读。",
+    "keywords": "R语言 Tidyverse ggplot2 数据清洗"
+  },
+  {
+    "id": "bioconductor-wf",
+    "group": "research",
+    "title": "Bioconductor 组学分析标准流程",
+    "org": "Bioconductor Project",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.bioconductor.org/help/workflows/",
+    "summary": "面向 RNA-seq、单细胞测序、甲基化与流式细胞术的开源 R/Bioconductor 官方工作流。",
+    "note": "开源软件包与可运行 Markdown 教程，遵循各自开源协议（Artistic-2.0/MIT/GPL）。",
+    "keywords": "Bioconductor 生信 RNA-seq 单细胞"
+  },
+  {
+    "id": "gdc-portal",
+    "group": "data",
+    "title": "NCI GDC / TCGA 癌症基因组门户",
+    "org": "美国国家癌症研究所 · NCI",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://portal.gdc.cancer.gov/",
+    "summary": "TCGA、TARGET 等大规模癌症队列官方门户，提供公开临床表与基因表达矩阵下载。",
+    "note": "临床信息与 3 级汇总表达矩阵公开可读；原始测序 BAM/VCF 需 dbGaP 受控申请。",
+    "keywords": "TCGA GDC 肿瘤 组学 生存数据"
+  },
+  {
+    "id": "gbd-ihme",
+    "group": "data",
+    "title": "GBD Results Tool（全球疾病负担查询）",
+    "org": "IHME · 华盛顿大学",
+    "access": "公开可读",
+    "lang": "EN",
+    "url": "https://vizhub.healthdata.org/gbd-results/",
+    "summary": "查询全球 200 余个国家和地区 300 多种疾病的发病率、死亡率、DALYs 与危险因素归因。",
+    "note": "支持在线筛选并导出 CSV；非商用研究免费，引用须按 IHME 规范注明年份版本。",
+    "keywords": "GBD 疾病负担 DALYs 流行病学"
+  },
+  {
+    "id": "dryad",
+    "group": "data",
+    "title": "Dryad Digital Repository（开放科研数据仓）",
+    "org": "Dryad",
+    "access": "开放许可",
+    "lang": "EN",
+    "url": "https://datadryad.org/",
+    "summary": "大量医学与生命科学期刊论文配套的原始表格与代码归档库，均带独立 DOI。",
+    "note": "Dryad 数据集默认采用 CC0 1.0 献入公有领域，下载复用前仍须核对具体条目说明。",
+    "keywords": "Dryad 原始数据 复现 DOI CC0"
+  },
+  {
+    "id": "3d-slicer",
+    "group": "digital",
+    "title": "3D Slicer（开源医学影像分析平台）",
+    "org": "Slicer Community",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.slicer.org/",
+    "summary": "开源免费医学影像处理软件，支持 DICOM 读入、三维重建、ROI 分割与 SlicerRadiomics 组学提取。",
+    "note": "BSD 风格开源许可，仅供科研与教学，未经监管批准不得直接用于临床诊断。",
+    "keywords": "3D Slicer DICOM 分割 影像组学"
+  },
+  {
+    "id": "itk-snap",
+    "group": "digital",
+    "title": "ITK-SNAP（三维医学影像标注工具）",
+    "org": "宾夕法尼亚大学 / 犹他大学",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://www.itksnap.org/",
+    "summary": "轻量级开源医学影像三维可视化与半自动区域生长分割工具，影像 AI 标注常用。",
+    "note": "GPL 开源软件；导出 NIfTI 掩膜后须核对空间原点与方向矩阵是否与原图一致。",
+    "keywords": "ITK-SNAP 影像分割 标注 NIfTI"
+  },
+  {
+    "id": "qupath",
+    "group": "digital",
+    "title": "QuPath（开源数字病理全切片分析）",
+    "org": "爱丁堡大学 Pete Bankhead 团队",
+    "access": "开源软件",
+    "lang": "EN",
+    "url": "https://qupath.github.io/",
+    "summary": "主流开源全切片病理图像（WSI）浏览、细胞核检测、免疫组化阳性率定量与批处理脚本软件。",
+    "note": "GPLv3 开源软件，支持 Groovy 批处理与对接 PyTorch/MONAI 病理深度学习。",
+    "keywords": "QuPath 数字病理 WSI 免疫组化"
   }
 ];
 
@@ -5164,7 +5396,7 @@ function renderHome() {
     { no: "14", title: "实例对照", href: "#/cases", desc: "同一件事，错的做法和做对的样子并排放，看差在哪一步。", meta: "24 个" },
     { no: "15", title: "合成数据审计", href: "#/lab", desc: "360 例合成队列，三张脏表加一条防泄漏流水线，练习“先查再信”。", meta: "可下载数据" },
     { no: "16", title: "科研协作复盘", href: "#/distill", desc: "常见数据泄漏图解、AI 骗你的 7 种方式、高频报错修复字典与交付前 12 项体检。", meta: "交互排查" },
-    { no: "17", title: "全站资源总库", href: "#/library", desc: "站内全部模块总览 + 32 项精选医学教材、指南与证据库索引。", meta: "全站整合" },
+    { no: "17", title: "全站资源总库", href: "#/library", desc: "站内全部模块总览 + 50 项精选医学教材、指南与证据库索引。", meta: "全站整合" },
     { no: "18", title: "数据库与接口", href: "#/toolkit", desc: `${TOOLKIT_DATASETS.length} 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。`, meta: TOOLKIT_DATASETS.length + " 个" },
     { no: "19", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" }
   ];
@@ -5198,7 +5430,7 @@ function renderMedLibrary(key, query) {
   const entries = group ? MED_LIBRARY.filter(item => item.group === key) : MED_LIBRARY;
   return `<div class="med-wrap med-directory"><header class="med-library-intro">
     <a class="med-breadcrumb" href="#/">← 医学 AI 学习站</a>
-    <h1>${group ? group[1] : '全站资源总库'}</h1><p>${group ? group[2] : '整合本站所有核心学习板块与 32 项外部开放医学教材、指南、证据库；需要程序化 API 接口请直达数据库板块。'}</p>
+    <h1>${group ? group[1] : '全站资源总库'}</h1><p>${group ? group[2] : '整合本站所有核心学习板块与 50 项外部开放医学教材、指南、证据库；需要程序化 API 接口请直达数据库板块。'}</p>
     ${medSearchForm('med-library-search', query)}
     <nav class="med-filter" aria-label="按领域切换">${[['','全部资源'], ...MED_LIBRARY_GROUPS].map(([id,label]) =>
       `<a href="${medLibraryRoute(id)}"${id === (group?.[0] || '') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>

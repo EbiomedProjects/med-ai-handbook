@@ -46,6 +46,8 @@ async function main() {
   go(app, '#/agent-guide');
   assert.match(app.document.querySelector('#main h1').textContent, /认识 AI Agent/);
   assert.match(app.document.querySelector('#main').textContent, /DeepSeek/);
+  assert.match(app.document.querySelector('#main').textContent, /Kimi Code CLI/);
+  assert.match(app.document.querySelector('#main').textContent, /Qwen Code/);
   assert.match(app.document.querySelector('#main').textContent, /WorkBuddy/);
   assert.match(app.document.querySelector('#main').textContent, /ZCode/);
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="agent-guide"].on'));
@@ -64,11 +66,11 @@ async function main() {
   form.onsubmit({preventDefault() {}});
   assert.equal(app.location.hash, '#/library?q=PubMed');
   go(app, '#/library');
-  assert.equal(app.document.querySelector('#med-count').textContent, '32 项资源');
-  assert.equal(app.document.querySelectorAll('[data-med-resource]').length, 32);
+  assert.equal(app.document.querySelector('#med-count').textContent, '50 项资源');
+  assert.equal(app.document.querySelectorAll('[data-med-resource]').length, 50);
   go(app, '#/library/clinical');
   assert.match(app.document.querySelector('h1').textContent, /临床指南与沟通/);
-  assert.equal(app.document.querySelector('#med-count').textContent, '8 项资源');
+  assert.equal(app.document.querySelector('#med-count').textContent, '9 项资源');
   const field = app.document.querySelector('#med-library-search input');
   field.value = '患者教育';
   field.oninput();
