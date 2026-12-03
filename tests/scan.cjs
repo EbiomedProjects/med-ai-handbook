@@ -33,7 +33,9 @@ const ROUTES = [
   '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
   '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/practice/resources', '#/library/sources', '#/toolkit?d=5',
-  '#/case/sbar-and-notes', '#/adv/a1', '#/agents/first-run', '#/agents/patterns'
+  '#/case/sbar-and-notes', '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',
+  '#/distill/prediction-project-postmortem', '#/distill/audit-into-checklist', '#/distill/environment-and-path',
+  '#/distill/long-task-recovery', '#/distill/figure-version-lock', '#/distill/project-handover-memory'
 ];
 const LEGACY_WORDS = /七个环节|操作手册|成品样本|完整任务|数据审计|合成数据审计/;
 

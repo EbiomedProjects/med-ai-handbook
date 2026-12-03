@@ -42,7 +42,7 @@ async function main() {
   const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
 
   /* ---------- 首页与导航 ---------- */
-  assert.equal(app.document.querySelectorAll('.cat-list li').length, 13, '首页目录：5 个主题 + 8 个保留栏目');
+  assert.equal(app.document.querySelectorAll('.cat-list li').length, 13, '首页目录：6 个主题 + 7 个保留栏目');
   assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
   for (const th of themes) {
     assert.equal(app.document.querySelectorAll('.cat-list a[href="#/' + th.id + '"]').length, 1, th.name + ' 出现在首页目录');
@@ -72,7 +72,7 @@ async function main() {
   for (const lesson of lessons) {
     go(app, '#/agents/' + lesson.slug);
     const lmain = app.document.querySelector('#main');
-    assert.deepEqual([...lmain.querySelectorAll('h2')].map(h => h.textContent.trim()), ['场景', '它是怎么被交代的', '过程', '产物', '看懂这几点', '边界', '出处'], lesson.slug + ' 按演示结构展开');
+    assert.deepEqual([...lmain.querySelectorAll('h2')].map(h => h.textContent.trim()), ['场景', '它是怎么被交代的', '过程', '产物', '看懂这几点', '再往里看一层', '边界', '出处'], lesson.slug + ' 按演示结构展开');
     assert.equal(lmain.querySelectorAll('.demo-trace tbody tr').length, lesson.rows, lesson.slug + ' 过程表行数与数据一致');
     assert.ok(lmain.querySelector('.demo-out'), lesson.slug + ' 有产物片段');
     assert.ok(lmain.querySelectorAll('.demo-points li').length >= 2, lesson.slug + ' 列出该看懂的要点');
@@ -176,7 +176,8 @@ async function main() {
   go(app, '#/cases');
   assert.ok(app.document.querySelector('.start-grid'));
   go(app, '#/distill');
-  assert.ok(app.document.querySelector('#ds-cindex-detail'));
+  assert.equal(app.document.querySelectorAll('.medv-item').length, 6, '科研协作复盘成为第六个主题');
+  assert.match(app.document.querySelector('#main h1').textContent, /科研协作复盘/);
   go(app, '#/adv');
   assert.ok(app.document.querySelector('#main h1'));
   go(app, '#/roadmap');
@@ -244,7 +245,7 @@ async function main() {
   const blocked = setup({ blockedStorage: true });
   go(blocked, '#/clinical/nhanes-bmi-sbp');
   assert.match(blocked.document.querySelector('#main h1').textContent, /NHANES/);
-  console.log(`PASS: 5 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, no global search, kept sections.`);
+  console.log(`PASS: 6 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, no global search, kept sections.`);
   console.log('Non-visual checks only: inspect layouts and assistive technology in a real browser.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
