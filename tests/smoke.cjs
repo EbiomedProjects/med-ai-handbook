@@ -45,6 +45,9 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.cat-list a[href="#/v2"]').length, 1);
   go(app, '#/agent-guide');
   assert.match(app.document.querySelector('#main h1').textContent, /认识 AI Agent/);
+  assert.match(app.document.querySelector('#main').textContent, /DeepSeek/);
+  assert.match(app.document.querySelector('#main').textContent, /WorkBuddy/);
+  assert.match(app.document.querySelector('#main').textContent, /ZCode/);
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="agent-guide"].on'));
   go(app, '#/v2');
   assert.match(app.document.querySelector('#main h1').textContent, /操作手册/);
@@ -275,12 +278,12 @@ async function main() {
   go(app, '#/toolkit');
   assert.ok([...app.document.querySelectorAll('.tk-card')].every(el => el.querySelector('.tk-sub').textContent.trim() && el.querySelector('.tk-gate').textContent.trim() && el.querySelector('.tk-pitfall').textContent.trim()));
   assert.ok(app.document.querySelector('[data-jump="tk-datasets"]'));
-  assert.equal(app.document.querySelectorAll('.tk-card').length, 45);
+  assert.equal(app.document.querySelectorAll('.tk-card').length, 109);
   app.document.querySelector('[data-tk-cat="文献与预印本"]').click();
   const visibleDs = [...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden);
-  assert.equal(visibleDs.length, 9);
+  assert.equal(visibleDs.length, 19);
   app.document.querySelector('[data-tk-cat="遗传变异与靶点"]').click();
-  assert.equal([...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden).length, 7);
+  assert.equal([...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden).length, 18);
   app.document.querySelector('[data-tk-cat="全部"]').click();
   const tkSearch = app.document.querySelector('#tk-search');
   tkSearch.value = 'europe pmc';
