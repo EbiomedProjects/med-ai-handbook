@@ -7965,7 +7965,7 @@ const LEARNING_PATHS = [
 function renderRoadmap() {
  return `<div class="learning"><div class="learning-intro"><div class="lab-label">按当前阶段参考起步</div><h1>资料导航：找到你的起点</h1><p class="wf-en">LEARNING PATHS</p><p>挑一条离你现在最近的路线照着走。没有先后要求，也不用按它标的时长来，随时可以跳到别的操作或练习。</p></div><div class="path-switch" role="group" aria-label="选择学习路线">${LEARNING_PATHS.map((p,i)=>`<button data-path="${i}" aria-pressed="${i===0}"><small>0${i+1} / ROUTE</small><b>${p.label}</b><span>查看路线 ↗</span></button>`).join('')}</div><div id="path-panel"></div><div class="path-note"><b>学习之前</b><p>示例仅供练习。研究数据、病历和未公开材料应遵守所在机构的权限和伦理要求；AI 的输出需要由人核验。</p><a href="#/refs">查看官方参考 ↗</a></div></div>`;
 }
-function initRoadmap(){let selected=0;const panel=document.getElementById('path-panel');const buttons=[...document.querySelectorAll('[data-path]')];function paint(){const p=LEARNING_PATHS[selected];const all=[...new Set(p.steps.flatMap(s=>s.ops))];const done=all.filter(n=>state.done.has(doneKey(n))).length;panel.innerHTML=`<div class="path-heading"><div><small>${p.eyebrow}</small><h2>${p.title}</h2><p>${p.intro}</p></div></div><div class="path-steps">${p.steps.map((step,i)=>`<article class="path-step"><div class="path-number">${String(i+1).padStart(2,'0')}</div><div><h3>${step.title}</h3><p>${step.desc}</p><div class="path-links">${step.ops.map(n=>{const o=opOf(n);return `<a href="${opHref(n)}"><span>↗</span> ${o.title}</a>`}).join('')}${step.extra?`<a href="${step.extra}"><span>↗</span> ${step.extraText}</a>`:''}</div></div></article>`).join('')}</div>`;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))}buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;paint();buildToc()}));paint()}
+function initRoadmap(){let selected=0;const panel=document.getElementById('path-panel');const buttons=[...document.querySelectorAll('[data-path]')];function paint(){const p=LEARNING_PATHS[selected];const all=[...new Set(p.steps.flatMap(s=>s.ops))];const done=all.filter(n=>state.done.has(doneKey(n))).length;panel.innerHTML=`<div class="path-heading"><div><small>${p.eyebrow}</small><h2>${p.title}</h2><p>${p.intro}</p></div></div><div class="path-steps">${p.steps.map((step,i)=>`<article class="path-step"><div class="path-number">${String(i+1).padStart(2,'0')}</div><div><h3>${step.title}</h3><p>${step.desc}</p><div class="path-links">${step.ops.map(n=>{const o=opOf(n);return `<a href="${opHref(n)}"><span>↗</span> ${o.title}</a>`}).join('')}${step.extra?`<a href="${step.extra}"><span>↗</span> ${step.extraText}</a>`:''}</div></div></article>`).join('')}</div>`;normalizeLegacyLinks();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))}buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;paint();buildToc()}));paint()}
 
 /* ================= 单节页 ================= */
 function renderLesson(id) {
@@ -9239,25 +9239,43 @@ function routeTitle(raw) {
   if (h === "open") return "开源与许可";
   return "上一页";
 }
+/* 旧栏目路径 → 五个医学主题：旧分类页不再单独展示，统一落到对应主题 */
+const LEGACY = { work: "clinical", results: "clinical", practice: "clinical", tasks: "clinical", v2: "evidence", op: "evidence", ch: "evidence", apx: "evidence", lab: "imaging" };
+/* 旧成品样本/任务里的具体条目，尽量落到内容对得上的新文章；找不到对应的回落到主题页 */
+const LEGACY_ART = {
+  "sbar-demo": "communication/sbar-handover", "teachback-demo": "communication/patient-education-rewrite",
+  "structured-extraction": "communication/record-fact-plan-unknown", "data-boundaries": "communication",
+  "ai-disclosure": "communication", "journal-club": "evidence/one-number-through-paper",
+  "pubmed-query": "evidence", "screening-records": "evidence/systematic-review-forest",
+  "citation-check": "evidence/paper-versus-registration", "thresholds": "imaging/lung-nodule-validation",
+  "prediction-paper": "imaging/lung-nodule-validation", "cohort": "imaging/prediction-target-and-timing",
+  "agent-check": "evidence", "tool-scope": "evidence", "env-debug": "evidence",
+  "file-change": "communication", "merge-docs": "communication", "pdf-ocr": "communication",
+  "rewrite-evidence": "communication", "report-summary": "communication"
+};
+function medLegacyHref(href) {
+  const h = String(href).replace(/^#\//, "");
+  if (h === "practice/resources") return "";
+  const art = /^(?:results|practice)\/([a-z0-9-]+)$/.exec(h);
+  if (art && LEGACY_ART[art[1]]) return "#/" + LEGACY_ART[art[1]];
+  const key = h.split("/")[0];
+  if (LEGACY[key]) return "#/" + LEGACY[key];
+  if (/^t[1-6]$/.test(h)) return "#/clinical";
+  return "";
+}
+/* 保留栏目正文里可能残留的旧路径链接，统一改写到新主题，避免读者落到已合并的旧分类 */
+function normalizeLegacyLinks() {
+  document.querySelectorAll("#main a[href^='#/'], #tree a[href^='#/']").forEach(a => {
+    const next = medLegacyHref(a.getAttribute("href"));
+    if (next) a.setAttribute("href", next);
+  });
+}
 function render() {
   document.querySelectorAll(".demo").forEach(d => { if (d._dispose) d._dispose(); });
   paintSbThemes();
   const sbm = document.getElementById("sbmods"); if (sbm) sbm.innerHTML = MODS.map(m => '<a href="#/' + m.id + '" class="' + (location.hash.replace(/^#\/?/, "") === m.id ? "on" : "") + '" style="--mc:' + m.c + '"><i></i>' + m.n + ' ' + m.name + '</a>').join("");
   let h = location.hash.replace(/^#\/?/, "");
-  /* 旧栏目路径 → 五个医学主题：旧分类页不再单独展示，统一落到对应主题 */
-  const LEGACY = { work: "clinical", results: "clinical", practice: "clinical", tasks: "clinical", v2: "evidence", op: "evidence", ch: "evidence", apx: "evidence", lab: "imaging" };
-  /* 旧成品样本/任务里的具体条目，尽量落到内容对得上的新文章；找不到对应的回落到主题页 */
-  const LEGACY_ART = {
-    "sbar-demo": "communication/sbar-handover", "teachback-demo": "communication/patient-education-rewrite",
-    "structured-extraction": "communication/record-fact-plan-unknown", "data-boundaries": "communication",
-    "ai-disclosure": "communication", "journal-club": "evidence/one-number-through-paper",
-    "pubmed-query": "evidence", "screening-records": "evidence/systematic-review-forest",
-    "citation-check": "evidence/paper-versus-registration", "thresholds": "imaging/lung-nodule-validation",
-    "prediction-paper": "imaging/lung-nodule-validation", "cohort": "imaging/prediction-target-and-timing",
-    "agent-check": "evidence", "tool-scope": "evidence", "env-debug": "evidence",
-    "file-change": "communication", "merge-docs": "communication", "pdf-ocr": "communication",
-    "rewrite-evidence": "communication", "report-summary": "communication"
-  };
+  /* 旧栏目路径 → 五个医学主题：旧分类页不再单独展示，统一落到对应主题（表定义在 render 外，供正文链接归一化复用） */
   const mOldArt = /^(?:results|practice)\/([a-z0-9-]+)$/.exec(h);
   const legacyKey = h.split("/")[0];
   const isTaskRoute = /^t[1-6]$/.test(h);
@@ -9339,6 +9357,7 @@ function render() {
     : "";
   const enBanner = (lang === "en" && !showMedHome) ? `<div class="en-note">English navigation mode active · Detailed reference notes below remain in Chinese where full translations are pending.</div>` : "";
   $("#main").innerHTML = returnBar + enBanner + html;
+  normalizeLegacyLinks();
   applyLangChrome();
   const backBtn = document.getElementById("nav-back-btn");
   if (backBtn && prevHash) {

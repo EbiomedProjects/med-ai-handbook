@@ -59,6 +59,7 @@ for (const route of ROUTES) {
   }
 }
 for (const href of seen) {
+  if (href === '#/practice/resources') continue; // 保留栏目：公开 AI 课程
   if (/^#\/(practice|results|tasks|work|v2|lab|op|ch|apx)\b/.test(href)) problems.push('仍存在旧栏目直链 ' + href);
 }
 console.log(problems.length ? 'PROBLEMS\n' + problems.join('\n') : 'SCAN OK: ' + ROUTES.length + ' routes, ' + seen.size + ' distinct internal anchors');
