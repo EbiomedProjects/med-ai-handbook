@@ -37,7 +37,17 @@ function go(app, hash) {
 async function main() {
   const app = setup();
   assert.equal(app.document.querySelectorAll('.cat-list li').length, 19);
-  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 学习站/);
+  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
+  const langBtn = app.document.querySelector('#langBtn');
+  assert.ok(langBtn, 'Bilingual toggle button exists');
+  langBtn.click();
+  assert.equal(app.document.documentElement.lang, 'en');
+  assert.match(app.document.querySelector('#main h1').textContent, /Med AI Sharing Hub/);
+  assert.equal(app.document.querySelector('.top-nav a[data-topnav="toolkit"]').textContent, 'APIs');
+  assert.equal(app.memory.get('medai.lang'), 'en');
+  langBtn.click();
+  assert.equal(app.document.documentElement.lang, 'zh-CN');
+  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
   assert.equal(app.document.querySelectorAll('.cat-list a[href="#/work/read"]').length, 1);
   assert.equal(app.document.querySelectorAll('.sb-top a').length >= 12, true);
   assert.ok(app.document.querySelector('.cat-list a[href="#/agent-guide"]'));
