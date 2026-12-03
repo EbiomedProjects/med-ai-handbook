@@ -128,13 +128,10 @@ async function main() {
   const deep = setup({ hash: '#/results/sbar-demo' });
   assert.equal(deep.location.hash, '#/communication/sbar-handover', '旧成品条目落到对应新文章');
 
-  /* ---------- 搜索 ---------- */
-  assert.ok(vm.runInContext('hits("NHANES").some(r => r.h === "#/clinical/nhanes-bmi-sbp")', ctx), '搜索命中临床文章');
-  assert.ok(vm.runInContext('hits("SBAR").some(r => r.h === "#/communication/sbar-handover")', ctx), '搜索命中沟通文章');
-  assert.ok(vm.runInContext('hits("ΔCq").some(r => r.h === "#/omics/microscopy-qpcr")', ctx), '搜索命中 qPCR 文章');
-  assert.ok(vm.runInContext('hits("混淆矩阵").some(r => r.h === "#/imaging/lung-nodule-validation")', ctx), '搜索命中影像文章');
-  assert.ok(vm.runInContext('hits("PRISMA").some(r => r.h === "#/evidence/systematic-review-forest")', ctx), '搜索命中系统评价文章');
-  assert.ok(!vm.runInContext('hits("去标识化").some(r => r.h.startsWith("#/v2"))', ctx), '搜索不再返回已下线的手册路由');
+  /* ---------- 搜索已移除 ---------- */
+  assert.ok(!app.document.getElementById('searchBtn'), '顶栏不再有搜索按钮');
+  assert.ok(!app.document.getElementById('sbox'), '搜索弹层已删除');
+  assert.ok(!vm.runInContext('typeof hits', ctx).match(/function/), '搜索命中函数已删除');
 
   /* ---------- 保留栏目 ---------- */
   go(app, '#/agents');
@@ -175,22 +172,12 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.src-hit').length, 1, '可按编号定位单条入口');
   go(app, '#/toolkit');
   assert.ok(app.document.querySelector('.tk-src-link'), '接口页可跳到资料入口总表');
-  assert.ok(vm.runInContext('hits("pubmed user guide").map(x => x.h)', ctx).includes('#/library/sources?item=001'), '搜索能命中入口总表');
   assert.match(html, /\.medv-art \.blk p a\[href\][^{]*\{[^}]*text-decoration:underline/, '正文链接以下划线区分');
   assert.match(html, /\.src-table a\[href\][^{]*\{[^}]*text-decoration:underline/, '入口表链接以下划线区分');
 
-  /* ---------- 搜索落到具体内容 ---------- */
+  /* ---------- 深链定位到具体内容 ---------- */
   go(app, '#/');
-  const homeForm = app.document.getElementById('med-home-search');
-  homeForm.querySelector('input').value = 'NHANES';
-  homeForm.onsubmit({ preventDefault() {} });
-  assert.equal(app.location.hash, '#/search?q=NHANES', '首页搜索进入结果页而不是资源总库');
-  go(app, '#/search?q=NHANES');
-  assert.match(app.document.querySelector('#main h1').textContent, /NHANES/);
-  const srLinks = [...app.document.querySelectorAll('.sr-list a')].map(a => a.getAttribute('href'));
-  assert.ok(srLinks.includes('#/clinical/nhanes-bmi-sbp'), '搜索结果直达具体文章');
-  assert.ok(srLinks.some(h => /^#\/library\/sources\?item=/.test(h)), '搜索结果直达具体资料条目');
-  assert.ok(srLinks.every(h => h !== '#/library' && h !== '#/library/sources'), '结果不统一指向资源总库');
+  assert.ok(!app.document.getElementById('med-home-search'), '首页不再有全局搜索框');
   go(app, '#/toolkit?d=5');
   assert.equal(app.document.querySelectorAll('.tk-hit').length, 1, '接口命中定位到具体卡片');
   go(app, '#/agent-guide/sources?item=A012');
@@ -228,7 +215,7 @@ async function main() {
   const blocked = setup({ blockedStorage: true });
   go(blocked, '#/clinical/nhanes-bmi-sbp');
   assert.match(blocked.document.querySelector('#main h1').textContent, /NHANES/);
-  console.log(`PASS: 5 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, search and kept sections.`);
+  console.log(`PASS: 5 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, no global search, kept sections.`);
   console.log('Non-visual checks only: inspect layouts and assistive technology in a real browser.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

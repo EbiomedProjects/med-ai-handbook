@@ -2451,7 +2451,6 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   </nav>
   <span class="nav-mods" id="navmods" aria-hidden="true"></span>
   <span class="spacer"></span>
-  <button class="search-pill" id="searchBtn" aria-label="搜索手册" aria-haspopup="dialog" aria-controls="sbox" aria-expanded="false"><i aria-hidden="true"></i><span>搜索手册</span><kbd>/</kbd></button>
   <button class="tbtn" id="langBtn" aria-label="切换语言 / Switch language">EN</button>
   <button class="tbtn" id="themeBtn" aria-label="主题">深色</button>
 </header>
@@ -2485,14 +2484,6 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
     <div class="toc-title">本页目录</div>
     <div class="toc-list" id="tocList"></div>
   </aside>
-</div>
-
-<div class="sbox" id="sbox" role="dialog" aria-modal="true" aria-label="搜索手册" aria-hidden="true">
-  <div class="panel">
-    <input id="sq" aria-label="搜索医学资源、课程和案例" placeholder="搜索：C-index、泄漏、路径、报错、ICMJE、Skill、MCP…" autocomplete="off">
-    <div class="sres" id="sres" aria-live="polite"></div>
-    <div class="sfoot">↑↓ 选择 · Enter 打开 · Esc 关闭 · 快捷键 /</div>
-  </div>
 </div>
 
 <script>
@@ -8097,8 +8088,7 @@ function renderHome() {
       <span class="hd-eyebrow">${t("MEDICAL AI · 开源笔记", "MEDICAL AI · OPEN SHARING COMMONS")}</span>
       <h1>${t("医学 AI 分享站", "Med AI Sharing Hub")}</h1>
       <p class="hd-lead">${t("这是笔者在医学学习与科研实践中踩过无数坑后，把自己的真实工作流、排查经验、提示词模板与开放资源系统整理出来的一个分享站。从认识大模型与 Agent、读文献、整理数据，到写脚本、防泄漏审计与论文投稿，每一块都尽量给出能直接照着用的步骤与验收标准，希望能为你少走弯路、带来实实在在的帮助。", "Compiled from the author's hands-on experience and hard-won lessons in medical study and research. From understanding LLMs and AI Agents, literature screening, and data cleaning to reproducible scripts, leakage audits, and manuscript submission, every module offers ready-to-use workflows, templates, and verification checklists—hoping to save you detours and offer practical help.")}</p>
-      <p class="hd-note">${t("不必从头按顺序读。带着你手上正在卡住的那件事进来，找到对应模块或直接搜索即可；所有内容与代码模板开源共享。", "No need to read in order. Jump straight to the task you are working on or search directly; all guides and code templates are openly shared.")}</p>
-      ${medSearchForm('med-home-search')}
+      <p class="hd-note">${t("不必从头按顺序读。带着你手上正在卡住的那件事进来，找到对应模块即可；所有内容与代码模板开源共享。", "No need to read in order. Jump straight to the task you are working on; all guides and code templates are openly shared.")}</p>
     </header>
     <section class="cat" aria-label="${t("目录", "Directory")}">
       <div class="cat-head"><h2>${t("目录", "Directory")}</h2><span>${t(`${cat.length} 个模块 · 每一条都能直接打开`, `${cat.length} modules · click any card to begin`)}</span></div>
@@ -8197,15 +8187,6 @@ function initMedSources(target) {
   if (!target) return;
   const row = document.getElementById("src-" + target);
   if (row) { row.setAttribute("tabindex", "-1"); row.focus({ preventScroll: true }); row.scrollIntoView({ block: "center" }); }
-}
-function initMedHome() {
-  const form = document.getElementById('med-home-search');
-  if (!form) return;
-  form.onsubmit = event => {
-    event.preventDefault();
-    const query = form.querySelector('input').value.trim();
-    location.hash = "#/search" + (query ? "?q=" + encodeURIComponent(query) : "");
-  };
 }
 function initMedLibrary(target) {
   const form = document.getElementById('med-library-search');
@@ -9443,10 +9424,6 @@ function applyLangChrome() {
   if (bt) bt.textContent = t("医学 AI 分享站", "Med AI Sharing Hub");
   const lb = document.getElementById("langBtn");
   if (lb) { lb.textContent = lang === "en" ? "中文" : "EN"; lb.setAttribute("aria-pressed", String(lang === "en")); }
-  const sp = document.querySelector("#searchBtn span");
-  if (sp) sp.textContent = t("搜索手册", "Search");
-  const sq = document.getElementById("sq");
-  if (sq) sq.placeholder = t("搜索：C-index、泄漏、路径、报错、ICMJE、Skill、MCP…", "Search: C-index, leakage, PubMed, FHIR, ICMJE, Skill, MCP…");
   document.querySelectorAll(".top-nav a[data-topnav]").forEach(a => {
     const p = NAV_I18N.top[a.dataset.topnav]; if (p) a.textContent = t(p[0], p[1]);
   });
@@ -9467,7 +9444,6 @@ let isGoingBack = false;
 function routeTitle(raw) {
   const h = String(raw || "").replace(/^#\/?/, "");
   if (!h) return "首页";
-  if (/^search/.test(h)) return "搜索";
   const mth = MED_THEMES.find(t => t.id === h);
   if (mth) return mth.name;
   const mar = /^([a-z]+)\/([a-z0-9-]+)$/.exec(h);
@@ -9577,14 +9553,7 @@ function render() {
   const resultStory = resultSlug ? RESULT_STORIES.find(item => item.slug === resultSlug) : null;
   const resultCasePage = Boolean(resultStory) || /^cases(?:\/[a-z]+)?$/.test(h);
   const practicePage = h === "practice" || h === "results" || h === "practice/resources" || Boolean(scenario);
-  const mSearch = /^search(?:\?(.*))?$/.exec(h);
-  const searchParams = mSearch ? new URLSearchParams(mSearch[1] || "") : null;
-  if (mSearch) {
-    const q = searchParams.get("q") || "";
-    html = renderSearchPage(q);
-    document.title = (q ? "搜索：" + q : "搜索") + " · 医学 AI 分享站";
-  }
-  else if (article) { html = renderThemeArticle(article); document.title = article.title + " · 医学 AI 分享站"; }
+  if (article) { html = renderThemeArticle(article); document.title = article.title + " · 医学 AI 分享站"; }
   else if (mTheme) { html = renderThemeIndex(mTheme); document.title = mTheme.name + " · 医学 AI 分享站"; }
   else if (h === "v2") { html = renderV2Index(); document.title = "手册 · 重构版 · 医学 AI 分享站"; }
   else if (mV2C) { html = v2ChOf(+mV2C[1]) ? renderV2Chapter(+mV2C[1]) : renderV2Index(); }
@@ -9626,7 +9595,7 @@ function render() {
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else { showMedHome = true; html = renderHome(); document.title = "医学 AI 分享站"; }
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : null);
-  const medPage = showMedHome || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mSearch);
+  const medPage = showMedHome || Boolean(libraryPath) || Boolean(curMedTheme);
   document.body.classList.toggle("med-page", medPage);
   const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
@@ -9673,8 +9642,6 @@ function render() {
       status.textContent = ok ? "已复制成品文字" : "可选中文字手动复制";
     };
   }
-  if (showMedHome) initMedHome();
-  if (h === "work" || mWork) initMedHome();
   if (/^toolkit(?:\?|$)/.test(h)) {
     const tkp = new URLSearchParams((h.split("?")[1] || ""));
     initToolkit({ d: tkp.get("d"), r: tkp.get("r") });
@@ -9708,7 +9675,6 @@ function render() {
   buildToc();
   paintProgress();
   window.scrollTo(0, 0);
-  if (mSearch) initSearchPage();
   const agItem = /^agent-guide\/sources\?item=([A-Za-z0-9]+)$/.exec(h);
   if (agItem) {
     const row = document.getElementById(agItem[1]);
@@ -9757,87 +9723,6 @@ function buildToc() {
 function paintProgress() {}
 
 /* ================= 搜索 ================= */
-/* ================= 全站搜索：统一检索 + 结果页 ================= */
-function searchStrip(s) { return String(s).replace(/<[^>]+>/g, " "); }
-function searchAll(q) {
-  const t = q.trim().toLowerCase();
-  if (!t) return [];
-  const has = (...fields) => fields.join(" ").toLowerCase().includes(t);
-  const groups = [];
-  const push = (label, items) => { if (items.length) groups.push({ label, items }); };
-  push("主题文章", Object.values(MED_ARTICLES).filter(a => has(a.title, a.kicker, a.question, a.process, a.outcome, searchStrip(Object.values(a.sections).join(" ")), (a.resources || []).map(r => r[0]).join(" ")))
-    .map(a => ({ h: medHref(a), title: a.title, meta: (medThemeOf(a.theme) || {}).name || "", sub: a.question })));
-  push("资料入口", MED_SOURCES.filter(s => has(s.n, s.name, s.zh || "", s.level, s.use))
-    .map(s => ({ h: medSourceHref(s.n), title: (s.zh ? s.zh + " · " + s.name : s.name), meta: s.level, sub: s.use })));
-  push("医学资源库", medSearchItems(q).map(item => ({ h: medLibraryRoute(item.group) + "?item=" + item.id + "&q=" + encodeURIComponent(q), title: item.title, meta: item.org + " · " + item.access, sub: item.summary })));
-  push("数据库与接口", TOOLKIT_DATASETS.map((d, i) => ({ d, i })).filter(({ d }) => has(d.name, d.cat, d.api, d.desc, d.pitfall))
-    .map(({ d, i }) => ({ h: "#/toolkit?d=" + i, title: d.name, meta: d.cat, sub: d.desc })));
-  push("代码模板", TOOLKIT_RECIPES.map((r, i) => ({ r, i })).filter(({ r }) => has(r.title, r.lang, r.desc, r.pitfall))
-    .map(({ r, i }) => ({ h: "#/toolkit?r=" + i, title: r.title, meta: r.lang, sub: r.desc })));
-  push("报告规范", REFS.map((ref, i) => ({ ref, i })).filter(({ ref }) => has(ref.org, ref.title, ref.gist, ref.points.join(" ")))
-    .map(({ ref, i }) => ({ h: "#/refs/" + i, title: ref.title, meta: ref.org, sub: ref.gist })));
-  push("实例对照", RESULT_STORIES.filter(x => has(x.title, x.lead, x.after))
-    .map(x => ({ h: "#/case/" + x.slug, title: x.title, meta: "前后对照", sub: x.lead })));
-  push("进阶文章", ADV.filter(x => has(x.title, searchStrip(x.html)))
-    .map(x => ({ h: "#/adv/" + x.k, title: advTitle(x), meta: "进阶篇 · " + x.src, sub: x.preview })));
-  push("科研复盘", DISTILL_ERRS.filter(e => has(e.title, e.cause, e.fix, e.cat)).map(e => ({ h: "#/distill", title: e.title, meta: "报错修复 · " + e.cat, sub: e.fix }))
-    .concat(DISTILL_DECEPTIONS.filter(d => has(d.name, d.symptom, d.why)).map(d => ({ h: "#/distill", title: d.name, meta: "防骗指南", sub: d.symptom }))));
-  push("Agent 课程", AGENT_LESSONS.filter(l => has(l.title, l.intro, l.steps.join(" "))).map(l => ({ h: "#/agents/" + l.slug, title: l.title, meta: l.level, sub: l.intro })));
-  push("教程资料库", AGENT_SOURCES.filter(s => has(s.n, s.t, s.l, s.w, s.c)).map(s => ({ h: "#/agent-guide/sources?item=" + s.n, title: s.t, meta: s.l, sub: s.w })));
-  push("公开课程", Object.values(PUBLIC_COURSES).filter(row => row.slice(0, 4).join(" ").toLowerCase().includes(t)).map(row => ({ h: "#/practice/resources", title: row[0], meta: row[1], sub: row[3] })));
-  return groups;
-}
-function searchCount(groups) { return groups.reduce((n, g) => n + g.items.length, 0); }
-function renderSearchPage(q) {
-  const groups = searchAll(q);
-  const total = searchCount(groups);
-  return `<div class="med-wrap search-page">
-    <header class="med-library-intro">
-      <a class="med-breadcrumb" href="#/">← 医学 AI 分享站</a>
-      <span class="page-label">全站搜索</span>
-      <h1>${q ? "搜索：" + esc(q) : "搜一个具体问题"}</h1>
-      <p>${q ? `在 25 篇主题正文、${MED_SOURCES.length} 条资料入口、50 项资源库条目、${TOOLKIT_DATASETS.length} 个接口和报告规范里共找到 <b>${total}</b> 条结果，按内容类型分组。每条直达具体文章、具体资料条目或具体接口卡片，不再统一落到资源总库。` : "输入疾病、方法、指标、接口名或报错原文。结果会直接给到具体文章、具体资料条目或具体接口卡片。"}</p>
-      ${medSearchForm("search-page-form", q)}
-    </header>
-    ${q && !total ? `<div class="callout note"><b>没有匹配</b><p>试试更短的关键词，或换成英文名（如 NHANES、TRIPOD、SBAR、ClinVar）。也可以直接点开五个主题按问题类型找。</p></div>` : ""}
-      ${groups.map(g => `<section class="blk sr-group"><h2><span class="sr-num">${String(g.items.length).padStart(2, "0")}</span> ${esc(g.label)}</h2>
-      <ul class="sr-list">${g.items.map(it => `<li><a href="${it.h}">${esc(it.title)}</a><span>${esc(it.meta)}</span><p>${esc(it.sub || "")}</p></li>`).join("")}</ul>
-    </section>`).join("")}
-  </div>`;
-}
-function initSearchPage() {
-  const form = document.getElementById("search-page-form");
-  if (!form) return;
-  form.onsubmit = event => {
-    event.preventDefault();
-    const q = form.querySelector("input").value.trim();
-    location.hash = "#/search" + (q ? "?q=" + encodeURIComponent(q) : "");
-  };
-}
-
-function hits(q) {
-  const flat = [];
-  searchAll(q).forEach(g => g.items.forEach(it => flat.push({ h: it.h, no: g.label, title: it.title, meta: it.meta, sub: it.sub })));
-  return flat.slice(0, 18);
-}
-function paintSearch() {
-  const q = $("#sq").value;
-  const r = hits(q);
-  const totalQ = q.trim() ? searchCount(searchAll(q.trim())) : 0;
-  sel = 0;
-  $("#sres").innerHTML = r.length ? r.map((l, i) => `<a href="${l.h}" data-i="${i}" class="${i === 0 ? "on" : ""}">
-      <div class="r1"><i>${l.no}</i>${l.title}</div><div class="r2">${l.meta} · ${l.sub}</div></a>`).join("")
-      + `<a class="sall" href="#/search?q=${encodeURIComponent(q.trim())}">查看全部 ${totalQ} 条结果 →</a>`
-    : `<div class="sempty">${q ? "没有匹配的内容。试试更短的关键词，或换成英文名。" : "输入关键词搜索文章、资料入口、接口或案例。"}</div>`;
-}
-let searchReturnFocus = null;
-function openSearch() { searchReturnFocus = document.activeElement; $("#sbox").classList.add("on"); $("#sbox").setAttribute("aria-hidden", "false"); $("#searchBtn").setAttribute("aria-expanded", "true"); $("#sq").value = ""; paintSearch(); $("#sq").focus(); }
-function closeSearch() { const wasOpen = $("#sbox").classList.contains("on"); $("#sbox").classList.remove("on"); $("#sbox").setAttribute("aria-hidden", "true"); $("#searchBtn").setAttribute("aria-expanded", "false"); if (wasOpen && searchReturnFocus && searchReturnFocus.focus) searchReturnFocus.focus(); searchReturnFocus = null; }
-function gotoHit(i) {
-  const a = $("#sres").querySelector(`a[data-i="${i}"]`);
-  if (a) { location.hash = a.getAttribute("href"); closeSearch(); }
-}
-
 /* ================= 事件 ================= */
 const toast = document.createElement("div");
 toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
@@ -9880,26 +9765,10 @@ function setMenu(open) { document.body.classList.toggle("nav", open); $("#menuBt
 $("#menuBtn").onclick = () => setMenu(!document.body.classList.contains("nav"));
 document.addEventListener("click", e => { if (document.body.classList.contains("nav") && e.target === document.body) setMenu(false); });
 $(".skip-link").onclick = e => { e.preventDefault(); const main = $("#main"); main.focus(); main.scrollIntoView({block:"start"}); };
-$("#searchBtn").onclick = openSearch;
-$("#sres").onclick = e => { if (e.target.closest("a")) closeSearch(); };
-$("#sbox").onclick = e => { if (e.target.id === "sbox") closeSearch(); };
-$("#sres").addEventListener("click", e => { if (e.target.closest(".sall")) closeSearch(); });
-$("#sq").oninput = paintSearch;
-$("#sq").onkeydown = e => {
-  const n = $("#sres").querySelectorAll("a").length;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    if (!n) return;
-    sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
-    $("#sres").querySelectorAll("a").forEach((a, i) => a.classList.toggle("on", i === sel));
-  } else if (e.key === "Enter") { e.preventDefault(); gotoHit(sel); }
-};
 document.addEventListener("keydown", e => {
-  if (e.key === "Tab" && $("#sbox").classList.contains("on")) { const focusable = [$("#sq"), ...$("#sres").querySelectorAll("a")]; const first = focusable[0], last = focusable[focusable.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-  if (e.key === "Escape") { closeSearch(); setMenu(false); }
-  if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); return; }
-  if (typing || $("#sbox").classList.contains("on") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.key === "Escape") { setMenu(false); }
+  if (typing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
     const hh = location.hash.replace(/^#\/?/, "");
     const m = /^op\/([\d.]+)$/.exec(hh), ma = /^adv\/(a\d+)$/.exec(hh);
