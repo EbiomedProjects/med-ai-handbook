@@ -9163,7 +9163,7 @@ if (sbw) sbw.outerHTML = '<span id="sb-themes"></span>';
 function paintSbThemes() {
   const el = document.getElementById("sb-themes");
   if (!el || typeof MED_THEMES === "undefined") return;
-  el.outerHTML = MED_THEMES.map(t => '<a class="sb-wf" href="#/' + t.id + '" data-nav="' + t.id + '"><i>' + t.no + '</i>' + (lang === "en" && NAV_I18N.sb[t.id] ? NAV_I18N.sb[t.id][1] : t.name) + '</a>').join("");
+  el.outerHTML = MED_THEMES.map(t => '<a class="sb-wf" href="#/' + t.id + '" data-nav="' + t.id + '">' + (lang === "en" && NAV_I18N.sb[t.id] ? NAV_I18N.sb[t.id][1] : t.name) + '</a>').join("");
 }
 document.getElementById("navmods").innerHTML = MODS.map(m => '<a href="#/' + m.id + '" data-nav="' + m.id + '" style="--mc:' + m.c + '" title="' + m.name + '">' + m.n + ' ' + m.name + '</a>').join("");
 
@@ -9909,9 +9909,11 @@ const NAV_I18N = {
 };
 function paintSbCounts() {
   document.querySelectorAll(".sb-top a[data-nav]").forEach(a => {
-    const base = (a.dataset.base || a.textContent).replace(/\s*·\s*\d+\s*$/, "").trim();
+    const nav = NAV_I18N.sb[a.dataset.nav];
+    const zh = nav ? nav[0] : (a.dataset.base || a.textContent);
+    const base = zh.replace(/\s*·\s*\d+\s*$/, "").trim();
     a.dataset.base = base;
-    a.textContent = base;
+    a.textContent = (lang === "en" && nav) ? nav[1] : base;
   });
 }
 function applyLangChrome() {
@@ -9922,9 +9924,6 @@ function applyLangChrome() {
   if (lb) { lb.textContent = lang === "en" ? "中文" : "EN"; lb.setAttribute("aria-pressed", String(lang === "en")); }
   document.querySelectorAll(".top-nav a[data-topnav]").forEach(a => {
     const p = NAV_I18N.top[a.dataset.topnav]; if (p) a.textContent = t(p[0], p[1]);
-  });
-  document.querySelectorAll(".sb-top a[data-nav]").forEach(a => {
-    const p = NAV_I18N.sb[a.dataset.nav]; if (p) a.textContent = t(p[0], p[1]);
   });
   document.querySelectorAll(".sb-group-lbl").forEach((el, i) => {
     const p = NAV_I18N.sbGroups[i]; if (p) el.textContent = t(p[0], p[1]);
@@ -10111,7 +10110,7 @@ function render() {
   const returnBar = (!showMedHome && prevHash)
     ? `<div class="return-bar"><button type="button" class="return-btn" id="nav-back-btn">${t("← 返回上一页", "← Back")}<span> · ${esc(routeTitle(prevHash))}</span></button></div>`
     : "";
-  const enBanner = (lang === "en" && !showMedHome) ? `<div class="en-note">English navigation mode active · Detailed reference notes below remain in Chinese where full translations are pending.</div>` : "";
+  const enBanner = "";
   $("#main").innerHTML = returnBar + enBanner + html;
   normalizeLegacyLinks();
   applyLangChrome();

@@ -74,4 +74,16 @@ for (const route of routes) {
   }
 }
 console.log(bad ? `I18N INCOMPLETE: ${bad}/${routes.length} routes still contain Chinese outside code` : `I18N OK: ${routes.length} routes`);
-process.exitCode = bad ? 1 : 0;
+
+// Sidebar labels are painted outside the article render path; re-apply chrome
+// once more so a stale Chinese cache cannot hide behind the text-node pass.
+const side = setup('#/adv');
+vm.runInContext('applyLangChrome()', side.context);
+const sideText = [...side.document.querySelectorAll('.sb-top a, .sb-group-lbl')].map(el => el.textContent).join(' ');
+if (CJK.test(sideText)) {
+  console.log('I18N SIDEBAR INCOMPLETE:', sideText.slice(0, 180));
+  process.exitCode = 1;
+} else {
+  console.log('I18N SIDEBAR OK: navigation labels follow the language switch');
+}
+if (bad) process.exitCode = 1;
