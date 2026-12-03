@@ -1680,7 +1680,71 @@ body.med-page .shell{display:block;max-width:none}
 .hb ul.check{list-style:none;padding-left:2px}
 .hb ul.check li{position:relative;padding-left:20px;margin:4px 0}
 .hb ul.check li:before{content:"☐";position:absolute;left:0;color:var(--dim)}
-</style>
+
+/* ================= Claude-inspired warm skin ================= */
+:root{
+  --bg:#f5f3ed; --surface:#fbfaf5; --bg2:#ebe8df; --side:#efede4;
+  --txt:#1f1e1c; --fg:#1f1e1c; --dim:#5d5a52; --muted:#8d887b;
+  --line:#e4e0d4; --line-strong:#d5d0c1; --rule:#1f1e1c;
+  --acc:#d97757; --acc2:#5b7a8c; --acc-ink:#fff8f2;
+  --soft:rgba(217,119,87,.10); --soft2:rgba(91,122,140,.08);
+  --code:#282723; --code-bar:#34322c; --code-txt:#efece2;
+  --shadow-sm:0 1px 2px rgba(31,30,28,.05);
+  --shadow:0 6px 18px -8px rgba(31,30,28,.14);
+  --shadow-lg:0 20px 48px -20px rgba(31,30,28,.22);
+}
+[data-theme="dark"]{
+  --bg:#262624; --surface:#2f2e2a; --bg2:#383631; --side:#22211e;
+  --txt:#f3f1ea; --fg:#f3f1ea; --dim:#b8b3a7; --muted:#8a857a;
+  --line:#3c3a35; --line-strong:#4c4941; --rule:#f3f1ea;
+  --acc:#de8567; --acc2:#8fa9ba; --acc-ink:#262624;
+  --soft:rgba(222,133,103,.14); --soft2:rgba(143,169,186,.12);
+  --code:#1c1b18; --code-bar:#2a2925; --code-txt:#efece2;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25);
+  --shadow:0 8px 22px -8px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 60px -20px rgba(0,0,0,.75);
+}
+body{line-height:1.8}
+.topbar{border-bottom:1px solid var(--line)}
+.search-pill{border-radius:999px;border-color:var(--line)}
+.search-pill:hover{border-color:var(--acc);color:var(--acc)}
+.search-pill kbd{border-radius:5px}
+.tbtn{border-radius:9px;border-color:var(--line);background:transparent}
+.btn{border-radius:9px}
+.btn:hover{background:#c96442;border-color:#c96442;color:#fff8f2}
+[data-theme="dark"] .btn:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.blk .copy{border-radius:8px}
+.blk h2{border-bottom-color:var(--line)}
+.say{border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--acc);box-shadow:var(--shadow-sm)}
+.codewrap{border-radius:12px;border-color:var(--code-bar);box-shadow:var(--shadow-sm)}
+.hero-console{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.start-card,.truth-card,.card,.chcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;background:var(--surface);box-shadow:var(--shadow-sm);transition:border-color .16s,box-shadow .16s,transform .16s}
+.start-card.featured{border-color:var(--line-strong);background:var(--surface)}
+.start-card:hover,.truth-card:hover,.card:hover,.chcard:hover{border-color:var(--acc);box-shadow:var(--shadow);transform:translateY(-2px)}
+.sidebar{border-right:1px solid var(--line)}
+.sb-top a{border-radius:8px}
+.sb-top a.on{border-left-color:transparent;background:var(--soft)}
+.sb-mods a{border-radius:8px}
+.sb-mods a i{border-radius:2px}
+.sb-mods a:hover,.sb-mods a.on{border-left-color:transparent;background:var(--surface)}
+.tree-head{border-radius:8px}
+.tree-item{border-radius:7px}
+.tree-item:hover{background:var(--bg2)}
+.tree-item.on{box-shadow:none;background:var(--soft)}
+.oprow{border-radius:10px}
+.pg{border-top-width:1px}
+.toc{border-left:1px solid var(--line)}
+.v2-table th:first-child{border-top-left-radius:8px}
+.v2-table th:last-child{border-top-right-radius:8px}
+.hero h1,.med-hero h1{font-family:var(--serif);letter-spacing:-.01em}
+.med-search-form input{border-radius:999px!important;border:1px solid var(--line)!important;background:var(--surface)!important;padding-left:20px!important}
+.med-search-form button{border-radius:999px!important;background:var(--acc)!important;border:1px solid var(--acc)!important;color:#fff8f2!important;font-weight:600}
+.med-search-form button:hover{background:#c96442!important;border-color:#c96442!important}
+.demo-switch button,.dm-btn{border-radius:8px}
+.dm-body{border-radius:12px;overflow:hidden;border-color:var(--line-strong);background:var(--line-strong)}
+.dm-u{background:var(--bg2);color:var(--txt);border-radius:14px 14px 4px 14px}
+.dm-a{border-radius:14px 14px 14px 4px}
+.hb code{border-radius:5px}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -5946,5 +6010,8 @@ render();
 </script>
 </body>
 </html>
+
+
+
 
 
