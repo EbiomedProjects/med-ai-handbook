@@ -52,9 +52,17 @@ async function main() {
   }
   assert.equal([...app.document.querySelectorAll('.top-nav a')].filter(a => /七个环节|操作手册|成品样本|完整任务|数据审计/.test(a.textContent)).length, 0, '顶部导航不再出现旧栏目名');
   assert.equal([...app.document.querySelectorAll('.sb-top a, .sb-top .sb-group-lbl')].filter(a => /七个环节|操作手册|成品样本|完整任务|合成数据审计|样本与审计|手册与实操/.test(a.textContent)).length, 0, '侧栏不再出现旧栏目名');
-  assert.equal(app.document.querySelectorAll('#tree .tree-ch').length, 5, '侧栏树在首页显示五个主题');
-  assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 0, '首页树保持折叠');
+  assert.equal(app.document.querySelectorAll('#tree').length, 0, '侧栏不再重复挂一份主题文章目录');
+  assert.ok(app.document.getElementById('pageNav'), '侧栏有本页导航');
+  assert.ok(app.document.getElementById('sbBar'), '侧栏有阅读进度条');
+  assert.equal(app.document.querySelectorAll('.toc').length, 0, '右侧重复目录已移除');
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, '侧栏无计数徽标');
+  assert.ok(app.document.querySelector('.sb-top a[href="#/practice/resources"]'), '侧栏直达公开课程');
+  assert.ok(app.document.querySelector('.sb-top a[href="#/library/sources"]'), '侧栏直达 135 条资料入口');
+  go(app, '#/practice/resources');
+  const pcTitles = [...app.document.querySelectorAll('#pageNav button')].map(b => b.textContent);
+  assert.ok(pcTitles.some(x => /公开 AI 课程|选择适合你的课程/.test(x)), '公开课程页侧栏列出章节');
+  assert.ok(pcTitles.some(x => /Elements of AI/.test(x)), '公开课程页侧栏列出每门课');
 
   /* ---------- 主题页 ---------- */
   for (const th of themes) {
@@ -67,8 +75,7 @@ async function main() {
     assert.equal(app.document.querySelectorAll('.medv-jump a').length, th.slugs.length, th.name + ' 文内跳转覆盖全部文章');
     assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === th.id), '顶部导航高亮 ' + th.name);
     assert.ok([...app.document.querySelectorAll('.sb-top a.on')].some(a => a.getAttribute('href') === '#/' + th.id), '侧栏高亮 ' + th.name);
-    assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 1, th.name + ' 侧栏树展开本主题');
-    assert.equal(app.document.querySelectorAll('#tree .tree-item').length, th.slugs.length);
+    assert.ok(app.document.querySelectorAll('#pageNav button').length > 0, th.name + ' 侧栏列出本页段落');
     assert.ok(main.querySelector('.res-table table'), th.name + ' 资源表使用统一表格结构');
     assert.match(main.querySelector('.res-table thead').textContent, /能解决什么问题/);
     assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);

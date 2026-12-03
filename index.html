@@ -2427,6 +2427,51 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
 .tk-hit{outline:2px solid var(--acc);outline-offset:2px}
 .src-hit td,.agent-src-hit td{background:var(--med-pale)}
 .agent-guide-doc tr:target td{background:var(--med-pale)}
+
+/* ===== 侧栏：分组导航 + 本页导航（进度 / 段落跳转） ===== */
+.shell{grid-template-columns:272px minmax(0,1fr);max-width:1500px}
+.sidebar{width:272px}
+.sb-page{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.sb-page-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 8px 7px}
+.sb-page-head span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sb-page-head b{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--acc)}
+.sb-bar{height:3px;margin:0 8px 9px;background:var(--line);overflow:hidden}
+.sb-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .12s linear}
+.sb-crumb{padding:0 8px 9px;font-size:11.5px;line-height:1.5;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-outline{display:flex;flex-direction:column;gap:1px;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;margin-left:8px;border-left:1px solid var(--line)}
+.sb-outline::-webkit-scrollbar{width:4px}
+.sb-outline::-webkit-scrollbar-thumb{background:var(--line-strong)}
+.sb-outline button{display:flex;align-items:baseline;gap:8px;width:100%;margin-left:-1px;padding:5px 8px 5px 10px;border:0;border-left:2px solid transparent;background:transparent;font:inherit;font-size:12.4px;line-height:1.45;color:var(--dim);text-align:left;cursor:pointer;transition:.12s}
+.sb-outline button:hover{color:var(--txt);background:var(--bg2)}
+.sb-outline button.on{color:var(--acc);border-left-color:var(--acc);font-weight:650;background:var(--soft)}
+.sb-outline button i{flex:none;font-family:var(--mono);font-style:normal;font-size:10px;opacity:.72}
+.sb-outline button span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sb-outline .sb-none{padding:6px 10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.sb-outline button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+#main [id^="toc-"]{scroll-margin-top:84px}
+@media(max-width:1240px){.shell{grid-template-columns:248px minmax(0,1fr)}.sidebar{width:248px}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{width:min(320px,86vw)}.sb-outline{max-height:40vh}}
+.med-page .shell{max-width:none}
+/* 医学版式页也保留左栏：深色配色，桌面显示本页进度与段落 */
+@media(min-width:901px){
+  body.med-page .shell{display:grid;grid-template-columns:264px minmax(0,1fr)}
+  body.med-page .sidebar{display:block;background:var(--med-paper);border-right:1px solid var(--med-line)}
+  body.med-page .sb-top a{color:var(--med-dim)}
+  body.med-page .sb-top a.on{color:var(--med-accent);border-left-color:var(--med-accent);background:var(--med-pale)}
+  body.med-page .sb-wf{color:var(--med-dim)}
+  body.med-page .sb-wf.on{color:var(--med-accent);background:var(--med-pale)}
+  body.med-page .sb-group-lbl,body.med-page .sb-page-head span,body.med-page .sb-crumb{color:var(--med-dim)}
+  body.med-page .sb-group-lbl{border-color:var(--med-line)}
+  body.med-page .sb-page{border-color:var(--med-line)}
+  body.med-page .sb-page-head b{color:var(--med-accent)}
+  body.med-page .sb-bar{background:var(--med-line)}
+  body.med-page .sb-bar i{background:var(--med-accent)}
+  body.med-page .sb-outline{border-color:var(--med-line)}
+  body.med-page .sb-outline button{color:var(--med-dim)}
+  body.med-page .sb-outline button:hover{color:var(--med-ink);background:var(--med-pale)}
+  body.med-page .sb-outline button.on{color:var(--med-accent);border-left-color:var(--med-accent);background:var(--med-pale)}
+  body.med-page .sb-outline .sb-none{color:var(--med-dim)}
+}
 </style>
 </head>
 <body>
@@ -2457,6 +2502,12 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
+    <div class="sb-page" aria-label="本页导航">
+      <div class="sb-page-head"><span>本页导航</span><b id="sbPct">0%</b></div>
+      <div class="sb-bar" aria-hidden="true"><i id="sbBar"></i></div>
+      <div class="sb-crumb" id="sbCrumb"></div>
+      <nav class="sb-outline" id="pageNav"></nav>
+    </div>
     <div class="sb-top">
       <div class="sb-group-lbl">概览与路线</div>
       <a href="#/" data-nav="home">首页</a>
@@ -2467,23 +2518,20 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
       <div class="sb-group-lbl">课程与进阶</div>
       <a href="#/agents" data-nav="agents">Agent 课程 · 9</a>
       <a href="#/adv" data-nav="adv">进阶文章 · 26</a>
+      <a href="#/practice/resources" data-nav="practice">公开课程 · 6</a>
+      <a href="#/agent-guide/sources" data-nav="agent-sources">教程资料库 · 88</a>
       <div class="sb-group-lbl">对照与复盘</div>
       <a href="#/cases" data-nav="cases">实例对照 · 24</a>
       <a href="#/distill" data-nav="distill">科研协作复盘</a>
       <div class="sb-group-lbl">资源与规范</div>
       <a href="#/library" data-nav="library">全站资源总库</a>
+      <a href="#/library/sources" data-nav="med-sources">135 条资料入口</a>
       <a href="#/toolkit" data-nav="toolkit">数据库与接口 · 109</a>
       <a href="#/refs" data-nav="refs">报告规范 · 36</a>
       <a href="#/map" data-nav="map">全部入口</a>
     </div>
-    <div class="tree-title" id="treeTitle">本主题文章</div>
-    <nav id="tree"></nav>
   </aside>
   <main id="main" tabindex="-1"></main>
-  <aside class="toc">
-    <div class="toc-title">本页目录</div>
-    <div class="toc-list" id="tocList"></div>
-  </aside>
 </div>
 
 <script>
@@ -7260,24 +7308,6 @@ function initDistill() {
   paintAudit();
 }
 
-function buildTree() {
-  const h = location.hash.replace(/^#\/?/, "");
-  const mArt = /^([a-z]+)\/([a-z0-9-]+)$/.exec(h);
-  const curSlug = mArt && MED_ARTICLES[mArt[2]] ? mArt[2] : null;
-  const curTheme = MED_THEMES.some(t => t.id === h) ? h : (curSlug ? MED_ARTICLES[curSlug].theme : null);
-  const list = curTheme ? [medThemeOf(curTheme)] : MED_THEMES;
-  const tt = document.getElementById("treeTitle");
-  if (tt) tt.textContent = curTheme ? "本主题文章" : "主题文章目录";
-  return list.map(t => {
-    const arts = medThemeArticles(t);
-    return `<div class="tree-ch ${curTheme ? "open" : ""}">
-      <a class="tree-head" href="#/${t.id}"><span class="idx">${t.no}</span>
-        <span class="nm">${esc(t.name)}</span></a>
-      <div class="tree-items">` + arts.map((a, i) => `<a class="tree-item ${curSlug === a.slug ? "on" : ""}" href="${medHref(a)}">
-          <span class="sn">${String(i + 1).padStart(2, "0")}</span><span class="tt">${esc(a.title)}</span></a>`).join("") + `</div></div>`;
-  }).join("");
-}
-
 /* ================= 首页 ================= */
 const RESULT_STORIES = [{"slug":"cohort","group":"data","title":"30 位患者同时出现在两边","lead":"按记录划分时，30 位患者同时进入训练和验证。按患者划分后，重叠归零。","before":"同一患者的切片各自随机分配。随访后得到的信息也混进了输入。","after":"按患者划分、移除随访后字段、保留独立中心。重叠 0 人。","why":"同一个人在两边，验证就可能在识别见过的人。两套配置的样本和字段也有变化，AUC 的差不等于某一条规则的影响。","notes":"360 位虚构患者，三中心、三表。网页直接计算患者集合与 AUC。来源为本项目生成的合成记录。","refs":["12","8"],"link":"#/lab"},{"slug":"thresholds","group":"data","title":"同一批记录，阈值一变，误报和漏报都变","lead":"阈值从 0.50 提到 0.70，阳性判定从 13 条降到 5 条，漏掉的真实阳性从 4 条升到 8 条。","before":"阈值 0.50：8 个真阳性、5 个假阳性、4 个假阴性。","after":"阈值 0.70：4 个真阳性、1 个假阳性、8 个假阴性。","why":"误报减少的同时，漏报增加。看百分比时先看分母，尤其是分组样本很小的时候。","notes":"合成评分共 24 条。分数 ≥ 阈值判为阳性。点击阈值即可核对人数，数据不用于实际医学决策。","refs":["classify","8"],"link":null},{"slug":"data-clean","group":"data","title":"4 行记录，不等于 4 个人","lead":"保留真实的 0，识别重复编号，患者级均值是 2。","before":"P1=0，P2=空，P3=4，P3=4。直接把空值当 0，或者把重复行各算一次，都会改变分母。","after":"4 条记录对应 3 个编号。P3 重复且一致，合并后 2 个可用分数，均值 (0+4)÷2=2。","why":"单元格空白和数值 0 含义不同。重复值有冲突时先标记，不能直接保留任意一行。","notes":"虚构表。报告保留原始行数、唯一编号数、缺失数和去重口径。","refs":["12"],"link":"#/lab"},{"slug":"prediction-paper","group":"data","title":"一项 AUC 0.91 还缺什么？","lead":"摘要里的 0.91 没有回答是否按患者切分，也没有外部验证证据。","before":"虚构摘要：在 900 张影像上 AUC 0.91，按图片随机划分，部分患者有多张图。","after":"记录为“患者重叠风险待核实，外部验证未报告”；补查患者级划分、校准和验证对象。","why":"同一患者有多张图并不直接证明泄漏。需要查看划分清单或研究方法。","notes":"引文为原创虚构摘要。AUC 只描述一定评估条件下的区分度，不单独支持部署。","refs":["8","12","16"],"link":null},{"slug":"journal-club","group":"writing","title":"8% 对 12%，能写到哪一步？","lead":"两组绝对差是 −4 个百分点。原文是非随机比较，因果效果和调整结果尚无证据。","before":"虚构摘要给了两组 30 天结果：100 人中 8 人发生事件，另外 100 人中 12 人发生事件。","after":"复算 8/100 − 12/100 = −0.04。报告原始比例、随访期和设计，将调整结果与区间标作未报告。","why":"“低 4 个百分点”和“下降 4%”不同。非随机比较中的观察差异不能直接解释为干预造成。","notes":"示例为虚构摘要，未引用真实疗效。","refs":["13","7"],"link":null},{"slug":"pubmed-query","group":"writing","title":"一条能被别人复跑的检索式","lead":"保留执行日期、PubMed 实际查询和核对过的 PMID，结果才可复查。","before":"“帮我搜几篇关于复述确认的论文”，回复没有查询式或可核对的记录。","after":"候选查询：teach-back[tiab] OR teachback[tiab]。在 PubMed 执行后保存 Search Details、日期、命中数和手动核对过的 PMID。","why":"先确认术语在数据库中的映射，再决定追加同义词或主题词。没有执行的查询不应公布命中数。","notes":"展示的是候选查询和记录字段，本页不调用 PubMed，也没有声称已经执行。","refs":["5","pubmed-mesh","13"],"link":null},{"slug":"screening-records","group":"writing","title":"摘要没说，不等于研究没做","lead":"三个摘要各有去向：保留、待查全文、排除。","before":"预设纳入条件是成人、前瞻性比较、报告指定结局。A 全部满足；B 未说明是否有比较；C 仅儿童。","after":"A 保留；B 标为待查全文；C 因人群排除。保留原文定位和人工决定。","why":"把“缺少信息”标为“确实没有”，会把有资格的记录提前筛掉。","notes":"虚构摘要与筛选条件。人工判定独立保留，分歧之后再合并。","refs":["6","13"],"link":null},{"slug":"citation-check","group":"writing","title":"参考文献可点开，还要对得上","lead":"核对的是文献身份与具体论断。标识符能打开，只完成了第一项。","before":"表里只有题名和一条 PMID，没有指出支持哪句结论。","after":"证据表分开写题名、标识符、原文位置、可支持论断、待核查项。仅看摘要就按摘要层级记录。","why":"同一论文可能真实存在，却没有报告所声称的结果。逐项检查人群、数字、方向和时间窗。","notes":"使用 NLM 记录核查文献身份，使用获准全文核对具体论断。","refs":["5","14"],"link":null},{"slug":"sbar-demo","group":"medical","title":"交班从“还有事”变成一项明确请求","lead":"把待回报检查、责任人和回报时点说清，接班者知道谁来跟进。","before":"“A 床还有个检查没出来，记得看一下。”","after":"“A 床有一项待回报检查。请和带教老师确认由谁查、何时回报，并记录在交班表。”","why":"事实、判断、请求分开。材料里没有责任人，就保留待确认。","notes":"非诊疗模拟情境，无真实人员或患者记录。结构参考 AHRQ 的 SBAR。","refs":["sbar","aamc"],"link":null},{"slug":"teachback-demo","group":"medical","title":"一句“你明白了吗”换成可确认的回述","lead":"有效的回述能确认三件事：何时来、带什么、先去哪。","before":"“周四上午带纸质转诊单，在门诊大厅服务台核对预约。你明白了吗？”","after":"“请用自己的话说一下，你哪天过来、带什么、到了先去哪？”漏了转诊单，就先解释这一项再确认。","why":"点头核对不了具体遗漏，分开复述能定位解释不到位的地方。","notes":"地点、日期和材料均为虚构。不是就医安排。","refs":["teachback","aamc"],"link":null},{"slug":"structured-extraction","group":"medical","title":"“计划 4 周后”被填成了实际日期","lead":"计划、实际、明确否定、未知分别入表，不把空着的值猜出来。","before":"“随访计划：4 周后评估。实际随访日期未记录。本周无头痛。量表待核对。”","after":"随访计划＝4 周后；实际日期＝未记录；头痛＝明确无；量表＝待核对。","why":"提取字段时保留原文短语。计划不等于已执行，缺记也不等于明确否定。","notes":"整段为虚构文本，未使用真实病历。","refs":["aamc"],"link":null},{"slug":"agent-check","group":"agent","title":"Agent 说已审计，工具日志只显示打开了表头","lead":"“已完成”要能落到文件、输出、行数和可复核证据。","before":"Agent：“我已经检查了全表，数据没有缺失。”工具仅返回字段名。","after":"可确认：表头已读。待核对：数据行数、缺失分布。交付应附对应统计和运行日志。","why":"工具证据只支持它确实做过的事。报告缺项会比把未核实的工作标成完成更有用。","notes":"原创模拟回复。对照工具返回、产物与检查结果，遇到错误如实记录。","refs":["28","evals"],"link":null},{"slug":"file-change","group":"office","title":"文件改名之前，先发现目标冲突","lead":"两份文件会落到同一目标名，操作停在预览。","before":"case-A.csv 和 case-a.csv 在拟定规则下都变为 case_a.csv。","after":"预览里显示两个来源指向同一目标，状态标“冲突，未执行”；确认映射后再写文件。","why":"正式执行前检查目标名冲突和已存在文件。操作完成后按映射复核，而非只数文件个数。","notes":"模拟文件名。站点不读取或修改本机目录。","refs":["28","34"],"link":null},{"slug":"reproducibility","group":"agent","title":"同一个脚本，别人也能跑出同一份表","lead":"报告附输入口径、运行命令、结果文件和独立复核点。","before":"交接只有“结果已在电脑上生成”，没有文件、命令和环境描述。","after":"交付原始文件清单、独立输出路径、依赖版本、退出码，以及可以手算的核对项。","why":"退出码为 0 只能证明程序正常结束。再核对关键行数、分母和实际产物。","notes":"审计页可下载三张合成数据表与标准库 Python 计数脚本。","refs":["evals"],"link":"#/lab"},{"slug":"data-boundaries","group":"agent","title":"删了姓名，数据也未必可以上传","lead":"虚构数据可用于演示。医院导出的记录要先确认授权、环境和去向。","before":"“姓名和住院号去掉了，直接上传给公开工具。”","after":"暂停上传。核对数据协议、机构规则、工具能访问或传输的范围；工作先用合成数据推进。","why":"去标识化与对外共享许可分开判断。公开论文图也需检查复制、改编与署名条件。","notes":"没有实际上传。具体权限与材料范围以机构和协议确认结果为准。","refs":["aamc","10","11"],"link":null},{"slug":"ai-disclosure","group":"agent","title":"把 AI 辅助写成可核对的记录","lead":"只写实际发生的使用、人工核验和责任。","before":"“AI 帮了我一些忙。”读者不知道参与了哪个环节。","after":"模拟记录：“AI 辅助列提纲和润色两段。作者逐项核对事实和引用，并承担最终责任。”","why":"工具名、版本、时间和披露位置按实际使用与目标期刊要求补充。","notes":"为原创示例陈述，不是任意期刊都可套用的模板。","refs":["14","17"],"link":null},{"slug":"merge-docs","group":"office","title":"三份 Word 文件合并后，目录仍可用","lead":"合并结果保留标题层级、图表和页码，三份原件可逐一对照。","before":"按文件名直接拼接三份示例材料，第二份的标题被当成正文，目录少了一章。","after":"交付单独的合并版和输入顺序清单。目录含三章，图片、表格及分页都在最终文件中核对。","why":"页数相同也可能缺图、错序或标题样式变了。验收依据是最终文件和原件的逐项对照。","notes":"虚构文件。正式操作保留原件，对已存在的输出先确认。","link":"#/op/14","refs":[]},{"slug":"extract-tables","group":"office","title":"两张 Excel 同名列，单位不一样","lead":"整理后保留原始单位、统一单位和来源，汇总数字可回查。","before":"示例表 A 的“金额”用元，表 B 的“金额”用分。拼表后直接相加。","after":"另存统一金额列。A 的 120 元与 B 的 8,000 分合为 200 元，并保留原值、单位和来源行。","why":"同名字段未必可直接合并。统一口径后要抽查换算式、空值和原表总量。","notes":"数值为虚构。单位转换按输入字典确认。","link":"#/op/15","refs":[]},{"slug":"pdf-ocr","group":"office","title":"扫描件里一个辨不清的数字被标了出来","lead":"交付可检索文本和待核对清单，每个疑点能追溯到页码。","before":"12 页扫描件只提取出 9 页文字，工具把空页当成没有内容。","after":"补列第 4、7、11 页为需 OCR，其中文字无法确认处保留“待核对”，未用于计算。","why":"提取率是覆盖证据，原页对照才能确认数字和表格是否对齐。","notes":"虚构扫描件与页码，按获准的样本文档演示。","link":"#/op/13","refs":[]},{"slug":"rewrite-evidence","group":"writing","title":"话更短了，样本数和不确定性原样保留","lead":"改写仅调整句序和用词，没有把观察差异写成因果。","before":"“样本 80 份，观察到两组用时不同，样本较小，无法排除随机波动。”","after":"“在 80 份样本中，两组用时不同，仍无法排除随机波动。”","why":"改写后逐项对照人群、数量、单位、方向与限定词。删掉限定词可能等于改了结论。","notes":"虚构示例。任何数字与引用都回到输入核对。","link":"#/op/4","refs":[]},{"slug":"report-summary","group":"writing","title":"一页汇报把结论和待核查分开","lead":"听众一眼看到 12 项完成、3 项待确认，以及具体需要谁决定。","before":"段落写“整体进展良好”，未列明有哪些项目待确认。","after":"交付三栏：已完成 12 项；待确认 3 项及原因；下次需决定的事项与责任人。","why":"段落变短不等于信息更清楚。把状态和下一步放在显眼处，读者不用从长文里猜。","notes":"虚构汇报记录。对外发送前核对真实事项与责任人。","link":"#/t6","refs":[]},{"slug":"env-debug","group":"agent","title":"环境没坏，脚本用了另一个解释器","lead":"核对解释器和依赖后，最小导入测试在目标环境里通过。","before":"安装输出说成功，实际运行仍然报 ModuleNotFoundError。","after":"分别记录安装与运行用的解释器，改用同一个项目环境复跑导入，保留命令和退出码。","why":"装成功可能只说明依赖进入了另一个环境。用同一解释器安装和验证，避免重复改配置。","notes":"示例未部署任何软件。实际版本与路径以当前环境为准。","link":"#/op/21","refs":[]},{"slug":"tool-scope","group":"agent","title":"工具只读数据，外部状态没有被改动","lead":"把“可以调用”与“本任务可以做”区分开，交付实际查询证据。","before":"工具同时开放读取和写入，交给 Agent 一句笼统的“帮我处理”。","after":"缩小到已获准的只读查询。结果附查询参数、返回行数和未执行项。","why":"读、写、发出请求分别核对。工具提供能力，不代表每次任务都有授权。","notes":"虚构工具调用。与权限和数据传输有关的能力按当前产品设置核对。","link":"#/agents/mcp","refs":["0","28"]},{"slug":"chart-check","group":"data","title":"补齐分母后，图表可以逐点复算","lead":"两组变化都可以从对照表找到分子、分母、单位和时点。","before":"图只写“提高 20%”，看不出是比例差、相对变化，还是样本量变化。","after":"将 40/100 和 50/100 标在图表数据里，分别注明提高 10 个百分点、相对变化 25%。","why":"同一对数据有不同表达，省略单位和分母会误导读者。交付图表时保留用于复查的数据表。","notes":"合成统计，不涉及真实个人或效果评价。","link":"#/adv/a7","refs":[]}];
 const RESULT_SOURCES = {"0":["Model Context Protocol · 能力与接口","https://modelcontextprotocol.io/docs/getting-started/intro"],"1":["NCBI · E-utilities","https://www.ncbi.nlm.nih.gov/books/NBK25499/"],"2":["PROBAST · 模型偏倚与适用性","https://www.probast.org/"],"3":["Riley 等 · 预测模型样本量","https://doi.org/10.1136/bmj.m441"],"4":["pmsampsize · 软件包","https://CRAN.R-project.org/package=pmsampsize"],"5":["PubMed · 检索字段与查询","https://pubmed.ncbi.nlm.nih.gov/help/"],"6":["PRISMA 2020 · 系统评价报告","https://www.prisma-statement.org/prisma-2020"],"7":["STROBE · 观察性研究报告","https://www.strobe-statement.org/"],"8":["TRIPOD+AI · 预测模型报告","https://www.tripod-statement.org/"],"9":["CARE · 病例报告","https://equator-network.org/reporting-guidelines/care/care-checklist.html"],"10":["WHO · 健康领域大型多模态模型治理","https://www.who.int/publications/i/item/9789240084759"],"11":["NIST · 生成式 AI 风险管理","https://doi.org/10.6028/NIST.AI.600-1"],"12":["scikit-learn · 数据泄漏与预处理","https://scikit-learn.org/stable/common_pitfalls.html"],"13":["Cochrane · 系统评价方法","https://training.cochrane.org/handbook/current"],"14":["ICMJE · 作者责任与披露","https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"],"15":["CONSORT-AI · AI 干预试验报告","https://www.equator-network.org/reporting-guidelines/consort-artificial-intelligence/"],"16":["CLAIM · 医学影像 AI 报告","https://www.equator-network.org/reporting-guidelines/claim/"],"17":["Nature Portfolio · AI 使用政策","https://www.nature.com/nature-portfolio/editorial-policies/ai"],"19":["EQUATOR · 研究报告标准库","https://www.equator-network.org/"],"24":["ClinicalTrials.gov · 试验注册平台","https://clinicaltrials.gov/"],"28":["OpenAI · Agent 设计和权限边界","https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"],"31":["LangGraph · 工作流与工具编排","https://docs.langchain.com/oss/python/langgraph/workflows-agents"],"34":["VS Code · 项目指令和作用域","https://code.visualstudio.com/docs/agent-customization/custom-instructions"],"35":["OWASP · 生成式 AI 权限风险","https://genai.owasp.org/"],"sbar":["AHRQ · SBAR","https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html"],"teachback":["AHRQ · Teach-back","https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html"],"pubmed-mesh":["NLM · PubMed MeSH 与主题检索","https://www.nlm.nih.gov/oet/ed/pubmed/mesh/index.html"],"classify":["Google · 二元分类指标","https://developers.google.com/machine-learning/crash-course/classification"],"aamc":["AAMC · 医学场景下的 AI 使用原则","https://www.aamc.org/about-us/mission-areas/medical-education/principles-ai-use"],"evals":["OpenAI · Agent 回归评估","https://developers.openai.com/api/docs/guides/agent-evals"]};
@@ -9494,6 +9524,9 @@ const NAV_I18N = {
     imaging: ["影像与预测模型", "Imaging & Models"], evidence: ["循证与论文写作", "Evidence & Writing"],
     communication: ["教学与健康沟通", "Teaching & Communication"],
     agents: ["Agent 课程 · 9", "Agent Course · 9"], adv: ["进阶文章 · 26", "Advanced · 26"],
+    practice: ["公开课程 · 6", "Open Courses · 6"],
+    "agent-sources": ["教程资料库 · 88", "Tutorial Library · 88"],
+    "med-sources": ["135 条资料入口", "135 Source Entries"],
     cases: ["实例对照 · 24", "Cases · 24"],
     distill: ["科研协作复盘", "Retrospective"],
     library: ["全站资源总库", "Resource Hub"], toolkit: ["数据库与接口 · 109", "APIs & Tools · 109"],
@@ -9519,10 +9552,8 @@ function applyLangChrome() {
   document.querySelectorAll(".sb-group-lbl").forEach((el, i) => {
     const p = NAV_I18N.sbGroups[i]; if (p) el.textContent = t(p[0], p[1]);
   });
-  const tt = document.getElementById("treeTitle");
-  if (tt && lang === "en") tt.textContent = "Theme Articles";
-  const toct = document.querySelector(".toc-title");
-  if (toct) toct.textContent = t("本页目录", "On This Page");
+  const sph = document.querySelector(".sb-page-head span");
+  if (sph) sph.textContent = t("本页导航", "On This Page");
   paintTheme();
 }
 const navHistory = [];
@@ -9601,7 +9632,7 @@ function medLegacyHref(href) {
 }
 /* 保留栏目正文里可能残留的旧路径链接，统一改写到新主题，避免读者落到已合并的旧分类 */
 function normalizeLegacyLinks() {
-  document.querySelectorAll("#main a[href^='#/'], #tree a[href^='#/']").forEach(a => {
+  document.querySelectorAll("#main a[href^='#/'], #sidebar a[href^='#/']").forEach(a => {
     const next = medLegacyHref(a.getAttribute("href"));
     if (next) a.setAttribute("href", next);
   });
@@ -9734,14 +9765,13 @@ function render() {
   }
   if (/^refs(?:\/\d+)?$/.test(h)) initIcmje();
   const id = null;
-  $("#tree").innerHTML = buildTree();
   const isTask = h === "tasks" || TASKS.some(x => x.id === h);
   const isHome = showMedHome;
   const isOps = Boolean(mCh) || Boolean(mOp) || Boolean(mApx);
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && (h === "agent-guide" || /^agent-guide\/sources/.test(h))) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.getAttribute("href") === "#/" + h);
@@ -9775,38 +9805,90 @@ function render() {
       const disclosure = card.closest('.lab-disclosure'); if (disclosure) disclosure.open = true; card.querySelector("details").open = true; card.scrollIntoView({block:"center"}); } }
 }
 
-/* ================= 右侧目录 / 滚动高亮 ================= */
+/* ================= 左侧栏本页导航：进度 + 段落跳转 ================= */
 let io = null;
-function buildToc() {
-  const list = $("#tocList");
-  const blocks = [...document.querySelectorAll(".blk, .part, .acc, .log, .ref, .lab-section, .ag-section, .path-step")];
-  blocks.forEach((b, i) => { if (!b.id) b.id = "toc-" + i; });
-  list.innerHTML = blocks.map(b => {
-    const t = b.querySelector("h2, h3");
-    if (!t) return "";
-    const clone = t.cloneNode(true);
-    clone.querySelectorAll("i, .dm-count").forEach(x => x.remove());
-    const txt = clone.textContent.trim();
-    return `<button type="button" data-t="${esc(b.id)}">${esc(txt)}</button>`;
-  }).join("");
-  list.querySelectorAll("button").forEach(a => a.onclick = e => {
-    e.preventDefault();
-    const el = document.getElementById(a.dataset.t);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+let tocBlocks = [];
+let tocCount = 0;
+let tocLabel = "";
+function tocBlocksOf() {
+  const heads = [...document.querySelectorAll("#main h2, #main h3")].filter(h => {
+    if (h.closest("[hidden], .med-hero, .lab-intro")) return false;
+    if (h.closest("a")) return false;
+    return h.textContent.trim().length > 0;
   });
+  const clean = t => t.trim().replace(/\s+/g, " ").replace(/^\d{1,2}(?:\.\d+)?\s+(?=\D)/, "");
+  const headTxt = h => { const c = h.cloneNode(true); c.querySelectorAll("i, .dm-count").forEach(x => x.remove()); return clean(c.textContent); };
+  const out = [];
+  let last = "";
+  for (const h of heads) {
+    const txt = headTxt(h);
+    if (!txt || txt === last) continue;
+    last = txt;
+    out.push({ el: h, txt: txt });
+    if (out.length >= 48) break;
+  }
+  if (out.length < 2) {
+    const cards = [...document.querySelectorAll("#main .cat-list > li")];
+    const list = cards.map(li => {
+      const t = li.querySelector(".cat-main b") || li.querySelector(".cat-main");
+      return t ? { el: li, txt: clean(t.textContent) } : null;
+    }).filter(Boolean);
+    if (list.length > out.length) return { list: list.slice(0, 48), total: list.length };
+  }
+  return { list: out, total: heads.length };
+}
+function buildToc() {
+  const list = $("#pageNav");
+  if (!list) return;
+  const picked = tocBlocksOf();
+  tocBlocks = picked.list.map(x => x.el);
+  tocBlocks.forEach((b, i) => { if (!b.id) b.id = "toc-" + i; });
+  const items = picked.list.map((x, i) => x.txt ? { id: x.el.id, txt: x.txt, n: i + 1 } : null).filter(Boolean);
+  tocCount = items.length;
+  tocLabel = picked.total > items.length ? items.length + "/" + picked.total + " 节" : items.length + " 节";
+  list.innerHTML = items.length
+    ? items.map(it => `<button type="button" data-t="${esc(it.id)}" title="${esc(it.txt)}"><i>${String(it.n).padStart(2, "0")}</i><span>${esc(it.txt)}</span></button>`).join("")
+      + (picked.total > items.length ? `<div class="sb-none">内容较长，仅列出前 ${items.length} 节。</div>` : "")
+    : `<div class="sb-none">本页没有可跳转的段落。</div>`;
+  const crumb = $("#sbCrumb");
+  if (crumb) {
+    const h1 = document.querySelector("#main h1");
+    crumb.textContent = (h1 ? h1.textContent : (document.title || "")).trim().replace(/\s+/g, " ").slice(0, 60);
+  }
+  list.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const el = document.getElementById(b.dataset.t);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (document.body.classList.contains("nav")) setMenu(false);
+  });
+  const first = list.querySelector("button");
+  if (first) first.classList.add("on");
   if (io) io.disconnect();
-  if (!("IntersectionObserver" in window)) { io = null; return; }
+  if (!("IntersectionObserver" in window)) { io = null; paintProgress(); return; }
   io = new IntersectionObserver(es => {
     es.forEach(en => {
       if (!en.isIntersecting) return;
-      list.querySelectorAll("button").forEach(a => a.classList.toggle("on", a.dataset.t === en.target.id));
+      list.querySelectorAll("button").forEach(b => {
+        const on = b.dataset.t === en.target.id;
+        b.classList.toggle("on", on);
+        if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
     });
-  }, { rootMargin: "-70px 0px -65% 0px" });
-  blocks.forEach(b => io.observe(b));
+  }, { rootMargin: "-72px 0px -62% 0px" });
+  tocBlocks.forEach(b => io.observe(b));
+  paintProgress();
 }
 
 /* ================= 进度 ================= */
-function paintProgress() {}
+function paintProgress() {
+  const bar = $("#sbBar"), pct = $("#sbPct");
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - window.innerHeight;
+  const p = max > 8 ? Math.round(Math.min(1, Math.max(0, doc.scrollTop / max)) * 100) : 100;
+  if (bar) bar.style.width = p + "%";
+  if (pct) pct.textContent = tocLabel ? p + "% · " + tocLabel : p + "%";
+}
+window.addEventListener("scroll", paintProgress, { passive: true });
+window.addEventListener("resize", paintProgress);
 
 /* ================= 搜索 ================= */
 /* ================= 事件 ================= */
