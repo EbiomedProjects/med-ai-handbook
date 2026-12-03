@@ -1756,7 +1756,15 @@ body{line-height:1.8}
 .hd h1{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
 .chcard h3,.card h3,.start-card h3{font-family:var(--serif);font-weight:600;letter-spacing:.005em}
 .brand .bt{font-family:var(--serif);font-weight:700}
-.hero-kicker,.lab-label,.hd-eyebrow{font-family:var(--mono);font-weight:500}</style>
+.hero-kicker,.lab-label,.hd-eyebrow{font-family:var(--mono);font-weight:500}
+
+/* Wide-screen centering for sidebar-less workflow pages */
+body.med-page .doc,body.med-page .wide{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:56px;padding-right:56px}
+body.med-page .wf-page{max-width:1180px}
+@media(min-width:1900px){
+  body.med-page .doc,body.med-page .wide{max-width:1240px}
+  body.med-page .wf-page{max-width:1320px}
+}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -6022,6 +6030,7 @@ render();
 </script>
 </body>
 </html>
+
 
 
 
