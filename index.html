@@ -7116,7 +7116,7 @@ function buildTree() {
   const curTheme = MED_THEMES.some(t => t.id === h) ? h : (curSlug ? MED_ARTICLES[curSlug].theme : null);
   const list = curTheme ? [medThemeOf(curTheme)] : MED_THEMES;
   const tt = document.getElementById("treeTitle");
-  if (tt) tt.textContent = curTheme ? "本主题文章" : "五个医学主题";
+  if (tt) tt.textContent = curTheme ? "本主题文章" : "主题文章目录";
   return list.map(t => {
     const arts = medThemeArticles(t);
     return `<div class="tree-ch ${curTheme ? "open" : ""}">
