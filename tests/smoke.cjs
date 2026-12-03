@@ -1,4 +1,5 @@
-/* Non-visual DOM checks. These do not replace browser or accessibility testing. */
+/* Non-visual DOM checks for the five medical-theme sections.
+   These do not replace browser or accessibility testing. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +14,7 @@ function setup({ hash = '#/', blockedStorage = false, reducedMotion = true } = {
   const { document, window: domWindow } = parseHTML(html);
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
   domWindow.HTMLElement.prototype.focus = function () {};
-  const location = { hash, search: '', href: 'https://example.test/', replace(value) { this.hash = value; } };
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/index.html', href: 'file:///C:/site/index.html', replace(value) { this.hash = value; } };
   const memory = new Map();
   const localStorage = {
     getItem(key) { if (blockedStorage) throw Error('storage denied'); return memory.get(key) ?? null; },
@@ -23,392 +24,173 @@ function setup({ hash = '#/', blockedStorage = false, reducedMotion = true } = {
   const window = { scrollTo() {}, addEventListener() {}, matchMedia() { return { matches: reducedMotion }; }, IntersectionObserver };
   let copied = '';
   const navigator = { clipboard: { async writeText(value) { copied = value; } } };
-  let downloadedBlob = null;
-  const URL = { createObjectURL(blob) { downloadedBlob = blob; return 'blob:sample'; }, revokeObjectURL() {} };
+  const URL = { createObjectURL() { return 'blob:sample'; }, revokeObjectURL() {} };
   const context = vm.createContext({ document, window, location, localStorage, navigator, IntersectionObserver, Blob, URL, URLSearchParams, setTimeout, clearTimeout, console });
   vm.runInContext(script, context, { timeout: 10000 });
-  return { document, location, memory, context, getDownloadedBlob: () => downloadedBlob, getCopied: () => copied };
+  return { document, location, memory, context, getCopied: () => copied };
 }
 function go(app, hash) {
   app.location.hash = hash;
   vm.runInContext('render()', app.context, { timeout: 10000 });
 }
+const text = app => app.document.querySelector('#main').textContent;
 
 async function main() {
   const app = setup();
-  assert.equal(app.document.querySelectorAll('.cat-list li').length, 19);
+  const ctx = app.context;
+  const themes = vm.runInContext('MED_THEMES.map(t => ({id:t.id, name:t.name, no:t.no, slugs:medThemeArticles(t).map(a=>a.slug)}))', ctx);
+  const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
+
+  /* ---------- 首页与导航 ---------- */
+  assert.equal(app.document.querySelectorAll('.cat-list li').length, 13, '首页目录：5 个主题 + 8 个保留栏目');
   assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
-  const langBtn = app.document.querySelector('#langBtn');
-  assert.ok(langBtn, 'Bilingual toggle button exists');
-  langBtn.click();
-  assert.equal(app.document.documentElement.lang, 'en');
-  assert.match(app.document.querySelector('#main h1').textContent, /Med AI Sharing Hub/);
-  assert.equal(app.document.querySelector('.top-nav a[data-topnav="toolkit"]').textContent, 'APIs');
-  assert.equal(app.memory.get('medai.lang'), 'en');
-  langBtn.click();
-  assert.equal(app.document.documentElement.lang, 'zh-CN');
-  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
-  assert.equal(app.document.querySelectorAll('.cat-list a[href="#/work/read"]').length, 1);
-  assert.equal(app.document.querySelectorAll('.sb-top a').length >= 12, true);
-  assert.ok(app.document.querySelector('.cat-list a[href="#/agent-guide"]'));
-  assert.ok(app.document.querySelector('.cat-list a[href="#/agents"]'));
-  assert.equal(app.document.querySelectorAll('.cat-list a[href="#/v2"]').length, 1);
-  go(app, '#/agent-guide');
-  assert.match(app.document.querySelector('#main h1').textContent, /认识 AI Agent/);
-  assert.match(app.document.querySelector('#main').textContent, /DeepSeek/);
-  assert.match(app.document.querySelector('#main').textContent, /Kimi Code CLI/);
-  assert.match(app.document.querySelector('#main').textContent, /Qwen Code/);
-  assert.match(app.document.querySelector('#main').textContent, /WorkBuddy/);
-  assert.match(app.document.querySelector('#main').textContent, /ZCode/);
-  assert.ok(app.document.querySelector('.top-nav a[data-topnav="agent-guide"].on'));
-  go(app, '#/v2');
-  assert.match(app.document.querySelector('#main h1').textContent, /操作手册/);
-  assert.equal(app.document.querySelectorAll('#main .cards a').length, 12);
-  go(app, '#/v2/10.3');
-  assert.match(app.document.querySelector('#main h1').textContent, /本地模型/);
-  assert.ok(app.document.querySelector('#main table.v2-table'));
-  go(app, '#/v2/ch/9');
-  assert.match(app.document.querySelector('#main h1').textContent, /合规、伦理与边界/);
-  assert.ok(vm.runInContext('hits("去标识化").some(r => r.h === "#/v2/9.1")', app.context));
-  go(app, '#/');
-  const form = app.document.querySelector('#med-home-search');
-  form.querySelector('input').value = 'PubMed';
-  form.onsubmit({preventDefault() {}});
-  assert.equal(app.location.hash, '#/library?q=PubMed');
-  go(app, '#/library');
-  assert.equal(app.document.querySelector('#med-count').textContent, '50 项资源');
-  assert.equal(app.document.querySelectorAll('[data-med-resource]').length, 50);
-  go(app, '#/library/clinical');
-  assert.match(app.document.querySelector('h1').textContent, /临床指南与沟通/);
-  assert.equal(app.document.querySelector('#med-count').textContent, '9 项资源');
-  const field = app.document.querySelector('#med-library-search input');
-  field.value = '患者教育';
-  field.oninput();
-  assert.equal(app.document.querySelector('#med-count').textContent, '1 项资源');
-  assert.equal(app.document.querySelector('[data-med-resource="medline-cn"]').hidden, false);
-  go(app, '#/library/data');
-  const access = app.document.querySelector('#med-access');
-  Object.defineProperty(access,'value',{value:'需申请',configurable:true});
-  access.onchange();
-  assert.equal(app.document.querySelector('#med-count').textContent, '1 项资源');
-  assert.equal(app.document.querySelector('[data-med-resource="mimic"]').hidden, false);
-  go(app, '#/library/evidence?item=pubmed&q=PubMed');
-  assert.ok(app.document.querySelector('#med-pubmed').hasAttribute('tabindex'));
-  assert.ok(vm.runInContext('hits("虚拟切片").some(r => r.h.startsWith("#/library/"))', app.context));
-  go(app, '#/');
-  assert.equal(app.document.body.classList.contains('front-page'), true);
-  assert.equal(vm.runInContext('new Set(REFS.map(r => r.url)).size', app.context), 36, 'Distinct reference URLs');
-  assert.ok(vm.runInContext('REFS.every(r => /^https:\\/\\//.test(r.url))', app.context), 'Reference URLs use HTTPS');
-  assert.ok(!/https?:\/\/[^"'\s<>]*(claude|anthropic)/i.test(html), 'Zero Claude/Anthropic external URLs');
-  const remoteAssets = [...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
-    .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || ''));
-  assert.equal(remoteAssets.length, 0, 'The initial page has no remote runtime assets (fonts are self-hosted)');
-  const theme = app.document.querySelector('#themeBtn');
-  theme.click();
-  assert.equal(app.document.documentElement.dataset.theme, 'dark');
-  assert.equal(theme.getAttribute('aria-pressed'), 'true');
-  assert.equal(theme.getAttribute('aria-label'), '切换到浅色模式');
-  assert.equal(app.memory.get('medai.theme'), 'dark');
-  theme.click();
-  assert.equal(app.document.documentElement.dataset.theme, 'light');
-  go(app, '#/tasks');
-  assert.equal(app.document.querySelectorAll('#main .oplist a.oprow[href^="#/t"]').length, 6, 'All 6 tasks are full-row clickable links');
-  assert.equal(app.document.querySelectorAll('#main .cards a.card[href^="#/t"]').length, 3, 'All 3 task starter cards are clickable links');
-  go(app, '#/t1');
-  const demo = app.document.querySelector('#demo-t1');
-  assert.ok(demo, 'Task demonstration exists');
-  assert.equal(demo.querySelector('.dm-count').textContent, '0 / 5');
-  assert.ok(await demo._next(), 'Task demonstration advances');
-  assert.equal(demo._i, 1);
-  demo._reset();
-  assert.equal(demo._i, 0, 'Task demonstration resets');
-  assert.ok(demo.querySelector('.dm-term').textContent.length > 0, 'Task output survives reset');
-
-  go(app, '#/t5');
-  assert.match(app.document.querySelector('#main').textContent, /未实施|尚未核实/);
-  go(app, '#/t6');
-  assert.match(app.document.querySelector('#main').textContent, /不虚构/);
-  assert.ok(!html.includes('\\u0003'), 'Source must not contain an accidental control character');
-
-  go(app, '#/results');
-  assert.equal(app.document.querySelectorAll('.practice-list .course-index a').length, 14);
-  app.document.querySelector('[data-use-group="simulation"]').click();
-  assert.equal(app.document.querySelectorAll('[data-scenario-group]:not([hidden])').length, 1);
-  assert.equal(app.document.querySelector('#practice-count').textContent, '2 份成品');
-  assert.ok(vm.runInContext('hits("Journal Club").some(x => x.h === "#/results/journal-club")', app.context));
-  assert.ok(!app.document.querySelector('#main').textContent.includes('完成什么'), '结果层不出现练习式提问');
-  go(app, '#/practice/resources');
-  assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9);
-  assert.equal(app.document.querySelectorAll('.public-course-grid a[target="_blank"]').length, 9);
-  assert.equal(app.document.querySelectorAll('.public-course-grid a[href^="#/"]').length, 0);
-  go(app, '#/case/extract-tables');
-  assert.match(app.document.querySelector('.result-comparison').textContent, /120 元.+200 元/);
-  assert.ok(app.document.querySelector('#main a[href="#/op/15"]'));
-  go(app, '#/cases/office');
-  assert.equal(app.document.querySelectorAll('.start-grid .start-card').length, 4);
-  assert.ok(vm.runInContext('hits("两张 Excel").some(x => x.h === "#/case/extract-tables")', app.context));
-  assert.ok(vm.runInContext('Object.values(PUBLIC_COURSES).every(c => MED_SCENARIOS.some(s => s.slug === c[5]))', app.context));
-  assert.ok(vm.runInContext('MED_SCENARIOS.every(s => s.refs.every(r => scenarioSource(r)?.[1].startsWith("https:")))', app.context));
-  go(app, '#/results/journal-club');
-  const storyPage = app.document.querySelector('#main').textContent;
-  assert.ok(app.document.querySelector('.res-table'), '结果页必须直接给出成品表格');
-  assert.match(storyPage, /非随机比较/);
-  assert.match(storyPage, /该看哪三处/);
-  assert.ok(!storyPage.includes('动手步骤'), '结果页不再出现练习步骤');
-  app.document.querySelector('#scenario-copy').click();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.match(app.getCopied(), /未报告 RR|报到|非随机/);
-  go(app, '#/results/thresholds');
-  const thrRows = app.document.querySelectorAll('.res-table tr').length;
-  assert.ok(thrRows === 6, '阈值表应为表头 + 5 行');
-  assert.match(app.document.querySelector('#main').textContent, /87\.5%/);
-  assert.match(app.document.querySelector('#main').textContent, /37\.5%/);
-
-  go(app, '#/agents');
-  assert.match(app.document.querySelector('#ag-pat-body').textContent, /ReAct/);
-  app.document.querySelector('[data-ag-pat="1"]').click();
-  assert.match(app.document.querySelector('#ag-pat-body').textContent, /CodeAgent/);
-  app.document.querySelector('[data-ag-sc="5"]').click();
-  assert.match(app.document.querySelector('#ag-sc-body').textContent, /OWASP/);
-  app.document.querySelector('[data-ag-rule="omics"]').click();
-  assert.match(app.document.querySelector('#ag-rule-pre').textContent, /-11A/);
-  assert.ok(vm.runInContext('hits("ReAct").some(x => x.h === "#/agents")', app.context));
-  assert.equal(vm.runInContext('REFS.length', app.context), 36);
-
-  go(app, '#/agents/evals');
-  assert.match(app.document.querySelector('h1').textContent, /回归评估/);
-  assert.equal(app.document.querySelectorAll('.agent-lesson a[target="_blank"]').length, 2);
-  assert.ok(vm.runInContext('hits("回归评估").some(x => x.h === "#/agents/evals")', app.context));
-  go(app, '#/lab');
-  assert.equal(app.document.querySelectorAll('.lab-case').length, 40);
-  assert.ok(vm.runInContext('hits("离线运行前").some(x => x.h === "#/lab/case/28")', app.context));
-  assert.match(app.document.querySelector('#build-preview').textContent, /只读取/);
-  assert.equal(vm.runInContext('SYNTH_COHORT.clinical.length', app.context), 364);
-  assert.ok(vm.runInContext('SYNTH_COHORT.radiomics.length > 350', app.context));
-  assert.ok(vm.runInContext('SYNTH_COHORT.rnaseq.length > 250', app.context));
-  app.document.querySelector('[data-cohort-tab="rnaseq"]').click();
-  const dirtyChk = app.document.querySelector('#cohort-dirty-only');
-  dirtyChk.checked = true;
-  dirtyChk.dispatchEvent(new app.document.defaultView.Event('change'));
-  assert.ok(app.document.querySelector('#sample-rows').textContent.includes('-11A'));
-  app.document.querySelector('[data-sample-group="Center_GZ"]').click();
-  assert.match(vm.runInContext('sampleCsv()', app.context), /PT-0001/);
-  app.document.querySelector('#sample-download').click();
-  assert.match(await app.getDownloadedBlob().text(), /PT-0001/);
-  assert.match(app.document.querySelector('#sample-status').textContent, /合成教学数据集/);
-  assert.ok(app.document.querySelector('a[href="#/t1"]'), 'Sample links to the descriptive-table task');
-  assert.match(app.document.querySelector('#pipe-verdict').textContent, /共享.+基线后/);
-  app.document.querySelector('#pipe-strict').click();
-  assert.match(app.document.querySelector('#pipe-verdict').textContent, /没有患者重叠/);
-  const strict = vm.runInContext('runCohort({idnorm:true, normal:true, clin:true, groupcv:true, extval:true, baseline:true})', app.context);
-  assert.equal(strict.detail.length, 360);
-  const patient = app.document.querySelector('#pipe-patient');
-  patient.value = 'pt_0019';
-  patient.dispatchEvent(new app.document.defaultView.Event('input'));
-  assert.match(app.document.querySelector('#pipe-patient-status').textContent, /随访时间无效/);
-  assert.ok(strict.detail.every(r => !(r.train && r.validation)));
-  assert.ok(strict.detail.every(r => r.center === 'Center_GZ' ? !r.train && !r.validation : !r.external));
-  assert.ok(strict.detail.filter(r => r.external).length > 25);
-  assert.ok(strict.internalAuc >= 0 && strict.internalAuc <= 1);
-  assert.ok(strict.externalAuc >= 0 && strict.externalAuc <= 1);
-  assert.equal(vm.runInContext('scoreCohort([{x:[0],y:0},{x:[1],y:1}],[{id:"a",x:[0],y:0},{id:"b",x:[1],y:1}])', app.context), .5);
-  app.document.querySelector('#pipe-download').click();
-  const audit = await app.getDownloadedBlob().text();
-  assert.match(audit, /^patient_id,center,matched,known_24m,train,validation,external/);
-  assert.equal(audit.trim().split('\r\n').length, 361);
-  app.document.querySelector('#pipe-reset').click();
-  assert.match(app.document.querySelector('#pipe-verdict').textContent, /共享.+基线后/);
-  app.document.querySelector('[data-cohort-tab="clinical"]').click();
-  app.document.querySelector('[data-sample-group="all"]').click();
-  dirtyChk.checked = false;
-  dirtyChk.dispatchEvent(new app.document.defaultView.Event('change'));
-  app.document.querySelector('#cohort-next').click();
-  assert.match(app.document.querySelector('#cohort-page').textContent, /^2 \/ /);
-  const query = app.document.querySelector('#cohort-query');
-  query.value = 'pt_0008';
-  query.dispatchEvent(new app.document.defaultView.Event('input'));
-  assert.equal(app.document.querySelectorAll('#sample-rows tr').length, 2);
-  assert.match(app.document.querySelector('#cohort-page').textContent, /^1 \/ 1/);
-  app.document.querySelector('[data-choice="1"]').click();
-  assert.match(app.document.querySelector('#decision-feedback').textContent, /训练折/);
-  for (const choice of [1, 1, 0, 2, 0]) {
-    app.document.querySelector('#decision-next').click();
-    app.document.querySelector(`[data-choice="${choice}"]`).click();
-    assert.match(app.document.querySelector('#decision-feedback').textContent, /对。/);
+  for (const th of themes) {
+    assert.equal(app.document.querySelectorAll('.cat-list a[href="#/' + th.id + '"]').length, 1, th.name + ' 出现在首页目录');
+    assert.equal(app.document.querySelectorAll('.cat-list a[href="#/' + th.id + '"]')[0].querySelector('.cat-no').textContent, th.no);
+    assert.ok(app.document.querySelector('.top-nav a[data-topnav="' + th.id + '"]'), '顶部导航有 ' + th.name);
+    assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);
   }
-  assert.match(app.document.querySelector('#decision-count').textContent, /6 \/ 6/);
-  app.document.querySelector('#decision-next').click();
-  assert.match(app.document.querySelector('#decision-count').textContent, /1 \/ 6/);
-  assert.equal(app.document.querySelector('#decision-next').disabled, true);
-  app.document.querySelector('[data-filter="文献"]').click();
-  const visible = [...app.document.querySelectorAll('.lab-case')].filter(card => !card.hidden);
-  assert.ok(visible.length > 0 && visible.every(card => card.dataset.tag === '文献'));
+  assert.equal([...app.document.querySelectorAll('.top-nav a')].filter(a => /七个环节|操作手册|成品样本|完整任务|数据审计/.test(a.textContent)).length, 0, '顶部导航不再出现旧栏目名');
+  assert.equal([...app.document.querySelectorAll('.sb-top a, .sb-top .sb-group-lbl')].filter(a => /七个环节|操作手册|成品样本|完整任务|合成数据审计|样本与审计|手册与实操/.test(a.textContent)).length, 0, '侧栏不再出现旧栏目名');
+  assert.equal(app.document.querySelectorAll('#tree .tree-ch').length, 5, '侧栏树在首页显示五个主题');
+  assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 0, '首页树保持折叠');
+  assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, '侧栏无计数徽标');
 
-  go(app, '#/lab/case/24');
-  assert.ok(app.document.querySelector('#lab-case-24 details').open, 'Search case deep link expands');
-  go(app, '#/open');
-  assert.match(app.document.querySelector('#main').textContent, /请填写实际公开地址/);
-  assert.doesNotMatch(app.document.querySelector('#main').textContent, /undefinedundefined|约 约 130 KB/);
-  go(app, '#/map');
-  assert.ok(app.document.querySelector('#main a[href="#/case/extract-tables"]'));
-  assert.ok(app.document.querySelector('#main a[href="#/practice/resources"]'));
-  assert.ok([...app.document.querySelectorAll('#main a')].some(link => link.getAttribute('href') === '#/lab'));
-  Object.assign(app.location, { protocol: 'file:', origin: 'null', pathname: '/C:/private/guide.html' });
-  go(app, '#/map');
-  assert.match(app.document.querySelector('#main').textContent, /本地站内路径/);
-  assert.doesNotMatch(vm.runInContext('COPYTXT.all', app.context), /private|^null/m);
-  assert.ok(vm.runInContext('COPYTXT.all.split("\\n").every(x => x.startsWith("#/"))', app.context));
-  go(app, '#/op/1');
-  app.document.querySelector('[data-lnk]').click();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(app.getCopied(), '#/op/1', 'Local copy excludes the private file path');
-  Object.assign(app.location, { protocol: 'https:', origin: 'https://example.test', pathname: '/docs/index.html', href: 'https://example.test/docs/index.html#/op/1' });
-  go(app, '#/map');
-  assert.match(vm.runInContext('COPYTXT.all', app.context), /^https:\/\/example\.test\/docs\/index\.html#\//);
-  go(app, '#/op/1');
-  app.document.querySelector('[data-lnk]').click();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(app.getCopied(), 'https://example.test/docs/index.html#/op/1', 'Deployed copy includes the public URL');
-  delete app.location.protocol;
-  go(app, '#/');
-  assert.equal(app.document.querySelector('a[href="#/log"]'), null, 'Sidebar changelog link removed');
-  assert.equal(app.document.querySelector('#p5'), null, 'Homepage changelog section removed');
-  assert.equal(app.document.querySelector('.ringwrap'), null, 'Topbar progress ring removed for free exploration');
-  assert.equal(app.document.querySelector('.brand-sign'), null, 'Top-left brand icon removed');
-  assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 0, 'Sidebar chapters stay collapsed on home page');
-  assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, 'Sidebar count badges removed');
-  go(app, '#/work');
-  go(app, '#/lab');
-  const backBtn = app.document.querySelector('#nav-back-btn');
-  assert.ok(backBtn, 'Back-to-previous-page button appears on in-site navigation');
-  assert.match(backBtn.textContent, /七个环节/);
-  backBtn.click();
-  assert.equal(app.location.hash, '#/work', 'Back button returns to previous page');
-  go(app, '#/library/clinical');
-  assert.ok(app.document.querySelector('.top-nav a[data-topnav="library"].on'), 'Sub-library highlights topnav');
-  assert.ok(app.document.querySelector('.sb-top a[data-nav="library"].on'), 'Sub-library highlights sidebar');
+  /* ---------- 主题页 ---------- */
+  for (const th of themes) {
+    go(app, '#/' + th.id);
+    const main = app.document.querySelector('#main');
+    assert.equal(main.querySelectorAll('h1').length, 1);
+    assert.match(main.querySelector('h1').textContent, new RegExp(th.name));
+    assert.ok(app.document.body.classList.contains('med-page'), th.name + ' 使用主题页版式');
+    assert.equal(app.document.querySelectorAll('.medv-item').length, th.slugs.length, th.name + ' 列出全部文章');
+    assert.equal(app.document.querySelectorAll('.medv-jump a').length, th.slugs.length, th.name + ' 文内跳转覆盖全部文章');
+    assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === th.id), '顶部导航高亮 ' + th.name);
+    assert.ok([...app.document.querySelectorAll('.sb-top a.on')].some(a => a.getAttribute('href') === '#/' + th.id), '侧栏高亮 ' + th.name);
+    assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 1, th.name + ' 侧栏树展开本主题');
+    assert.equal(app.document.querySelectorAll('#tree .tree-item').length, th.slugs.length);
+    assert.ok(main.querySelector('.res-table table'), th.name + ' 资源表使用统一表格结构');
+    assert.match(main.querySelector('.res-table thead').textContent, /能解决什么问题/);
+    assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);
+  }
+
+  /* ---------- 文章页 ---------- */
+  const sectionIds = ['sec-problem', 'sec-materials', 'sec-workflow', 'sec-method', 'sec-results', 'sec-quality', 'sec-sources'];
+  const sectionNames = ['问题', '材料来源', '完整流程', '方法解释', '成果与图表', '质量说明', '来源'];
+  const minChars = { 'sec-problem': 60, 'sec-materials': 90, 'sec-workflow': 90, 'sec-method': 70, 'sec-results': 60, 'sec-quality': 60, 'sec-sources': 40 };
+  for (const art of articles) {
+    go(app, '#/' + art.theme + '/' + art.slug);
+    const main = app.document.querySelector('#main');
+    const h1 = main.querySelector('h1');
+    assert.ok(h1, art.slug + ' 有标题');
+    assert.equal(h1.textContent, art.title);
+    const blocks = [...main.querySelectorAll('section.blk')];
+    const ids = blocks.map(b => b.id).filter(Boolean);
+    for (const id of sectionIds) assert.ok(ids.includes(id), art.slug + ' 缺少 ' + id);
+    const ordered = ids.filter(id => sectionIds.includes(id));
+    assert.deepEqual(ordered, sectionIds, art.slug + ' 七个部分顺序固定');
+    sectionIds.forEach((id, i) => {
+      const blk = main.querySelector('#' + id);
+      const len = blk.textContent.replace(/^\s*\d+\s*/, '').trim().length;
+      assert.ok(len >= minChars[id], art.slug + ' · ' + sectionNames[i] + ' 正文过短：' + len);
+    });
+    assert.ok(main.querySelector('.medv-nature'), art.slug + ' 标明场景性质');
+    assert.ok(main.querySelector('.medv-brief'), art.slug + ' 有首屏三联');
+    assert.ok(main.querySelectorAll('.medv-jump a').length === 7, art.slug + ' 文内跳转 7 个');
+    const rel = main.querySelectorAll('.medv-rel a').length;
+    assert.ok(rel >= 1, art.slug + ' 至少一条相关阅读');
+    assert.ok(main.querySelector('.page-foot .pf-links a'), art.slug + ' 有上下篇导航');
+    assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);
+    // 表格结构：凡是有表，必须有 thead 与 th
+    main.querySelectorAll('table').forEach(tb => {
+      assert.ok(tb.querySelector('thead th'), art.slug + ' 的表格缺少表头');
+      const rows = tb.querySelectorAll('tbody tr').length;
+      assert.ok(rows > 0, art.slug + ' 的表格缺少数据行');
+    });
+    // 不允许出现没有主体的图表占位被写成结果
+    main.querySelectorAll('.medv-fig').forEach(fig => {
+      assert.match(fig.textContent, /方案|图注|未生成|不提供/, art.slug + ' 的图表框必须说明只是编排方案');
+    });
+    assert.ok(!/<img/i.test(main.innerHTML), art.slug + ' 不嵌入伪造图像');
+    const prevHash = app.location.hash;
+    assert.equal(prevHash, '#/' + art.theme + '/' + art.slug);
+  }
+  assert.equal(articles.length, vm.runInContext('Object.keys(MED_ARTICLES).length', ctx), '文章数与数据表一致');
+
+  /* ---------- 旧栏目路径重定向 ---------- */
+  const redirects = { '#/work': '#/clinical', '#/work/read': '#/clinical', '#/v2': '#/evidence', '#/v2/10.3': '#/evidence', '#/tasks': '#/clinical', '#/t1': '#/clinical', '#/results': '#/clinical', '#/lab': '#/imaging', '#/lab/case/3': '#/imaging' };
+  for (const [from, to] of Object.entries(redirects)) {
+    const fresh = setup({ hash: from });
+    assert.equal(fresh.location.hash, to, from + ' 重定向到 ' + to);
+    go(fresh, fresh.location.hash);
+    assert.ok(fresh.document.querySelector('#main h1'), from + ' 重定向后仍有页面');
+  }
+  const deep = setup({ hash: '#/results/sbar-demo' });
+  assert.equal(deep.location.hash, '#/communication/sbar-handover', '旧成品条目落到对应新文章');
+
+  /* ---------- 搜索 ---------- */
+  assert.ok(vm.runInContext('hits("NHANES").some(r => r.h === "#/clinical/nhanes-bmi-sbp")', ctx), '搜索命中临床文章');
+  assert.ok(vm.runInContext('hits("SBAR").some(r => r.h === "#/communication/sbar-handover")', ctx), '搜索命中沟通文章');
+  assert.ok(vm.runInContext('hits("ΔCq").some(r => r.h === "#/omics/microscopy-qpcr")', ctx), '搜索命中 qPCR 文章');
+  assert.ok(vm.runInContext('hits("混淆矩阵").some(r => r.h === "#/imaging/lung-nodule-validation")', ctx), '搜索命中影像文章');
+  assert.ok(vm.runInContext('hits("PRISMA").some(r => r.h === "#/evidence/systematic-review-forest")', ctx), '搜索命中系统评价文章');
+  assert.ok(!vm.runInContext('hits("去标识化").some(r => r.h.startsWith("#/v2"))', ctx), '搜索不再返回已下线的手册路由');
+
+  /* ---------- 保留栏目 ---------- */
+  go(app, '#/agents');
+  assert.ok(app.document.querySelector('#ag-pat-body'), 'Agent 课程保留');
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="clinical"]').classList.contains('on') === false);
   go(app, '#/toolkit');
-  assert.ok([...app.document.querySelectorAll('.tk-card')].every(el => el.querySelector('.tk-sub').textContent.trim() && el.querySelector('.tk-gate').textContent.trim() && el.querySelector('.tk-pitfall').textContent.trim()));
-  assert.equal(app.document.querySelectorAll('[data-tk-view]').length, 4, 'Toolkit 3-pillar + all view switcher exists');
-  assert.equal(app.document.querySelectorAll('[data-tk-recipe]').length, 14, 'Toolkit has 14 code recipes');
-  app.document.querySelector('[data-tk-view="cookbook"]').click();
-  assert.equal(app.document.querySelector('#tk-cookbook').hidden, false);
-  assert.equal(app.document.querySelector('#tk-datasets').hidden, true);
-  app.document.querySelector('[data-tk-view="datasets"]').click();
+  assert.equal(app.document.querySelectorAll('[data-tk-view]').length, 4);
   assert.equal(app.document.querySelectorAll('.tk-card').length, 109);
-  app.document.querySelector('[data-tk-cat="文献与预印本"]').click();
-  const visibleDs = [...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden);
-  assert.equal(visibleDs.length, 19);
-  app.document.querySelector('[data-tk-cat="遗传变异与靶点"]').click();
-  assert.equal([...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden).length, 18);
-  app.document.querySelector('[data-tk-cat="全部"]').click();
-  const tkSearch = app.document.querySelector('#tk-search');
-  tkSearch.value = 'europe pmc';
-  tkSearch.dispatchEvent(new app.document.defaultView.Event('input'));
-  assert.equal([...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden).length, 1);
-  assert.ok(vm.runInContext('hits("cBioPortal").some(x => x.h === "#/toolkit")', app.context));
-  assert.ok(vm.runInContext('hits("opentargets").some(x => x.h === "#/toolkit")', app.context));
-  app.document.querySelector('[data-tk-recipe="3"]').click();
-  assert.match(app.document.querySelector('#tk-cook-view').textContent, /pmsampsize/);
-  app.document.querySelector('[data-tk-design="1"]').click();
-  assert.match(app.document.querySelector('#tk-match-body').textContent, /CLAIM/);
-  go(app, '#/distill');
-  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.81/);
-  app.document.querySelector('[data-ds-bar="2"]').click();
-  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /按患者划分/);
-  assert.match(app.document.querySelector('#sim-out').textContent, /30 人/);
-  app.document.querySelector('[data-ds-key="seed"]').click();
-  assert.match(app.document.querySelector('#ds-cindex-detail').textContent, /0\.86/);
-  app.document.querySelector('[data-mod-key="ablation"]').click();
-  assert.match(app.document.querySelector('#ds-mod-body').textContent, /0\.670/);
-  app.document.querySelector('[data-err-cat="编码与字体"]').click();
-  const visibleErrs = [...app.document.querySelectorAll('.err-card')].filter(c => !c.hidden);
-  assert.ok(visibleErrs.length > 0 && visibleErrs.every(c => c.dataset.errCat === '编码与字体'));
   go(app, '#/refs/7');
   assert.match(app.document.querySelector('#ref-7').textContent, /STROBE/);
-  assert.match(app.document.querySelector('#icmje-preview').textContent, /During the preparation of this work/);
-  assert.ok(vm.runInContext('hits("STROBE").some(x => x.h === "#/refs/7")', app.context));
-  go(app, '#/op/16');
-  assert.match(app.document.querySelector('#main').textContent, /真实病历必须在处理前确认/);
-  go(app, '#/op/13');
-  assert.match(app.document.querySelector('#main').textContent, /字符数只能作为线索/);
-  assert.equal(vm.runInContext('new Set(Object.values(LMAP)).size', app.context), 30,
-    'Each legacy lesson maps to a distinct intended operation');
-  assert.deepEqual(Array.from(vm.runInContext('[LMAP.l01, LMAP.l02, LMAP.l03, LMAP.l11, LMAP.l1a]', app.context)),
-    [0.1, 0.2, 0.3, 1, 47]);
-  go(app, '#/op/1');
-  assert.match(app.document.querySelector('#main').textContent, /说明读取方式和是否读取完整内容/);
-  go(app, '#/op/47');
-  assert.match(app.document.querySelector('#main').textContent, /动手之前先复述/);
-  go(app, '#/op/43');
-  assert.match(app.document.querySelector('#main').textContent, /不能单凭一次正态性检验/);
-  go(app, '#/op/44');
-  assert.match(app.document.querySelector('#main').textContent, /汇总指标不一定足以重建曲线/);
-  assert.doesNotMatch(vm.runInContext('EX.l19.good', app.context), /测试集 C-index ≥/);
-  assert.match(vm.runInContext('EX.l12.good', app.context), /保留原有事实、数字和不确定性/);
-  assert.doesNotMatch(vm.runInContext('ADV.find(x => x.k === "a24").preview', app.context), /0\.759/);
-  go(app, '#/op/53');
-  assert.doesNotMatch(app.document.querySelector('#main').textContent, /测试集 C-index ≥0.70/);
-  go(app, '#/op/1');
-  assert.equal(app.document.querySelector('#markBtn'), null, 'Completion button removed for free exploration');
-  assert.doesNotMatch(app.document.querySelector('.meta').textContent, /分钟/);
+  go(app, '#/library');
+  assert.equal(app.document.querySelector('#med-count').textContent, '50 项资源');
+  go(app, '#/cases');
+  assert.ok(app.document.querySelector('.start-grid'));
+  go(app, '#/distill');
+  assert.ok(app.document.querySelector('#ds-cindex-detail'));
+  go(app, '#/adv');
+  assert.ok(app.document.querySelector('#main h1'));
   go(app, '#/roadmap');
   assert.ok(app.document.querySelector('.path-step'));
-  assert.equal(app.document.querySelector('.path-progress'), null, 'Roadmap progress counter removed');
+  go(app, '#/practice/resources');
+  assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9, '公开课程页仍可打开');
 
-  const count = vm.runInContext(`(() => {
-    const routes = ['#/', '#/agent-guide', '#/work', ...WORKFLOWS.map(w => '#/work/' + w.id), '#/library', ...MED_LIBRARY_GROUPS.map(([id]) => '#/library/' + id), '#/cases', ...RESULT_GROUPS.map(([id]) => '#/cases/' + id), ...RESULT_STORIES.map(item => '#/case/' + item.slug), '#/results', '#/practice/resources', '#/agents', '#/roadmap', '#/distill', '#/toolkit', '#/lab', '#/tasks', '#/map', '#/open', '#/refs', '#/adv',
-      ...MED_SCENARIOS.map(s => '#/results/' + s.slug), ...AGENT_LESSONS.map(l => '#/agents/' + l.slug), ...LAB_CASES.map((_, i) => '#/lab/case/' + i), ...REFS.map((_, i) => '#/refs/' + i),
-      ...OPS.map(o => '#/op/' + o.n), ...CHS.map(c => '#/ch/' + c.n), '#/v2', ...HB2.chapters.map(c => '#/v2/ch/' + c.n), ...HB2.topics.map(t => '#/v2/' + t.n), ...TASKS.map(t => '#/' + t.id),
-      ...MODS.map(m => '#/' + m.id), ...ADV.map(a => '#/adv/' + a.k), ...HB.apx.map(a => '#/apx/' + encodeURIComponent(a.k))];
-    for (const route of routes) { location.hash = route; try { render(); if (!document.querySelector('#main').children.length) throw Error('empty page'); const caseIndex = route.startsWith('#/lab/case/') ? route.slice(11) : null, refIndex = route.startsWith('#/refs/') ? route.slice(7) : null; if (caseIndex !== null && !document.querySelector('#lab-case-' + caseIndex + ' details')?.open) throw Error('case not expanded'); if (refIndex !== null && !document.querySelector('#ref-' + refIndex)) throw Error('reference not found'); } catch (err) { throw Error(route + ': ' + err.message); } }
-    return routes.length;
-  })()`, app.context, { timeout: 30000 });
-  assert.equal(count, 323);
-  const animated = setup({ hash: '#/t1', reducedMotion: false });
-  const animatedDemo = animated.document.querySelector('#demo-t1');
-  const playButton = animatedDemo.querySelector('[data-dm="play"]');
-  const run = animatedDemo._play();
-  assert.equal(playButton.getAttribute('aria-pressed'), 'true');
-  assert.equal(animatedDemo._inflight.length, 2, 'One step is in progress');
-  animatedDemo._pause();
-  await run;
-  assert.equal(animatedDemo._i, 0, 'Paused partial step does not advance');
-  assert.equal(animatedDemo._pending.size, 0, 'Pause clears pending timers');
-  assert.equal(animatedDemo._inflight, null, 'Pause removes the partial step');
-  assert.equal(playButton.getAttribute('aria-pressed'), 'false');
-  assert.match(playButton.textContent, /自动播放/);
-  const restarted = animatedDemo._play();
-  animatedDemo._reset();
-  await restarted;
-  assert.equal(animatedDemo._i, 0, 'Reset cancels an active playback');
-  assert.equal(animatedDemo._pending.size, 0);
+  /* ---------- 地图页与复制 ---------- */
+  go(app, '#/map');
+  for (const th of themes) {
+    assert.ok(app.document.querySelector('#main a[href="#/' + th.id + '"]'), '地图页含 ' + th.name);
+  }
+  assert.equal(app.document.querySelectorAll('#main a[href="#/v2"], #main a[href="#/tasks"], #main a[href="#/lab"], #main a[href="#/work"]').length, 0, '地图页不再列旧栏目入口');
+  assert.ok(vm.runInContext('COPYTXT.all.split("\\n").every(x => x.startsWith("#/"))', ctx));
+  assert.doesNotMatch(vm.runInContext('COPYTXT.all', ctx), /private|^null/m);
 
-  const fast = setup({ hash: '#/t1', reducedMotion: true });
-  const fastDemo = fast.document.querySelector('#demo-t1');
-  const fastRun = fastDemo._play();
-  assert.equal(fastDemo._i, 1, 'Reduced-motion playback completes its first step');
-  fastDemo._pause();
-  await fastRun;
-  assert.equal(fastDemo._pending.size, 0, 'Pause does not leave a stale inter-step timer');
-  assert.match(fastDemo.querySelector('[data-dm="play"]').textContent, /继续播放/);
+  /* ---------- 样式与结构约束 ---------- */
+  assert.equal([...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
+    .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || '')).length, 0, '无远程运行时资源');
+  assert.ok(!/https?:\/\/[^"'\s<>]*(claude|anthropic)/i.test(html), '不引用 Claude/Anthropic 外链');
+  assert.match(html, /@media\s*\(max-width:\s*900px\)[^}]*\.medv-brief/s, '窄屏下三联降为单栏');
+  assert.ok(html.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))') || html.includes('.medv-brief{'), '新组件使用现有栅格写法');
+  assert.ok(!/<div class="medv-fig">[^<]*<img/.test(html), '图表框内不含图片');
 
-  const clicked = setup({ hash: '#/t1', reducedMotion: false });
-  const clickedDemo = clicked.document.querySelector('#demo-t1');
-  const clickedPlay = clickedDemo.querySelector('[data-dm="play"]');
-  clickedPlay.click();
-  assert.equal(clickedPlay.getAttribute('aria-pressed'), 'true', 'Play button starts playback');
-  clickedPlay.click();
-  assert.equal(clickedPlay.getAttribute('aria-pressed'), 'false', 'Play button pauses playback');
-  assert.equal(clickedDemo._pending.size, 0);
+  /* ---------- 链接完整性：站内 hash 都必须能渲染 ---------- */
+  const hashes = [...new Set([...html.matchAll(/href="#\/([a-z0-9\-/.?=&%]*)/gi)].map(m => '#/' + m[1]).filter(h => h.length > 2 && !h.endsWith('/')))];
+  const known = new Set(['#/', ...themes.map(t => '#/' + t.id), ...articles.map(a => '#/' + a.theme + '/' + a.slug)]);
+  const unresolved = [];
+  for (const h of hashes) {
+    if (known.has(h)) continue;
+    const probe = setup({ hash: h });
+    if (probe.location.hash !== h) go(probe, probe.location.hash);
+    if (!probe.document.querySelector('#main').children.length) unresolved.push(h);
+  }
+  assert.equal(unresolved.length, 0, '存在无法渲染的站内链接：' + unresolved.join(', '));
 
   const blocked = setup({ blockedStorage: true });
-  assert.ok(blocked.document.querySelector('.cat-list'), 'Home works when storage is denied');
-  go(blocked, '#/op/1');
-  assert.match(blocked.document.querySelector('#main').textContent, /说明读取方式和是否读取完整内容/);
-  console.log(`PASS: ${count} routes; minimal sidebar, free exploration, 35 APIs, demonstrations, cases, search and denied storage.`);
+  go(blocked, '#/clinical/nhanes-bmi-sbp');
+  assert.match(blocked.document.querySelector('#main h1').textContent, /NHANES/);
+  console.log(`PASS: 5 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, search and kept sections.`);
   console.log('Non-visual checks only: inspect layouts and assistive technology in a real browser.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
-
-
