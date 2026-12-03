@@ -2260,6 +2260,51 @@ kbd{box-shadow:0 1px 0 var(--line-strong)}
   .hd>*,.wf-head>*,.cat-list li,.wf-row,.start-card,.card,.chcard,.lab-case,.tk-card{animation:none!important}
   .topbar::after{animation:none!important}
 }
+
+/* ================= Overlap & visual consistency fixes ================= */
+/* 1. Fix callout::before overlapping text on .callout.warn/.tip/.note/.ok/.refc */
+.callout,.callout.warn,.callout.tip,.callout.note,.callout.ok,.callout.refc{
+  padding:16px 20px 16px 54px;border-radius:12px
+}
+.callout::before{left:18px;top:17px;width:22px;height:22px;pointer-events:none}
+
+/* 2. Fix .say opening quote overlapping first characters */
+.say{padding:20px 24px 20px 46px}
+.say::before{left:14px;top:8px;font:700 38px/1 var(--serif);opacity:.36;pointer-events:none}
+
+/* 3. Fix .cat-list hover arrow overlapping long titles & .hd h1 clipping */
+.cat-main{padding-right:28px}
+.hd h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:var(--txt)}
+
+/* 4. Fix ol.steps / ul.steps & cmd / chk spacing inside tasks & docs */
+ol.steps li{padding-left:44px;min-height:28px}
+ol.steps li::before{top:1px}
+ul.steps{list-style:disc;padding-left:22px;margin:0 0 18px}
+ul.steps li{padding-left:4px;margin-bottom:10px}
+ul.steps li::before{content:none;display:none}
+.cmd{border-radius:10px;border:1px solid var(--line);border-left:3px solid var(--acc);padding:12px 16px;margin:10px 0 8px}
+.tgrid{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:20px 0 24px}
+
+/* 5. Fix .lab-intro::after misalignment & unify page container padding */
+.lab-intro,.learning-intro,.hero{border-bottom:1px solid var(--line);padding-top:36px;padding-bottom:32px}
+.lab-intro::after,.learning-intro::after,.hero::after{display:none}
+.doc{padding:32px 48px 88px}
+.lab,.learning,.distill,.toolkit{padding:32px clamp(22px,5vw,60px) 88px}
+.return-bar{padding:16px 48px 0;max-width:760px}
+body.med-page .return-bar{padding:14px 28px 0;max-width:1248px;margin-left:auto;margin-right:auto}
+.lab+.return-bar,.return-bar:has(+ .lab),.return-bar:has(+ .toolkit),.return-bar:has(+ .distill),.return-bar:has(+ .learning),.return-bar:has(+ .agents-page),.return-bar:has(+ .practice-page){
+  padding-left:clamp(22px,5vw,60px);padding-right:clamp(22px,5vw,60px);max-width:1160px
+}
+
+/* 6. Unify clickable cards & codebar dots */
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer}
+a.card p{flex:1}
+a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:600;color:var(--acc)}
+.codebar span{display:inline-flex;align-items:center}
+.codebar span::before{margin-right:42px;vertical-align:middle}
+@media(max-width:900px){
+  .doc,.lab,.learning,.distill,.toolkit,.return-bar{padding-left:20px;padding-right:20px}
+}
 </style>
 </head>
 <body>
@@ -5039,23 +5084,24 @@ function renderLesson(id) {
 
 /* ================= 任务篇 ================= */
 function renderTasks() {
-  const rows = TASKS.map((t, i) => `<tr><td class="t-n">${i + 1}</td>
-    <td style="padding-right:26px"><a href="#/${t.id}">${t.title}</a><div style="font-size:12px;color:var(--dim);margin-top:5px;line-height:1.65">${t.sub}</div></td>
-    <td style="white-space:nowrap;vertical-align:top;padding-top:15px;text-align:right"><span class="cg">${t.tag} · ${t.steps.length} 步</span></td></tr>`).join("");
   return `
   <div class="doc">
-    <div class="crumb"><a href="#/">手册</a><span>/</span><b>任务篇</b></div>
+    <div class="crumb"><a href="#/">首页</a><span>/</span><b>完整任务</b></div>
     <h1>任务篇：六条完整的活</h1>
     <p class="lede">前 ${LS.length} 节练的是单个动作。这一篇把它们串成活：从一份真实文件开始，到一个能交出去的产物结束。每个任务都写清输入、交付物、每一步该说什么、做完该看到什么，以及会卡在哪。</p>
     <div class="blk"><h2><i>01</i>六个任务一览</h2>
-      <div class="tbl-wrap"><table><tbody>${rows}</tbody></table></div>
-
+      <div class="oplist">
+        ${TASKS.map((t, i) => `<a class="oprow" href="#/${t.id}">
+          <span class="opn">${String(i + 1).padStart(2, "0")}</span>
+          <span class="opb"><b>${t.title}</b><em>${t.tag} · ${t.steps.length} 步</em><span>${t.sub}</span></span>
+          <span class="opgo">→</span></a>`).join("")}
+      </div>
     </div>
     <div class="blk"><h2><i>02</i>先做哪一个</h2>
       <div class="cards">
-        <div class="card"><div class="no">从数据开始</div><h3>任务 1 → 6</h3><p>手里有随访表或问卷结果。先做基线表，再做汇报图，一条数据链走完。</p></div>
-        <div class="card"><div class="no">从文献开始</div><h3>任务 2 → 3</h3><p>在写综述或系统评价。证据表和筛选账本是同一套字段，做完能互相复用。</p></div>
-        <div class="card"><div class="no">从写作开始</div><h3>任务 5（先做 4）</h3><p>开题已过要成稿。若数据来自病历，先做 T4 再进 T5，避免边写边补数据。</p></div>
+        <a class="card" href="#/t1"><div class="no">从数据开始</div><h3>任务 1 → 6</h3><p>手里有随访表或问卷结果。先做基线表，再做汇报图，一条数据链走完。</p><span class="start-action">进入任务 1 →</span></a>
+        <a class="card" href="#/t2"><div class="no">从文献开始</div><h3>任务 2 → 3</h3><p>在写综述或系统评价。证据表和筛选账本是同一套字段，做完能互相复用。</p><span class="start-action">进入任务 2 →</span></a>
+        <a class="card" href="#/t4"><div class="no">从写作开始</div><h3>任务 5（先做 4）</h3><p>开题已过要成稿。若数据来自病历，先做 T4 再进 T5，避免边写边补数据。</p><span class="start-action">进入任务 4 →</span></a>
       </div>
     </div>
     <div class="blk"><h2><i>03</i>任务的共同骨架</h2>

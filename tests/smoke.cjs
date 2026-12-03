@@ -92,6 +92,9 @@ async function main() {
   assert.equal(app.memory.get('medai.theme'), 'dark');
   theme.click();
   assert.equal(app.document.documentElement.dataset.theme, 'light');
+  go(app, '#/tasks');
+  assert.equal(app.document.querySelectorAll('#main .oplist a.oprow[href^="#/t"]').length, 6, 'All 6 tasks are full-row clickable links');
+  assert.equal(app.document.querySelectorAll('#main .cards a.card[href^="#/t"]').length, 3, 'All 3 task starter cards are clickable links');
   go(app, '#/t1');
   const demo = app.document.querySelector('#demo-t1');
   assert.ok(demo, 'Task demonstration exists');
