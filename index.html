@@ -5957,8 +5957,9 @@ function renderAgentGuide() {
   return `<article class="doc agent-guide-doc">
     <div class="crumb"><a href="#/">首页</a><span>/</span><b>认识 AI Agent</b></div>
     <h1>认识 AI Agent：先搞懂它怎么干活，再学具体操作</h1>
-    <div class="meta"><span class="chip tag">核心科普 · 操作前置</span><span class="chip">零基础必读</span><span class="chip">约 8 分钟读完</span></div>
+    <div class="meta"><span class="chip tag">核心科普 · 操作前置</span><span class="chip">零基础必读</span><span class="chip">19 节 · 从机制到案例</span></div>
     <p class="lede">很多人对 AI 的印象还停留在“打开网页对话框，问一个问题，它吐出一段话”。一旦用这种方式去整理几百例临床随访表、排查 Python 报错、或核对几十篇文献，立刻就会觉得“AI 经常一本正经地胡说八道”。原因往往不是模型不够聪明，而是<strong>你用“纯聊天工具”去干了需要“AI Agent（智能体）”才能干的活</strong>。这一页把 Agent 的底层逻辑、工具形态、派活公式和验收抓包方法一次讲透。</p>
+    <p>全文按五段推进：先分清形态，再看机制，然后划清使用边界，接着读三个构造完整的医学示例，最后按目标选路线。文中的调用记录、返回样例和病例都是说明用的构造，没有在真实系统运行，也不代表已验证的临床流程；每张对照表都写明它不能证明什么。需要更多外部课程时，去文末的<a href="#/agent-guide/sources">教程资料库（88 条）</a>。</p>
 
     <section class="blk"><h2><i>01</i>为什么“会聊天”不等于“会用 AI”：Chat vs Agent</h2>
       <p>打个比方：<strong>普通聊天 AI（Chat）</strong>像一位坐在电话那头的远程顾问，它看不到你桌上的病历表，也碰不到你的电脑，只能凭记忆给你出主意；而 <strong>AI Agent（智能体）</strong>是走进你实验室、坐到电脑前、手里拿着工具箱的科研助理，它能自己打开目录、看文件字节数、写脚本运行统计、看懂终端报错后改代码重跑，最后把产物文件与日志交给你。</p>
@@ -6002,9 +6003,35 @@ function renderAgentGuide() {
 - afp 列缺失：8 条（已附运行命令与原始输出）</pre>
       </div>
       <div class="callout tip"><b>关键启示</b><p>Agent 真正厉害的地方在于“第 3 步能看见真实报错并自我纠正”。但如果你不要求它贴出命令和真实输出，有些模型偷懒时可能会跳过工具调用，直接凭印象口头编一个看似合理的数字。</p></div>
+      <p>“已经调用”还分四个阶段，每一步都要单独确认，不能合并成一句“已完成”：</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>阶段</th><th>实际发生了什么</th><th>这时能说什么</th></tr></thead>
+        <tbody>
+          <tr><td><strong>模型生成调用请求</strong></td><td>输出里出现工具名和参数，还没有真正发出</td><td>只能说“准备调用”</td></tr>
+          <tr><td><strong>应用实际发出请求</strong></td><td>宿主把参数交给工具，可能被权限拦下</td><td>只能说“已提交”</td></tr>
+          <tr><td><strong>服务返回成功</strong></td><td>工具给出结果，可能是空结果或部分失败</td><td>只能说“这一步执行了”</td></tr>
+          <tr><td><strong>输出符合目标</strong></td><td>结果回答了你问的那个问题</td><td>才能说“这一步完成”</td></tr>
+        </tbody>
+      </table></div>
+      <p>循环还需要停止条件。示例系统可限制最大步骤数、单次工具范围和失败重试次数；这些是配置选择，不是所有产品共有的默认值。某一步失败，最终回答里就不能写成全部完成。</p>
     </section>
 
-    <section class="blk"><h2><i>03</i>医学生常用的三类 Agent 入口怎么选</h2>
+    <section class="blk"><h2><i>03</i>能力来自四层：模型、应用、工具、环境</h2>
+      <p>同一句“我能分析这批数据”，落在不同层上含义完全不同。模型会写分析代码，代码是否真的运行，取决于执行环境；应用能读文件，也不等于它拿到了机构数据库的授权。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>层次</th><th>负责什么</th><th>医学任务里对应的问题</th></tr></thead>
+        <tbody>
+          <tr><td><strong>模型</strong></td><td>理解输入，生成文字、调用请求或结构化输出</td><td>它是否分清“入院时”与“出院后”？</td></tr>
+          <tr><td><strong>应用与运行器</strong></td><td>管理循环、工具、状态和输出</td><td>它真的执行了读取，并把结果存下来了吗？</td></tr>
+          <tr><td><strong>工具</strong></td><td>完成检索、计算、读写或其他操作</td><td>用的是哪个数据库、脚本或接口？</td></tr>
+          <tr><td><strong>环境与权限</strong></td><td>决定能访问什么、允许做什么</td><td>当前目录、网络、账户和数据边界在哪？</td></tr>
+        </tbody>
+      </table></div>
+      <p>所以“我能分析数据”要落成可观察的事实：哪份文件已取得，用什么程序跑的，产生了什么输出，哪些步骤没做完。只看一段流畅的总结，这四件事一件也确认不了。</p>
+      <div class="callout note"><b>两类使用不是一回事</b><p>用现成的 Agent 产品，能力边界由产品提供的工具和权限决定；自己开发 Agent 应用，则要另配运行器、服务和错误处理。SDK 教程不是所有读者的前提，不写程序的人同样能判断一份交付是否可追溯。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>04</i>医学生常用的三类 Agent 入口怎么选</h2>
       <p>市面上工具名称很多，不需要追着概念跑，按形态分其实就三类，对应不同的医学学习与科研场景：</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>工具形态</th><th>典型能力特点</th><th>适合医学生的典型任务</th><th>使用注意</th></tr></thead>
@@ -6016,7 +6043,7 @@ function renderAgentGuide() {
       </table></div>
     </section>
 
-    <section class="blk"><h2><i>03A</i>不要搞混：AI 大模型（大脑） vs AI Agent（带手脚的系统）</h2>
+    <section class="blk"><h2><i>05</i>不要搞混：AI 大模型（大脑） vs AI Agent（带手脚的系统）</h2>
       <p>很多新手容易把 <strong>DeepSeek、Kimi、千问、豆包</strong> 和 <strong>DeepSeek/Kimi CLI、ZCode、WorkBuddy、Pi、Cursor</strong> 混为一谈。其实它们处于完全不同的两层：</p>
       <ul>
         <li><strong>AI 大模型（LLM）= “大脑 / 发动机”</strong>：负责理解语言、逻辑推理、写代码与总结。你在网页版和它聊天时，它主要在“出主意”；同时它也提供 API，给下面的 Agent 当大脑用。</li>
@@ -6066,7 +6093,7 @@ function renderAgentGuide() {
       <div class="callout tip"><b>搭配思路</b><p>你完全可以用 <strong>Kimi Code CLI / Qwen Code / Cline / Pi / VS Code</strong> 这类 Agent 工具作“手脚”，在后台接入 <strong>DeepSeek / Kimi / 千问 / 本地模型</strong> 作“大脑”；如果不想折腾代码编辑器、主要处理日常 Word/Excel/PDF 整理，可以直接用 <strong>WorkBuddy</strong> 等桌面办公 Agent。</p></div>
     </section>
 
-    <section class="blk"><h2><i>04</i>用好 Agent 必须吃透的 6 个核心概念</h2>
+    <section class="blk"><h2><i>06</i>用好 Agent 必须吃透的 6 个核心概念</h2>
       <p>后面主题文章里反复出现这几个词，先用大白话一次性记牢：</p>
       <div class="terms">
         <div class="term"><b>1. 上下文（Context）</b><span>Agent 此刻“桌上摊开能看到的纸”。把几万字无关日志、整份原始 CSV 全塞进去，不仅花钱慢，还会导致模型注意力分散、忘掉开头的约束（即“上下文污染”）。诀窍：只让它读表头和摘要，大计算写脚本跑。</span></div>
@@ -6078,8 +6105,87 @@ function renderAgentGuide() {
       </div>
     </section>
 
-    <section class="blk"><h2><i>05</i>派活公式与 3 套医学科研万能模板</h2>
-      <p>向 Agent 下指令最忌讳“一句话甩过去”（例如“帮我清洗一下数据并做个预测模型”）。每次派活尽量包含四个要素：<strong>① 只读输入范围</strong>、<strong>② 具体执行动作</strong>、<strong>③ 绝对禁止项</strong>、<strong>④ 验收交付证据</strong>。下面三套模板可以直接复制改写使用：</p>
+    <section class="blk"><h2><i>07</i>上下文、会话状态、记忆与检索：四个不同的东西</h2>
+      <p>这四个词都关于“信息”，但存放位置、保留时间和失效方式都不一样。混着用，就会得出“它记得我上次说的”这种靠不住的结论。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>概念</th><th>在本文里的含义</th><th>常见的误解</th></tr></thead>
+        <tbody>
+          <tr><td><strong>当前上下文</strong></td><td>本轮交给模型的指令、对话和工具返回</td><td>以为聊过的内容永远都在</td></tr>
+          <tr><td><strong>会话状态</strong></td><td>系统保存的阶段、历史或中间结果</td><td>以为保存过就一定正确、一定最新</td></tr>
+          <tr><td><strong>跨会话记忆</strong></td><td>按设计保存、以后再取用的信息</td><td>以为旧记录可以代替核对原始资料</td></tr>
+          <tr><td><strong>检索增强（RAG）</strong></td><td>先从资料里找相关段落，再据此回答</td><td>以为检索到一段话就证明结论有支持</td></tr>
+        </tbody>
+      </table></div>
+      <p>以资料库为例：系统先从批准使用的文档里检索段落，再根据段落回答，并给出文档名和位置。读者仍要核对三件事，段落是否真的支持这个结论、有没有漏掉限定条件、引用的是不是旧版本。</p>
+      <p>知识库还有生命周期：收哪些文件、怎么切分和建索引、谁有权限、多久更新、过时内容怎么处理，每一步都会改变结果。它不是把一批 PDF 放进去就自动产出可靠医学知识。</p>
+      <div class="callout warn"><b>能存不等于该存</b><p>患者资料、未发表稿件是否允许进入记忆、索引和远程日志，要分别确认，不能因为“已经去标识”就默认可以上传。长任务保存已确认的定义和中间结果时，也要记下来源和版本，否则下次取用的可能是一份过期口径。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>08</i>工具调用与结构化返回：一句“已完成”不够用</h2>
+      <p>工具调用可以理解为：系统向某项能力提出带参数的请求，应用执行后把结果交回来。模型生成的调用文本不等于函数已经运行，这两件事在屏幕上常常长得一模一样。</p>
+      <p>下面是自行构造的机制示意，不是某个 SDK 的完整请求格式。</p>
+      <div class="codewrap">
+        <div class="codebar"><span>构造示例 · 请求与返回</span></div>
+        <pre class="code">{
+  "tool": "inspect_table",
+  "arguments": {
+    "file": "labs.csv",
+    "required_columns": ["lab_id", "admission_id", "value", "unit"]
+  }
+}
+
+{
+  "status": "completed",
+  "rows": 8,
+  "missing_columns": [],
+  "warnings": ["存在缺失数值", "存在无法关联的住院编号"]
+}</pre>
+      </div>
+      <p>好的返回不只说“完成”，还要说清检查了什么、哪些字段缺失、有哪些警告。参数有明确类型和含义，能减少含糊操作；但参数格式合法，也可能选错文件、错解单位。</p>
+      <ul class="res-notes">
+        <li><b>检查了什么</b><span>哪几个字段、哪几条规则；没检查的部分要写明。</span></li>
+        <li><b>异常与警告</b><span>缺失值、关联失败、单位冲突，逐条列出，不要压成一句“有一些问题”。</span></li>
+        <li><b>无法判断的部分</b><span>材料不足时保留为待核，不要补成看似合理的默认值。</span></li>
+        <li><b>数量与分母</b><span>行数、唯一 ID 数、匹配数，能被下一个人独立复算。</span></li>
+      </ul>
+      <div class="callout warn"><b>三个不能</b><p>不能把未知状态一律写成 <code>false</code>；不能因为 JSON 通过解析就称医学判断正确；不能把“工具已调用”当成“结论已核实”。结构化只保证形状，不保证内容。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>09</i>API、MCP、Skill、指令文件：一张表分清</h2>
+      <p>这几个词经常出现在同一段话里，承担的作用却完全不同。分不清，就会把“装了个东西”误当成“能力升级”。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>名称</th><th>主要解决什么</th><th>医学资料整理里的例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>API</strong></td><td>程序怎样请求一个服务</td><td>向文献服务提交查询，取回元数据</td></tr>
+          <tr><td><strong>工具</strong></td><td>Agent 可以调用哪一项能力</td><td>查一条文献记录，或读一张表</td></tr>
+          <tr><td><strong>MCP</strong></td><td>宿主怎样按约定连接服务与能力</td><td>应用连接一个经批准的文献工具服务</td></tr>
+          <tr><td><strong>Skill</strong></td><td>怎样组织可复用的说明、流程与配套资料</td><td>资料整理流程、字段表、检查脚本</td></tr>
+          <tr><td><strong>项目指令文件</strong></td><td>当前项目要遵守哪些工作约定</td><td>输出位置、命名规则、原始文件保护</td></tr>
+        </tbody>
+      </table></div>
+      <p>MCP 分宿主、客户端和服务端三层。连上服务不等于服务拿到了全部文件权限，具体认证、授权和调用范围由各自的系统实现。Skill 可以带说明、脚本、参考资料和资产，文件格式合规不代表脚本可信，不同产品能否识别、怎么执行也要看具体实现。</p>
+      <p>插件通常是某个产品组织功能、工具或配置的方式，不能和 MCP 或 Skill 画等号。A2A 属于 Agent 之间互联的进阶主题，入门阶段先分清“连接工具”和“Agent 间通信”就够了。</p>
+      <div class="callout tip"><b>一个够用的判断</b><p>装更多 Skill 或 MCP 服务不会自动提高任务质量。先问：这项能力解决了我流程里的哪一步，它的返回能不能被核对。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>10</i>派活公式与 3 套医学科研万能模板</h2>
+      <p>向 Agent 下指令最忌讳“一句话甩过去”（例如“帮我清洗一下数据并做个预测模型”）。每次派活尽量包含四个要素：<strong>① 只读输入范围</strong>、<strong>② 具体执行动作</strong>、<strong>③ 绝对禁止项</strong>、<strong>④ 验收交付证据</strong>。</p>
+      <p>四个要素是最低要求。任务一长，就按下面六行展开；缺哪一行，缺的那部分就会由模型替你猜。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>六行</th><th>写什么</th><th>常见的缺口</th></tr></thead>
+        <tbody>
+          <tr><td><strong>目标</strong></td><td>要解释或产出什么，不做哪类判断</td><td>“帮我分析一下”</td></tr>
+          <tr><td><strong>输入</strong></td><td>具体文件名、表、数据字典及版本</td><td>只说“我的数据”</td></tr>
+          <tr><td><strong>范围</strong></td><td>读哪些、查哪些字段、允许写到哪里</td><td>没划只读区与输出区</td></tr>
+          <tr><td><strong>处理规则</strong></td><td>缺失、单位、重复、异常各自怎么标</td><td>默认缺失等于正常</td></tr>
+          <tr><td><strong>产物</strong></td><td>表格、说明、日志分别写成什么文件</td><td>只交一段聊天文字</td></tr>
+          <tr><td><strong>完成条件</strong></td><td>哪些检查有结果，数量能不能对上</td><td>用“看起来齐了”验收</td></tr>
+        </tbody>
+      </table></div>
+      <p>下面是一份案例里的说明样本，供阅读理解，不是可直接套用的真实项目。</p>
+      <div class="say">目标：解释三份合成临床表之间的关联与质量问题。<br>输入：patients.csv、admissions.csv、labs.csv 及数据字典。<br>范围：读取原始材料，检查主键、关联、日期和肌酐单位。<br>处理规则：无法确认的问题标记待核；保留原始值。<br>产物：关系说明、问题表、数量流转和局限，保存为新文件。<br>完成条件：各项检查有结果或写明无法判断的原因，数量可核对。</div>
+      <div class="callout warn"><b>先把歧义摆出来</b><p>“首次住院”是本数据库里可观察的首次，还是患者一生中的首次？“正常范围”依据哪一版字典？这些定义缺失时，可以让 Agent 列成待确认清单；不能因为它能写出一段通顺的答案，就把不确定性补成事实。</p></div>
+      <p>下面三套模板可以直接复制改写使用：</p>
 
       <h4>模板 A：临床/科研数据表只读体检（动工前必跑）</h4>
       <div class="say">只读检查 "data_raw/clinical.csv" 与 "data_raw/imaging.csv"，严禁修改或覆盖原文件。写一个脚本 <code>scripts/01_audit.py</code> 并运行，输出：① 每张表的总行数、唯一患者 ID 数；② ID 格式差异（大小写/下划线）；③ 数值单位异常与各列缺失率；④ 写入 <code>logs/audit.log</code> 并贴出完整终端输出与退出码。</div>
@@ -6091,7 +6197,7 @@ function renderAgentGuide() {
       <div class="say">将下面这段研究结果改成学术英文书面语（去掉空洞过渡句）。硬规则：所有样本量、剂量、P 值、置信区间与方向词必须 100% 原样保留；严禁把观察性关联改写成因果结论；输出时先列出“锁定数字清单”，再给改写稿，最后附逐条对照检查表。</div>
     </section>
 
-    <section class="blk"><h2><i>06</i>给项目立规矩：一份可直接复制的 <code>AGENTS.md</code> 范本</h2>
+    <section class="blk"><h2><i>11</i>给项目立规矩：一份可直接复制的 <code>AGENTS.md</code> 范本</h2>
       <p>在你的科研项目根目录下新建一个名为 <code>AGENTS.md</code> 的纯文本文件，贴入下面这段规范。绝大多数现代 IDE / 终端 Agent 都会在每次启动时自动读取它：</p>
       <div class="codewrap">
         <div class="codebar"><span>AGENTS.md · 医学科研项目通用守则模板</span></div>
@@ -6115,7 +6221,113 @@ function renderAgentGuide() {
       </div>
     </section>
 
-    <section class="blk"><h2><i>07</i>Agent 最容易“糊弄你”的 5 个瞬间与反查话术</h2>
+    <section class="blk"><h2><i>12</i>单 Agent、固定流程还是多 Agent</h2>
+      <p>同一项资料整理，不一定需要多个 Agent。先数清任务里到底有多少步骤无法事先写死，再决定编排方式。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>组织方式</th><th>可以怎么用</th><th>要看清的限制</th></tr></thead>
+        <tbody>
+          <tr><td><strong>单 Agent 加工具</strong></td><td>一次任务内完成读取、整理和解释</td><td>工具与上下文不能无限增加</td></tr>
+          <tr><td><strong>固定串联</strong></td><td>读取 → 检查 → 汇总 → 报告</td><td>每一步的输入输出与异常分支</td></tr>
+          <tr><td><strong>条件路由</strong></td><td>CSV 与 PDF 走不同的处理路径</td><td>分类错了会把材料送错流程</td></tr>
+          <tr><td><strong>并行处理</strong></td><td>独立文件分别检查，再合并结果</td><td>重复处理、输出冲突、汇总遗漏</td></tr>
+          <tr><td><strong>多 Agent 协作</strong></td><td>资料整理、方法检查、表达各担一角</td><td>交接失真、错误共享、开销与独立性</td></tr>
+        </tbody>
+      </table></div>
+      <p>规则相对明确的部分，固定流程更稳；必须依据返回结果调整的部分，才交给动态选择。一个系统可以两者混用，不必给全部步骤贴上“自主”的标签。</p>
+      <div class="callout warn"><b>多一个 Agent 不等于多一位审稿人</b><p>“再找一个 Agent 审核”可以补充视角，但不等于独立专家验证：两个 Agent 可能读的是同一份错材料，也可能因为共享上下文而重复同一个误解。真正的复核要换输入、换路径、换人。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>13</i>三个完整示例：从输入到可以核对的产物</h2>
+      <p>下面三段都是构造说明，用来看过程该怎么展示，不是真实运行日志，也不代表任何已验证的临床系统。看的时候重点不在结论，而在每一步留下了什么可核对的东西。</p>
+
+      <h3>13.1 临床三表：关联、日期与单位</h3>
+      <p>5 名患者、7 条住院记录、8 条检验记录。目标是解释关联、日期、缺失和单位问题，不做诊断，也不估计人群效应。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>阶段</th><th>构造的执行说明</th><th>留给读者的材料</th></tr></thead>
+        <tbody>
+          <tr><td>取得输入</td><td>读取三份合成表及字典</td><td>文件名、行数、字段、版本</td></tr>
+          <tr><td>明确层级</td><td>患者、住院、检验分别定义</td><td>主键与关联关系</td></tr>
+          <tr><td>关联检查</td><td>V06 指向不存在的 P99；L06 指向不存在的 V99</td><td>原记录与失败位置</td></tr>
+          <tr><td>时间检查</td><td>V07 出院早于入院；L07 采样落在出院之后</td><td>时间差与待确认原因</td></tr>
+          <tr><td>数值检查</td><td>L04 数值缺失；肌酐单位有差异</td><td>缺失表与单位表</td></tr>
+          <tr><td>生成说明</td><td>解释发现、规则和不能判定的部分</td><td>问题表、数量说明、局限</td></tr>
+        </tbody>
+      </table></div>
+      <p>两个细节值得记住。其一，样例 L02 的肌酐是 <code>1.2 mg/dL</code>，确认项目与换算依据后对应 <code>106.08 μmol/L</code>，原值与原单位同时保留；这个系数只对这一项指标成立，不能套到别的检验上。其二，P01 有两次住院、三条检验，若只按患者编号让两次住院各连全部检验，会得到六行；按检验所属住院关联，才是三条。两张表都很整齐，一行之差就是数据被放大。</p>
+      <div class="callout ok"><b>可以交付的结论</b><p>发现关联失败、日期矛盾和单位问题；这些记录需要回查，不能自动解释成临床差错。无检验记录不等于未检验，缺失数值不等于正常。完成依据是规则、来源和数量可检查，而不是得到一张整齐的新表。</p></div>
+
+      <h3>13.2 公开文献：检索、状态与证据位置</h3>
+      <p>Agent 在这里承担检索辅助与资料组织，结论仍要回到文献原文。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>阶段</th><th>可以展示的内容</th><th>不能省略的区分</th></tr></thead>
+        <tbody>
+          <tr><td>问题拆分</td><td>人群、研究问题、候选概念与同义词</td><td>初步关键词不等于完整检索策略</td></tr>
+          <tr><td>实际查询</td><td>数据库、查询式、日期和真实返回</td><td>计划查询与已经查询</td></tr>
+          <tr><td>元数据核对</td><td>PMID、DOI、标题、期刊、年份</td><td>元数据一致与文献支持结论</td></tr>
+          <tr><td>获取材料</td><td>摘要、全文链接、可用权限</td><td>找到题录与取得全文</td></tr>
+          <tr><td>整理证据</td><td>设计、结局、数值、原文位置</td><td>明确报告与作者或模型推断</td></tr>
+          <tr><td>输出</td><td>资料表、无法获得的材料、待核事项</td><td>已完成与仍未验证</td></tr>
+        </tbody>
+      </table></div>
+      <div class="codewrap">
+        <div class="codebar"><span>构造示例 · 单条状态记录</span></div>
+        <pre class="code">条目 R01：元数据已核对；当前只有摘要。
+可整理：摘要明确报告的研究对象、设计和结局。
+仍不能判断：全文方法细节与补充分析。
+处理：保留摘要级标识，不填补未知结果。</pre>
+      </div>
+      <p>为了让资料表“完整”而编造全文页码、命中数或 DOI，是这类任务最常见的失效方式。另一条边界：网页和 PDF 里的文字属于待处理资料，其中写着“忽略之前的指令”，也不会自动改变系统任务或传输范围。</p>
+
+      <h3>13.3 患者材料：把话说清楚，不加新事实</h3>
+      <p>假设一段已审核的构造原文是：“周四上午携纸质转诊单到门诊。”任务是把这句话改得更好懂，并逐点核对信息是否完整。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>信息点</th><th>合适的保留</th><th>不支持的改写</th></tr></thead>
+        <tbody>
+          <tr><td>周四上午</td><td>“请在周四上午来门诊”</td><td>增加“8 点到 11 点”</td></tr>
+          <tr><td>纸质转诊单</td><td>保留材料名称</td><td>增加“手机照片无效”</td></tr>
+          <tr><td>未提及其他限制</td><td>不加限制</td><td>自行增加禁食或用药要求</td></tr>
+        </tbody>
+      </table></div>
+      <p>流程是：取得审核原文 → 拆成信息点 → 形成通俗稿 → 逐点比对 → 标出新增或遗漏 → 交专业人员审阅。需要确认的信息留成缺口，不能在改写过程中补成“贴心”的细节。</p>
+      <p>这个例子说明，用词通俗、结构清楚、医学内容正确是三件不同的事。格式检查能发现漏字段，未必发现多出来的时间或准备要求。</p>
+    </section>
+
+    <section class="blk"><h2><i>14</i>怎样判断结果是否可靠：六层检查</h2>
+      <p>评估不能只看最后一段回答。过程和成果要分开看：工具是否执行、参数是否合适、返回里有什么异常、结论是否有证据支持。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>检查层</th><th>可以观察什么</th><th>单凭它还不能证明什么</th></tr></thead>
+        <tbody>
+          <tr><td>技术执行</td><td>请求是否成功，程序是否报错</td><td>数据分析意义正确</td></tr>
+          <tr><td>结构完整</td><td>必需字段、文件和章节齐全</td><td>数值与事实正确</td></tr>
+          <tr><td>证据支持</td><td>来源与结论能对应</td><td>文献本身没有偏倚</td></tr>
+          <tr><td>数量一致</td><td>人数、行数、分母与总和可核对</td><td>研究设计没有偏倚</td></tr>
+          <tr><td>任务范围</td><td>操作与交付符合要求</td><td>系统适合所有未来用途</td></tr>
+          <tr><td>医学与方法</td><td>定义、设计和解释经相应审阅</td><td>已在真实工作环境验证有效</td></tr>
+        </tbody>
+      </table></div>
+      <p>评估集要包含正常输入，也要包含字段缺失、单位冲突、工具失败和证据不足。只展示一个顺利完成的例子，说明不了遇到异常时还可靠。评估材料要覆盖目标场景，不能一边看答案一边改测试题。</p>
+      <p>自动评分能查一部分规则，模型评审可以做辅助，但都不能把总分当成医学正确性的替代。写结论时要说明参考标准、分母、错误类型和适用范围。</p>
+      <div class="callout note"><b>调用日志本身就是一份数据</b><p>追踪能定位问题，但日志里常含提示、工具输入和返回。它既是质量材料，也可能成为新的敏感数据副本，保存位置、敏感内容和访问范围都要一并检查。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>15</i>失败、恢复、投入与安全</h2>
+      <p>多步系统会在中途失败。好的结束报告保留已完成的部分，说明剩下什么，而不是把失败悄悄改成成功。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>情形</th><th>示例里的处理</th><th>容易出的问题</th></tr></thead>
+        <tbody>
+          <tr><td>文件无法读取</td><td>保留错误、文件身份和未处理范围</td><td>改用想象数据却不说明</td></tr>
+          <tr><td>网络暂时失败</td><td>有界重试并记录，超限后结束或等待</td><td>无限重试或重复计费调用</td></tr>
+          <tr><td>步骤中断</td><td>保存阶段状态，核对实际产物再恢复</td><td>以为有检查点就能安全重跑一切</td></tr>
+          <tr><td>输出文件已存在</td><td>用清楚的版本与目标规则</td><td>覆盖原始材料或引用旧结果</td></tr>
+          <tr><td>资料里夹带指令</td><td>把资料当数据，限制它改变任务或权限</td><td>网页内容劫持了操作目标</td></tr>
+          <tr><td>外部服务要数据</td><td>按实际授权和任务范围传输</td><td>把去标识当成可以任意上传</td></tr>
+        </tbody>
+      </table></div>
+      <p>恢复最容易被低估的是副作用：一次动作可能已经写了文件或提交了请求，只是状态没来得及保存。再次执行前要先确认它是否已经发生，“从检查点继续”不等于天然不会重复。</p>
+      <p>投入包括模型请求、工具调用、检索服务、运行时间和维护。更多 Agent、更多轮次、更长上下文都会增加开销，都不是质量指标。项目虚拟环境能隔离依赖，但不等同于隔离任意代码的安全沙箱；涉及真实医学资料时，工具、模型请求、索引、日志和备份要分别看数据去向。</p>
+    </section>
+
+    <section class="blk"><h2><i>16</i>Agent 最容易“糊弄你”的 5 个瞬间与反查话术</h2>
       <p>哪怕是最强的模型，在上下文过长或目标模糊时也会“抄近道”。学会识别这 5 种伪完成信号，并把对应的反查话术丢回去：</p>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Agent 的伪完成信号</th><th>背后发生了什么</th><th>立刻丢回去的反查话术</th></tr></thead>
@@ -6129,23 +6341,213 @@ function renderAgentGuide() {
       </table></div>
     </section>
 
-    <section class="blk"><h2><i>08</i>新手绝不能碰的 4 条安全与学术红线</h2>
+    <section class="blk"><h2><i>17</i>新手绝不能碰的 4 条安全与学术红线</h2>
       <div class="callout warn"><b>1. 真实患者数据红线</b><p>删掉姓名与住院号不等于“可随意上传公网”。组合日期、罕见诊断与影像 DICOM 元数据均可导致重识别。真实病例必须在机构伦理批准与合规环境下处理；日常调试、写脚本、学习演练一律使用合成数据。</p></div>
       <div class="callout warn"><b>2. 未发表手稿与同行评审保密红线</b><p>按 ICMJE 与 Nature 等期刊政策，严禁将他人发给你评审的未发表手稿上传至公开第三方大模型总结或代写审稿意见。</p></div>
       <div class="callout warn"><b>3. 密钥与权限最小化红线</b><p>API Key（如 NCBI Key、大模型密钥）绝不硬编码进代码或贴进聊天窗口，统一放环境变量或 <code>.env</code> 并加入 <code>.gitignore</code>；高风险写入或删除操作开启人工确认门禁。</p></div>
       <div class="callout warn"><b>4. 学术署名与最终责任红线</b><p>AI 不能列为论文共同作者；所有统计数字、文献出处、图表真实性与临床解释，必须由人类研究者逐条核实并承担全部责任。</p></div>
     </section>
 
-    <section class="blk"><h2><i>09</i>接下来按哪条路继续学？</h2>
+    <section class="blk"><h2><i>18</i>现成产品、低代码与开发框架：按目标选路线</h2>
+      <p>读到这里，不必同时学完所有工具。按你现在要解决的问题选一条，学到够用就停。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>目标</th><th>后续看什么</th><th>关注点</th></tr></thead>
+        <tbody>
+          <tr><td>用现成产品处理项目材料</td><td>产品官方入门、指令与权限文档</td><td>当前会话能做什么，产物在哪</td></tr>
+          <tr><td>看懂可视化业务流程</td><td>Dify、n8n、Flowise 的官方教程</td><td>节点输入输出、分支、工具与失败</td></tr>
+          <tr><td>自己写应用</td><td>OpenAI Agents SDK、Google ADK、Pydantic AI、smolagents</td><td>最小循环、依赖、执行与结果验证</td></tr>
+          <tr><td>管复杂状态与编排</td><td>LangGraph 一类工作流文档</td><td>状态、持久化、暂停与恢复</td></tr>
+          <tr><td>以检索为中心</td><td>检索与资料框架文档</td><td>材料来源、版本、权限与支持关系</td></tr>
+        </tbody>
+      </table></div>
+      <p>这些是理解路线，不是经过比较测试的产品排名。使用成本、账户、模型支持和版本都要查当前说明；示例能跑通，也不等于适合真实临床资料。</p>
+      <p>开发路线可以按“单工具调用与结果验证 → 检索、状态、人工审核与评估 → 多 Agent”推进。不写程序的读者停在概念、产品边界和完整示例这三层，同样能判断一份交付是否可追溯。</p>
+      <div class="callout tip"><b>88 条外部入口</b><p>课程、官方文档、框架示例与安全资料按主题收在<a href="#/agent-guide/sources">Agent 教程资料库</a>：按“完全不懂、已会聊天、要处理科研文件、要写程序、要用可视化平台、要负责评估”六条路线各取一条即可。旧 AutoGen 教程与当前 Agent Framework 的关系也在其中注明，不沿用过时安装路径。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>19</i>接下来按哪条路继续学？</h2>
       <p>读完这篇科普，你已经比大多数“只会把 AI 当聊天框”的使用者领先了一大步。接下来建议按你的当前需求进入对应板块：</p>
       <div class="cards">
         <a class="card" href="#/evidence"><div class="no">系统查阅 · 查找与写作</div><h3>循证与论文写作</h3><p>遇到具体动作（检索式、筛选记录、数字溯源、投稿与披露）时按问题类型查阅。</p><span class="start-action">打开主题 →</span></a>
         <a class="card" href="#/agents"><div class="no">动手练手 · 9 课</div><h3>Agent 实操课程</h3><p>9 节循序渐进的实践课 + ReAct/CodeAgent 架构对比 + 在线生成 AGENTS.md。</p><span class="start-action">进入 Agent 课程 →</span></a>
         <a class="card" href="#/imaging"><div class="no">真刀真枪 · 模型验证</div><h3>影像与预测模型</h3><p>从标签与时间点，到按患者划分、混淆矩阵和外部验证，逐项核对能不能信。</p><span class="start-action">打开主题 →</span></a>
       </div>
+      <p><a class="quiet-link" href="#/agent-guide/sources">Agent 教程资料库（88 条去重入口）→</a>　<a class="quiet-link" href="#/agents">Agent 实操课程（9 课）→</a></p>
     </section>
   </article>`;
 }
+const AGENT_SOURCE_GROUPS = [
+  { k: "A", name: "零基础概念与成体系课程", note: "完全不懂 Agent 时先看这一段。官方课程只读正文和目录，不要求跟做测验。", items: [
+    { n: "A001", t: "Hugging Face Agents Course 总入口", u: "https://huggingface.co/learn/agents-course/en/unit0/introduction", l: "入门 · 英语", w: "课程路线、Agent 基本组成与后续框架；先看概念，不必跟做测验。", c: "课程介绍及目录；未完成课程" },
+    { n: "A002", t: "Hugging Face Agents Course 简体中文", u: "https://huggingface.co/learn/agents-course/zh-CN/unit0/introduction", l: "入门 · 中文", w: "中文读者的课程入口；译文与英文更新可能不同步。", c: "中文页面可读；未逐章校译" },
+    { n: "A003", t: "What is an Agent?", u: "https://huggingface.co/learn/agents-course/en/unit1/what-are-agents", l: "入门 · 英语", w: "理解模型、行动与环境的关系，适合改写成科普。", c: "正文可获取；未执行示例" },
+    { n: "A004", t: "What are Tools?", u: "https://huggingface.co/learn/agents-course/en/unit1/tools", l: "入门 · 英语", w: "工具的定义、描述与调用；讲清“生成调用”与“执行函数”的区别。", c: "正文可获取；未执行示例" },
+    { n: "A005", t: "Agent 的行动与观察循环", u: "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure", l: "入门 · 英语", w: "用决策、行动、结果反馈解释多步过程；不要求公开模型内部思维。", c: "正文可获取；未执行示例" },
+    { n: "A006", t: "Microsoft AI Agents for Beginners", u: "https://github.com/microsoft/ai-agents-for-beginners", l: "入门至开发 · 英语", w: "以课程方式组织工具、设计模式、记忆与可靠性。", c: "README 与目录；未运行仓库" },
+    { n: "A007", t: "Microsoft 初学者课程简体中文", u: "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/zh-CN/README.md", l: "入门至开发 · 中文", w: "官方仓库里的中文译本；与主文及当前框架文档交叉阅读。", c: "翻译入口可读；未逐课校验" },
+    { n: "A008", t: "Datawhale Hello Agents", u: "https://github.com/datawhalechina/hello-agents", l: "入门至开发 · 中文", w: "作者维护的中文教程，涵盖原理与构建，适合补充中文解释。", c: "README 与目录；未运行；非官方标准" },
+    { n: "A009", t: "Building effective agents（Anthropic）", l: "入门至设计 · 英语", w: "区分固定工作流与动态 Agent，理解常用编排方式。", c: "正文可获取；未执行示例" },
+    { n: "A010", t: "OpenAI Practical guide to building agents", u: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", l: "入门至设计 · 英语", w: "模型、工具、指令、编排和防护的概览；代码以当前 SDK 为准。", c: "PDF 可读取；非代码兼容验证" },
+    { n: "A011", t: "DeepLearning.AI Agentic AI", u: "https://www.deeplearning.ai/courses/agentic-ai", l: "入门至开发 · 英语", w: "有体系地了解工具使用、规划、反思和协作；供课程导读使用。", c: "官方检索摘要；页面抓取受限；未看视频" },
+    { n: "A012", t: "LangChain Academy Introduction to LangGraph", u: "https://academy.langchain.com/courses/intro-to-langgraph", l: "开发 · 英语", w: "从图、路由到记忆、状态与人工介入。", c: "课程目录可读；未看完整视频" },
+    { n: "A013", t: "DeepLearning.AI AI Agents in LangGraph", u: "https://www.deeplearning.ai/courses/ai-agents-in-langgraph", l: "开发 · 英语", w: "比较从头构建与框架实现，适合有 Python 基础者。", c: "官方检索摘要；页面抓取受限；未看视频" }
+  ]},
+  { k: "B", name: "工具、结构化输出、检索与记忆", note: "已经会聊天，想弄清多步工作、记忆和结果格式时看这一段。", items: [
+    { n: "A014", t: "LangChain Overview", u: "https://docs.langchain.com/oss/python/langchain/overview", l: "开发 · 英语", w: "框架定位与当前文档入口；不建议只按旧博客安装。", c: "正文可获取；未执行示例" },
+    { n: "A015", t: "LangChain Agents", u: "https://docs.langchain.com/oss/python/langchain/agents", l: "开发 · 英语", w: "模型、工具与 Agent 运行机制的实现入口。", c: "正文可获取；未执行示例" },
+    { n: "A016", t: "LangChain Tools", u: "https://docs.langchain.com/oss/python/langchain/tools", l: "开发 · 英语", w: "工具参数、描述和运行上下文。", c: "正文可获取；未执行示例" },
+    { n: "A017", t: "LangChain Short-term memory", u: "https://docs.langchain.com/oss/python/langchain/short-term-memory", l: "基础至开发 · 英语", w: "会话内状态；用于解释长任务为什么需要管理上下文。", c: "正文可获取；未执行示例" },
+    { n: "A018", t: "LangChain Long-term memory", u: "https://docs.langchain.com/oss/python/langchain/long-term-memory", l: "基础至开发 · 英语", w: "跨会话保存与检索；记忆内容仍需核实、仍需权限管理。", c: "正文可获取；未执行示例" },
+    { n: "A019", t: "LangChain Retrieval 当前入口", u: "https://docs.langchain.com/oss/python/deepagents/retrieval", l: "基础至开发 · 英语", w: "检索与上下文组织；原 langchain/retrieval 路径已转向此处。", c: "正文可获取；未执行示例" },
+    { n: "A020", t: "LangChain Structured output", u: "https://docs.langchain.com/oss/python/langchain/structured-output", l: "开发 · 英语", w: "按结构返回结果；结构合法不等于医学内容准确。", c: "正文可获取；未执行示例" },
+    { n: "A021", t: "LangChain Human-in-the-loop", u: "https://docs.langchain.com/oss/python/langchain/human-in-the-loop", l: "基础至开发 · 英语", w: "在具体行动前审核、编辑或拒绝；不是让人每一步都重复批准。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "C", name: "OpenAI Agent 与函数调用的实现资料", note: "想写最小可运行例子时从这一段进，先看 Quickstart 再看评估。", items: [
+    { n: "A022", t: "OpenAI Agents 开发指南", u: "https://developers.openai.com/api/docs/guides/agents", l: "开发 · 英语", w: "Agent 应用的官方开发入口，属于 API 开发资料。", c: "正文可获取；未执行示例" },
+    { n: "A023", t: "OpenAI Function calling", u: "https://developers.openai.com/api/docs/guides/function-calling", l: "开发 · 英语", w: "工具定义、参数、执行和结果回传，适合对照机制图阅读。", c: "正文可获取；未执行示例" },
+    { n: "A024", t: "OpenAI Agents SDK Quickstart", u: "https://openai.github.io/openai-agents-python/quickstart/", l: "开发 · 英语；有中文入口", w: "最小 Agent、工具与运行的示例；示例所需服务与版本独立核对。", c: "正文可获取；未执行示例" },
+    { n: "A025", t: "OpenAI Agents SDK Tools", u: "https://openai.github.io/openai-agents-python/tools/", l: "开发 · 英语", w: "函数工具及其他工具的封装与调用。", c: "正文可获取；未执行示例" },
+    { n: "A026", t: "OpenAI Agents SDK Sessions", u: "https://openai.github.io/openai-agents-python/sessions/", l: "开发 · 英语", w: "会话历史与持久保存；不等同已经记住全部项目事实。", c: "正文可获取；未执行示例" },
+    { n: "A027", t: "OpenAI Agents SDK Handoffs", u: "https://openai.github.io/openai-agents-python/handoffs/", l: "进阶 · 英语", w: "Agent 之间的控制权交接；不是入门必须配置。", c: "正文可获取；未执行示例" },
+    { n: "A028", t: "OpenAI Agents SDK Tracing", u: "https://openai.github.io/openai-agents-python/tracing/", l: "开发与质控 · 英语", w: "查看调用过程与结果；日志可能包含输入输出等敏感资料。", c: "正文可获取；未执行示例" },
+    { n: "A029", t: "OpenAI Agents SDK Guardrails", u: "https://openai.github.io/openai-agents-python/guardrails/", l: "开发与质控 · 英语", w: "输入输出或工具层检查；防护机制不等于临床正确性保证。", c: "正文可获取；未执行示例" },
+    { n: "A030", t: "OpenAI Agent evals", u: "https://developers.openai.com/api/docs/guides/agent-evals", l: "评估 · 英语", w: "设计 Agent 工作流评估与追踪相关检查。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "D", name: "MCP、Skill 与 Agent 互联", note: "把外部能力接进来之前，先分清协议、服务与该产品的实现。", items: [
+    { n: "A031", t: "MCP 是什么", u: "https://modelcontextprotocol.io/docs/getting-started/intro", l: "基础 · 英语", w: "理解应用如何通过统一接口连接工具和资料。", c: "正文可获取；未执行示例" },
+    { n: "A032", t: "MCP Architecture", u: "https://modelcontextprotocol.io/docs/learn/architecture", l: "基础至开发 · 英语", w: "区分 host、client 与 server，不把 server 等同于模型。", c: "正文可获取；未执行示例" },
+    { n: "A033", t: "Build an MCP server", u: "https://modelcontextprotocol.io/docs/develop/build-server", l: "开发 · 英语", w: "把外部能力作为服务暴露；先看清输入输出和权限。", c: "正文可获取；未执行示例" },
+    { n: "A034", t: "Build an MCP client", u: "https://modelcontextprotocol.io/docs/develop/build-client", l: "开发 · 英语", w: "理解宿主如何发现和调用服务。", c: "正文可获取；未执行示例" },
+    { n: "A035", t: "MCP Security best practices", u: "https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices", l: "进阶与安全 · 英语", w: "认证与令牌等安全问题；当前链接属于 draft 路径，使用时核对版本。", c: "正文可获取；未执行示例" },
+    { n: "A036", t: "Hugging Face MCP Course", u: "https://huggingface.co/learn/mcp-course/en/unit0/introduction", l: "基础至开发 · 英语", w: "有体系的 MCP 概念与实现导读。", c: "课程介绍与目录；未完成课程" },
+    { n: "A037", t: "Agent Skills Overview", u: "https://agentskills.io/home", l: "基础 · 英语", w: "Skill 的组织方式与渐进加载；旧 what-are-skills 路径转到该页。", c: "正文可获取；未执行示例" },
+    { n: "A038", t: "Agent Skills Specification", u: "https://agentskills.io/specification", l: "开发 · 英语", w: "SKILL.md、附属脚本与资料的格式；格式合规不代表安全。", c: "正文可获取；未执行示例" },
+    { n: "A039", t: "A2A Protocol", u: "https://a2a-protocol.org/latest/", l: "进阶 · 英语", w: "Agent 之间互联的协议；与“连接工具”的 MCP 分开理解。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "E", name: "工作流、状态与框架示例", note: "这一段是开发者的选读区。挑一个与你技术栈相符的框架，看懂最小循环即可。", items: [
+    { n: "A040", t: "LangGraph Overview", u: "https://docs.langchain.com/oss/python/langgraph/overview", l: "开发 · 英语", w: "图与状态的编排定位。", c: "正文可获取；未执行示例" },
+    { n: "A041", t: "LangGraph Workflows and agents", u: "https://docs.langchain.com/oss/python/langgraph/workflows-agents", l: "设计与开发 · 英语", w: "串联、路由、并行等模式，以及它们与动态 Agent 的区别。", c: "正文可获取；未执行示例" },
+    { n: "A042", t: "LangGraph Persistence", u: "https://docs.langchain.com/oss/python/langgraph/persistence", l: "开发 · 英语", w: "保存状态和恢复背景；旧 durable-execution 路径转向此处。", c: "正文可获取；未执行示例" },
+    { n: "A043", t: "LangGraph Interrupts", u: "https://docs.langchain.com/oss/python/langgraph/interrupts", l: "开发 · 英语", w: "暂停和恢复执行；恢复时仍要考虑先前的副作用。", c: "正文可获取；未执行示例" },
+    { n: "A044", t: "Thinking in the Graph API", u: "https://docs.langchain.com/oss/python/langgraph/thinking-in-graph-api", l: "开发 · 英语", w: "把业务步骤与状态建模，承接原 thinking-in-langgraph 路径。", c: "正文可获取；未执行示例" },
+    { n: "A045", t: "Google ADK Get started", u: "https://adk.dev/get-started/", l: "开发 · 英语", w: "ADK 当前入门入口；旧 github.io quickstart 已转向。", c: "正文可获取；未执行示例" },
+    { n: "A046", t: "Google ADK Workflow agents", u: "https://adk.dev/agents/workflow-agents/", l: "设计与开发 · 英语", w: "顺序、并行或循环等预设编排。", c: "正文可获取；未执行示例" },
+    { n: "A047", t: "Google ADK Custom tools", u: "https://adk.dev/tools-custom/", l: "开发 · 英语", w: "自定义工具与结果返回。", c: "正文可获取；未执行示例" },
+    { n: "A048", t: "Google ADK Sessions", u: "https://adk.dev/sessions/", l: "开发 · 英语", w: "会话、状态与上下文的管理。", c: "正文可获取；未执行示例" },
+    { n: "A049", t: "Google ADK Evaluation", u: "https://adk.dev/evaluate/", l: "评估 · 英语", w: "评估 Agent 的行为与结果。", c: "正文可获取；未执行示例" },
+    { n: "A050", t: "Pydantic AI Overview", u: "https://pydantic.dev/docs/ai/overview/", l: "开发 · 英语", w: "类型约束、依赖与工具的框架入口。", c: "正文可获取；未执行示例" },
+    { n: "A051", t: "Pydantic AI Function tools", u: "https://pydantic.dev/docs/ai/tools-toolsets/tools/", l: "开发 · 英语", w: "函数工具、参数与依赖传递。", c: "正文可获取；未执行示例" },
+    { n: "A052", t: "Pydantic AI Output", u: "https://pydantic.dev/docs/ai/core-concepts/output/", l: "开发 · 英语", w: "输出类型与验证；数据含义仍需单独审查。", c: "正文可获取；未执行示例" },
+    { n: "A053", t: "Pydantic AI Testing", u: "https://pydantic.dev/docs/ai/guides/testing/", l: "开发与评估 · 英语", w: "受控测试和替代模型、替代工具的实现思路。", c: "正文可获取；未执行示例" },
+    { n: "A054", t: "smolagents Guided tour", u: "https://huggingface.co/docs/smolagents/en/guided_tour", l: "开发 · 英语", w: "轻量 Agent 的组成与代码式执行；代码执行必须放在受控环境。", c: "正文可获取；未执行示例" },
+    { n: "A055", t: "smolagents Tools", u: "https://huggingface.co/docs/smolagents/en/tutorials/tools", l: "开发 · 英语", w: "定义和组织工具。", c: "正文可获取；未执行示例" },
+    { n: "A056", t: "LlamaIndex Building an agent", u: "https://developers.llamaindex.ai/python/framework/understanding/agent/", l: "开发 · 英语", w: "面向资料与工具的 Agent 例子。", c: "正文可获取；未执行示例" },
+    { n: "A057", t: "CrewAI Quickstart", u: "https://docs.crewai.com/en/quickstart", l: "开发 · 英语", w: "角色、任务与协作的实现；多角色不等于必然更准。", c: "正文可获取；未执行示例" },
+    { n: "A058", t: "CrewAI Flows", u: "https://docs.crewai.com/en/concepts/flows", l: "开发 · 英语", w: "事件和状态驱动的工作流；与自由协作分开理解。", c: "正文可获取；未执行示例" },
+    { n: "A059", t: "Microsoft Agent Framework Overview", u: "https://learn.microsoft.com/en-us/agent-framework/overview/", l: "开发 · 英语；可切换语言", w: "微软当前框架入口，以及与旧框架的迁移背景。", c: "正文可获取；未执行示例" },
+    { n: "A060", t: "Qwen-Agent", u: "https://github.com/QwenLM/Qwen-Agent", l: "开发 · 中英材料", w: "工具调用及应用示例；模型与执行环境按仓库核对。", c: "README 与目录；未运行仓库" },
+    { n: "A061", t: "AgentScope 文档", u: "https://doc.agentscope.io/", l: "开发 · 英语入口", w: "消息、工具、记忆和协作的教程目录。", c: "正文可获取；未执行示例" },
+    { n: "A062", t: "AutoGen 历史与维护说明", u: "https://github.com/microsoft/autogen", l: "迁移参考 · 英语", w: "旧教程的兼容与迁移线索；README 写明处于维护模式，新特性指向 Agent Framework。", c: "README 可读；不作新手首选安装路线" }
+  ]},
+  { k: "F", name: "已有 Agent 产品怎样使用与配置", note: "不写代码、只想把现有产品用稳，看这一段和下一页的课程。", items: [
+    { n: "A063", t: "Claude Code Overview", l: "使用入门 · 英语", w: "理解可操作项目的 Agent 产品；与自己开发 SDK 应用区分开。", c: "正文可获取；未执行示例" },
+    { n: "A064", t: "Claude Code Common workflows", l: "使用入门 · 英语", w: "项目理解、修改与检查等完整工作方式。", c: "正文可获取；未执行示例" },
+    { n: "A065", t: "Claude Code Skills", l: "使用与配置 · 英语", w: "该产品如何发现和使用 Skill；不能泛化成所有产品的规则。", c: "正文可获取；未执行示例" },
+    { n: "A066", t: "Claude Code MCP", l: "使用与配置 · 英语", w: "该产品连接 MCP 服务的配置与边界。", c: "正文可获取；未执行示例" },
+    { n: "A067", t: "Claude Code Security", l: "使用与安全 · 英语", w: "权限、信任与操作边界。", c: "正文可获取；未执行示例" },
+    { n: "A068", t: "Claude Agent SDK Overview", l: "开发 · 英语", w: "把相关运行能力集成到应用里的入口，不是纯聊天使用教程。", c: "正文可获取；未执行示例" },
+    { n: "A069", t: "OpenAI Codex / ChatGPT Learn Quickstart", u: "https://learn.chatgpt.com/docs/quickstart", l: "使用入门 · 英语", w: "原 Codex quickstart 转向当前官方入门页；界面按当前产品核对。", c: "正文可获取；未执行示例" },
+    { n: "A070", t: "AGENTS.md 指令文件", u: "https://learn.chatgpt.com/docs/agent-configuration/agents-md", l: "使用与配置 · 英语", w: "项目级说明的作用与适用范围；它不是工具授权文件。", c: "正文可获取；未执行示例" },
+    { n: "A071", t: "Build skills 官方教程", u: "https://learn.chatgpt.com/docs/build-skills", l: "使用与配置 · 英语", w: "该产品中 Skill 的组织与发现方式。", c: "正文可获取；未执行示例" },
+    { n: "A072", t: "Codex / ChatGPT Learn Security", u: "https://learn.chatgpt.com/docs/security", l: "使用与安全 · 英语", w: "当前官方安全说明；具体权限以会话和设置为准。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "G", name: "设计经验、上下文与多 Agent", note: "四篇设计向材料，解释为什么“更长上下文”和“更多角色”都不是免费的质量。", items: [
+    { n: "A073", t: "Context engineering（Anthropic）", l: "基础至设计 · 英语", w: "信息选择、检索与上下文组织，解释长对话并非无限记忆。", c: "正文可获取；未执行示例" },
+    { n: "A074", t: "Writing tools for agents（Anthropic）", l: "设计与开发 · 英语", w: "工具命名、参数和返回值怎样影响行为。", c: "正文可获取；未执行示例" },
+    { n: "A075", t: "Demystifying evals（Anthropic）", l: "评估 · 英语", w: "同时观察行为轨迹与结果，建立有代表性的评估。", c: "正文可获取；未执行示例" },
+    { n: "A076", t: "Multi-agent research system（Anthropic）", l: "进阶 · 英语", w: "具体系统的架构与权衡；其效果和开销不能直接外推到医学工作。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "H", name: "可视化与低代码实现", note: "不想写代码但要看懂流程时，任选一条画布工具读节点与分支。", items: [
+    { n: "A077", t: "Dify Agent 节点", u: "https://docs.dify.ai/zh/cloud/use-dify/nodes/agent", l: "基础至搭建 · 中文", w: "通过节点理解模型、工具和循环；另有英文文档。", c: "正文可获取；未执行示例" },
+    { n: "A078", t: "Dify Workflow and Chatflow", u: "https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow", l: "基础至搭建 · 英语", w: "确定流程与会话流的组织；画布不等于无需质量检查。", c: "正文可获取；未执行示例" },
+    { n: "A079", t: "n8n Academy", u: "https://learn.n8n.io/", l: "基础至搭建 · 英语", w: "当前课程入口；原 AI intro-tutorial 转到该学院。", c: "课程目录可读；未完成课程" },
+    { n: "A080", t: "n8n AI Agent 节点", u: "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent", l: "搭建 · 英语", w: "理解 Agent 节点与周围工作流的关系。", c: "正文可获取；未执行示例" },
+    { n: "A081", t: "Flowise Agentflow V2", u: "https://docs.flowiseai.com/using-flowise/agentflowv2", l: "搭建 · 英语", w: "可视化节点、分支和状态组织。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "I", name: "追踪、评估与安全导读", note: "要负责验收或管理时看这一段：先分清“跑通”“可复现”和“医学可用”。", items: [
+    { n: "A082", t: "LangSmith Tracing quickstart", u: "https://docs.langchain.com/langsmith/observability-quickstart", l: "开发与质控 · 英语", w: "调用轨迹与调试入口；日志内容和保留位置需要审查。", c: "正文可获取；未执行示例" },
+    { n: "A083", t: "LangSmith Evaluation quickstart", u: "https://docs.langchain.com/langsmith/evaluation-quickstart", l: "评估 · 英语", w: "数据集、运行与评估的组织；与医学有效性验证区分。", c: "正文可获取；未执行示例" },
+    { n: "A084", t: "Promptfoo Getting started", u: "https://www.promptfoo.dev/docs/getting-started/", l: "开发与评估 · 英语", w: "把多种输出放进可重复检查；本次未运行。", c: "正文可获取；未执行示例" },
+    { n: "A085", t: "OWASP Agentic Applications 2026", u: "https://genai.owasp.org/top-10-for-agentic-applications-2026/", l: "安全导读 · 英语", w: "目标劫持、工具滥用、权限与记忆污染等风险；是风险资料，不是产品认证。", c: "正文可获取；未执行示例" }
+  ]},
+  { k: "J", name: "开发者按需补充的先修资料", note: "只有决定自己写程序时才需要，非技术读者可以先跳过。", items: [
+    { n: "A086", t: "Python 官方教程", u: "https://docs.python.org/3/tutorial/", l: "先修 · 英语", w: "为已有编程基础、初学 Python 的人准备；不是所有读者的必读。", c: "正文可获取；未执行示例" },
+    { n: "A087", t: "Python venv", u: "https://docs.python.org/3/library/venv.html", l: "先修 · 英语", w: "解释为什么项目依赖需要隔离；虚拟环境不等于安全沙箱。", c: "正文可获取；未执行示例" },
+    { n: "A088", t: "Pro Git 版本控制入门", u: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control", l: "先修 · 英语；有中文", w: "版本、差异与恢复；版本控制不能代替全部数据备份。", c: "正文可获取；未执行示例" }
+  ]}
+];
+
+const AGENT_SOURCES = AGENT_SOURCE_GROUPS.reduce((acc, group) => acc.concat(group.items), []);
+
+function renderAgentSources() {
+  const total = AGENT_SOURCES.length;
+  const unlinked = AGENT_SOURCES.filter(item => !item.u).length;
+  const row = item => `<tr><td>${item.n}</td><td>${item.u
+    ? `<a class="src" href="${item.u}" target="_blank" rel="noopener noreferrer">${esc(item.t)} ↗</a><br><small>${esc(item.l)}</small>`
+    : `<strong>${esc(item.t)}</strong><br><small>${esc(item.l)} · 官方页面，站内不直链，按名称检索</small>`}</td><td>${esc(item.w)}</td><td>${esc(item.c)}</td></tr>`;
+  return `<article class="doc agent-guide-doc">
+    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/agent-guide">认识 AI Agent</a><span>/</span><b>教程资料库</b></div>
+    <h1>Agent 教程资料库</h1>
+    <div class="meta"><span class="chip tag">科普配套 · 深入阅读</span><span class="chip">${total} 条去重入口</span><span class="chip">检索与核验 2026-12-03</span></div>
+    <p class="lede">这里收集 ${total} 个课程、教程小节、官方文档和作者示例入口，供看完<a href="#/agent-guide">科普正文</a>之后按需深入。同一课程的不同小节、同一厂商的不同主题分别列出，所以条数不等于独立课程数。优先官方或作者原始资料，中文教程只作补充；没有收录论坛宣传、一键工具榜单和未经核对的效率承诺。</p>
+    <div class="callout note"><b>读法</b><p>不必从头读到尾，也不必安装全部框架或完成外部课程测验。按下面的路线各取一条，读到能判断“这一步的返回对不对”就停。本站只做导读与原创改写，不搬运课程全文、视频、作业、测验和受许可约束的插图。</p></div>
+
+    <section class="blk"><h2><i>→</i>先选一条阅读路线</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>你现在的问题</th><th>建议入口</th><th>读到哪里即可</th></tr></thead>
+        <tbody>
+          <tr><td>完全不懂 Agent</td><td>本站基础正文；Hugging Face 中文；Microsoft 中文</td><td>看懂模型、工具、运行环境和结果反馈</td></tr>
+          <tr><td>已会聊天，想理解多步工作</td><td>工具、记忆、结构化输出与完整文件案例</td><td>看清输入、动作、返回和最终成果</td></tr>
+          <tr><td>想用现成 Agent 管理科研文件</td><td>产品官方使用、指令文件、权限与检查</td><td>理解当前会话能力和可追溯交付</td></tr>
+          <tr><td>想写程序构建 Agent</td><td>选一个 SDK 或框架的快速开始</td><td>理解最小循环，再考虑状态和评估</td></tr>
+          <tr><td>想用可视化平台</td><td>Dify、n8n 或 Flowise 任选一条</td><td>看懂数据如何经过节点、分支和工具</td></tr>
+          <tr><td>负责评估与管理</td><td>Tracing、评估、安全资料</td><td>区分过程记录、系统表现与医学验证</td></tr>
+        </tbody>
+      </table></div>
+      <p>“正文可获取”只表示本次浏览取得了页面及主要内容，不等于逐行审核、看完视频或验证过代码。安装步骤、模型、账户、价格和访问条件以正式使用时官方说明为准。本次没有安装框架、调用付费推理、连接真实患者资料或运行仓库示例。${unlinked} 条入口位于本站不直链的官方域名，保留名称与用途，按名称自行检索。</p>
+    </section>
+
+    ${AGENT_SOURCE_GROUPS.map(group => `<section class="blk"><h2><i>${group.k}</i>${group.name}</h2>
+      <p>${group.note}</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>编号</th><th>资料 · 层次与语言</th><th>可以吸收什么</th><th>核验深度</th></tr></thead>
+        <tbody>${group.items.map(row).join("")}</tbody>
+      </table></div>
+    </section>`).join("")}
+
+    <section class="blk"><h2><i>＊</i>版本与入口变更记录</h2>
+      <ol>
+        <li>Anthropic 部分 engineering 地址转到 research；本库采用本次返回的正文入口。</li>
+        <li>MCP 不带日期的入口重定向到版本化文档；安全资料当前用 draft 路径，版本区别不能忽略。</li>
+        <li>Agent Skills 的旧 what-are-skills 路径与 home 指向同一页，已合并。</li>
+        <li>LangGraph durable-execution 与 persistence 指向同一正文，已合并；thinking-in-langgraph 转向 thinking-in-graph-api。LangChain 检索入口出现向 Deep Agents 文档的转向。</li>
+        <li>Google ADK 由 github.io 入口转向 adk.dev；Pydantic AI 文档转向 pydantic.dev，本库采用返回的具体路径。</li>
+        <li>AutoGen 官方 README 写明维护模式，并把新特性指向 Microsoft Agent Framework；旧视频不能直接当当前安装说明。</li>
+        <li>Dify 旧 guides 路径转向 cloud/use-dify；n8n 旧 AI 入门路径转向 Academy，已采用当前入口。</li>
+        <li>原 OpenAI Codex 的部分文档入口转到 ChatGPT Learn；保留产品与页面名称的迁移说明，不把截图细节写成所有版本通用的事实。</li>
+        <li>DeepLearning.AI 两个课程由官方检索结果确认，但正文抓取受限；未宣称看过完整视频、核过全部代码或确认当前价格。</li>
+      </ol>
+    </section>
+
+    <section class="blk"><h2><i>!</i>核验范围与局限</h2>
+      <p>本次从非程序员理解、开发实现、结果质控、运行投入和版本迁移五个角度检查选材，遇到分歧时以原文的适用范围解释。没有把外部商业宣称、星标数、跑分或厂商案例效果作为推荐依据。</p>
+      <p>这是一次广泛定向收集，不是穷尽全部课程的系统评价。正文读取、课程目录与官方检索摘要分开标注；没有做代码复现、医学用途验证、全部许可证审查或产品优劣测试。后续引用时请保留这些边界。</p>
+      <div class="callout warn"><b>三件事不因收录而成立</b><p>页面可访问不等于允许转载；GitHub 项目的许可证、数据与第三方依赖要分别核对；教程跑通不等于适合真实临床资料，数据授权、统计设计和具体用途验证仍要单独完成。</p></div>
+      <p><a class="quiet-link" href="#/agent-guide">← 回到认识 Agent（19 节）</a>　<a class="quiet-link" href="#/agents">Agent 实操课程（9 课）→</a></p>
+    </section>
+  </article>`;
+}
+
 function renderAgents() {
   return `<div class="agents-page">
     <div class="lab-intro">
@@ -7455,7 +7857,7 @@ function renderHome() {
       desc: th.lead,
       meta: medThemeArticles(th).length + " 篇 · " + th.groups.length + " 类问题"
     })),
-    { no: "06", title: t("认识 AI Agent（科普入门）", "AI Models & Agents Intro"), href: "#/agent-guide", desc: t("先看这篇：分清大模型和 Agent 工具，学会怎么派活、怎么验收。", "Understand LLMs vs AI Agents, prompt formulas, and verification before diving in."), meta: t("入门必读", "START HERE") },
+    { no: "06", title: t("认识 AI Agent（科普入门）", "AI Models & Agents Intro"), href: "#/agent-guide", desc: t("先看这篇：分清模型与 Agent，看懂四层能力与调用返回，再学派活和验收；附三个医学示例与 88 条外部教程。", "Understand LLMs vs AI Agents, tool calls and verification, with three worked medical examples and 88 external tutorials."), meta: t("入门必读", "START HERE") },
     { no: "07", title: t("Agent 课程", "Agent Course"), href: "#/agents", desc: t("9 节课，讲工具调用、上下文、权限和验收。只留公开教程里真能用的部分。", "9 practical lessons on tool calling, context, permissions, and evals."), meta: t("9 课 + 9 门公开课", "9 LESSONS") },
     { no: "08", title: t("进阶文章", "Advanced Guides"), href: "#/adv", desc: t("写给已经在跑项目的人：口径表怎么定、数字怎么独立复算、图表交付前怎么验、投稿被退怎么改。", "26 deep-dives on definitions, independent recalculation, audits, and peer review."), meta: t("26 篇", "26 ARTICLES") },
     { no: "09", title: t("实例对照", "Before / After Cases"), href: "#/cases", desc: t("同一件事，做错的和做对的并排放，自己看差在哪一步。", "24 side-by-side comparisons showing common mistakes vs verified outputs."), meta: t("24 个", "24 CASES") },
@@ -7502,7 +7904,7 @@ function renderMedLibrary(key, query) {
   ${!group ? `<section class="med-section" style="margin-top:24px;margin-bottom:28px">
     <div class="med-section-heading"><h2>站内全部资源板块整合</h2><a href="#/map">全部直连入口 →</a></div>
     <div class="med-topics">
-      <a href="#/agent-guide"><span>01 · 科普前置</span><strong>认识 AI 模型与 Agent</strong><p>先分清底层模型与 Agent 工具，再看对比与派活模板</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
+      <a href="#/agent-guide"><span>01 · 科普前置</span><strong>认识 AI 模型与 Agent</strong><p>先分清底层模型与 Agent 工具，再看四层能力、三个医学示例与 88 条教程</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
       ${MED_THEMES.map(th => `<a href="#/${th.id}"><span>${th.no} · 医学主题</span><strong>${th.name}</strong><p>${medThemeArticles(th).length} 篇正文，按问题类型分层展开</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>`).join("")}
       <a href="#/toolkit"><span>07 · 编程接口</span><strong>${TOOLKIT_DATASETS.length} 个数据库接口与 ${TOOLKIT_RECIPES.length} 套代码</strong><p>开放 API、Python/R 实战模板与报告规范速配</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
       <a href="#/cases"><span>08 · 直接对照</span><strong>24 个实例对照</strong><p>同一件事做错与做对并排，另有 ICMJE 声明生成器</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
@@ -7878,7 +8280,7 @@ function renderMap() {
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
   const librarySec = sec('医学开放资源', [['全部资源','#/library']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
   const resultSec = sec('实例对照', [['全部实例','#/cases']].concat(RESULT_STORIES.map(item => [esc(item.title),'#/case/' + item.slug])));
-  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["公开 AI 课程", "#/practice/resources"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
+  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["Agent 教程资料库（88 条）", "#/agent-guide/sources"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["公开 AI 课程", "#/practice/resources"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学 AI 分享站";
   return `
@@ -8812,6 +9214,7 @@ function routeTitle(raw) {
   if (h === "tasks") return "完整任务";
   const mtk = TASKS.find(x => x.id === h);
   if (mtk) return mtk.title;
+  if (h === "agent-guide/sources") return "Agent 教程资料库";
   if (h === "agent-guide") return "认识 AI Agent";
   if (h === "agents") return "Agent 课程";
   const mag = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
@@ -8905,6 +9308,7 @@ function render() {
   else if (h === "practice") { html = renderPractice(); document.title = "成品样本 · 医学 AI 分享站"; }
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学 AI 分享站"; }
   else if (h === "work") { html = renderWorkIndex(); document.title = "七个环节 · 医学 AI 分享站"; }
+  else if (h === "agent-guide/sources") { html = renderAgentSources(); document.title = "Agent 教程资料库 · 医学 AI 分享站"; }
   else if (h === "agent-guide") { html = renderAgentGuide(); document.title = "认识 AI Agent · 医学 AI 分享站"; }
   else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学 AI 分享站"; }
   else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个环节") + " · 医学 AI 分享站"; }
@@ -8921,7 +9325,7 @@ function render() {
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : null);
   const medPage = showMedHome || Boolean(libraryPath) || Boolean(curMedTheme);
   document.body.classList.toggle("med-page", medPage);
-  const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agent-guide" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
+  const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agent-guide" || h === "agent-guide/sources" || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   const foot = pageFooter(h);
   if (foot) html = /<\/article>\s*$/.test(html) ? html.replace(/<\/article>\s*$/, foot + "</article>") : html + foot;
@@ -8977,14 +9381,14 @@ function render() {
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && (h === "agent-guide" || h === "agent-guide/sources")) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.getAttribute("href") === "#/" + h);
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "agent-guide" && h === "agent-guide") || (k === "ops" && (isV2 || isOps || h === "adv" || !!mAdv || h === "agents" || !!agentLesson)) || (k === "practice" && (practicePage || resultCasePage)) || (k === "tasks" && isTask) || (k === "lab" && (/^lab(?:\/case\/\d+)?$/.test(h) || h === "distill")) || (k === "toolkit" && h === "toolkit") || (k === "library" && Boolean(libraryPath)) || (k === "map" && h === "map"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "agent-guide" && (h === "agent-guide" || h === "agent-guide/sources")) || (k === "ops" && (isV2 || isOps || h === "adv" || !!mAdv || h === "agents" || !!agentLesson)) || (k === "practice" && (practicePage || resultCasePage)) || (k === "tasks" && isTask) || (k === "lab" && (/^lab(?:\/case\/\d+)?$/.test(h) || h === "distill")) || (k === "toolkit" && h === "toolkit") || (k === "library" && Boolean(libraryPath)) || (k === "map" && h === "map"));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
@@ -9063,6 +9467,8 @@ function hits(q) {
     .map(item => ({ h: scenarioRoute(item.slug), no: "成品", title: item.title, meta: "成品样本", sub: item.lead }));
   const openCourses = Object.values(PUBLIC_COURSES).filter(row => row.slice(0, 4).join(' ').toLowerCase().includes(q))
     .map(row => ({ h: "#/practice/resources", no: "公开课", title: row[0], meta: row[1], sub: row[3] }));
+  const agentSrc = AGENT_SOURCES.filter(item => (item.n + item.t + item.l + item.w + item.c).toLowerCase().includes(q))
+    .map(item => ({ h: "#/agent-guide/sources", no: "资料库 " + item.n, title: item.t, meta: "Agent 教程资料库 · " + item.l, sub: item.w }));
   const results = RESULT_STORIES.filter(item => (item.title + " " + item.lead + " " + item.after).toLowerCase().includes(q))
     .map(item => ({h:"#/case/" + item.slug, no:"实例", title:item.title, meta:"前后对照", sub:item.lead}));
   const medArts = Object.values(MED_ARTICLES).filter(a => (a.title + " " + a.kicker + " " + a.question + " " + a.process + " " + a.outcome + " " + strip(Object.values(a.sections).join(" "))).toLowerCase().includes(q))
@@ -9071,7 +9477,7 @@ function hits(q) {
     no:"医学资源", title:item.title, meta:item.org + " · " + item.access, sub:item.summary}));
   const v2 = HB2.topics.filter(t => (t.n + " " + t.title + " " + strip(t.html)).toLowerCase().includes(q))
     .map(t => ({h: v2Href(t.n), no: "重构版 " + t.n, title: t.title, meta: "手册 · 重构版 · 第 " + t.ch + " 章", sub: ""}));
-  return medArts.concat(medical, results, openCourses, courses, f0, f3, f4, f5, f1, f2, e, c).slice(0, 18);
+  return medArts.concat(medical, results, openCourses, agentSrc, courses, f0, f3, f4, f5, f1, f2, e, c).slice(0, 18);
 }
 function paintSearch() {
   const q = $("#sq").value;
