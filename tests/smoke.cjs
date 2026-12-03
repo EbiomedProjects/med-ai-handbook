@@ -43,7 +43,7 @@ async function main() {
   assert.ok(app.document.querySelector('.cat-list a[href="#/agents"]'));
   assert.equal(app.document.querySelectorAll('.cat-list a[href="#/v2"]').length, 1);
   go(app, '#/v2');
-  assert.match(app.document.querySelector('#main h1').textContent, /手册 · 重构版/);
+  assert.match(app.document.querySelector('#main h1').textContent, /操作手册/);
   assert.equal(app.document.querySelectorAll('#main .cards a').length, 12);
   go(app, '#/v2/10.3');
   assert.match(app.document.querySelector('#main h1').textContent, /本地模型/);

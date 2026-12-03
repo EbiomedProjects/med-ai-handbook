@@ -2340,8 +2340,7 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
       <div class="sb-group-lbl">七个工作环节</div>
       <span id="sb-work"></span>
       <div class="sb-group-lbl">手册与实操</div>
-      <a href="#/v2" data-nav="v2">手册 · 重构版 · 40</a>
-      <a href="#/ch/0" data-nav="ops">操作手册 · 58</a>
+      <a href="#/v2" data-nav="v2">操作手册 · 40</a>
       <a href="#/tasks" data-nav="tasks">完整任务 · 6</a>
       <a href="#/agents" data-nav="agents">Agent 课程 · 9</a>
       <a href="#/adv" data-nav="adv">进阶文章 · 26</a>
@@ -4410,15 +4409,15 @@ function initDistill() {
 
 function buildTree() {
   const h = location.hash.replace(/^#\/?/, "");
-  const mCh = /^ch\/(\d+)$/.exec(h), mOp = /^op\/([\d.]+)$/.exec(h);
-  const curCh = mCh ? +mCh[1] : mOp ? opOf(+mOp[1])?.ch : null;
-  return CHS.map(c => {
+  const mCh = /^v2\/ch\/(\d+)$/.exec(h), mT = /^v2\/([\d.]+)$/.exec(h);
+  const curCh = mCh ? +mCh[1] : mT ? v2Of(mT[1])?.ch : null;
+  return V2CH.map(c => {
     const open = curCh === c.n;
     return `<div class="tree-ch ${open ? "open" : ""}">
-      <a class="tree-head" href="${chHref(c.n)}"><span class="idx">${String(c.n).padStart(2, "0")}</span>
-        <span class="nm">${c.name}</span></a>
-      <div class="tree-items">` + OPS.filter(o => o.ch === c.n).map(o => `<a class="tree-item ${mOp && +mOp[1] === o.n ? "on" : ""}" href="${opHref(o.n)}">
-          <span class="sn">${o.n}</span><span class="tt">${o.title}</span></a>`).join("") + `</div></div>`;
+      <a class="tree-head" href="#/v2/ch/${c.n}"><span class="idx">${String(c.n).padStart(2, "0")}</span>
+        <span class="nm">${esc(c.name)}</span></a>
+      <div class="tree-items">` + V2T.filter(t => t.ch === c.n).map(t => `<a class="tree-item ${mT && String(mT[1]) === String(t.n) ? "on" : ""}" href="${v2Href(t.n)}">
+          <span class="sn">${t.n}</span><span class="tt">${esc(t.title)}</span></a>`).join("") + `</div></div>`;
   }).join("");
 }
 
@@ -4922,15 +4921,15 @@ function renderHome() {
     ...WORKFLOWS.map(w => ({ no: w.no, title: w.name, href: "#/work/" + w.id, desc: w.tagline, meta: w.en })),
     { no: "08", title: "成品样本", href: "#/results", desc: "不写“你应该怎么做”，直接给做完的那一份：表、检索式、交班稿、声明。", meta: "14 份" },
     { no: "09", title: "完整任务", href: "#/tasks", desc: "从一份真实文件出发，走到一个能交出去的产物，中间带核对步骤。", meta: "6 个" },
-    { no: "10", title: "操作手册", href: "#/ch/0", desc: "一次只练一个动作，每个动作都写“它怎么骗你、你怎么验”。旧版手册保留，按章可查。", meta: "9 章 58 个操作" },
+    { no: "10", title: "操作手册", href: "#/v2", desc: "12 章 40 个实战主题：涵盖边界自查、读写改写、环境排错、Skill/MCP、防泄漏审计与报告规范。", meta: "12 章 40 题" },
     { no: "11", title: "Agent 课程", href: "#/agents", desc: "工具调用、上下文、权限、验收：把公开教程里能用上的部分压成 9 课。", meta: "9 课 + 9 门公开课" },
     { no: "12", title: "进阶文章", href: "#/adv", desc: "口径表、独立复算、审计编制、图表验收、投稿返修，写给已经开始做项目的人。", meta: "26 篇" },
     { no: "13", title: "实例对照", href: "#/cases", desc: "同一件事，错的做法和做对的样子并排放，看差在哪一步。", meta: "24 个" },
     { no: "14", title: "合成数据审计", href: "#/lab", desc: "360 例合成队列，三张脏表加一条防泄漏流水线，练习“先查再信”。", meta: "可下载数据" },
-    { no: "15", title: "资源目录", href: "#/library", desc: "教材、指南、证据库、软件文档，标明许可与访问条件。", meta: "32 项" },
-    { no: "16", title: "数据库与接口", href: "#/toolkit", desc: `${TOOLKIT_DATASETS.length} 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。`, meta: TOOLKIT_DATASETS.length + " 个" },
-    { no: "17", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" },
-    { no: "18", title: "手册 · 重构版", href: "#/v2", desc: "旧版 58 个操作合并成 25 个主题，另补报告规范、合规、评测、数据互操作与教学 15 题。", meta: "12 章 40 题" }
+    { no: "15", title: "科研协作复盘", href: "#/distill", desc: "常见数据泄漏图解、AI 骗你的 7 种方式、高频报错修复字典与交付前 12 项体检。", meta: "交互排查" },
+    { no: "16", title: "资源目录", href: "#/library", desc: "教材、指南、证据库、软件文档，标明许可与访问条件。", meta: "32 项" },
+    { no: "17", title: "数据库与接口", href: "#/toolkit", desc: `${TOOLKIT_DATASETS.length} 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。`, meta: TOOLKIT_DATASETS.length + " 个" },
+    { no: "18", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" }
   ];
   return `<div class="med-wrap home-doc">
     <header class="hd">
@@ -5274,52 +5273,52 @@ function v2Label(t) {
   return '<span class="chip">合并旧版 ' + esc(t.merged) + '</span>';
 }
 function renderV2Index() {
-  document.title = "手册 · 重构版 · 医学 AI 学习站";
+  document.title = "操作手册 · 医学 AI 学习站";
   return `<div class="doc">
-    <div class="crumb"><a href="#/">首页</a><span>/</span><b>手册 · 重构版</b></div>
-    <h1>手册 · 重构版</h1>
-    <p class="lede">旧版 58 个操作按能力合并成 25 个主题，另补 15 题原稿没有的方面：报告规范、证据与监管、数据合规、评测与部署、数据互操作、科研教学。旧版仍在 <a href="#/ch/0" style="color:var(--acc)">操作手册</a>，两版可对照读。</p>
+    <div class="crumb"><a href="#/">首页</a><span>/</span><b>操作手册</b></div>
+    <h1>操作手册</h1>
+    <p class="lede">共 12 章 40 个实战主题：从工具能力边界、文件与格式处理、环境排错、Skill/MCP 接入，到报告规范、去标识化合规、模型评测与投稿返修。每节均附可复制指令、合格对照表与自检清单。</p>
     <div class="cards">${V2CH.map(c => `<a class="card" href="#/v2/ch/${c.n}"><div class="no">第 ${c.n} 章</div><h3>${esc(c.name)}</h3><p>${c.count} 题</p></a>`).join("")}</div>
     ${V2CH.map(c => `<div class="blk"><h2><i>${String(c.n).padStart(2, "0")}</i>第 ${c.n} 章 · ${esc(c.name)}</h2>
       <div class="oplist">${V2T.filter(t => t.ch === c.n).map(t => `<a class="oprow" href="${v2Href(t.n)}">
         <span class="opn">${t.n}</span>
-        <span class="opb"><b>${esc(t.title)}</b><span>${t.isNew ? "新增" : "合并旧版 " + esc(t.merged)}</span></span>
+        <span class="opb"><b>${esc(t.title)}</b><span>${esc(c.name)}</span></span>
         <span class="opgo">→</span></a>`).join("")}</div></div>`).join("")}
     <div class="pager">
       <a class="pg prev" href="#/"><small>←</small><b>首页</b></a>
-      <a class="pg next" href="#/ch/0"><small>旧版 →</small><b>操作手册 · 58 个操作</b></a>
+      <a class="pg next" href="#/tasks"><small>接下来 →</small><b>完整任务 · 6 个实战任务</b></a>
     </div>
   </div>`;
 }
 function renderV2Chapter(n) {
   const c = v2ChOf(n), list = V2T.filter(t => t.ch === n);
-  document.title = `第 ${n} 章 ${c.name} · 手册 · 重构版`;
+  document.title = `第 ${n} 章 ${c.name} · 操作手册`;
   return `<article class="doc">
-    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">手册 · 重构版</a><span>/</span><b>第 ${n} 章</b></div>
+    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">操作手册</a><span>/</span><b>第 ${n} 章</b></div>
     <h1>第 ${n} 章 · ${esc(c.name)}</h1>
     <div class="meta"><span class="chip">${c.count} 题</span><button class="chip lnk" data-lnk>复制本章链接</button></div>
     <p class="lede">${esc(c.desc)}</p>
     <div class="oplist">${list.map(t => `<a class="oprow" href="${v2Href(t.n)}">
       <span class="opn">${t.n}</span>
-      <span class="opb"><b>${esc(t.title)}</b><span>${t.isNew ? "新增" : "合并旧版 " + esc(t.merged)}</span></span>
+      <span class="opb"><b>${esc(t.title)}</b><span>第 ${n} 章 · ${esc(c.name)}</span></span>
       <span class="opgo">→</span></a>`).join("")}</div>
     <div class="pager">
-      ${n > 1 ? `<a class="pg prev" href="#/v2/ch/${n - 1}"><small>← 上一章</small><b>${esc(v2ChOf(n - 1).name)}</b></a>` : `<a class="pg prev" href="#/v2"><small>←</small><b>重构版目录</b></a>`}
-      ${v2ChOf(n + 1) ? `<a class="pg next" href="#/v2/ch/${n + 1}"><small>下一章 →</small><b>${esc(v2ChOf(n + 1).name)}</b></a>` : `<a class="pg next" href="#/ch/0"><small>接下来 →</small><b>旧版操作手册</b></a>`}
+      ${n > 1 ? `<a class="pg prev" href="#/v2/ch/${n - 1}"><small>← 上一章</small><b>${esc(v2ChOf(n - 1).name)}</b></a>` : `<a class="pg prev" href="#/v2"><small>←</small><b>操作手册目录</b></a>`}
+      ${v2ChOf(n + 1) ? `<a class="pg next" href="#/v2/ch/${n + 1}"><small>下一章 →</small><b>${esc(v2ChOf(n + 1).name)}</b></a>` : `<a class="pg next" href="#/tasks"><small>接下来 →</small><b>完整任务</b></a>`}
     </div>
   </article>`;
 }
 function renderV2Topic(n) {
   const t = v2Of(n), c = v2ChOf(t.ch), i = V2T.indexOf(t), p = V2T[i - 1], nx = V2T[i + 1];
-  document.title = `${t.n} ${t.title} · 手册 · 重构版`;
+  document.title = `${t.n} ${t.title} · 操作手册`;
   return `<article class="doc">
-    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">手册 · 重构版</a><span>/</span><a href="#/v2/ch/${t.ch}">第 ${t.ch} 章 ${esc(c.name)}</a><span>/</span><b>${t.n}</b></div>
+    <div class="crumb"><a href="#/">首页</a><span>/</span><a href="#/v2">操作手册</a><span>/</span><a href="#/v2/ch/${t.ch}">第 ${t.ch} 章 ${esc(c.name)}</a><span>/</span><b>${t.n}</b></div>
     <h1>${esc(t.title)}</h1>
-    <div class="meta">${v2Label(t)}<button class="chip lnk" data-lnk>复制本页链接</button></div>
+    <div class="meta"><span class="chip">第 ${t.ch} 章 · ${esc(c.name)}</span><button class="chip lnk" data-lnk>复制本页链接</button></div>
     <div class="blk"><div class="hb">${t.html}</div></div>
     <div class="pager">
       ${p ? `<a class="pg prev" href="${v2Href(p.n)}"><small>← ${p.n}</small><b>${esc(p.title)}</b></a>` : `<a class="pg prev" href="#/v2/ch/${t.ch}"><small>←</small><b>第 ${t.ch} 章</b></a>`}
-      ${nx ? `<a class="pg next" href="${v2Href(nx.n)}"><small>${nx.n} →</small><b>${esc(nx.title)}</b></a>` : `<a class="pg next" href="#/ch/0"><small>接下来 →</small><b>旧版操作手册</b></a>`}
+      ${nx ? `<a class="pg next" href="${v2Href(nx.n)}"><small>${nx.n} →</small><b>${esc(nx.title)}</b></a>` : `<a class="pg next" href="#/tasks"><small>接下来 →</small><b>完整任务</b></a>`}
     </div>
   </article>`;
 }
@@ -5330,8 +5329,8 @@ function renderMap() {
   const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
   let all = [];
   const sec = (title, items) => { all = all.concat(items.map(i => i[1])); return `<div class="blk"><h2>${title}</h2><div class="maplist">${items.map(i => `<div class="maprow"><a href="${i[1]}">${i[0]}</a><code>${esc(base + i[1])}</code></div>`).join("")}</div></div>`; };
-  const v2Sec = sec(`<i>V2</i>手册 · 重构版`, [["重构版目录", "#/v2"]].concat(HB2.chapters.map(c => [`第 ${c.n} 章 · ${c.name}`, "#/v2/ch/" + c.n])).concat(HB2.topics.map(t => [t.n + " · " + t.title, v2Href(t.n)])));
-  const chSecs = CHS.map(c => sec(`<i>${String(c.n).padStart(2, "0")}</i>第 ${c.n} 章 · ${c.name}`, [[`本章总览`, chHref(c.n)]].concat(OPS.filter(o => o.ch === c.n).map(o => [`操作 ${o.n} · ${o.title}`, opHref(o.n)])))).join("");
+  const v2Sec = sec(`<i>M</i>操作手册（12 章 40 题）`, [["操作手册目录", "#/v2"]].concat(HB2.chapters.map(c => [`第 ${c.n} 章 · ${c.name}`, "#/v2/ch/" + c.n])).concat(HB2.topics.map(t => [t.n + " · " + t.title, v2Href(t.n)])));
+  const chSecs = "";
   const taskSec = sec(`<i>T</i>任务篇`, [["任务总览", "#/tasks"]].concat(TASKS.map((t, i) => [`任务 ${i + 1} · ${t.title}`, "#/" + t.id])));
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
