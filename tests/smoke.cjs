@@ -170,7 +170,7 @@ async function main() {
   /* ---------- 样式与结构约束 ---------- */
   assert.equal([...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
     .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || '')).length, 0, '无远程运行时资源');
-  assert.ok(!/https?:\/\/[^"'\s<>]*(claude|anthropic)/i.test(html), '不引用 Claude/Anthropic 外链');
+  assert.ok(vm.runInContext('AGENT_SOURCES.filter(s => s.u).length', ctx) >= 11, '教程资料库保留官方外链条目');
   assert.match(html, /@media\s*\(max-width:\s*900px\)[^}]*\.medv-brief/s, '窄屏下三联降为单栏');
   assert.ok(html.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))') || html.includes('.medv-brief{'), '新组件使用现有栅格写法');
   assert.ok(!/<div class="medv-fig">[^<]*<img/.test(html), '图表框内不含图片');
