@@ -43,9 +43,8 @@ async function main() {
 
   /* ---------- 首页与导航 ---------- */
   assert.equal(app.document.querySelectorAll('.cat-list li').length, 0, '首页目录已移除');
-  assert.ok(app.document.querySelector('.latest-home .latest-empty'), '首页改为最新推送占位');
-  assert.match(app.document.querySelector('.latest-home').textContent, /最新推送/);
-  assert.match(app.document.querySelector('.latest-home').textContent, /敬请期待/);
+  assert.equal(app.document.querySelector('.latest-home'), null, '首页不再渲染空的“最新推送”占位');
+  assert.equal([...app.document.querySelectorAll('.home-actions a')].length, 3, '首页有三个真实入口');
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="latest"]'), '顶部导航有全部推文');
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏有全部推文');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
@@ -185,7 +184,7 @@ async function main() {
   go(app, '#/refs/7');
   assert.match(app.document.querySelector('#ref-7').textContent, /STROBE/);
   go(app, '#/library');
-  assert.equal(app.document.querySelector('#med-count').textContent, '50 项资源');
+  assert.equal(app.document.querySelector('#med-count').textContent, '49 项资源');
   go(app, '#/latest');
   assert.match(app.document.querySelector('#main h1').textContent, /全部推文/);
   assert.match(app.document.querySelector('#main').textContent, /敬请期待/);

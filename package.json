@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "Non-visual smoke checks for the static handbook",
-  "scripts": { "test": "node tests/smoke.cjs && node tests/scan.cjs && node tests/i18n.cjs" },
+  "scripts": { "test": "node tests/smoke.cjs && node tests/scan.cjs && node tests/i18n.cjs && node tests/regressions.cjs" },
   "devDependencies": { "linkedom": "0.18.15" }
 }
