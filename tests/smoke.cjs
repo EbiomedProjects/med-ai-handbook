@@ -231,6 +231,11 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.tk-hit').length, 1, '接口命中定位到具体卡片');
   go(app, '#/agent-guide/sources?item=A012');
   assert.equal(app.document.querySelectorAll('.agent-src-hit').length, 1, '教程命中定位到具体条目');
+  go(app, '#/agent-guide/sources');
+  assert.equal(vm.runInContext('AGENT_SOURCES.length', ctx), 95, '教程资料库 95 条');
+  assert.equal(vm.runInContext('AGENT_SOURCES.filter(s => agentSourceKind(s.n) === "公开课").length', ctx), 20, '公开课补到 20 条');
+  assert.equal(app.document.querySelectorAll('[data-srcgroup="A"] tbody tr').length, 20, 'A 组列出全部课程');
+  assert.match(app.document.querySelector('#main').textContent, /「先修」是什么/, '先修有就地解释');
 
   /* ---------- 地图页与复制 ---------- */
   go(app, '#/map');

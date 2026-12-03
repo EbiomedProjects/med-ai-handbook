@@ -6361,7 +6361,7 @@ function renderAgentGuide() {
     <h1>认识 AI Agent：先搞懂它怎么干活，再学具体操作</h1>
     <div class="meta"><span class="chip tag">核心科普 · 操作前置</span><span class="chip">零基础必读</span><span class="chip">19 节 · 从机制到案例</span></div>
     <p class="lede">很多人对 AI 的印象还停留在“打开网页对话框，问一个问题，它吐出一段话”。一旦用这种方式去整理几百例临床随访表、排查 Python 报错、或核对几十篇文献，立刻就会觉得“AI 经常一本正经地胡说八道”。原因往往不是模型不够聪明，而是<strong>你用“纯聊天工具”去干了需要“AI Agent（智能体）”才能干的活</strong>。这一页把 Agent 的底层逻辑、工具形态、派活公式和验收抓包方法一次讲透。</p>
-    <p>全文按五段推进：先分清形态，再看机制，然后划清使用边界，接着读三个构造完整的医学示例，最后按目标选路线。文中的调用记录、返回样例和病例都是说明用的构造，没有在真实系统运行，也不代表已验证的临床流程；每张对照表都写明它不能证明什么。需要更多外部课程时，去文末的<a href="#/agent-guide/sources">教程资料库（88 条）</a>。</p>
+    <p>全文按五段推进：先分清形态，再看机制，然后划清使用边界，接着读三个构造完整的医学示例，最后按目标选路线。文中的调用记录、返回样例和病例都是说明用的构造，没有在真实系统运行，也不代表已验证的临床流程；每张对照表都写明它不能证明什么。需要更多外部课程时，去文末的<a href="#/agent-guide/sources">教程资料库（95 条）</a>。</p>
 
     <section class="blk"><h2><i>→</i>这一块怎么走：五段正文，四个去处</h2>
       <p>19 节按阅读目的分成五段，每段开头有分隔，读完一段能做什么写在表里。原文课程、官方文档与动手练习分在后面的四个地方，按需要跳过去，不必在这一页里找链接。</p>
@@ -6380,7 +6380,7 @@ function renderAgentGuide() {
         <thead><tr><th>去处</th><th>里面是什么</th><th>什么时候去</th></tr></thead>
         <tbody>
           <tr><td>本页 19 节</td><td>从形态、机制到派活与验收的连续正文</td><td>第一次了解，或回头查某条规则</td></tr>
-          <tr><td><a href="#/agent-guide/sources">Agent 教程资料库 · 88 条</a></td><td>公开课、官方文档与框架示例，可按类型筛</td><td>想找原课、原文，或跟着课程学</td></tr>
+          <tr><td><a href="#/agent-guide/sources">Agent 教程资料库 · 95 条</a></td><td>公开课、官方文档与框架示例，可按类型筛</td><td>想找原课、原文，或跟着课程学</td></tr>
           <tr><td><a href="#/practice/resources">公开 AI 课程</a></td><td>机构维护的公开课程清单，直达原站</td><td>想系统上一门课</td></tr>
           <tr><td><a href="#/agents">站内课程 · 11 节</a></td><td>每节把一次任务从头演示到尾</td><td>想先看完整过程时</td></tr>
         </tbody>
@@ -6804,7 +6804,7 @@ function renderAgentGuide() {
       </table></div>
       <p>这些是理解路线，不是经过比较测试的产品排名。使用成本、账户、模型支持和版本都要查当前说明；示例能跑通，也不等于适合真实临床资料。</p>
       <p>开发路线可以按“单工具调用与结果验证 → 检索、状态、人工审核与评估 → 多 Agent”推进。不写程序的读者停在概念、产品边界和完整示例这三层，同样能判断一份交付是否可追溯。</p>
-      <div class="callout tip"><b>88 条外部入口</b><p>课程、官方文档、框架示例与安全资料按主题收在<a href="#/agent-guide/sources">Agent 教程资料库</a>：按“完全不懂、已会聊天、要处理科研文件、要写程序、要用可视化平台、要负责评估”六条路线各取一条即可。旧 AutoGen 教程与当前 Agent Framework 的关系也在其中注明，不沿用过时安装路径。</p></div>
+      <div class="callout tip"><b>95 条外部入口</b><p>课程、官方文档、框架示例与安全资料按主题收在<a href="#/agent-guide/sources">Agent 教程资料库</a>：按“完全不懂、已会聊天、要处理科研文件、要写程序、要用可视化平台、要负责评估”六条路线各取一条即可。旧 AutoGen 教程与当前 Agent Framework 的关系也在其中注明，不沿用过时安装路径。</p></div>
     </section>
 
     <section class="blk"><h2><i>19</i>接下来按哪条路继续学？</h2>
@@ -6814,7 +6814,7 @@ function renderAgentGuide() {
         <a class="card" href="#/roadmap?tab=course"><div class="no">完整演示 · 11 节</div><h3>站内课程：一次任务怎么走完</h3><p>11 节把从读表、检索到并行核验的过程演示一遍，不要求跟着操作，也不用准备文件。</p><span class="start-action">打开学习页 →</span></a>
         <a class="card" href="#/imaging"><div class="no">真刀真枪 · 模型验证</div><h3>影像与预测模型</h3><p>从标签与时间点，到按患者划分、混淆矩阵和外部验证，逐项核对能不能信。</p><span class="start-action">打开主题 →</span></a>
       </div>
-      <p><a class="quiet-link" href="#/agent-guide/sources">Agent 教程资料库（88 条去重入口）→</a>　<a class="quiet-link" href="#/roadmap?tab=course">站内课程（11 节演示）→</a></p>
+      <p><a class="quiet-link" href="#/agent-guide/sources">Agent 教程资料库（95 条去重入口）→</a>　<a class="quiet-link" href="#/roadmap?tab=course">站内课程（11 节演示）→</a></p>
     </section>
   </article>`;
 }
@@ -6832,7 +6832,14 @@ const AGENT_SOURCE_GROUPS = [
     { n: "A010", t: "OpenAI Practical guide to building agents", u: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", l: "入门至设计 · 英语", w: "模型、工具、指令、编排和防护的概览；代码以当前 SDK 为准。", c: "PDF 可读取；非代码兼容验证" },
     { n: "A011", t: "DeepLearning.AI Agentic AI", u: "https://www.deeplearning.ai/courses/agentic-ai", l: "入门至开发 · 英语", w: "有体系地了解工具使用、规划、反思和协作；供课程导读使用。", c: "官方检索摘要；页面抓取受限；未看视频" },
     { n: "A012", t: "LangChain Academy Introduction to LangGraph", u: "https://academy.langchain.com/courses/intro-to-langgraph", l: "开发 · 英语", w: "从图、路由到记忆、状态与人工介入。", c: "课程目录可读；未看完整视频" },
-    { n: "A013", t: "DeepLearning.AI AI Agents in LangGraph", u: "https://www.deeplearning.ai/courses/ai-agents-in-langgraph", l: "开发 · 英语", w: "比较从头构建与框架实现，适合有 Python 基础者。", c: "官方检索摘要；页面抓取受限；未看视频" }
+    { n: "A013", t: "DeepLearning.AI AI Agents in LangGraph", u: "https://www.deeplearning.ai/courses/ai-agents-in-langgraph", l: "开发 · 英语", w: "比较从头构建与框架实现，适合有 Python 基础者。", c: "官方检索摘要；页面抓取受限；未看视频" },
+    { n: "A089", t: "Introduction to Agent Skills（Agent 技能入门）", u: "https://academy.claude.com/courses/introduction-to-agent-skills", l: "进阶 · 英语", w: "看 Skill 怎样写成可复用文件、按需加载并限定工具；只读目录与示例，不必跟做。", c: "课程页可读；未看视频、未完成测验" },
+    { n: "A090", t: "Introduction to Subagents（子 Agent 入门）", u: "https://academy.claude.com/courses/introduction-to-subagents", l: "进阶 · 英语", w: "看子 Agent 怎样在独立上下文里干活、只回传摘要；分工有用，但不是越多越好。", c: "课程页可读；未看视频、未完成测验" },
+    { n: "A091", t: "Building with the Claude API（Claude API 开发）", u: "https://academy.claude.com/courses/building-with-the-claude-api", l: "开发 · 英语", w: "从 API、工具调用到 RAG、缓存与评估的完整目录；偏开发，非技术读者可跳过。", c: "课程目录可读；未看视频、未执行代码" },
+    { n: "A092", t: "Develop AI Agents on Azure（在 Azure 上开发 Agent）", u: "https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/", l: "开发 · 英语", w: "用 Foundry 与 Agent Framework 走构建、工具、多 Agent 编排；需要 Azure 基础。", c: "学习路径目录可读；未做实验" },
+    { n: "A093", t: "Introduction to Building AI Agents（构建 Agent 入门）", u: "https://learn.microsoft.com/en-us/training/paths/build-foundation-extend-microsoft-365-copilot/", l: "入门至设计 · 英语", w: "先判断该用 Copilot Studio、Foundry 还是 Agents Toolkit，再谈怎么搭；偏方案设计。", c: "学习路径目录可读；未做实验" },
+    { n: "A094", t: "Multi AI Agent Systems with crewAI（crewAI 多 Agent 系统）", u: "https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/", l: "入门至开发 · 英语", w: "角色、记忆、工具、护栏与协作的最小组合；短课，可只看前两节。", c: "课程页可读；未看视频、未做作业" },
+    { n: "A095", t: "AI Agentic Design Patterns with AutoGen（AutoGen 设计模式）", u: "https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/", l: "入门至设计 · 英语", w: "反思、工具、规划、多 Agent 协作四种模式；AutoGen 已进维护期，读思路即可。", c: "课程页可读；未看视频；不照旧版安装" }
   ]},
   { k: "B", name: "工具、结构化输出、检索与记忆", note: "已经会聊天，想弄清多步工作、记忆和结果格式时看这一段。", items: [
     { n: "A014", t: "LangChain Overview", u: "https://docs.langchain.com/oss/python/langchain/overview", l: "开发 · 英语", w: "框架定位与当前文档入口；不建议只按旧博客安装。", c: "正文可获取；未执行示例" },
@@ -6922,7 +6929,7 @@ const AGENT_SOURCE_GROUPS = [
     { n: "A084", t: "Promptfoo Getting started", u: "https://www.promptfoo.dev/docs/getting-started/", l: "开发与评估 · 英语", w: "把多种输出放进可重复检查；本次未运行。", c: "正文可获取；未执行示例" },
     { n: "A085", t: "OWASP Agentic Applications 2026", u: "https://genai.owasp.org/top-10-for-agentic-applications-2026/", l: "安全导读 · 英语", w: "目标劫持、工具滥用、权限与记忆污染等风险；是风险资料，不是产品认证。", c: "正文可获取；未执行示例" }
   ]},
-  { k: "J", name: "开发者按需补充的先修资料", note: "只有决定自己写程序时才需要，非技术读者可以先跳过。", items: [
+  { k: "J", name: "开发者按需补充的先修资料", note: "只有决定自己写程序时才需要；它不是 Agent 的前置课，只是 Python、虚拟环境和 Git 的补课，非技术读者可以直接跳过。", items: [
     { n: "A086", t: "Python 官方教程", u: "https://docs.python.org/3/tutorial/", l: "先修 · 英语", w: "为已有编程基础、初学 Python 的人准备；不是所有读者的必读。", c: "正文可获取；未执行示例" },
     { n: "A087", t: "Python venv", u: "https://docs.python.org/3/library/venv.html", l: "先修 · 英语", w: "解释为什么项目依赖需要隔离；虚拟环境不等于安全沙箱。", c: "正文可获取；未执行示例" },
     { n: "A088", t: "Pro Git 版本控制入门", u: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control", l: "先修 · 英语；有中文", w: "版本、差异与恢复；版本控制不能代替全部数据备份。", c: "正文可获取；未执行示例" }
@@ -6933,7 +6940,7 @@ const AGENT_SOURCES = AGENT_SOURCE_GROUPS.reduce((acc, group) => acc.concat(grou
 
 function agentSourceKind(code) {
   const n = +code.slice(1);
-  if (n <= 8 || (n >= 11 && n <= 13) || n === 36 || n === 79) return "公开课";
+  if (n <= 8 || (n >= 11 && n <= 13) || n === 36 || n === 79 || n >= 89) return "公开课";
   if (n <= 39) return "官方文档";
   if (n <= 62) return "框架与 SDK";
   if (n <= 72) return "产品与平台";
@@ -6971,6 +6978,7 @@ function renderAgentSources() {
         ${kinds.map(([kind, count]) => `<button type="button" data-srcfilter="${kind}" aria-pressed="false">${kind} ${count}</button>`).join("")}
       </div>
       <p id="src-count" role="status">显示 ${total} / ${total} 条</p>
+      <div class="callout note"><b>「先修」是什么</b><p>指 Python 教程、虚拟环境和 Git 入门这几条。只有准备自己写程序、要管环境和版本时才需要；不写代码可以完全跳过，它不是 Agent 的前置课。</p></div>
     </section>
 
     <section class="blk" id="src-courses"><h2><i>▸</i>公开课 ${kinds[0][1]} 条，直接进</h2>
@@ -8541,7 +8549,7 @@ function renderMedLibrary(key, query) {
   ${!group ? `<section class="med-section" style="margin-top:24px;margin-bottom:28px">
     <div class="med-section-heading"><h2>站内全部资源板块整合</h2><a href="#/map">全部直连入口 →</a></div>
     <div class="med-topics">
-      <a href="#/agent-guide"><span>01 · 科普前置</span><strong>认识 AI 模型与 Agent</strong><p>先分清底层模型与 Agent 工具，再看四层能力、三个医学示例与 88 条教程</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
+      <a href="#/agent-guide"><span>01 · 科普前置</span><strong>认识 AI 模型与 Agent</strong><p>先分清底层模型与 Agent 工具，再看四层能力、三个医学示例与 95 条教程</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
       ${MED_THEMES.map(th => `<a href="#/${th.id}"><span>${th.no} · 医学主题</span><strong>${th.name}</strong><p>${medThemeArticles(th).length} 篇正文，按问题类型分层展开</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>`).join("")}
       <a href="#/toolkit"><span>07 · 编程接口</span><strong>${TOOLKIT_DATASETS.length} 个数据库接口与 ${TOOLKIT_RECIPES.length} 套代码</strong><p>开放 API、Python/R 实战模板与报告规范速配</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
       <a href="#/latest"><span>08 · 新文推送</span><strong>全部推文</strong><p>按发布时间整理的新文章，先从首页最新推送进入</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
@@ -9007,7 +9015,7 @@ function renderMap() {
   const advSec = sec(`<i>高</i>进阶篇`, [["进阶篇目录", "#/adv"]].concat(ADV.map(x => [x.title, "#/adv/" + x.k])));
   const lessonSec = sec('站内课程（演示）', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
   const librarySec = sec('医学开放资源', [['全部资源','#/library'], [`资料入口总表（${MED_SOURCES.length} 条）`, '#/library/sources']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
-  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["全部推文", "#/latest"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["Agent 教程资料库（88 条）", "#/agent-guide/sources"], ["学习路线与课程", "#/roadmap"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
+  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["全部推文", "#/latest"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["Agent 教程资料库（95 条）", "#/agent-guide/sources"], ["学习路线与课程", "#/roadmap"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学 AI 分享站";
   return `
