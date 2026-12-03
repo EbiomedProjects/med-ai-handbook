@@ -252,6 +252,7 @@ async function main() {
   assert.equal(app.document.querySelector('a[href="#/log"]'), null, 'Sidebar changelog link removed');
   assert.equal(app.document.querySelector('#p5'), null, 'Homepage changelog section removed');
   assert.equal(app.document.querySelector('.ringwrap'), null, 'Topbar progress ring removed for free exploration');
+  assert.equal(app.document.querySelector('.brand-sign'), null, 'Top-left brand icon removed');
   assert.equal(app.document.querySelectorAll('#tree .tree-ch.open').length, 0, 'Sidebar chapters stay collapsed on home page');
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, 'Sidebar count badges removed');
   go(app, '#/toolkit');
