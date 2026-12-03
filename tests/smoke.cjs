@@ -59,6 +59,7 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, '侧栏无计数徽标');
   assert.ok(app.document.querySelector('.sb-top a[href="#/practice/resources"]'), '侧栏直达公开课程');
   assert.ok(app.document.querySelector('.sb-top a[href="#/library/sources"]'), '侧栏直达 135 条资料入口');
+  assert.match(app.document.querySelector('.sb-top a[data-nav="practice"]').textContent, /公开课程\s*·\s*\d+$/, '侧栏课程数由数据计算');
   go(app, '#/practice/resources');
   const pcTitles = [...app.document.querySelectorAll('#pageNav button')].map(b => b.textContent);
   assert.ok(pcTitles.some(x => /公开 AI 课程|选择适合你的课程/.test(x)), '公开课程页侧栏列出章节');

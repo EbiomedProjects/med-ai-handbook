@@ -2516,18 +2516,18 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
       <div class="sb-group-lbl">五个医学主题</div>
       <span id="sb-work"></span>
       <div class="sb-group-lbl">课程与进阶</div>
-      <a href="#/agents" data-nav="agents">Agent 课程 · 9</a>
-      <a href="#/adv" data-nav="adv">进阶文章 · 26</a>
-      <a href="#/practice/resources" data-nav="practice">公开课程 · 6</a>
-      <a href="#/agent-guide/sources" data-nav="agent-sources">教程资料库 · 88</a>
+      <a href="#/agents" data-nav="agents">Agent 课程</a>
+      <a href="#/adv" data-nav="adv">进阶文章</a>
+      <a href="#/practice/resources" data-nav="practice">公开课程</a>
+      <a href="#/agent-guide/sources" data-nav="agent-sources">教程资料库</a>
       <div class="sb-group-lbl">对照与复盘</div>
-      <a href="#/cases" data-nav="cases">实例对照 · 24</a>
+      <a href="#/cases" data-nav="cases">实例对照</a>
       <a href="#/distill" data-nav="distill">科研协作复盘</a>
       <div class="sb-group-lbl">资源与规范</div>
       <a href="#/library" data-nav="library">全站资源总库</a>
       <a href="#/library/sources" data-nav="med-sources">135 条资料入口</a>
-      <a href="#/toolkit" data-nav="toolkit">数据库与接口 · 109</a>
-      <a href="#/refs" data-nav="refs">报告规范 · 36</a>
+      <a href="#/toolkit" data-nav="toolkit">数据库与接口</a>
+      <a href="#/refs" data-nav="refs">报告规范</a>
       <a href="#/map" data-nav="map">全部入口</a>
     </div>
   </aside>
@@ -9523,20 +9523,38 @@ const NAV_I18N = {
     clinical: ["临床与人群研究", "Clinical & Population"], omics: ["基础实验与组学", "Lab & Omics"],
     imaging: ["影像与预测模型", "Imaging & Models"], evidence: ["循证与论文写作", "Evidence & Writing"],
     communication: ["教学与健康沟通", "Teaching & Communication"],
-    agents: ["Agent 课程 · 9", "Agent Course · 9"], adv: ["进阶文章 · 26", "Advanced · 26"],
-    practice: ["公开课程 · 6", "Open Courses · 6"],
-    "agent-sources": ["教程资料库 · 88", "Tutorial Library · 88"],
+    agents: ["Agent 课程", "Agent Course"], adv: ["进阶文章", "Advanced"],
+    practice: ["公开课程", "Open Courses"],
+    "agent-sources": ["教程资料库", "Tutorial Library"],
     "med-sources": ["135 条资料入口", "135 Source Entries"],
-    cases: ["实例对照 · 24", "Cases · 24"],
+    cases: ["实例对照", "Cases"],
     distill: ["科研协作复盘", "Retrospective"],
-    library: ["全站资源总库", "Resource Hub"], toolkit: ["数据库与接口 · 109", "APIs & Tools · 109"],
-    refs: ["报告规范 · 36", "Guidelines · 36"], map: ["全部入口", "All Routes"]
+    library: ["全站资源总库", "Resource Hub"], toolkit: ["数据库与接口", "APIs & Tools"],
+    refs: ["报告规范", "Guidelines"], map: ["全部入口", "All Routes"]
   },
   sbGroups: [
     ["概览与路线", "Overview"], ["五个医学主题", "Five Themes"], ["课程与进阶", "Courses & Advanced"],
     ["对照与复盘", "Cases & Retrospective"], ["资源与规范", "Resources & Standards"]
   ]
 };
+function paintSbCounts() {
+  const cm = {
+    agents: typeof AGENT_LESSONS !== "undefined" ? AGENT_LESSONS.length : null,
+    adv: typeof ADV !== "undefined" ? ADV.length : null,
+    practice: typeof PUBLIC_COURSES !== "undefined" ? Object.keys(PUBLIC_COURSES).length : null,
+    "agent-sources": typeof AGENT_SOURCES !== "undefined" ? AGENT_SOURCES.length : null,
+    cases: typeof RESULT_STORIES !== "undefined" ? RESULT_STORIES.length : null,
+    toolkit: typeof TOOLKIT_DATASETS !== "undefined" ? TOOLKIT_DATASETS.length : null,
+    refs: typeof REFS !== "undefined" ? REFS.length : null,
+    "med-sources": typeof MED_SOURCES !== "undefined" ? MED_SOURCES.length : null
+  };
+  document.querySelectorAll(".sb-top a[data-nav]").forEach(a => {
+    const base = (a.dataset.base || a.textContent).replace(/\s*·\s*\d+\s*$/, "").trim();
+    a.dataset.base = base;
+    const n = cm[a.dataset.nav];
+    a.textContent = n == null ? base : base + " · " + n;
+  });
+}
 function applyLangChrome() {
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   const bt = document.querySelector(".brand .bt");
@@ -9554,6 +9572,7 @@ function applyLangChrome() {
   });
   const sph = document.querySelector(".sb-page-head span");
   if (sph) sph.textContent = t("本页导航", "On This Page");
+  paintSbCounts();
   paintTheme();
 }
 const navHistory = [];
