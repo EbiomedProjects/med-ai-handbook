@@ -57,13 +57,22 @@ async function main() {
   assert.ok(app.document.getElementById('sbBar'), '侧栏有阅读进度条');
   assert.equal(app.document.querySelectorAll('.toc').length, 0, '右侧重复目录已移除');
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, '侧栏无计数徽标');
-  assert.ok(app.document.querySelector('.sb-top a[href="#/practice/resources"]'), '侧栏直达公开课程');
+  const learnLink = app.document.querySelector('.sb-top a[href="#/roadmap"]');
+  assert.ok(learnLink && /学习路线与课程/.test(learnLink.textContent), '侧栏把路线与课程合成一个入口');
+  assert.equal(app.document.querySelectorAll('.sb-top a[href="#/agents"], .sb-top a[href="#/practice/resources"]').length, 0, '侧栏不再单列课程与公开课');
   assert.ok(app.document.querySelector('.sb-top a[href="#/library/sources"]'), '侧栏直达 135 条资料入口');
-  assert.match(app.document.querySelector('.sb-top a[data-nav="practice"]').textContent, /公开课程\s*·\s*\d+$/, '侧栏课程数由数据计算');
+  go(app, '#/roadmap');
+  assert.equal(app.document.querySelectorAll('.lh-path').length, 3, '合并页列出三条路线');
+  assert.equal(app.document.querySelectorAll('.lh-tab').length, 3, '合并页有三个分组');
+  go(app, '#/roadmap?tab=course');
+  assert.equal(app.document.querySelectorAll('.lh-course').length, vm.runInContext('AGENT_LESSONS.length', ctx), '站内课程全部列出');
+  assert.ok(app.document.querySelector('.lh-course[href="#/agents/first-run"]'), '课程条目直达单节页');
+  go(app, '#/roadmap?tab=open');
+  assert.equal(app.document.querySelectorAll('.lh-card').length, vm.runInContext('Object.keys(PUBLIC_COURSES).length', ctx), '公开课程全部列出');
+  go(app, '#/agents');
+  assert.ok(app.document.querySelector('.lh-course'), '旧课程入口落到合并页');
   go(app, '#/practice/resources');
-  const pcTitles = [...app.document.querySelectorAll('#pageNav button')].map(b => b.textContent);
-  assert.ok(pcTitles.some(x => /公开 AI 课程|选择适合你的课程/.test(x)), '公开课程页侧栏列出章节');
-  assert.ok(pcTitles.some(x => /Elements of AI/.test(x)), '公开课程页侧栏列出每门课');
+  assert.ok(app.document.querySelector('.lh-card'), '旧公开课入口落到合并页');
 
   /* ---------- 主题页 ---------- */
   for (const th of themes) {
@@ -143,7 +152,7 @@ async function main() {
 
   /* ---------- 保留栏目 ---------- */
   go(app, '#/agents');
-  assert.ok(app.document.querySelector('#ag-pat-body'), 'Agent 课程保留');
+  assert.ok(app.document.querySelector('.lh-course'), 'Agent 课程已并入学习页');
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="clinical"]').classList.contains('on') === false);
   go(app, '#/toolkit');
   assert.equal(app.document.querySelectorAll('[data-tk-view]').length, 4);
@@ -159,9 +168,9 @@ async function main() {
   go(app, '#/adv');
   assert.ok(app.document.querySelector('#main h1'));
   go(app, '#/roadmap');
-  assert.ok(app.document.querySelector('.path-step'));
+  assert.ok(app.document.querySelector('.lh-path'));
   go(app, '#/practice/resources');
-  assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9, '公开课程页仍可打开');
+  assert.equal(app.document.querySelectorAll('.lh-card').length, 9, '公开课程页仍可打开');
 
   /* ---------- 资料入口总表（135 条） ---------- */
   const srcs = vm.runInContext('MED_SOURCES.map(s => ({n:s.n, name:s.name, url:s.url, zh:s.zh||"", level:s.level, use:s.use, sec:s.sec}))', ctx);

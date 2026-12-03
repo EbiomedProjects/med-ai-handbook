@@ -2472,6 +2472,46 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   body.med-page .sb-outline button.on{color:var(--med-accent);border-left-color:var(--med-accent);background:var(--med-pale)}
   body.med-page .sb-outline .sb-none{color:var(--med-dim)}
 }
+
+/* ===== 学习路线与课程（合并页） ===== */
+.lh-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 8px}
+.lh-tab{display:flex;flex-direction:column;gap:3px;padding:15px 17px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none;transition:.15s}
+.lh-tab:hover{border-color:var(--acc)}
+.lh-tab.on{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.lh-tab b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--acc);font-weight:600}
+.lh-tab span{font-weight:700;font-size:16px}
+.lh-tab small{font-size:12.5px;line-height:1.5;color:var(--dim)}
+.lh-sec{margin-top:28px}
+.lh-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
+.lh-head h2{font-size:22px;margin:0}
+.lh-head p{margin:0;font-size:13.5px;line-height:1.6;color:var(--dim);max-width:48em}
+.lh-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lh-path{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;background:var(--surface)}
+.lh-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--acc)}
+.lh-path h3{margin:6px 0 6px;font-size:18px}
+.lh-path>p{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dim)}
+.lh-path ol{margin:0;padding:0;list-style:none}
+.lh-path li{display:grid;grid-template-columns:1fr;padding:9px 0;border-top:1px solid var(--line)}
+.lh-path li b{display:block;font-size:14px}
+.lh-path li span{display:block;margin-top:2px;font-size:12.6px;line-height:1.55;color:var(--dim)}
+.lh-group{margin:22px 0 4px}
+.lh-group h3{font-size:14.5px;margin:0 0 6px;color:var(--acc)}
+.lh-course{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.lh-course:hover b{color:var(--acc)}
+.lh-course i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--acc)}
+.lh-course b{font-size:15.5px;font-weight:650}
+.lh-course small{display:block;margin-top:3px;font-size:12.8px;line-height:1.55;color:var(--dim)}
+.lh-course em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.lh-open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lh-card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.lh-card small{font-family:var(--mono);font-size:10.5px;color:var(--acc);line-height:1.5}
+.lh-card h3{margin:0;font-size:16px;line-height:1.4}
+.lh-card p{margin:0;font-size:13px;line-height:1.6;color:var(--dim);flex:1}
+.lh-card a{font-size:13px;font-weight:600}
+.lh-note{margin:28px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.lh-more{margin:20px 0 0;font-size:13px;line-height:1.7;color:var(--dim)}
+.lh-more a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.lh-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px}.lh-tab{padding:10px 11px;gap:2px}.lh-tab b{font-size:9.5px}.lh-tab span{font-size:14px}.lh-tab small{display:none}.lh-paths,.lh-open{grid-template-columns:1fr}.lh-head{display:block}.lh-head p{margin-top:6px}.lh-course{grid-template-columns:28px minmax(0,1fr)}.lh-course em{display:none}}
 </style>
 </head>
 <body>
@@ -2512,13 +2552,11 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
       <div class="sb-group-lbl">概览与路线</div>
       <a href="#/" data-nav="home">首页</a>
       <a href="#/agent-guide" data-nav="agent-guide">认识 Agent · 科普入门</a>
-      <a href="#/roadmap" data-nav="roadmap">学习路线</a>
+      <a href="#/roadmap" data-nav="learn">学习路线与课程</a>
       <div class="sb-group-lbl">五个医学主题</div>
       <span id="sb-work"></span>
-      <div class="sb-group-lbl">课程与进阶</div>
-      <a href="#/agents" data-nav="agents">Agent 课程</a>
+      <div class="sb-group-lbl">进阶与资料</div>
       <a href="#/adv" data-nav="adv">进阶文章</a>
-      <a href="#/practice/resources" data-nav="practice">公开课程</a>
       <a href="#/agent-guide/sources" data-nav="agent-sources">教程资料库</a>
       <div class="sb-group-lbl">对照与复盘</div>
       <a href="#/cases" data-nav="cases">实例对照</a>
@@ -6871,6 +6909,52 @@ function initAgents() {
   });
   paintRule();
 }
+function renderAgentDeep() {
+  return `<div class="agents-page">
+    <div class="lab-intro">
+      <p class="page-label">进阶 · 需要时再打开</p>
+      <h1>Agent 架构与实操场景</h1>
+      <p class="page-lead">这一页不排在课程顺序里。想比较五种常见架构、看六个真实场景，或取一份 AGENTS.md 模板时再来；三块彼此独立，看完一块就可以走。</p>
+      <div class="btnrow"><a class="quiet-link" href="#/roadmap?tab=course">← 回到站内课程</a><a class="quiet-link" href="#/agent-guide">认识 Agent（科普 19 节）</a></div>
+    </div>
+
+    <section class="ag-section" id="ag-patterns">
+      <div class="lab-head">
+        <div><h2>比较 Agent 架构</h2></div>
+        <p>切换模式，比较运行过程、适用任务和示例。</p>
+      </div>
+      <div class="ag-tabs" role="group" aria-label="选择 Agent 架构模式">
+        ${AGENT_PATTERNS.map((p, i) => `<button type="button" data-ag-pat="${i}" aria-pressed="${i===0}">${p.name}</button>`).join("")}
+      </div>
+      <div class="ag-panel" id="ag-pat-body" aria-live="polite"></div>
+    </section>
+
+    <section class="ag-section" id="ag-scenarios">
+      <div class="lab-head">
+        <div><h2>实操场景参考</h2></div>
+        <p>覆盖 IDE 编程、文献核对、生信多表分析、MCP 挂载、多 Agent 互审与提示注入安全底线。</p>
+      </div>
+      <div class="ag-tabs" role="group" aria-label="选择应用场景">
+        ${AGENT_SCENARIOS.map((s, i) => `<button type="button" data-ag-sc="${i}" aria-pressed="${i===0}">${s.title.split('：')[0].replace(/^\d+\.\s*/,'')}</button>`).join("")}
+      </div>
+      <div class="ag-panel" id="ag-sc-body" aria-live="polite"></div>
+    </section>
+
+    <section class="ag-section" id="ag-rules">
+      <div class="lab-head">
+        <div><h2>生成项目指令 AGENTS.md</h2></div>
+        <p>按项目选择模板，核对客户端支持的文件名、搜索路径和作用域。</p>
+      </div>
+      <div class="ag-tabs" role="group" aria-label="选择规则模板">
+        ${Object.keys(AGENT_RULES_PRESETS).map((k, i) => `<button type="button" data-ag-rule="${k}" aria-pressed="${i===0}">${AGENT_RULES_PRESETS[k].label}</button>`).join("")}
+      </div>
+      <div class="codewrap">
+        <div class="codebar"><span id="ag-rule-name">AGENTS.md · 临床队列与生存分析</span><button type="button" class="copy" id="ag-rule-copy">复制 AGENTS.md</button></div>
+        <pre class="code" id="ag-rule-pre" aria-live="polite"></pre>
+      </div>
+    </section>
+  </div>`;
+}
 function renderToolkit() {
   const cats = ['全部','文献与预印本','临床试验与药物','遗传变异与靶点','肿瘤、单细胞与多组学','蛋白结构、通路与本体','临床队列、公卫与影像'];
   return `<div class="toolkit">
@@ -8191,7 +8275,7 @@ function renderHome() {
       meta: medThemeArticles(th).length + " 篇 · " + th.groups.length + " 类问题"
     })),
     { no: "06", title: t("认识 AI Agent（科普入门）", "AI Models & Agents Intro"), href: "#/agent-guide", desc: t("先看这篇：分清模型与 Agent，看懂四层能力与调用返回，再学派活和验收；附三个医学示例与 88 条外部教程。", "Understand LLMs vs AI Agents, tool calls and verification, with three worked medical examples and 88 external tutorials."), meta: t("入门必读", "START HERE") },
-    { no: "07", title: t("Agent 课程", "Agent Course"), href: "#/agents", desc: t("9 节课，讲工具调用、上下文、权限和验收。只留公开教程里真能用的部分。", "9 practical lessons on tool calling, context, permissions, and evals."), meta: t("9 课 + 9 门公开课", "9 LESSONS") },
+    { no: "07", title: t("学习路线与课程", "Routes & Courses"), href: "#/roadmap", desc: t(`三条路线、${AGENT_LESSONS.length} 节站内课、${Object.keys(PUBLIC_COURSES).length} 门公开课放在同一页，按需点开，不打卡。`, "Three routes, in-site lessons and open courses on one page. Open only what you need."), meta: t(`${AGENT_LESSONS.length} 节 + ${Object.keys(PUBLIC_COURSES).length} 门`, `${AGENT_LESSONS.length} LESSONS`) },
     { no: "08", title: t("进阶文章", "Advanced Guides"), href: "#/adv", desc: t("写给已经在跑项目的人：口径表怎么定、数字怎么独立复算、图表交付前怎么验、投稿被退怎么改。", "26 deep-dives on definitions, independent recalculation, audits, and peer review."), meta: t("26 篇", "26 ARTICLES") },
     { no: "09", title: t("实例对照", "Before / After Cases"), href: "#/cases", desc: t("同一件事，做错的和做对的并排放，自己看差在哪一步。", "24 side-by-side comparisons showing common mistakes vs verified outputs."), meta: t("24 个", "24 CASES") },
     { no: "10", title: t("科研协作复盘", "Research Retrospective"), href: "#/distill", desc: t("数据泄漏长什么样、AI 会在哪七处骗你、常见报错怎么修、交付前要过的 12 项检查。", "Leakage visuals, 7 AI failure modes, error dictionary, and 12-point checklist."), meta: t("交互排查", "RETROSPECTIVE") },
@@ -8331,10 +8415,64 @@ const LEARNING_PATHS = [
 {id:'work',label:'经常返工',eyebrow:'PATH 02 / WORKFLOW',title:'把反复出错的环节变成工作流',intro:'适合已经使用 AI 处理文件、代码或图表，希望减少返工的学习者。',steps:[{title:'盘点输入与路径',desc:'先确认目录、版本和输出位置，再预览批量处理规则。',ops:[11,24]},{title:'排查运行环境',desc:'检查解释器、依赖、编码和错误信息，不急于重装。',ops:[21,23,27]},{title:'跑通最小任务',desc:'保留日志和退出状态，先用小样本验证再扩大范围。',ops:[25,42]},{title:'交付并回查',desc:'核对产物、修改范围和限制；记录可复现的检查结果。',ops:[48,49,50]}]},
 {id:'research',label:'开展科研任务',eyebrow:'PATH 03 / RESEARCH',title:'从研究问题走到可复核的结果',intro:'适合准备文献综述、数据分析或研究汇报的学习者。每一步先有核验，再进入下一步。',steps:[{title:'定义问题与任务书',desc:'写清目标、数据权限、研究口径、产物和验收方式。',ops:[41,47]},{title:'整理数据并检查来源',desc:'核对样本、变量、缺失、分母和来源；按机构规则处理敏感信息。',ops:[15,43],extra:'#/lab/case/5',extraText:'练习：多模态匹配'},{title:'分析、验证与报告',desc:'避免数据泄漏，保留基线比较与不利结果，并核对可复算性。',ops:[43,50],extra:'#/lab/case/23',extraText:'练习：缺失输入怎么办'},{title:'写作和展示',desc:'让数字、图表和正文对应，检查引用与研究报告规范。',ops:[4,44],extra:'#/lab/case/10',extraText:'练习：先定数据再画图'}]}
 ];
-function renderRoadmap() {
- return `<div class="learning"><div class="learning-intro"><div class="lab-label">按当前阶段参考起步</div><h1>资料导航：找到你的起点</h1><p class="wf-en">LEARNING PATHS</p><p>挑一条离你现在最近的路线照着走。没有先后要求，也不用按它标的时长来，随时可以跳到别的操作或练习。</p></div><div class="path-switch" role="group" aria-label="选择学习路线">${LEARNING_PATHS.map((p,i)=>`<button data-path="${i}" aria-pressed="${i===0}"><small>0${i+1} / ROUTE</small><b>${p.label}</b><span>查看路线 ↗</span></button>`).join('')}</div><div id="path-panel"></div><div class="path-note"><b>学习之前</b><p>示例仅供练习。研究数据、病历和未公开材料应遵守所在机构的权限和伦理要求；AI 的输出需要由人核验。</p><a href="#/refs">查看官方参考 ↗</a></div></div>`;
+function renderLearnHub(tab) {
+  tab = tab === "course" || tab === "open" ? tab : "route";
+  const courseN = AGENT_LESSONS.length;
+  const openN = Object.keys(PUBLIC_COURSES).length;
+  const tabs = [
+    ["route", "学习路线", "三条路线，每条四步", LEARNING_PATHS.length],
+    ["course", "站内课程", "一节只讲一件事", courseN],
+    ["open", "公开课程", "外站原课，按需打开", openN]
+  ];
+  return `<div class="learning lh">
+    <div class="learning-intro">
+      <div class="lab-label">学习路线与课程</div>
+      <h1>按你现在卡住的那一步进来</h1>
+      <p class="wf-en">ROUTES · COURSES · OPEN CLASSES</p>
+      <p>三条路线、${courseN} 节站内课、${openN} 门公开课都在这一页。这里只做索引和说明：不打卡、不记进度、不用按顺序，看到哪算哪。</p>
+    </div>
+    <nav class="lh-tabs" aria-label="学习内容分类">
+      ${tabs.map(([id, label, note, n]) => `<a class="lh-tab${tab === id ? " on" : ""}" href="#/roadmap?tab=${id}"${tab === id ? ' aria-current="page"' : ""}><b>${String(n).padStart(2, "0")}</b><span>${label}</span><small>${note}</small></a>`).join("")}
+    </nav>
+    ${tab === "route" ? renderLearnRoutes() : tab === "course" ? renderLearnCourses() : renderLearnOpen()}
+    <p class="lh-note">课程与示例只作学习索引。研究数据、病历和未公开材料按所在机构的权限与伦理要求处理；AI 输出需人工核验。</p>
+  </div>`;
 }
-function initRoadmap(){let selected=0;const panel=document.getElementById('path-panel');const buttons=[...document.querySelectorAll('[data-path]')];function paint(){const p=LEARNING_PATHS[selected];const all=[...new Set(p.steps.flatMap(s=>s.ops))];const done=all.filter(n=>state.done.has(doneKey(n))).length;panel.innerHTML=`<div class="path-heading"><div><small>${p.eyebrow}</small><h2>${p.title}</h2><p>${p.intro}</p></div></div><div class="path-steps">${p.steps.map((step,i)=>`<article class="path-step"><div class="path-number">${String(i+1).padStart(2,'0')}</div><div><h3>${step.title}</h3><p>${step.desc}</p><div class="path-links">${step.ops.map(n=>{const o=opOf(n);return `<a href="${opHref(n)}"><span>↗</span> ${o.title}</a>`}).join('')}${step.extra?`<a href="${step.extra}"><span>↗</span> ${step.extraText}</a>`:''}</div></div></article>`).join('')}</div>`;normalizeLegacyLinks();buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))}buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;paint();buildToc()}));paint()}
+function renderLearnRoutes() {
+  return `<section class="lh-sec">
+    <div class="lh-head"><h2>三条路线</h2><p>挑一条最接近你现在处境的，读完四步就够起步，不必按编号来。</p></div>
+    <div class="lh-paths">${LEARNING_PATHS.map(p => `<article class="lh-path">
+      <span class="lh-eyebrow">${p.eyebrow}</span>
+      <h3>${esc(p.label)}</h3>
+      <p>${esc(p.intro)}</p>
+      <ol>${p.steps.map(s => `<li><div><b>${esc(s.title)}</b><span>${esc(s.desc)}</span></div></li>`).join("")}</ol>
+    </article>`).join("")}</div>
+  </section>`;
+}
+function renderLearnCourses() {
+  const groups = [["先完成一次任务", 0, 3], ["接入工具与资料", 3, 8], ["编排、协作和验收", 8, AGENT_LESSONS.length]];
+  return `<section class="lh-sec" id="lh-course">
+    <div class="lh-head"><h2>站内课程</h2><p>每节配一个能跟着做的小练习，打开哪节都行，不用先补齐前面。</p></div>
+    ${groups.map(([title, from, to]) => `<div class="lh-group"><h3>${title}</h3>
+      ${AGENT_LESSONS.slice(from, to).map((l, i) => `<a class="lh-course" href="#/agents/${l.slug}">
+        <i>${String(from + i + 1).padStart(2, "0")}</i>
+        <span><b>${esc(l.title)}</b><small>${esc(l.intro)}</small></span>
+        <em>${esc(l.level)} →</em>
+      </a>`).join("")}</div>`).join("")}
+    <p class="lh-more">想再深入，可以比较 <a href="#/agents/patterns">五种 Agent 架构、六个实操场景，并取一份 AGENTS.md 模板</a>。不影响这里的顺序。</p>
+  </section>`;
+}
+function renderLearnOpen() {
+  return `<section class="lh-sec" id="lh-open">
+    <div class="lh-head"><h2>公开课程</h2><p>都是机构维护的外站课程，点开直接去原站，不在本站复制正文。</p></div>
+    <div class="lh-open">${Object.entries(PUBLIC_COURSES).map(([, c]) => { const [title, org, access, use, url] = c; return `<article class="lh-card">
+      <small>${esc(org)} · ${esc(access)}</small>
+      <h3>${esc(title)}</h3>
+      <p>${esc(use)}</p>
+      <a href="${esc(url)}" target="_blank" rel="noopener">打开原课 ↗</a>
+    </article>`; }).join("")}</div>
+  </section>`;
+}
 
 /* ================= 单节页 ================= */
 function renderLesson(id) {
@@ -8649,7 +8787,7 @@ function renderMap() {
   const lessonSec = sec('Agent 实操课程', AGENT_LESSONS.map(lesson => [esc(lesson.title), '#/agents/' + lesson.slug]));
   const librarySec = sec('医学开放资源', [['全部资源','#/library'], [`资料入口总表（${MED_SOURCES.length} 条）`, '#/library/sources']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
   const resultSec = sec('实例对照', [['全部实例','#/cases']].concat(RESULT_STORIES.map(item => [esc(item.title),'#/case/' + item.slug])));
-  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["Agent 教程资料库（88 条）", "#/agent-guide/sources"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["公开 AI 课程", "#/practice/resources"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
+  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["Agent 教程资料库（88 条）", "#/agent-guide/sources"], ["学习路线与课程", "#/roadmap"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]]);
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学 AI 分享站";
   return `
@@ -9519,11 +9657,11 @@ const NAV_I18N = {
   },
   sb: {
     home: ["首页", "Home"], "agent-guide": ["认识 Agent · 科普入门", "AI & Agents Intro"],
-    roadmap: ["学习路线", "Learning Paths"],
+    learn: ["学习路线与课程", "Routes & Courses"],
     clinical: ["临床与人群研究", "Clinical & Population"], omics: ["基础实验与组学", "Lab & Omics"],
     imaging: ["影像与预测模型", "Imaging & Models"], evidence: ["循证与论文写作", "Evidence & Writing"],
     communication: ["教学与健康沟通", "Teaching & Communication"],
-    agents: ["Agent 课程", "Agent Course"], adv: ["进阶文章", "Advanced"],
+    adv: ["进阶文章", "Advanced"],
     practice: ["公开课程", "Open Courses"],
     "agent-sources": ["教程资料库", "Tutorial Library"],
     "med-sources": ["135 条资料入口", "135 Source Entries"],
@@ -9533,7 +9671,7 @@ const NAV_I18N = {
     refs: ["报告规范", "Guidelines"], map: ["全部入口", "All Routes"]
   },
   sbGroups: [
-    ["概览与路线", "Overview"], ["五个医学主题", "Five Themes"], ["课程与进阶", "Courses & Advanced"],
+    ["概览与路线", "Overview"], ["五个医学主题", "Five Themes"], ["进阶与资料", "Advanced & Library"],
     ["对照与复盘", "Cases & Retrospective"], ["资源与规范", "Resources & Standards"]
   ]
 };
@@ -9601,7 +9739,8 @@ function routeTitle(raw) {
   if (mtk) return mtk.title;
   if (/^agent-guide\/sources/.test(h)) return "Agent 教程资料库";
   if (h === "agent-guide") return "认识 AI Agent";
-  if (h === "agents") return "Agent 课程";
+  if (h === "agents") return "学习路线与课程";
+  if (h === "agents/patterns") return "Agent 架构与实操场景";
   const mag = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
   if (mag) return mag.title;
   if (h === "adv") return "进阶文章";
@@ -9620,7 +9759,7 @@ function routeTitle(raw) {
   if (/^library/.test(h)) return "全站资源总库";
   if (/^toolkit/.test(h)) return "数据库与接口";
   if (/^refs/.test(h)) return "报告规范";
-  if (h === "roadmap") return "学习路线";
+  if (/^roadmap(?:\?|$)/.test(h)) return "学习路线与课程";
   if (h === "map") return "全部入口";
   if (h === "open") return "开源与许可";
   return "上一页";
@@ -9677,6 +9816,7 @@ function render() {
   const mOp = /^op\/([\d.]+)$/.exec(h), mCh = /^ch\/(\d+)$/.exec(h), mApx = /^apx\/(.+)$/.exec(h);
   const mV2T = /^v2\/([\d.]+)$/.exec(h), mV2C = /^v2\/ch\/(\d+)$/.exec(h);
   const mAdv = /^adv\/(a\d+)$/.exec(h);
+  const mLearn = /^roadmap(?:\?tab=(route|course|open))?$/.exec(h);
   const mMod = /^m([1-6])$/.exec(h), mWork = /^work\/([a-z-]+)$/.exec(h);
   const mNum = /^\d+$/.exec(h), mL = LS.find(l => l.id === h);
   const tk = TASKS.find(x => x.id === h);
@@ -9712,13 +9852,14 @@ function render() {
   else if (resultStory) { html = renderResultStory(resultStory); document.title = resultStory.title + " · 医学 AI 分享站"; }
   else if (resultCasePage) { html = renderResultCases(h.split("/")[1]); document.title = "实例对照 · 医学 AI 分享站"; }
   else if (scenario) { html = renderMedScenario(scenario); document.title = scenario.title + " · 医学 AI 分享站"; }
-  else if (h === "practice/resources") { html = renderPublicCourses(); document.title = "公开 AI 课程 · 医学 AI 分享站"; }
+  else if (h === "practice/resources") { html = renderLearnHub("open"); document.title = "学习路线与课程 · 医学 AI 分享站"; }
   else if (h === "practice") { html = renderPractice(); document.title = "成品样本 · 医学 AI 分享站"; }
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学 AI 分享站"; }
   else if (h === "work") { html = renderWorkIndex(); document.title = "七个环节 · 医学 AI 分享站"; }
   else if (/^agent-guide\/sources(?:\?|$)/.test(h)) { html = renderAgentSources(); document.title = "Agent 教程资料库 · 医学 AI 分享站"; }
   else if (h === "agent-guide") { html = renderAgentGuide(); document.title = "认识 AI Agent · 医学 AI 分享站"; }
-  else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学 AI 分享站"; }
+  else if (h === "agents/patterns") { html = renderAgentDeep(); document.title = "Agent 架构与实操场景 · 医学 AI 分享站"; }
+  else if (h === "agents") { html = renderLearnHub("course"); document.title = "学习路线与课程 · 医学 AI 分享站"; }
   else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个环节") + " · 医学 AI 分享站"; }
   else if (/^toolkit(?:\?|$)/.test(h)) { html = renderToolkit(); document.title = "数据库、接口与科研工具 · 医学 AI 分享站"; }
   else if (h === "adv") { html = renderAdvIndex(); document.title = "进阶篇 · 医学 AI 分享站"; }
@@ -9727,13 +9868,13 @@ function render() {
   else if (h === "map") html = renderMap();
   else if (h === "open") html = renderOpen();
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学 AI 分享站"; }
-  else if (h === "roadmap") { html = renderRoadmap(); document.title = "资料导航 · 医学 AI 分享站"; }
+  else if (mLearn) { html = renderLearnHub(mLearn[1] || "route"); document.title = "学习路线与课程 · 医学 AI 分享站"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else { showMedHome = true; html = renderHome(); document.title = "医学 AI 分享站"; }
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : null);
   const medPage = showMedHome || Boolean(libraryPath) || Boolean(curMedTheme);
   document.body.classList.toggle("med-page", medPage);
-  const frontPage = medPage || (resultCasePage && !resultStory) || h === "roadmap" || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
+  const frontPage = medPage || (resultCasePage && !resultStory) || Boolean(mLearn) || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || h === "agents/patterns" || h === "practice/resources" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   const foot = pageFooter(h);
   if (foot) html = /<\/article>\s*$/.test(html) ? html.replace(/<\/article>\s*$/, foot + "</article>") : html + foot;
@@ -9759,9 +9900,9 @@ function render() {
   }
   initDemos();
   if (/^lab(?:\/case\/\d+)?$/.test(h)) initLab();
-  if (h === "roadmap") initRoadmap();
+
   if (h === "distill") initDistill();
-  if (h === "agents") initAgents();
+  if (h === "agents/patterns") initAgents();
   if (agentLesson) {
     const status = $("#lesson-copy-status");
     $("#copy-lesson-prompt").onclick = async () => {
@@ -9790,7 +9931,7 @@ function render() {
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.getAttribute("href") === "#/" + h);
