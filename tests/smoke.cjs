@@ -179,6 +179,23 @@ async function main() {
   assert.match(html, /\.medv-art \.blk p a\[href\][^{]*\{[^}]*text-decoration:underline/, '正文链接以下划线区分');
   assert.match(html, /\.src-table a\[href\][^{]*\{[^}]*text-decoration:underline/, '入口表链接以下划线区分');
 
+  /* ---------- 搜索落到具体内容 ---------- */
+  go(app, '#/');
+  const homeForm = app.document.getElementById('med-home-search');
+  homeForm.querySelector('input').value = 'NHANES';
+  homeForm.onsubmit({ preventDefault() {} });
+  assert.equal(app.location.hash, '#/search?q=NHANES', '首页搜索进入结果页而不是资源总库');
+  go(app, '#/search?q=NHANES');
+  assert.match(app.document.querySelector('#main h1').textContent, /NHANES/);
+  const srLinks = [...app.document.querySelectorAll('.sr-list a')].map(a => a.getAttribute('href'));
+  assert.ok(srLinks.includes('#/clinical/nhanes-bmi-sbp'), '搜索结果直达具体文章');
+  assert.ok(srLinks.some(h => /^#\/library\/sources\?item=/.test(h)), '搜索结果直达具体资料条目');
+  assert.ok(srLinks.every(h => h !== '#/library' && h !== '#/library/sources'), '结果不统一指向资源总库');
+  go(app, '#/toolkit?d=5');
+  assert.equal(app.document.querySelectorAll('.tk-hit').length, 1, '接口命中定位到具体卡片');
+  go(app, '#/agent-guide/sources?item=A012');
+  assert.equal(app.document.querySelectorAll('.agent-src-hit').length, 1, '教程命中定位到具体条目');
+
   /* ---------- 地图页与复制 ---------- */
   go(app, '#/map');
   for (const th of themes) {

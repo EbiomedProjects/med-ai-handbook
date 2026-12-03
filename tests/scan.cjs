@@ -32,7 +32,7 @@ function render(hash) {
 const ROUTES = [
   '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
-  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/practice/resources', '#/library/sources',
+  '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/practice/resources', '#/library/sources', '#/search?q=NHANES', '#/toolkit?d=5',
   '#/case/sbar-and-notes', '#/adv/a1', '#/agents/first-agent'
 ];
 const LEGACY_WORDS = /七个环节|操作手册|成品样本|完整任务|数据审计|合成数据审计/;
