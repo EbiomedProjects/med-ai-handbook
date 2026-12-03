@@ -2259,6 +2259,15 @@ kbd{box-shadow:0 1px 0 var(--line-strong)}
   .topbar::after{animation:none!important}
 }
 
+/* Agent popular-science guide */
+.ag-loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.ag-loop-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.ag-loop-step small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.ag-loop-step b{display:block;font-size:15.5px;margin-bottom:6px;color:var(--txt)}
+.ag-loop-step p{margin:0;font-size:13.2px;line-height:1.68;color:var(--dim)}
+@media(max-width:900px){.ag-loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ag-loop{grid-template-columns:1fr}}
+
 /* ================= Overlap & visual consistency fixes ================= */
 /* 1. Fix callout::before overlapping text on .callout.warn/.tip/.note/.ok/.refc */
 .callout,.callout.warn,.callout.tip,.callout.note,.callout.ok,.callout.refc{
@@ -2315,6 +2324,7 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   </a>
   <nav class="top-nav" aria-label="主导航">
     <a href="#/" data-topnav="home">首页</a>
+    <a href="#/agent-guide" data-topnav="agent-guide">认识 Agent</a>
     <a href="#/work" data-topnav="work">七个环节</a>
     <a href="#/v2" data-topnav="ops">操作手册</a>
     <a href="#/results" data-topnav="practice">成品样本</a>
@@ -2335,6 +2345,7 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
     <div class="sb-top">
       <div class="sb-group-lbl">概览与路线</div>
       <a href="#/" data-nav="home">首页</a>
+      <a href="#/agent-guide" data-nav="agent-guide">认识 Agent · 科普入门</a>
       <a href="#/work" data-nav="work">七个环节总览</a>
       <a href="#/roadmap" data-nav="roadmap">学习路线</a>
       <div class="sb-group-lbl">七个工作环节</div>
@@ -3877,6 +3888,74 @@ function wireSectionJumps() {
   }));
 }
 
+function renderAgentGuide() {
+  return `<article class="doc">
+    <div class="crumb"><a href="#/">首页</a><span>/</span><b>认识 AI Agent</b></div>
+    <h1>认识 AI Agent：先搞懂它怎么干活，再学具体操作</h1>
+    <div class="meta"><span class="chip tag">科普入门 · 操作前置</span><span class="chip">零基础可读</span><span class="chip">医学生科研视角</span></div>
+    <p class="lede">很多人把“和网页大模型聊天”当成使用 AI 的全部，结果一到整理临床表格、跑统计脚本或核对几百篇文献就觉得“AI 不靠谱”。其实，真正能帮你干活的是 <strong>AI Agent（智能体）</strong>——先花 5 分钟弄懂它和普通聊天工具的差别，后面的操作手册才会一看就通。</p>
+
+    <section class="blk"><h2><i>01</i>一句话区别：聊天 AI 像“顾问”，AI Agent 像“带工具箱的助理”</h2>
+      <p>普通聊天 AI 只能靠“脑子里的记忆”回答你；而 <strong>AI Agent 是在大模型外面接上了“手和眼”（工具）</strong>——它能真的打开你电脑里的文件夹、读取表格列名、写并运行 Python/R 脚本、看懂终端报错后自己改代码，再把结果交给你。</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>对比维度</th><th>普通聊天窗口（Chat）</th><th>AI Agent（智能体）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>能不能看本地文件</strong></td><td>不能，必须你手动复制粘贴（长表格容易截断）</td><td>能直接读取指定目录的文件名、行数、表头与日志</td></tr>
+          <tr><td><strong>算统计/改表格靠什么</strong></td><td>靠模型“心算/猜”，样本一大极易算错</td><td>现场写 Python/R 脚本运行，报错能自己排查重跑</td></tr>
+          <tr><td><strong>查文献与数据库</strong></td><td>容易凭记忆编造不存在的 PMID 或 DOI</td><td>可接外部 API / MCP 工具，按真实返回记录整理</td></tr>
+          <tr><td><strong>最适合做什么</strong></td><td>头脑风暴、润色英文句子、解释医学概念</td><td>多表清洗、文献筛选台账、批量改名、自动化质检</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="blk"><h2><i>02</i>Agent 到底是怎么干活的？（四步闭环）</h2>
+      <p>无论用的是 IDE 插件（如 Cursor、VS Code Agent）、命令行工具还是桌面端，Agent 接到任务后都在重复下面这个四步闭环：</p>
+      <div class="ag-loop">
+        <div class="ag-loop-step"><small>STEP 01</small><b>看清任务与边界</b><p>读你的指令与项目规则，先搞清“读哪里、产出什么、绝对不能改什么”。</p></div>
+        <div class="ag-loop-step"><small>STEP 02</small><b>动手调用工具</b><p>列目录、读文件表头、运行脚本或查询数据库，拿回真实反馈而不是瞎猜。</p></div>
+        <div class="ag-loop-step"><small>STEP 03</small><b>看结果与纠错</b><p>遇到报错（如编码不对、缺包、列名拼错）时，读取错误信息并修正再试。</p></div>
+        <div class="ag-loop-step"><small>STEP 04</small><b>交付并留证据</b><p>交出生成的文件路径、关键统计计数、运行日志与尚未核实的限制项。</p></div>
+      </div>
+      <div class="callout tip"><b>核心理解</b><p>Agent 强大，是因为它能“试错并看到真实反馈”；但它仍然可能偷懒或误解口径，所以你不需要自己一行行写代码，但必须学会<strong>下达清晰任务书</strong>和<strong>验收它的输出</strong>。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>03</i>用好 Agent 只需先懂 6 个大白话概念</h2>
+      <div class="terms">
+        <div class="term"><b>1. 上下文（Context）</b><span>就像 Agent 此刻“桌上摊开能看到的纸”。把几万字无关日志全塞进去，它就会看串行、忘掉最前面的要求；所以要让它按需读取、分段处理。</span></div>
+        <div class="term"><b>2. 工具（Tools）</b><span>Agent 的“手和眼”（读文件、写文件、跑终端命令、检索网页）。没有开启对应工具时，它只能口头模拟，不能真的执行。</span></div>
+        <div class="term"><b>3. Skill（技能书）</b><span>把你验证好的一套固定做法（比如“制作 Table 1 必须单列缺失值”）存成一份说明书，以后遇到同类任务它会自动照章办事，不用每次重说。</span></div>
+        <div class="term"><b>4. MCP（通用接口）</b><span>把 PubMed、Zotero、本地数据库等外部软件接进 Agent 的统一插口（常被比喻为 AI 应用的 USB-C 接口）。</span></div>
+        <div class="term"><b>5. 项目守则（AGENTS.md）</b><span>贴在项目文件夹门口的“实验室规章”——写死“原始数据只读不改”“不许编造数字”“跑完必须留日志”，每次新开对话自动生效。</span></div>
+        <div class="term"><b>6. 只读探针与验收</b><span>正式处理几百例数据前，先让 Agent 只读汇报行数、列名和异常，或先拿 5 条样例试跑，确认无误再放量。</span></div>
+      </div>
+    </section>
+
+    <section class="blk"><h2><i>04</i>医学生上手三步走：今天就能这样用</h2>
+      <ol class="steps">
+        <li><b>选对场景入口</b>：纯文字润色、概念梳理用普通对话即可；一旦涉及<strong>读本地表格、写统计/画图脚本、批量整理文件</strong>，请打开支持文件读写与终端的 Agent 工具（推荐在独立的测试文件夹里用合成数据先练手）。</li>
+        <li><b>用“四句话公式”派活</b>：不要只说“帮我分析一下这个表”，而是每次交代四件事：<strong>① 只读哪几个文件</strong>、<strong>② 具体要做什么</strong>、<strong>③ 绝对不许做什么</strong>（如不改原文件、不猜缺失值）、<strong>④ 交出什么证据</strong>（路径、行数、退出码）。</li>
+        <li><b>收活时必查“三件事”</b>：文件真的生成在指定路径了吗？程序退出码是 0 吗？随机抽 2–3 条记录回原始表格人工核对，数字完全一致吗？</li>
+      </ol>
+      <div class="say">请只读方式检查 "data/synthetic_cohort.csv"，报告总行数、唯一患者数和各列缺失数，不要修改原文件；写一个只读检查脚本并把运行日志保存到 "logs/audit.log"。</div>
+    </section>
+
+    <section class="blk"><h2><i>05</i>新手最容易踩的 4 个误区（安全底线）</h2>
+      <div class="callout warn"><b>1. 把未脱敏真实病历直接贴给公网 AI</b><p>删掉姓名和住院号也不代表绝对安全（组合日期、影像 DICOM 头仍可能重识别）。真实患者数据必须先确认机构伦理批件与工具环境授权；平时练手一律用合成数据。</p></div>
+      <div class="callout warn"><b>2. 以为 AI 说“已检查全表”就真的读完了</b><p>有时它只读了前 5 行表头就凭印象作答。养成习惯追问一句“总行数和最后一行是什么”。</p></div>
+      <div class="callout warn"><b>3. 让 Agent 直接在原始数据表上原地修改</b><p>一旦规则写偏，原始随访表就被覆盖了。务必隔离“只读原始区”与“可写输出区”。</p></div>
+      <div class="callout warn"><b>4. 统计与医学判断完全甩手不管</b><p>AI 可以帮你写代码、做对照、查规范，但研究设计、统计口径和论文学术诚信永远由人类研究者负全责。</p></div>
+    </section>
+
+    <section class="blk"><h2><i>06</i>接下来学什么？</h2>
+      <div class="cards">
+        <a class="card" href="#/v2"><div class="no">下一步 · 系统操作</div><h3>操作手册（12 章 40 题）</h3><p>掌握原理后，按章查阅边界自查、文件整理、环境排错、Skill/MCP 与规范落地。</p><span class="start-action">打开操作手册 →</span></a>
+        <a class="card" href="#/agents"><div class="no">动手实操 · 9 课</div><h3>Agent 实操课程</h3><p>从第一次只读任务到架构对比与 AGENTS.md 生成，一步步练手。</p><span class="start-action">进入 Agent 课程 →</span></a>
+        <a class="card" href="#/lab"><div class="no">实战演练 · 360 例</div><h3>合成数据审计实验室</h3><p>下载 3 张带埋藏陷阱的合成队列 CSV，亲手让本地 Agent 抓出泄漏与脏数据。</p><span class="start-action">打开实验室 →</span></a>
+      </div>
+    </section>
+  </article>`;
+}
+
 function renderAgents() {
   return `<div class="agents-page">
     <div class="lab-intro">
@@ -4919,17 +4998,18 @@ function medFeature(item) {
 function renderHome() {
   const cat = [
     ...WORKFLOWS.map(w => ({ no: w.no, title: w.name, href: "#/work/" + w.id, desc: w.tagline, meta: w.en })),
-    { no: "08", title: "成品样本", href: "#/results", desc: "不写“你应该怎么做”，直接给做完的那一份：表、检索式、交班稿、声明。", meta: "14 份" },
-    { no: "09", title: "完整任务", href: "#/tasks", desc: "从一份真实文件出发，走到一个能交出去的产物，中间带核对步骤。", meta: "6 个" },
-    { no: "10", title: "操作手册", href: "#/v2", desc: "12 章 40 个实战主题：涵盖边界自查、读写改写、环境排错、Skill/MCP、防泄漏审计与报告规范。", meta: "12 章 40 题" },
-    { no: "11", title: "Agent 课程", href: "#/agents", desc: "工具调用、上下文、权限、验收：把公开教程里能用上的部分压成 9 课。", meta: "9 课 + 9 门公开课" },
-    { no: "12", title: "进阶文章", href: "#/adv", desc: "口径表、独立复算、审计编制、图表验收、投稿返修，写给已经开始做项目的人。", meta: "26 篇" },
-    { no: "13", title: "实例对照", href: "#/cases", desc: "同一件事，错的做法和做对的样子并排放，看差在哪一步。", meta: "24 个" },
-    { no: "14", title: "合成数据审计", href: "#/lab", desc: "360 例合成队列，三张脏表加一条防泄漏流水线，练习“先查再信”。", meta: "可下载数据" },
-    { no: "15", title: "科研协作复盘", href: "#/distill", desc: "常见数据泄漏图解、AI 骗你的 7 种方式、高频报错修复字典与交付前 12 项体检。", meta: "交互排查" },
-    { no: "16", title: "资源目录", href: "#/library", desc: "教材、指南、证据库、软件文档，标明许可与访问条件。", meta: "32 项" },
-    { no: "17", title: "数据库与接口", href: "#/toolkit", desc: `${TOOLKIT_DATASETS.length} 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。`, meta: TOOLKIT_DATASETS.length + " 个" },
-    { no: "18", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" }
+    { no: "08", title: "认识 AI Agent（科普入门）", href: "#/agent-guide", desc: "先看这篇科普：搞懂 Agent 和普通聊天 AI 差在哪、怎么派活和验收，再学操作手册。", meta: "入门必读" },
+    { no: "09", title: "操作手册", href: "#/v2", desc: "12 章 40 个实战主题：涵盖边界自查、读写改写、环境排错、Skill/MCP、防泄漏审计与报告规范。", meta: "12 章 40 题" },
+    { no: "10", title: "成品样本", href: "#/results", desc: "不写“你应该怎么做”，直接给做完的那一份：表、检索式、交班稿、声明。", meta: "14 份" },
+    { no: "11", title: "完整任务", href: "#/tasks", desc: "从一份真实文件出发，走到一个能交出去的产物，中间带核对步骤。", meta: "6 个" },
+    { no: "12", title: "Agent 课程", href: "#/agents", desc: "工具调用、上下文、权限、验收：把公开教程里能用上的部分压成 9 课。", meta: "9 课 + 9 门公开课" },
+    { no: "13", title: "进阶文章", href: "#/adv", desc: "口径表、独立复算、审计编制、图表验收、投稿返修，写给已经开始做项目的人。", meta: "26 篇" },
+    { no: "14", title: "实例对照", href: "#/cases", desc: "同一件事，错的做法和做对的样子并排放，看差在哪一步。", meta: "24 个" },
+    { no: "15", title: "合成数据审计", href: "#/lab", desc: "360 例合成队列，三张脏表加一条防泄漏流水线，练习“先查再信”。", meta: "可下载数据" },
+    { no: "16", title: "科研协作复盘", href: "#/distill", desc: "常见数据泄漏图解、AI 骗你的 7 种方式、高频报错修复字典与交付前 12 项体检。", meta: "交互排查" },
+    { no: "17", title: "资源目录", href: "#/library", desc: "教材、指南、证据库、软件文档，标明许可与访问条件。", meta: "32 项" },
+    { no: "18", title: "数据库与接口", href: "#/toolkit", desc: `${TOOLKIT_DATASETS.length} 个开放医学数据库与 REST / GraphQL 接口，附用途与代码示例。`, meta: TOOLKIT_DATASETS.length + " 个" },
+    { no: "19", title: "报告规范", href: "#/refs", desc: "PRISMA、STROBE、TRIPOD+AI、CLAIM、ICMJE AI 披露，一条条能点开。", meta: "36 条" }
   ];
   return `<div class="med-wrap home-doc">
     <header class="hd">
@@ -5337,7 +5417,7 @@ function renderMap() {
   const practiceSec = sec('成品样本', [['成品目录', '#/results'], ['公开 AI 课程', '#/practice/resources']].concat(MED_SCENARIOS.map(item => [esc(item.title), scenarioRoute(item.slug)])));
   const librarySec = sec('医学开放资源', [['全部资源','#/library']].concat(MED_LIBRARY_GROUPS.map(([id, title]) => [title, medLibraryRoute(id)])));
   const resultSec = sec('实例对照', [['全部实例','#/cases']].concat(RESULT_STORIES.map(item => [esc(item.title),'#/case/' + item.slug])));
-  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室 (360 例队列)", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
+  const etcSec = sec(`<i>＋</i>附录与页面`, [["首页", "#/"], ["认识 AI Agent（科普入门）", "#/agent-guide"], ["学习路线", "#/roadmap"], ["AI Agent 实战教程", "#/agents"], ["科研协作复盘", "#/distill"], ["数据库与接口", "#/toolkit"], ["案例实验室 (360 例队列)", "#/lab"], ["官方参考", "#/refs"], ["开源 · 许可 · 贡献", "#/open"]].concat(HB.apx.map(a => [a.k + " · " + a.title, "#/apx/" + encodeURIComponent(a.k)])));
   COPYTXT.all = all.map(u => base + u).join("\n");
   document.title = "全部直连入口 · 医学 AI 学习站";
   return `
@@ -6212,6 +6292,7 @@ function routeTitle(raw) {
   if (h === "tasks") return "完整任务";
   const mtk = TASKS.find(x => x.id === h);
   if (mtk) return mtk.title;
+  if (h === "agent-guide") return "认识 AI Agent";
   if (h === "agents") return "Agent 课程";
   const mag = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
   if (mag) return mag.title;
@@ -6277,6 +6358,7 @@ function render() {
   else if (h === "practice") { html = renderPractice(); document.title = "成品样本 · 医学 AI 学习站"; }
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学 AI 学习站"; }
   else if (h === "work") { html = renderWorkIndex(); document.title = "七个环节 · 医学 AI 学习站"; }
+  else if (h === "agent-guide") { html = renderAgentGuide(); document.title = "认识 AI Agent · 医学 AI 学习站"; }
   else if (h === "agents") { html = renderAgents(); document.title = "用好 AI Agent · 医学 AI 学习站"; }
   else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个环节") + " · 医学 AI 学习站"; }
   else if (h === "toolkit") { html = renderToolkit(); document.title = "数据库、接口与科研工具 · 医学 AI 学习站"; }
@@ -6345,14 +6427,14 @@ function render() {
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "work" && h === "work") || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath)) || (k === "cases" && resultCasePage) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && h === "toolkit") || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "work" && h === "work") || (k === "roadmap" && h === "roadmap") || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.getAttribute("href") === "#/" + h);
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === "work" && (h === "work" || !!mWork)) || (k === "ops" && (isV2 || isOps || h === "adv" || !!mAdv || h === "agents" || !!agentLesson)) || (k === "practice" && (practicePage || resultCasePage)) || (k === "tasks" && isTask) || (k === "lab" && (/^lab(?:\/case\/\d+)?$/.test(h) || h === "distill")) || (k === "toolkit" && h === "toolkit") || (k === "library" && Boolean(libraryPath)) || (k === "map" && h === "map"));
+    a.classList.toggle("on", (k === "home" && isHome) || (k === "agent-guide" && h === "agent-guide") || (k === "work" && (h === "work" || !!mWork)) || (k === "ops" && (isV2 || isOps || h === "adv" || !!mAdv || h === "agents" || !!agentLesson)) || (k === "practice" && (practicePage || resultCasePage)) || (k === "tasks" && isTask) || (k === "lab" && (/^lab(?:\/case\/\d+)?$/.test(h) || h === "distill")) || (k === "toolkit" && h === "toolkit") || (k === "library" && Boolean(libraryPath)) || (k === "map" && h === "map"));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
