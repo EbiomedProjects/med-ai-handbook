@@ -67,6 +67,18 @@ async function main() {
   go(app, '#/roadmap?tab=course');
   assert.equal(app.document.querySelectorAll('.lh-course').length, vm.runInContext('AGENT_LESSONS.length', ctx), '站内课程全部列出');
   assert.ok(app.document.querySelector('.lh-course[href="#/agents/first-run"]'), '课程条目直达单节页');
+  assert.ok(vm.runInContext('AGENT_LESSONS.every(l => !("steps" in l) && !("prompt" in l) && !("check" in l))', ctx), '站内课程不再要求读者动手');
+  const lessons = vm.runInContext('AGENT_LESSONS.map(l => ({slug:l.slug, rows:l.trace.length}))', ctx);
+  for (const lesson of lessons) {
+    go(app, '#/agents/' + lesson.slug);
+    const lmain = app.document.querySelector('#main');
+    assert.deepEqual([...lmain.querySelectorAll('h2')].map(h => h.textContent.trim()), ['场景', '它是怎么被交代的', '过程', '产物', '看懂这几点', '边界', '出处'], lesson.slug + ' 按演示结构展开');
+    assert.equal(lmain.querySelectorAll('.demo-trace tbody tr').length, lesson.rows, lesson.slug + ' 过程表行数与数据一致');
+    assert.ok(lmain.querySelector('.demo-out'), lesson.slug + ' 有产物片段');
+    assert.ok(lmain.querySelectorAll('.demo-points li').length >= 2, lesson.slug + ' 列出该看懂的要点');
+    assert.equal(lmain.querySelector('#copy-lesson-prompt'), null, lesson.slug + ' 不再有复制按钮');
+    assert.doesNotMatch(lmain.textContent, /练习|下载|跟着做|自己试|请读者/, lesson.slug + ' 不要求读者自己试');
+  }
   go(app, '#/roadmap?tab=open');
   assert.equal(app.document.querySelectorAll('.lh-card').length, vm.runInContext('Object.keys(PUBLIC_COURSES).length', ctx), '公开课程全部列出');
   go(app, '#/agents');
