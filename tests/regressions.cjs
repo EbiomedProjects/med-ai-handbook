@@ -62,9 +62,38 @@ const initial = app.document.querySelector('#icmje-preview').textContent;
 assert.doesNotMatch(initial, /全体作者已逐项审核|全部统计分析结果均由作者独立运行/);
 assert.match(initial, /请填写工具名称/);
 
+/* Toolkit offers task categories and practical metadata, not only a long code list. */
+go(app, '#/toolkit?r=0');
+assert.equal(app.document.querySelectorAll('[data-tk-recipe]').length, 27);
+assert.equal(app.document.querySelectorAll('[data-tk-rcat]').length, 7, 'All + six task groups');
+assert.equal(app.document.querySelectorAll('#tk-cook-view .tk-cook-meta>div').length, 3);
+assert.match(app.document.querySelector('#tk-cook-view').textContent, /需要什么/);
+assert.match(app.document.querySelector('#tk-cook-view').textContent, /会得到什么/);
+assert.ok(app.document.querySelector('#tk-download-btn'), 'single recipe can be downloaded');
+
 /* Recipe titles match what the code actually does. */
 const recipes = vm.runInContext('TOOLKIT_RECIPES', app.context);
 const byId = Object.fromEntries(recipes.map(r => [r.id, r]));
+assert.equal(recipes.length, 27, '27 practical recipes');
+assert.equal(new Set(recipes.map(r => r.id)).size, 27, 'recipe IDs are unique');
+const recipeCats = ['数据清洗', '统计建模', '图表与报告', '文献与投稿', '影像与组学', '协作与复现'];
+const enDict = JSON.parse(html.match(/<script id="en-dict"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const enKey = s => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+for (const r of recipes) {
+  assert.ok(recipeCats.includes(r.cat), r.id + ' has a category');
+  assert.ok(r.needs && r.output && r.pitfall && r.code, r.id + ' has practical metadata');
+  for (const field of ['title', 'desc', 'needs', 'output', 'pitfall']) {
+    assert.ok(enDict[enKey(r[field])], r.id + ' has English for ' + field);
+  }
+}
+for (const c of recipeCats) assert.ok(enDict[c], 'category has English: ' + c);
+assert.match(byId.r15.title, /Excel 多表合并/);
+assert.match(byId.r15.code, /read_excel/);
+assert.match(byId.r15.code, /data_dictionary/);
+assert.match(byId.r21.code, /alpha/);
+assert.match(byId.r21.code, /6 - dat\[\[v\]\]/);
+assert.match(byId.r23.code, /Document/);
+assert.match(byId.r24.code, /dup_title/);
 assert.doesNotMatch(byId.r2.title, /Nested CV/);
 assert.match(byId.r2.title, /单层评估/);
 assert.match(byId.r2.code, /不能称为 Nested CV/);
@@ -81,4 +110,4 @@ assert.ok(app.document.querySelector('figure.forest-figure svg'));
 assert.match(app.document.querySelector('figure.forest-figure figcaption').textContent, /构造数据算例/);
 assert.match(app.document.querySelector('figure.forest-figure figcaption').textContent, /0\.647/);
 
-console.log('REGRESSIONS OK: TOC, filter escaping, home entry, disclosure defaults, recipes, forest plot');
+console.log('REGRESSIONS OK: TOC, filter escaping, home entry, disclosure defaults, 27 recipes + six categories, forest plot');
