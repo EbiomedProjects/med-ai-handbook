@@ -277,7 +277,12 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[data-nav="library"].on'), 'Sub-library highlights sidebar');
   go(app, '#/toolkit');
   assert.ok([...app.document.querySelectorAll('.tk-card')].every(el => el.querySelector('.tk-sub').textContent.trim() && el.querySelector('.tk-gate').textContent.trim() && el.querySelector('.tk-pitfall').textContent.trim()));
-  assert.ok(app.document.querySelector('[data-jump="tk-datasets"]'));
+  assert.equal(app.document.querySelectorAll('[data-tk-view]').length, 4, 'Toolkit 3-pillar + all view switcher exists');
+  assert.equal(app.document.querySelectorAll('[data-tk-recipe]').length, 14, 'Toolkit has 14 code recipes');
+  app.document.querySelector('[data-tk-view="cookbook"]').click();
+  assert.equal(app.document.querySelector('#tk-cookbook').hidden, false);
+  assert.equal(app.document.querySelector('#tk-datasets').hidden, true);
+  app.document.querySelector('[data-tk-view="datasets"]').click();
   assert.equal(app.document.querySelectorAll('.tk-card').length, 109);
   app.document.querySelector('[data-tk-cat="文献与预印本"]').click();
   const visibleDs = [...app.document.querySelectorAll('.tk-card')].filter(c => !c.hidden);
