@@ -158,6 +158,27 @@ async function main() {
   go(app, '#/practice/resources');
   assert.equal(app.document.querySelectorAll('.public-course-grid article').length, 9, '公开课程页仍可打开');
 
+  /* ---------- 资料入口总表（135 条） ---------- */
+  const srcs = vm.runInContext('MED_SOURCES.map(s => ({n:s.n, name:s.name, url:s.url, zh:s.zh||"", level:s.level, use:s.use, sec:s.sec}))', ctx);
+  assert.equal(srcs.length, 135, '资料入口总表 135 条');
+  assert.equal(new Set(srcs.map(s => s.n)).size, 135, '入口编号唯一');
+  assert.ok(srcs.every(s => /^https:\/\//.test(s.url)), '入口均为 https 官方地址');
+  assert.ok(srcs.every(s => s.level && s.use), '每条都有来源层次与用途说明');
+  go(app, '#/library/sources');
+  assert.equal(app.document.querySelectorAll('.srcsec').length, 10, '入口按用途分 10 组');
+  assert.equal(app.document.querySelectorAll('.src-table tbody tr').length, 135, '页面列出全部 135 条');
+  assert.equal(app.document.querySelectorAll('.src-table a[href^="https://"]').length, 135, '每条都能点开官方入口');
+  assert.ok(app.document.querySelectorAll('.srczh').length >= 50, '英文原名后配中文译名');
+  assert.equal(app.document.querySelectorAll('.src-api-list a').length, srcs.filter(s => /API/.test(s.name)).length, '接口速查覆盖全部 API 条目');
+  assert.match(app.document.querySelector('#main h1').textContent, /135/);
+  go(app, '#/library/sources?item=042');
+  assert.equal(app.document.querySelectorAll('.src-hit').length, 1, '可按编号定位单条入口');
+  go(app, '#/toolkit');
+  assert.ok(app.document.querySelector('.tk-src-link'), '接口页可跳到资料入口总表');
+  assert.ok(vm.runInContext('hits("pubmed user guide").map(x => x.h)', ctx).includes('#/library/sources?item=001'), '搜索能命中入口总表');
+  assert.match(html, /\.medv-art \.blk p a\[href\][^{]*\{[^}]*text-decoration:underline/, '正文链接以下划线区分');
+  assert.match(html, /\.src-table a\[href\][^{]*\{[^}]*text-decoration:underline/, '入口表链接以下划线区分');
+
   /* ---------- 地图页与复制 ---------- */
   go(app, '#/map');
   for (const th of themes) {
