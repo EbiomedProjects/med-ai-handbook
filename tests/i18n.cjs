@@ -1,0 +1,77 @@
+/* English coverage audit: render routes with the EN engine and list remaining Han text. */
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { parseHTML } = require('linkedom');
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const appScript = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const enScript = html.match(/<script id="en-engine">([\s\S]*?)<\/script>/)?.[1];
+if (!appScript || !enScript) throw new Error('inline scripts not found');
+
+function setup(hash = '#/') {
+  const { document, window: domWindow } = parseHTML(html);
+  domWindow.HTMLElement.prototype.scrollIntoView = function () {};
+  domWindow.HTMLElement.prototype.focus = function () {};
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/index.html', href: 'file:///C:/site/index.html', replace(v) { this.hash = v; } };
+  const memory = new Map([['medai.lang', 'en']]);
+  const localStorage = { getItem(k) { return memory.get(k) ?? null; }, setItem(k, v) { memory.set(k, String(v)); } };
+  class IntersectionObserver { observe() {} disconnect() {} }
+  const window = { scrollTo() {}, addEventListener() {}, matchMedia() { return { matches: true }; }, IntersectionObserver, setTimeout, clearTimeout };
+  const navigator = { clipboard: { async writeText() {} } };
+  const URL = { createObjectURL() { return 'blob:sample'; }, revokeObjectURL() {} };
+  const context = vm.createContext({ document, window, location, localStorage, navigator, IntersectionObserver, Blob, URL, URLSearchParams, setTimeout, clearTimeout, console });
+  vm.runInContext(appScript, context, { timeout: 10000 });
+  vm.runInContext('render()', context, { timeout: 10000 });
+  vm.runInContext(enScript, context, { timeout: 10000 });
+  return { document, location, context };
+}
+
+const CJK = /[\u4e00-\u9fff]/;
+const base = setup();
+const routes = vm.runInContext(`(() => {
+  const r = ['#/', '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/library', '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/latest', '#/practice/resources', '#/library/sources'];
+  MED_THEMES.forEach(th => {
+    r.push('#/' + th.id);
+    medThemeArticles(th).forEach(a => r.push('#/' + th.id + '/' + a.slug));
+  });
+  Object.keys(ADV).forEach(k => r.push('#/adv/' + k));
+  AGENT_LESSONS.forEach(l => r.push('#/agents/' + l.slug));
+  return [...new Set(r)];
+})()`, base.context);
+
+function collect(document) {
+  const out = new Map();
+  const walk = (node, skip) => {
+    if (node.nodeType === 3) {
+      if (skip) return;
+      const t = String(node.nodeValue || '').replace(/\s+/g, ' ').trim();
+      if (t && CJK.test(t)) out.set(t, (out.get(t) || 0) + 1);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName;
+    if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(tag)) return;
+    const code = skip || /^(PRE|CODE|KBD|SAMP)$/.test(tag);
+    for (const a of ['placeholder', 'title', 'aria-label', 'alt']) {
+      const v = node.getAttribute?.(a);
+      if (v && CJK.test(v)) { const t = v.replace(/\s+/g, ' ').trim(); out.set(t, (out.get(t) || 0) + 1); }
+    }
+    for (const c of node.childNodes || []) walk(c, code);
+  };
+  walk(document.body, false);
+  return [...out.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+let bad = 0;
+for (const route of routes) {
+  let app;
+  try { app = setup(route); } catch (e) { console.log('ERR', route, e.message); bad++; continue; }
+  const items = collect(app.document);
+  if (items.length) {
+    bad++;
+    console.log(route, items.length, '|', items.slice(0, 8).map(([s]) => s.slice(0, 50)).join(' / '));
+  }
+}
+console.log(bad ? `I18N INCOMPLETE: ${bad}/${routes.length} routes still contain Chinese outside code` : `I18N OK: ${routes.length} routes`);
+process.exitCode = bad ? 1 : 0;
