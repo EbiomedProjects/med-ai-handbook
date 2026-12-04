@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-04",
+  "files": [
+    "index.html",
+    "app.html",
+    "search-index.json",
+    "sitemap.xml",
+    "assets/en-dict.json",
+    "assets/en-dict.js",
+    "cases/sbar.html",
+    "cases/forest.html",
+    "toolkit/r21.html",
+    "assets/fonts/charset.txt",
+    "assets/fonts/fonts.css",
+    "assets/fonts/inter-latin-400-normal.woff2",
+    "assets/fonts/inter-latin-500-normal.woff2",
+    "assets/fonts/inter-latin-600-normal.woff2",
+    "assets/fonts/inter-latin-700-normal.woff2",
+    "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
+    "assets/fonts/jetbrains-mono-latin-600-normal.woff2",
+    "assets/fonts/noto-sans-sc-subset.woff2",
+    "assets/fonts/noto-serif-sc-subset.woff2"
+  ]
+}

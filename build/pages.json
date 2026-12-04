@@ -1,0 +1,35 @@
+[
+  {
+    "route": "#/communication/sbar-handover",
+    "file": "cases/sbar.html",
+    "title": "从交班记录到 SBAR：原句、成稿与逐句核验",
+    "kicker": "教学与沟通 · SBAR",
+    "desc": "一句口语交班如何拆成 S/B/A/R 四段，否定句和缺失信息分别怎么处理。",
+    "image": "share-sbar.svg",
+    "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html",
+    "bytes": 216744,
+    "gzip": 47054
+  },
+  {
+    "route": "#/evidence/systematic-review-forest",
+    "file": "cases/forest.html",
+    "title": "从森林图到复算：合并值、权重与手机读数",
+    "kicker": "循证与论文写作 · 森林图",
+    "desc": "同一组研究输入如何生成图、表、数字，并在手机上读取完整数值表。",
+    "image": "share-forest.svg",
+    "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html",
+    "bytes": 227119,
+    "gzip": 49904
+  },
+  {
+    "route": "#/toolkit?r=r21",
+    "file": "toolkit/r21.html",
+    "title": "模板 21 · 问卷反向计分、维度得分与 Cronbach α",
+    "kicker": "数据库、接口与科研工具 · 模板",
+    "desc": "问卷反向计分、维度得分与 Cronbach α 的可复制代码、运行输入和验收卡。",
+    "image": "share-r21.svg",
+    "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/toolkit/r21.html",
+    "bytes": 400416,
+    "gzip": 84115
+  }
+]

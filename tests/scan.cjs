@@ -4,14 +4,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { parseHTML } = require('linkedom');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 
 function setup(hash = '#/') {
   const { document, window: domWindow } = parseHTML(html);
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
   domWindow.HTMLElement.prototype.focus = function () {};
-  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/index.html', href: 'file:///C:/site/index.html', replace(v) { this.hash = v; } };
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/app.html', href: 'file:///C:/site/app.html', replace(v) { this.hash = v; } };
   const memory = new Map();
   const localStorage = { getItem(k) { return memory.get(k) ?? null; }, setItem(k, v) { memory.set(k, String(v)); } };
   class IntersectionObserver { observe() {} disconnect() {} }
@@ -30,7 +30,7 @@ function render(hash) {
 }
 
 const ROUTES = [
-  '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication',
+  '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/topics', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/search', '#/search?q=SBAR', '#/search?q=MIMIC-IV',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
   '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?sec=s1', '#/library/sources?q=SBAR', '#/toolkit?d=5', '#/toolkit?r=0', '#/toolkit?r=r21', '#/toolkit?view=cookbook&r=r3', '#/not-a-real-page',
   '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',

@@ -1,0 +1,116 @@
+/* Second/third-version checks: topics, cross search, preview fields, registry, build artifacts. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const zlib = require('node:zlib');
+const { parseHTML } = require('linkedom');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'app.html'), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+assert.ok(script, 'inline app script');
+
+function setup(hash = '#/') {
+  const { document } = parseHTML(html);
+  document.defaultView.HTMLElement.prototype.scrollIntoView = function () {};
+  document.defaultView.HTMLElement.prototype.focus = function () {};
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/app.html', href: 'file:///C:/site/app.html', replace(v) { this.hash = v; } };
+  const memory = new Map();
+  const localStorage = { getItem(k) { return memory.get(k) ?? null; }, setItem(k, v) { memory.set(k, String(v)); } };
+  class IntersectionObserver { observe() {} disconnect() {} }
+  const window = { scrollTo() {}, addEventListener() {}, matchMedia() { return { matches: true }; }, IntersectionObserver };
+  const navigator = { clipboard: { async writeText() {} } };
+  const URL = { createObjectURL() { return 'blob:sample'; }, revokeObjectURL() {} };
+  const context = vm.createContext({ document, window, location, localStorage, navigator, IntersectionObserver, Blob, URL, URLSearchParams, setTimeout, clearTimeout, console });
+  vm.runInContext(script, context, { timeout: 10000 });
+  return { document, context };
+}
+function render(hash) {
+  const app = setup(hash);
+  vm.runInContext('render()', app.context, { timeout: 10000 });
+  return app;
+}
+const text = app => app.document.querySelector('#main').textContent.replace(/\s+/g, ' ');
+const gz = buf => zlib.gzipSync(buf).length;
+
+/* 1. First-screen budget: the entry document is deliberately small; the application is a second document. */
+const index = fs.readFileSync(path.join(root, 'index.html'));
+assert.ok(gz(index) / 1024 < 350, 'lite entry exceeds 350 KB gzip');
+assert.ok(fs.existsSync(path.join(root, 'app.html')), 'full application document exists');
+assert.ok(fs.existsSync(path.join(root, 'cases/sbar.html')), 'SBAR static page exists');
+assert.ok(fs.existsSync(path.join(root, 'cases/forest.html')), 'forest static page exists');
+assert.ok(fs.existsSync(path.join(root, 'toolkit/r21.html')), 'template 21 static page exists');
+for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) {
+  const b = fs.readFileSync(path.join(root, f));
+  assert.ok(gz(b) / 1024 < 350, f + ' exceeds 350 KB gzip');
+  assert.match(b.toString('utf8'), /rel="canonical"/, f + ' has canonical');
+  assert.match(b.toString('utf8'), /id="main"/, f + ' has static main content');
+}
+
+/* 2. Topics and theme first screens. */
+let app = render('#/topics');
+assert.equal(app.document.querySelectorAll('.topic-card').length, 3, 'three topic cards');
+for (const id of ['nhanes-description', 'sbar', 'lung-nodule-check']) {
+  const page = render('#/topics/' + id);
+  assert.ok(page.document.querySelector('.article-preview'), id + ' has audience/nature/output');
+  assert.ok(page.document.querySelectorAll('.blk').length >= 4, id + ' has sections');
+}
+let nhanes = render('#/topics/nhanes-description');
+assert.match(text(nhanes), /12/);
+assert.match(text(nhanes), /10/);
+assert.match(text(nhanes), /9/);
+assert.ok(nhanes.document.querySelectorAll('.topic-flow div').length === 3, 'NHANES flow has three denominators');
+let lung = render('#/topics/lung-nodule-check');
+assert.match(text(lung), /TP/);
+assert.match(text(lung), /PPV/);
+assert.ok(/P001/.test(text(lung)), 'duplicate patient visible');
+for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication', 'distill']) {
+  const page = render('#/' + theme);
+  assert.ok(page.document.querySelector('.theme-focus'), theme + ' has first-screen focus');
+  assert.ok(page.document.querySelectorAll('.theme-tasks a').length >= 4, theme + ' has task directory');
+}
+
+/* 3. Cross-section search and ten acceptance terms. */
+app = render('#/search');
+assert.match(text(app), /265/);
+assert.equal(app.document.querySelectorAll('.search-seed a').length, 10, 'ten seed terms');
+const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
+for (const term of terms) {
+  const r = render('#/search?q=' + encodeURIComponent(term));
+  assert.ok(r.document.querySelectorAll('.search-result').length > 0, 'search term has result: ' + term);
+}
+const sbar = render('#/search?q=SBAR');
+const types = [...sbar.document.querySelectorAll('.search-result')].map(x => x.dataset.resultType);
+assert.ok(types.includes('article') && types.includes('topic') && types.includes('source'), 'SBAR spans article/topic/source');
+assert.equal(render('#/search?q=SBAR&type=topic').document.querySelectorAll('.search-result').length, 1, 'type filter works');
+
+/* 4. Article preview and handoff. */
+const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({theme:a.theme,slug:a.slug}))', setup().context);
+for (const a of articles) {
+  const r = render('#/' + a.theme + '/' + a.slug);
+  assert.ok(r.document.querySelector('.article-preview'), a.slug + ' preview');
+  assert.equal(r.document.querySelectorAll('.article-preview .ap-grid > div').length, 3, a.slug + ' three preview fields');
+  assert.ok(r.document.querySelector('.article-handoff'), a.slug + ' handoff');
+}
+
+/* 5. Course and resource registry fields. */
+app = render('#/roadmap?tab=open');
+assert.equal(app.document.querySelectorAll('.course-meta').length, 9, 'nine course registries');
+assert.ok(app.document.querySelectorAll('.course-meta dt').length >= 36, 'four course fields each');
+app = render('#/library');
+assert.equal(app.document.querySelectorAll('.resource-registry').length, 49, '49 resource registries');
+assert.ok(app.document.querySelectorAll('.resource-registry dt').length >= 49 * 6, 'six resource fields each');
+app = render('#/library/sources');
+assert.equal(app.document.querySelectorAll('.src-reg').length, 135, '135 source registry lines');
+
+/* 6. Generated artifacts. */
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) assert.ok(sitemap.includes(f), 'sitemap includes ' + f);
+const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'search-index.json'), 'utf8'));
+assert.equal(searchIndex.count, 265);
+assert.equal(searchIndex.items.length, 265);
+assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline manifest');
+assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
+
+console.log('V2 OK: topics 3, search 265, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
