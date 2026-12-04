@@ -9974,7 +9974,7 @@ function renderMap() {
 
 /* ================= 开源页 ================= */
 function renderOpen() {
-  document.title = "开源 · 许可 · 贡献 · 医学 AI 分享站";
+  document.title = lang === "en" ? "Open source · Licence · Contributing · Med AI Hub" : "开源 · 许可 · 贡献 · 医学 AI 分享站";
   const publicUrl = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "请填写实际公开地址";
   const review = lang === "en" ? `    <div class="blk" id="review-tasks"><h2><i>04</i>Five first-read tasks</h2>
       <p class="lede">These five tasks test whether a first-time reader can finish unaided; they are not a satisfaction survey. Each gives only a starting point. Record the time, where the reader stalled, and the wrong turn.</p>
@@ -11031,7 +11031,7 @@ function render() {
   const practicePage = h === "practice" || h === "results" || h === "practice/resources" || Boolean(scenario);
   if (resultSlug) { const hit = resultStory && MED_ARTICLES[resultStory.target]; location.replace(hit ? "#/" + hit.theme + "/" + hit.slug : "#/latest"); return; }
   if (/^cases(?:\/|$)/.test(h)) { location.replace("#/latest"); return; }
-  if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : "三篇可验收专题") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
+  if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : t("三篇可验收专题", "Three verifiable topics")) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (mSearch) { html = renderSearch(mSearch[1] || ""); document.title = t("全站检索", "Search") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (article) { html = renderThemeArticle(article); document.title = article.title + " · 医学 AI 分享站"; }
   else if (mTheme) { html = renderThemeIndex(mTheme); document.title = mTheme.name + " · 医学 AI 分享站"; }
