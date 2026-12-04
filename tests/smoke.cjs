@@ -45,12 +45,18 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.cat-list li').length, 0, '首页目录已移除');
   assert.equal(app.document.querySelector('.latest-home'), null, '首页不再渲染空的“最新推送”占位');
   assert.equal([...app.document.querySelectorAll('.home-actions a')].length, 3, '首页有三个真实入口');
-  assert.ok(app.document.querySelector('.top-nav a[data-topnav="latest"]'), '顶部导航有全部推文');
-  assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏有全部推文');
+  assert.equal(app.document.querySelectorAll('.top-nav a[data-topnav]').length, 4, '顶部导航收为四组');
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]'), '顶部导航有医学主题');
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="learn"]'), '顶部导航有学习路线');
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="resources"]'), '顶部导航有资料与工具');
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="about"]'), '顶部导航有站点说明');
+  assert.equal(app.document.querySelector('.top-nav a[data-topnav="latest"]'), null, '顶部导航不再放空推文');
+  assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏保留全部推文入口');
+  assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]').hidden, '无推文时侧栏入口隐藏');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
   assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
+  assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]').getAttribute('href') === '#/map', '四组导航的医学主题落到主题索引');
   for (const th of themes) {
-    assert.ok(app.document.querySelector('.top-nav a[data-topnav="' + th.id + '"]'), '顶部导航有 ' + th.name);
     assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);
   }
   assert.equal([...app.document.querySelectorAll('.top-nav a')].filter(a => /七个环节|操作手册|成品样本|完整任务|数据审计/.test(a.textContent)).length, 0, '顶部导航不再出现旧栏目名');
@@ -98,7 +104,7 @@ async function main() {
     assert.ok(app.document.body.classList.contains('med-page'), th.name + ' 使用主题页版式');
     assert.equal(app.document.querySelectorAll('.medv-item').length, th.slugs.length, th.name + ' 列出全部文章');
     assert.equal(app.document.querySelectorAll('.medv-jump a').length, th.slugs.length, th.name + ' 文内跳转覆盖全部文章');
-    assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === th.id), '顶部导航高亮 ' + th.name);
+    assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === 'themes'), '顶部导航高亮医学主题 ' + th.name);
     assert.ok([...app.document.querySelectorAll('.sb-top a.on')].some(a => a.getAttribute('href') === '#/' + th.id), '侧栏高亮 ' + th.name);
     assert.ok(app.document.querySelectorAll('#pageNav button').length > 0, th.name + ' 侧栏列出本页段落');
     assert.ok(main.querySelector('.res-table table'), th.name + ' 资源表使用统一表格结构');
@@ -177,7 +183,7 @@ async function main() {
   /* ---------- 保留栏目 ---------- */
   go(app, '#/agents');
   assert.ok(app.document.querySelector('.lh-course'), 'Agent 课程已并入学习页');
-  assert.ok(app.document.querySelector('.top-nav a[data-topnav="clinical"]').classList.contains('on') === false);
+  assert.equal(app.document.querySelector('.top-nav a[data-topnav="themes"]').classList.contains('on'), false, '课程页不误亮医学主题');
   go(app, '#/toolkit');
   assert.equal(app.document.querySelectorAll('[data-tk-view]').length, 4);
   assert.equal(app.document.querySelectorAll('.tk-card').length, 109);

@@ -45,13 +45,13 @@ const search = app.document.querySelector('#med-library-search input');
 assert.ok(search, 'library search input exists');
 assert.equal(search.value, '" onfocus="alert(1)');
 assert.equal(search.getAttribute('onfocus'), null);
-assert.equal(search.getAttribute('aria-label'), '筛选本目录');
+assert.equal(search.getAttribute('aria-label'), '按名称或用途检索');
 
 /* Home offers three real starting points. */
 go(app, '#/');
 const actions = [...app.document.querySelectorAll('.home-actions a')];
 assert.equal(actions.length, 3);
-assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=0']);
+assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=r1']);
 
 /* Disclosure generator starts blank and does not assert unconfirmed facts. */
 go(app, '#/refs');
@@ -78,6 +78,8 @@ assert.equal(recipes.length, 27, '27 practical recipes');
 assert.equal(new Set(recipes.map(r => r.id)).size, 27, 'recipe IDs are unique');
 const recipeCats = ['数据清洗', '统计建模', '图表与报告', '文献与投稿', '影像与组学', '协作与复现'];
 const enDict = JSON.parse(html.match(/<script id="en-dict"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const enExtra = JSON.parse(html.match(/<script id="en-dict-extra"[^>]*>([\s\S]*?)<\/script>/)[1]);
+Object.assign(enDict, enExtra);
 const enKey = s => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
 for (const r of recipes) {
   assert.ok(recipeCats.includes(r.cat), r.id + ' has a category');
@@ -117,6 +119,12 @@ assert.match(byId.r21.code, /dat\[dat\$eligible/);
 assert.match(byId.r26.code, /write_new/);
 assert.match(byId.r26.code, /skipped/);
 assert.doesNotMatch(byId.r26.code, /\.write_text\(readme\)/);
+assert.match(byId.r3.code, /model_cols/);
+assert.match(byId.r3.code, /model_df/);
+assert.match(byId.r3.code, /k_fold_cross_validation\(\s*cph, model_df/);
+assert.match(byId.r9.code, /query_failed/);
+assert.match(byId.r9.code, /ok_no_pdf/);
+assert.match(byId.r9.code, /status_code/);
 
 /* Library category links keep the current route and point at a real section. */
 go(app, '#/library/sources');
@@ -124,6 +132,28 @@ const srcJumps = [...app.document.querySelectorAll('.src-jump a')];
 assert.equal(srcJumps.length, 10, 'ten source-category jumps');
 assert.ok(srcJumps.every(a => /^#\/library\/sources\?sec=s\d+$/.test(a.getAttribute('href'))), 'category links stay on the source page');
 assert.ok(!app.document.querySelector('.src-jump a[href^="#src-"]'), 'no bare hash jumps');
+
+/* Source directory search filters rows and reports the visible count. */
+go(app, '#/library/sources?q=SBAR');
+const sourceRows = [...app.document.querySelectorAll('[data-src-row]')];
+assert.ok(sourceRows.some(row => !row.hidden), 'source search leaves at least one visible row');
+assert.ok(sourceRows.some(row => row.hidden), 'source search hides non-matching rows');
+assert.match(app.document.querySelector('#src-status').textContent, /显示 \d+ \/ 135 条/);
+assert.ok(app.document.querySelector('#src-empty').hidden, 'source search has no empty-state false alarm');
+
+/* Stable recipe ID opens the same template, while the legacy numeric deep link stays valid. */
+go(app, '#/toolkit?r=r21');
+assert.match(app.document.querySelector('#tk-cook-view h3').textContent, /问卷/);
+assert.ok(app.document.querySelector('#tk-link-btn'), 'template exposes a copy-link button');
+assert.ok(app.document.querySelector('.tk-guide'), 'template shows minimum-input acceptance card');
+assert.match(app.document.querySelector('.tk-guide').textContent, /α=1/);
+go(app, '#/toolkit?r=0');
+assert.equal(app.document.querySelectorAll('#tk-cook-view .tk-cook-meta>div').length, 3, 'legacy numeric recipe deep link still renders');
+
+/* Unknown fragment gets a recoverable not-found page, not the homepage. */
+go(app, '#/this-page-does-not-exist');
+assert.match(app.document.querySelector('#main').textContent, /页面未找到/);
+assert.ok(app.document.querySelector('#main a[href="#/map"]'), 'not-found page links back to themes');
 
 /* Forest plot is present and carries the constructed-data caption. */
 go(app, '#/evidence/systematic-review-forest');
