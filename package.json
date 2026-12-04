@@ -7,7 +7,8 @@
     "test": "node tests/smoke.cjs && node tests/scan.cjs && node tests/i18n.cjs && node tests/regressions.cjs && node tests/v2.cjs && node build/validate.cjs",
     "build": "node build/build.cjs",
     "validate": "node build/validate.cjs",
-    "offline": "node build/build.cjs && pwsh -NoProfile -File build/offline.ps1"
+    "offline": "node build/build.cjs && pwsh -NoProfile -File build/offline.ps1",
+    "share": "node build/share-png.cjs"
   },
   "devDependencies": {
     "linkedom": "0.18.15"

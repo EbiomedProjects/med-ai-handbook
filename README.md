@@ -28,7 +28,8 @@ index.html          轻首页（首屏预算；不含完整应用与词典）
 app.html            完整应用（HTML + CSS + JS；英文词典外置）
 cases/              预生成静态正文：sbar.html、forest.html
 toolkit/r21.html    预生成模板 21
-assets/share-*.svg  分享图
+assets/share-*.svg  分享图（1200×630）
+assets/share-*.png  分享图 PNG 导出
 assets/en-dict.json 英文词典（英文模式按需加载）
 search-index.json   265 条跨栏目索引
 sitemap.xml         规范链接与入口清单
