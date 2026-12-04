@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { parseHTML } = require('linkedom');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'Expected the inline application script');
 
@@ -14,7 +14,7 @@ function setup({ hash = '#/', blockedStorage = false, reducedMotion = true } = {
   const { document, window: domWindow } = parseHTML(html);
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
   domWindow.HTMLElement.prototype.focus = function () {};
-  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/index.html', href: 'file:///C:/site/index.html', replace(value) { this.hash = value; } };
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/app.html', href: 'file:///C:/site/app.html', replace(value) { this.hash = value; } };
   const memory = new Map();
   const localStorage = {
     getItem(key) { if (blockedStorage) throw Error('storage denied'); return memory.get(key) ?? null; },

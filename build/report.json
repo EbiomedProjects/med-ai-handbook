@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-04T05:03:35.727Z",
+  "entry": "app.html",
+  "bytes": {
+    "raw": 1740250,
+    "gzip": 599428,
+    "kbGzip": 585.4
+  },
+  "counts": {
+    "themes": 6,
+    "articles": 31,
+    "topics": 3,
+    "recipes": 27,
+    "courses": 9,
+    "sources": 135,
+    "library": 49,
+    "search": 265
+  },
+  "termHits": [
+    {
+      "term": "SBAR",
+      "hits": 3,
+      "types": [
+        "article",
+        "topic",
+        "source"
+      ]
+    },
+    {
+      "term": "MIMIC-IV",
+      "hits": 2,
+      "types": [
+        "resource",
+        "source"
+      ]
+    },
+    {
+      "term": "多重插补",
+      "hits": 1,
+      "types": [
+        "recipe"
+      ]
+    },
+    {
+      "term": "NHANES",
+      "hits": 8,
+      "types": [
+        "article",
+        "topic",
+        "resource",
+        "source"
+      ]
+    },
+    {
+      "term": "森林图",
+      "hits": 1,
+      "types": [
+        "article"
+      ]
+    },
+    {
+      "term": "Cronbach",
+      "hits": 1,
+      "types": [
+        "recipe"
+      ]
+    },
+    {
+      "term": "肺结节",
+      "hits": 2,
+      "types": [
+        "article",
+        "source"
+      ]
+    },
+    {
+      "term": "PRISMA",
+      "hits": 7,
+      "types": [
+        "article",
+        "resource",
+        "source",
+        "recipe"
+      ]
+    },
+    {
+      "term": "数据泄漏",
+      "hits": 1,
+      "types": [
+        "article"
+      ]
+    },
+    {
+      "term": "问卷",
+      "hits": 3,
+      "types": [
+        "article",
+        "source",
+        "recipe"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "6 themes",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "31 articles",
+      "ok": true,
+      "detail": "31"
+    },
+    {
+      "name": "31 unique article slugs",
+      "ok": true,
+      "detail": "duplicate slug"
+    },
+    {
+      "name": "3 topics",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "27 templates",
+      "ok": true,
+      "detail": "27"
+    },
+    {
+      "name": "9 courses",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "name": "9 course registry entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "135 source entries",
+      "ok": true,
+      "detail": "135"
+    },
+    {
+      "name": "49 resource cards",
+      "ok": true,
+      "detail": "49"
+    },
+    {
+      "name": "topic article refs resolve",
+      "ok": true,
+      "detail": "[{\"id\":\"nhanes-description\",\"theme\":\"clinical\",\"article\":\"nhanes-bmi-sbp\",\"template\":\"r10\"},{\"id\":\"sbar\",\"theme\":\"communication\",\"article\":\"sbar-handover\",\"template\":\"r21\"},{\"id\":\"lung-nodule-check\",\"theme\":\"imaging\",\"article\":\"lung-nodule-validation\",\"template\":\"r13\"}]"
+    },
+    {
+      "name": "topic template refs resolve",
+      "ok": true,
+      "detail": "[\"r10\",\"r21\",\"r13\"]"
+    },
+    {
+      "name": "article handoff templates resolve",
+      "ok": true,
+      "detail": "missing template"
+    },
+    {
+      "name": "NHANES flow 12→10→9",
+      "ok": true,
+      "detail": "{\"interviewed\":12,\"examined\":10,\"valid\":9}"
+    },
+    {
+      "name": "lung matrix .5 = 6/4/2/8",
+      "ok": true,
+      "detail": "{\"tp\":6,\"fp\":4,\"fn\":2,\"tn\":8}"
+    },
+    {
+      "name": "lung matrix .7 = 4/1/4/11",
+      "ok": true,
+      "detail": "{\"tp\":4,\"fp\":1,\"fn\":4,\"tn\":11}"
+    },
+    {
+      "name": "duplicate patient split is detected",
+      "ok": true,
+      "detail": "[[\"P001\",[\"train\",\"validation\"]]]"
+    },
+    {
+      "name": "cross index has 265 rows",
+      "ok": true,
+      "detail": "265"
+    },
+    {
+      "name": "ten acceptance terms all hit",
+      "ok": true,
+      "detail": "[{\"term\":\"SBAR\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":8,\"types\":[\"article\",\"topic\",\"resource\",\"source\"]},{\"term\":\"森林图\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":2,\"types\":[\"article\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+    },
+    {
+      "name": "search spans more than one section",
+      "ok": true,
+      "detail": "[{\"term\":\"SBAR\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":8,\"types\":[\"article\",\"topic\",\"resource\",\"source\"]},{\"term\":\"森林图\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":2,\"types\":[\"article\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+    }
+  ]
+}

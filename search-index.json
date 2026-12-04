@@ -1,0 +1,1861 @@
+{
+ "generatedAt": "2026-12-04",
+ "count": 265,
+ "items": [
+  {
+   "type": "article",
+   "title": "从 NHANES 数据看 BMI 与血压的关联",
+   "href": "#/clinical/nhanes-bmi-sbp",
+   "summary": "文件清单与字段作用表、七步流转人数、构造描述表（700 人）、三幅图的编排与图注要求。",
+   "meta": "场景 01 · 公共数据库横断面研究 · 横断面 · 复杂抽样 · 构造算例 · 约 12 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从住院记录整理入院早期检验",
+   "href": "#/clinical/ehr-index-creatinine",
+   "summary": "表关系、180→178→175→174→118→100 的流转、构造年龄组描述表、清洗日志与疑问清单。",
+   "meta": "场景 02 · 电子病历回顾性队列 · 电子病历 · 三表关联 · 构造算例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "五人三表中的数据关联",
+   "href": "#/clinical/five-patients-three-tables",
+   "summary": "两张原始明细表、一张异常发现表、六行与三行的计数对比。",
+   "meta": "完整小样例 A · 关联与异常 · 小样例 · 可逐行验算 · 构造数据 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "比较两种起始用药后的住院情况",
+   "href": "#/clinical/new-user-hospitalization",
+   "summary": "设计要素表、2,000→1,200 的筛选流程、时间区间片段、构造人年与粗发生率表。",
+   "meta": "场景 03 · 新用药者随访 · 药物流行病学 · 竞争风险 · 构造算例 · 约 14 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从康复随访记录到组间比较",
+   "href": "#/clinical/rehab-trial-repeated-measures",
+   "summary": "四类文件表、150→120 与 337/360 的流转、构造三时点均值表、三幅图安排。",
+   "meta": "场景 04 · 两组平行随机试验 · 随机试验 · 重复测量 · 构造算例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "多中心：同名变量为何含义不同",
+   "href": "#/clinical/multicentre-baseline-creatinine",
+   "summary": "跨中心映射表、原始值追溯、例外清单、每一步患者数。",
+   "meta": "补充专题 06 · 字段映射 · 多中心 · 字段映射 · 方法专题 · 约 7 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从显微图像和 qPCR 记录到实验图表",
+   "href": "#/omics/microscopy-qpcr",
+   "summary": "四类材料表、六个生物重复的层级、分割与汇总规则、ΔΔCq 算例与散点图安排。",
+   "meta": "场景 09 · 基础实验数据整理 · 湿实验 · 图像分割 · qPCR · 构造算例"
+  },
+  {
+   "type": "article",
+   "title": "从表达计数到差异基因与候选解释",
+   "href": "#/omics/bulk-rnaseq-dex",
+   "summary": "两个获取起点、六项核查、配对设计代码骨架、四行倍数变化算例、五幅图的证据线。",
+   "meta": "场景 06 · bulk RNA-seq · 转录组 · 配对设计 · 构造算例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从细胞质控回到供者层面的比较",
+   "href": "#/omics/scrna-donor-level",
+   "summary": "四层映射表、10,000→8,200 的质控流转、六名供者的比例算例、两种汇总口径的差别。",
+   "meta": "场景 07 · 多样本单细胞 · 单细胞 · 供者层级 · 构造算例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "基因组学：变异记录与个体结论分开",
+   "href": "#/omics/clinvar-record-vs-patient",
+   "summary": "数据库记录对照表的字段清单、分类分歧的处理方式、不能从记录直接推出的结论。",
+   "meta": "补充专题 11 · 变异解读边界 · 变异解读 · 数据库记录 · 方法专题 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "预测目标、变量可用时间与患者划分",
+   "href": "#/imaging/prediction-target-and-timing",
+   "summary": "目标定义对照、变量可得性清单、划分检查项、泄漏自查表。",
+   "meta": "方法说明 · 建模前的三个决定 · 方法说明 · 标签泄漏 · 患者划分 · 约 10 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从肺结节标注到模型验证报告",
+   "href": "#/imaging/lung-nodule-validation",
+   "summary": "五层标识表、240→200 的纳入流程、120/40/40 划分、构造混淆矩阵与五项指标、五幅图安排。",
+   "meta": "场景 08 · 影像与模型验证 · 医学影像 · 患者划分 · 构造算例 · 约 14 分钟"
+  },
+  {
+   "type": "article",
+   "title": "从文献检索到一张森林图",
+   "href": "#/evidence/systematic-review-forest",
+   "summary": "检索流转 240→6 篇报告/4 项研究、提取字段表、RR 0.647（近似区间 0.500–0.839）的算例、森林图与 PRISMA 图安排。",
+   "meta": "场景 05 · 系统评价与 Meta 分析 · 系统评价 · 合并算例 · 构造研究 · 约 15 分钟"
+  },
+  {
+   "type": "article",
+   "title": "同一项研究的论文与登记信息",
+   "href": "#/evidence/paper-versus-registration",
+   "summary": "论文—注册方案对照表（字段、来源位置、日期、差异、待确认问题）。",
+   "meta": "补充专题 03 · 证据解读 · 证据解读 · 试验注册 · 方法专题 · 约 7 分钟"
+  },
+  {
+   "type": "article",
+   "title": "一个数字贯穿结果、图表与摘要",
+   "href": "#/evidence/one-number-through-paper",
+   "summary": "数字追溯表、差异清单、复算记录、待作者确认事项。",
+   "meta": "补充专题 05 · 写作与投稿 · 写作 · 数字闭合 · 方法专题 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "外审手稿与 AI 工具权限",
+   "href": "#/evidence/peer-review-confidentiality",
+   "summary": "政策核对表、允许/禁止/待确认的资料清单、通用审稿问题框架。",
+   "meta": "补充专题 07 · 审稿与保密 · 审稿 · 保密 · 方法专题 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "怎样评价一门医学课程的学习成果",
+   "href": "#/communication/course-evaluation",
+   "summary": "五类文件表、120→100→92/84/12 的参与流转、反向计分算例、构造前后测表、联合展示表。",
+   "meta": "场景 10 · 医学教育研究 · 医学教育 · 问卷与访谈 · 构造算例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "护理交班：从虚构记录到 SBAR",
+   "href": "#/communication/sbar-handover",
+   "summary": "四段交班稿、原文定位表、未确认事项清单。",
+   "meta": "补充专题 01 · 病例与交班 · 交班 · SBAR · 虚构案例 · 约 7 分钟"
+  },
+  {
+   "type": "article",
+   "title": "病历中的事实、计划与未报告",
+   "href": "#/communication/record-fact-plan-unknown",
+   "summary": "五行结构化表、每条信息的时间与类型、不能推出的结论。",
+   "meta": "完整小样例 B · 结构化 · 小样例 · 结构化 · 构造数据 · 约 4 分钟"
+  },
+  {
+   "type": "article",
+   "title": "AI 临床记录：定位遗漏、添加与否定词错误",
+   "href": "#/communication/ai-note-errors",
+   "summary": "原文—字段—证据—错误类型表、人工修订稿、复核优先级。",
+   "meta": "补充专题 04 · 记录核对 · 临床记录 · 错误分类 · 虚构案例 · 约 8 分钟"
+  },
+  {
+   "type": "article",
+   "title": "患者教育：让患教材料适合读者",
+   "href": "#/communication/patient-education-rewrite",
+   "summary": "原文/改写/审校三栏表、回述问题、版本记录。",
+   "meta": "补充专题 02 · 患者材料 · 患教 · 健康素养 · 方法专题 · 约 7 分钟"
+  },
+  {
+   "type": "article",
+   "title": "药学：出入院用药三段对照",
+   "href": "#/communication/medication-differences",
+   "summary": "三阶段清单、差异表（药物 A、B）、需确认事项、来源记录。",
+   "meta": "补充专题 08 · 完整小样例 D · 用药核对 · 构造案例 · 约 5 分钟"
+  },
+  {
+   "type": "article",
+   "title": "老年照护：功能信息与诊断同一时间线",
+   "href": "#/communication/older-adult-function",
+   "summary": "功能与照护需求表、来源时间线、待核问题清单。",
+   "meta": "补充专题 09 · 照护沟通 · 老年照护 · 功能评估 · 虚构案例 · 约 7 分钟"
+  },
+  {
+   "type": "article",
+   "title": "康复教学：区分目标、测量结果与方案",
+   "href": "#/communication/rehab-goals-measures",
+   "summary": "目标—测量—干预—随访四栏表、信息缺口、专业人员决定实际计划。",
+   "meta": "补充专题 10 · 康复记录 · 康复 · 记录类型 · 虚构案例 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "精神健康教学：尊重性沟通与转介案例",
+   "href": "#/communication/mental-health-communication",
+   "summary": "模拟对话、沟通观察记录、教师反馈、知识来源。",
+   "meta": "补充专题 12 · 沟通教学 · 沟通教学 · 转介边界 · 虚构脚本 · 约 6 分钟"
+  },
+  {
+   "type": "article",
+   "title": "一次 0.91 的项目复盘：高分从哪来，又该信到哪一步",
+   "href": "#/distill/prediction-project-postmortem",
+   "summary": "一张版本对照表、一条可复跑的验证流程、三句能对外的结论与三句不能说的话。",
+   "meta": "复盘 01 · 预测模型项目 · 预测模型 · 数据泄漏 · 构造复盘 · 约 14 分钟"
+  },
+  {
+   "type": "article",
+   "title": "审计编制：把一个人的手感变成一队人的清单",
+   "href": "#/distill/audit-into-checklist",
+   "summary": "一张 12 项审计表、一份抽样记录、一条分歧升级路径，以及可对外说明的审计边界。",
+   "meta": "复盘 02 · 审计分工 · 审计 · 分工 · 构造示例 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "环境没坏，是脚本用了另一个解释器",
+   "href": "#/distill/environment-and-path",
+   "summary": "一张环境对照表、一条最小验证命令、一段可交给别人的启动脚本。",
+   "meta": "复盘 03 · 环境与路径 · 环境 · 解释器 · 构造排错 · 约 12 分钟"
+  },
+  {
+   "type": "article",
+   "title": "长任务半夜失败：从哪里恢复，而不是整条重跑",
+   "href": "#/distill/long-task-recovery",
+   "summary": "一份运行状态页、一条断点命令、一份“哪些能复用、哪些必须重算”的清单。",
+   "meta": "复盘 04 · 长任务与状态 · 长任务 · 日志 · 构造复盘 · 约 13 分钟"
+  },
+  {
+   "type": "article",
+   "title": "图表版本锁定：正文引用的到底是哪一版",
+   "href": "#/distill/figure-version-lock",
+   "summary": "一张版本矩阵、一份图表核对表、一条“从数据到图”的重跑命令。",
+   "meta": "复盘 05 · 图表与版本 · 图表 · 版本 · 构造复盘 · 约 12 分钟"
+  },
+  {
+   "type": "article",
+   "title": "项目交接：让下一个人半小时内能接上",
+   "href": "#/distill/project-handover-memory",
+   "summary": "一页状态说明、一张目录地图、一份未决清单，以及一次 30 分钟接手演练。",
+   "meta": "复盘 06 · 交接与记忆 · 交接 · 状态页 · 构造示例 · 约 12 分钟"
+  },
+  {
+   "type": "topic",
+   "title": "从 NHANES 原始记录到一张描述表",
+   "href": "#/topics/nhanes-description",
+   "summary": "一张均值表最容易错的地方不是小数点，而是“谁进了分母”。这份样板把 12 条合成记录走成 12→10→9 的样本流转，并用同一批记录复算加权均值。",
+   "meta": "专题样板 01 · 分母与权重"
+  },
+  {
+   "type": "topic",
+   "title": "从交班记录到 SBAR：否定句与缺失信息怎么处理",
+   "href": "#/topics/sbar",
+   "summary": "把一句口语交班拆成四段，不是把原话换个顺序。每一句要标明它是事实、计划、阴性发现还是待核实；缺失的信息要进入请求，而不是被补成事实。",
+   "meta": "专题样板 02 · 逐句核验"
+  },
+  {
+   "type": "topic",
+   "title": "从预测结果到模型核查：先看分母，再看 AUC",
+   "href": "#/topics/lung-nodule-check",
+   "summary": "同一批合成评分，阈值从 0.50 改到 0.70，敏感度、特异度和阳性预测值都会变。再检查分组表：同一患者同时出现在训练和验证，应先停止，而不是继续比较 AUC。",
+   "meta": "专题样板 03 · 阈值与分组"
+  },
+  {
+   "type": "resource",
+   "title": "Anatomy & Physiology 2e",
+   "href": "#/library/foundations?item=osu-ap",
+   "summary": "按器官系统查解剖、生理和示意图。",
+   "meta": "俄勒冈州立大学 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Anatomy and Physiology 2e",
+   "href": "#/library/foundations?item=openstax-ap",
+   "summary": "第二版系统教材，适合按章查人体结构与功能。",
+   "meta": "OpenStax · 莱斯大学 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Microbiology",
+   "href": "#/library/foundations?item=openstax-micro",
+   "summary": "按章节查普通微生物学及与健康相关的基础术语。",
+   "meta": "OpenStax · 莱斯大学 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "WHO 指南目录",
+   "href": "#/library/clinical?item=who-guidelines",
+   "summary": "按卫生主题查指南原文，确认发布日期与适用范围。",
+   "meta": "世界卫生组织 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "NICE 已发布指南与标准",
+   "href": "#/library/clinical?item=nice-guidance",
+   "summary": "查已发布的英国指南，适合核对证据与适用人群。",
+   "meta": "英国 NICE · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "医疗质量安全监测指标",
+   "href": "#/library/clinical?item=nhc-quality",
+   "summary": "查 2025 年版核心制度监测指标及官方发布文号。",
+   "meta": "国家卫生健康委 · 辽宁省卫健委转载 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "医疗机构感染防控资料",
+   "href": "#/library/clinical?item=cdc-control",
+   "summary": "集中检索常规防控、隔离、手卫生和消毒相关指南。",
+   "meta": "美国 CDC · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "MSD 诊疗手册专业版",
+   "href": "#/library/clinical?item=msd-cn",
+   "summary": "按专科快速查概念、常见疾病索引和医学术语。",
+   "meta": "MSD Manuals · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "MedlinePlus 简体中文患者材料",
+   "href": "#/library/clinical?item=medline-cn",
+   "summary": "找中文患者教育材料，适合准备沟通或核对表达。",
+   "meta": "美国国家医学图书馆 NLM · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "PubMed",
+   "href": "#/library/evidence?item=pubmed",
+   "summary": "检索医学论文、摘要与 PMID，并定位期刊原文。",
+   "meta": "美国国家医学图书馆 NLM · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "PMC Open Access Subset",
+   "href": "#/library/evidence?item=pmc-open",
+   "summary": "查 PMC 中可按具体许可复用的开放全文子集。",
+   "meta": "美国国家医学图书馆 NLM · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Cochrane 证据摘要",
+   "href": "#/library/evidence?item=cochrane",
+   "summary": "按主题查系统综述的通俗摘要和对证据把握程度的说明。",
+   "meta": "Cochrane · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "ClinicalTrials.gov",
+   "href": "#/library/evidence?item=trials",
+   "summary": "按试验编号、疾病或干预查注册记录及已提交结果。",
+   "meta": "美国国家医学图书馆 NLM · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "EQUATOR 研究报告规范",
+   "href": "#/library/research?item=equator",
+   "summary": "先按研究设计找到适用的报告清单，例如随机试验、观察性研究或病例。",
+   "meta": "EQUATOR Network · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "PRISMA 2020",
+   "href": "#/library/research?item=prisma",
+   "summary": "查系统评价报告清单和流程图，核对检索与筛选是否交代完整。",
+   "meta": "PRISMA 团队 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "Cochrane Handbook",
+   "href": "#/library/research?item=cochrane-handbook",
+   "summary": "查检索与筛选、偏倚、证据综合和结果解读的方法章节。",
+   "meta": "Cochrane · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "R",
+   "href": "#/library/research?item=r-project",
+   "summary": "用脚本记录统计、图表和可复跑分析。",
+   "meta": "R Project · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "jamovi",
+   "href": "#/library/research?item=jamovi",
+   "summary": "用图形界面查看描述统计、基础模型及分析结果。",
+   "meta": "jamovi Project · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "Zotero",
+   "href": "#/library/research?item=zotero",
+   "summary": "管理文献、去重并生成引文，适合组会和稿件准备。",
+   "meta": "Corporation for Digital Scholarship · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "WHO Data",
+   "href": "#/library/data?item=who-data",
+   "summary": "用国家和指标查健康统计，先看定义、来源与年份。",
+   "meta": "世界卫生组织 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "中国疾病预防控制中心",
+   "href": "#/library/data?item=china-cdc",
+   "summary": "查国内公共卫生专题、公告和疾控资料。",
+   "meta": "中国疾控中心 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "NHANES",
+   "href": "#/library/data?item=nhanes",
+   "summary": "查美国健康营养调查、周期、变量文档与公开数据入口。",
+   "meta": "美国 CDC · NCHS · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "MIMIC-IV",
+   "href": "#/library/data?item=mimic",
+   "summary": "查看重症与院内数据文档和访问申请。",
+   "meta": "PhysioNet · 需申请"
+  },
+  {
+   "type": "resource",
+   "title": "Fiji / ImageJ",
+   "href": "#/library/digital?item=fiji",
+   "summary": "查看科研影像测量、批量处理和插件入口。",
+   "meta": "ImageJ 社区 · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "医学教育中的 AI 使用原则",
+   "href": "#/library/digital?item=aamc-ai",
+   "summary": "查医学教育中 AI 使用、数据治理与人工监督的原则。",
+   "meta": "AAMC · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "站内 Agent 教程",
+   "href": "#/library/digital?item=agent-guide",
+   "summary": "从文件处理到工具调用、权限与回归评估。",
+   "meta": "本站 · 本站专题"
+  },
+  {
+   "type": "resource",
+   "title": "医学场景详解",
+   "href": "#/library/digital?item=medical-ai",
+   "summary": "查证据检索、模拟交班和模型评估等具体做法。",
+   "meta": "本站 · 本站专题"
+  },
+  {
+   "type": "resource",
+   "title": "Nursing Fundamentals 2e",
+   "href": "#/library/foundations?item=open-rn",
+   "summary": "按主题查护理基础、沟通与患者安全。",
+   "meta": "Open RN · Wisconsin Technical College System · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "NYU Langone 虚拟显微镜",
+   "href": "#/library/foundations?item=nyu-scope",
+   "summary": "从高校入口查虚拟切片资源，辅助组织结构观察。",
+   "meta": "纽约大学朗格尼医学中心 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "DailyMed",
+   "href": "#/library/clinical?item=daily-med",
+   "summary": "按药品名称核对美国药品标签及其更新信息。",
+   "meta": "美国国家医学图书馆 NLM · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "国家卫生健康委规范性文件",
+   "href": "#/library/clinical?item=nhc-files",
+   "summary": "查中国卫生健康政策文件、标题、发布日期与原文。",
+   "meta": "国家卫生健康委 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "TeachMeAnatomy",
+   "href": "#/library/foundations?item=teachmeanatomy",
+   "summary": "按人体系统组织的医学解剖学精讲与高清晰度示意图，附临床关联要点。",
+   "meta": "TeachMeSeries · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "Histology Guide（虚拟组织学图谱）",
+   "href": "#/library/foundations?item=histology-guide",
+   "summary": "免费在线高倍虚拟显微镜切片库，覆盖全身正常器官组织学结构标注。",
+   "meta": "University of Minnesota 等共建 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "StatPearls (NCBI Bookshelf)",
+   "href": "#/library/foundations?item=statpearls",
+   "summary": "同行评审的开放获取医学百科全书，覆盖基础医学、药理与各临床专科疾病综述。",
+   "meta": "美国国家医学图书馆 · NCBI · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Radiopaedia（开放放射学百科与病例库）",
+   "href": "#/library/clinical?item=radiopaedia",
+   "summary": "全球最大开放放射影像百科与脱敏教学病例库，涵盖 CT、MRI 与 X 线阅片征象。",
+   "meta": "Radiopaedia.org · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Cochrane Library（系统评价总库）",
+   "href": "#/library/evidence?item=cochrane-library",
+   "summary": "全球循证医学干预评价权威库，全部系统评价摘要与通俗语言总结（PLS）免费开放。",
+   "meta": "Cochrane 协作网 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "PROSPERO（系统评价前瞻性注册平台）",
+   "href": "#/library/evidence?item=prospero",
+   "summary": "国际前瞻性系统评价与 Meta 分析注册库，立项查重与方案透明披露必用。",
+   "meta": "约克大学 CRD / NIHR · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "EQUATOR Network（国际报告规范总库）",
+   "href": "#/library/evidence?item=equator-network",
+   "summary": "汇总 CONSORT、STROBE、PRISMA、TRIPOD+AI、CLAIM 等数百条医学研究报告规范。",
+   "meta": "EQUATOR Network · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Retraction Watch Database（撤稿核查库）",
+   "href": "#/library/evidence?item=retraction-watch",
+   "summary": "全球学术撤稿与更正论文追踪数据库，写综述与引文核验时用于排查已被撤稿文献。",
+   "meta": "Center for Scientific Integrity / Crossref · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "Biostatistics for Biomedical Research",
+   "href": "#/library/research?item=harrell-bbr",
+   "summary": "经典生物医学统计学开放教材，深入浅出讲清假设检验误区、样本量与生存分析。",
+   "meta": "Frank Harrell · 范德堡大学 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Regression Modeling Strategies (RMS)",
+   "href": "#/library/research?item=harrell-rms",
+   "summary": "临床预测模型开发、限制性立方样条、Bootstrap 内部验证与校准度评估权威教材。",
+   "meta": "Frank Harrell · 范德堡大学 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "R for Data Science (2e)",
+   "href": "#/library/research?item=r4ds",
+   "summary": "R 语言 Tidyverse 数据清洗、表格重塑、缺失值排查与 ggplot2 可视化开源经典教材。",
+   "meta": "Hadley Wickham 等 · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "Bioconductor 组学分析标准流程",
+   "href": "#/library/research?item=bioconductor-wf",
+   "summary": "面向 RNA-seq、单细胞测序、甲基化与流式细胞术的开源 R/Bioconductor 官方工作流。",
+   "meta": "Bioconductor Project · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "NCI GDC / TCGA 癌症基因组门户",
+   "href": "#/library/data?item=gdc-portal",
+   "summary": "TCGA、TARGET 等大规模癌症队列官方门户，提供公开临床表与基因表达矩阵下载。",
+   "meta": "美国国家癌症研究所 · NCI · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "GBD Results Tool（全球疾病负担查询）",
+   "href": "#/library/data?item=gbd-ihme",
+   "summary": "查询全球 200 余个国家和地区 300 多种疾病的发病率、死亡率、DALYs 与危险因素归因。",
+   "meta": "IHME · 华盛顿大学 · 公开可读"
+  },
+  {
+   "type": "resource",
+   "title": "Dryad Digital Repository（开放科研数据仓）",
+   "href": "#/library/data?item=dryad",
+   "summary": "大量医学与生命科学期刊论文配套的原始表格与代码归档库，均带独立 DOI。",
+   "meta": "Dryad · 开放许可"
+  },
+  {
+   "type": "resource",
+   "title": "3D Slicer（开源医学影像分析平台）",
+   "href": "#/library/digital?item=3d-slicer",
+   "summary": "开源免费医学影像处理软件，支持 DICOM 读入、三维重建、ROI 分割与 SlicerRadiomics 组学提取。",
+   "meta": "Slicer Community · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "ITK-SNAP（三维医学影像标注工具）",
+   "href": "#/library/digital?item=itk-snap",
+   "summary": "轻量级开源医学影像三维可视化与半自动区域生长分割工具，影像 AI 标注常用。",
+   "meta": "宾夕法尼亚大学 / 犹他大学 · 开源软件"
+  },
+  {
+   "type": "resource",
+   "title": "QuPath（开源数字病理全切片分析）",
+   "href": "#/library/digital?item=qupath",
+   "summary": "主流开源全切片病理图像（WSI）浏览、细胞核检测、免疫组化阳性率定量与批处理脚本软件。",
+   "meta": "爱丁堡大学 Pete Bankhead 团队 · 开源软件"
+  },
+  {
+   "type": "source",
+   "title": "PubMed User Guide",
+   "href": "#/library/sources?q=PubMed%20User%20Guide",
+   "summary": "高级检索、字段、Search Details、导出。",
+   "meta": "PubMed 使用指南 · 官方手册"
+  },
+  {
+   "type": "source",
+   "title": "Cochrane Handbook for Systematic Reviews of Interventions",
+   "href": "#/library/sources?q=Cochrane%20Handbook%20for%20Systematic%20Reviews%20of%20Interventions",
+   "summary": "干预系统评价的方案、检索、筛选、提取、偏倚与综合。",
+   "meta": "Cochrane 干预系统评价手册 · 方法学手册"
+  },
+  {
+   "type": "source",
+   "title": "PRISMA 2020",
+   "href": "#/library/sources?q=PRISMA%202020",
+   "summary": "明确其主要针对系统评价报告，不替代系统评价的方法训练。",
+   "meta": "PRISMA 2020（系统评价报告规范） · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "PRISMA flow diagram",
+   "href": "#/library/sources?q=PRISMA%20flow%20diagram",
+   "summary": "按新/更新综述和来源区分模板；页面说明模板采用 CC BY 4.0。",
+   "meta": "PRISMA 流程图 · 官方模板"
+  },
+  {
+   "type": "source",
+   "title": "PRISMA translations",
+   "href": "#/library/sources?q=PRISMA%20translations",
+   "summary": "有简体中文清单，翻译版本与可用文件依项目而异。",
+   "meta": "PRISMA 译文目录 · 官方翻译目录"
+  },
+  {
+   "type": "source",
+   "title": "EQUATOR 规范与翻译目录",
+   "href": "#/library/sources?q=EQUATOR%20%E8%A7%84%E8%8C%83%E4%B8%8E%E7%BF%BB%E8%AF%91%E7%9B%AE%E5%BD%95",
+   "summary": "按设计查找可用清单和翻译。",
+   "meta": "undefined · 规范目录"
+  },
+  {
+   "type": "source",
+   "title": "LLM 辅助系统评价的系统综述",
+   "href": "#/library/sources?q=LLM%20%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F%E8%AF%84%E4%BB%B7%E7%9A%84%E7%B3%BB%E7%BB%9F%E7%BB%BC%E8%BF%B0",
+   "summary": "纳入多个评估，筛选与数据提取表现随任务和研究不同而变化。",
+   "meta": "undefined · 同行评议研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "Cochrane 数据上评估 LLM 筛选与偏倚评价",
+   "href": "#/library/sources?q=Cochrane%20%E6%95%B0%E6%8D%AE%E4%B8%8A%E8%AF%84%E4%BC%B0%20LLM%20%E7%AD%9B%E9%80%89%E4%B8%8E%E5%81%8F%E5%80%9A%E8%AF%84%E4%BB%B7",
+   "summary": "不同任务及偏倚评价领域表现不同。",
+   "meta": "undefined · 研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "Cochrane 证据确定性章节",
+   "href": "#/library/sources?q=Cochrane%20%E8%AF%81%E6%8D%AE%E7%A1%AE%E5%AE%9A%E6%80%A7%E7%AB%A0%E8%8A%82",
+   "summary": "按结局评价证据确定性并说明判断理由。",
+   "meta": "undefined · 方法学手册"
+  },
+  {
+   "type": "source",
+   "title": "AI 文献筛选方法系统综述",
+   "href": "#/library/sources?q=AI%20%E6%96%87%E7%8C%AE%E7%AD%9B%E9%80%89%E6%96%B9%E6%B3%95%E7%B3%BB%E7%BB%9F%E7%BB%BC%E8%BF%B0",
+   "summary": "作者讨论召回率与筛选工作量的权衡。",
+   "meta": "undefined · 系统综述，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "NLM PubMed 数据下载与 API",
+   "href": "#/library/sources?q=NLM%20PubMed%20%E6%95%B0%E6%8D%AE%E4%B8%8B%E8%BD%BD%E4%B8%8E%20API",
+   "summary": "区分书目数据、更新文件与 API。",
+   "meta": "undefined · 官方接口说明"
+  },
+  {
+   "type": "source",
+   "title": "Europe PMC REST API",
+   "href": "#/library/sources?q=Europe%20PMC%20REST%20API",
+   "summary": "支持文献元数据及部分开放内容链接。",
+   "meta": "Europe PMC REST 接口 · 官方接口说明"
+  },
+  {
+   "type": "source",
+   "title": "RECORD statement",
+   "href": "#/library/sources?q=RECORD%20statement",
+   "summary": "STROBE 的常规收集健康数据扩展。",
+   "meta": "RECORD 声明（常规收集健康数据报告规范） · 同行评议规范"
+  },
+  {
+   "type": "source",
+   "title": "EHR 数据质量统一术语框架",
+   "href": "#/library/sources?q=EHR%20%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E7%BB%9F%E4%B8%80%E6%9C%AF%E8%AF%AD%E6%A1%86%E6%9E%B6",
+   "summary": "一致性、完整性、合理性及内部/外部核验。",
+   "meta": "undefined · 同行评议方法论文"
+  },
+  {
+   "type": "source",
+   "title": "临床数据质量的生命周期视角",
+   "href": "#/library/sources?q=%E4%B8%B4%E5%BA%8A%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F%E7%9A%84%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E8%A7%86%E8%A7%92",
+   "summary": "提供时间、唯一性等例子。",
+   "meta": "undefined · 同行评议论文"
+  },
+  {
+   "type": "source",
+   "title": "OHDSI DataQualityDashboard 检查索引",
+   "href": "#/library/sources?q=OHDSI%20DataQualityDashboard%20%E6%A3%80%E6%9F%A5%E7%B4%A2%E5%BC%95",
+   "summary": "为 OMOP CDM 提供参数化检查。",
+   "meta": "OHDSI 数据质量看板：检查项索引 · 软件官方文档"
+  },
+  {
+   "type": "source",
+   "title": "OHDSI DataQualityDashboard 教程",
+   "href": "#/library/sources?q=OHDSI%20DataQualityDashboard%20%E6%95%99%E7%A8%8B",
+   "summary": "合成数据、质量检查与阈值说明。",
+   "meta": "OHDSI 数据质量看板：教程 · 社区官方教程"
+  },
+  {
+   "type": "source",
+   "title": "The Epidemiologist R Handbook：数据清理",
+   "href": "#/library/sources?q=The%20Epidemiologist%20R%20Handbook%EF%BC%9A%E6%95%B0%E6%8D%AE%E6%B8%85%E7%90%86",
+   "summary": "展示流行病学数据清理步骤。",
+   "meta": "流行病学 R 实战手册：数据清理 · 实践教程"
+  },
+  {
+   "type": "source",
+   "title": "Reproducible Medical Research with R",
+   "href": "#/library/sources?q=Reproducible%20Medical%20Research%20with%20R",
+   "summary": "面向医学相关读者，串联数据处理、可复现分析和交流。",
+   "meta": "用 R 做可复现的医学研究 · 作者教学书"
+  },
+  {
+   "type": "source",
+   "title": "Target trial emulation 与观察性研究偏倚",
+   "href": "#/library/sources?q=Target%20trial%20emulation%20%E4%B8%8E%E8%A7%82%E5%AF%9F%E6%80%A7%E7%A0%94%E7%A9%B6%E5%81%8F%E5%80%9A",
+   "summary": "讨论混杂、不死时间和竞争风险。",
+   "meta": "undefined · 研究综述，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "RECORD 规范的遵循情况研究",
+   "href": "#/library/sources?q=RECORD%20%E8%A7%84%E8%8C%83%E7%9A%84%E9%81%B5%E5%BE%AA%E6%83%85%E5%86%B5%E7%A0%94%E7%A9%B6",
+   "summary": "报告完整性仍有改进空间。",
+   "meta": "undefined · 元流行病学研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "观察性研究缺失数据处理与报告框架",
+   "href": "#/library/sources?q=%E8%A7%82%E5%AF%9F%E6%80%A7%E7%A0%94%E7%A9%B6%E7%BC%BA%E5%A4%B1%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%8A%A5%E5%91%8A%E6%A1%86%E6%9E%B6",
+   "summary": "建议规划、检查数据并透明报告缺失与分析。",
+   "meta": "undefined · 同行评议方法论文，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "竞争风险入门教程",
+   "href": "#/library/sources?q=%E7%AB%9E%E4%BA%89%E9%A3%8E%E9%99%A9%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B",
+   "summary": "用临床研究解释竞争事件及方法。",
+   "meta": "undefined · 同行评议教程"
+  },
+  {
+   "type": "source",
+   "title": "CONSORT 2025 扩展清单",
+   "href": "#/library/sources?q=CONSORT%202025%20%E6%89%A9%E5%B1%95%E6%B8%85%E5%8D%95",
+   "summary": "随机试验报告清单及解释。",
+   "meta": "undefined · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "CDC 流行病学基础教材",
+   "href": "#/library/sources?q=CDC%20%E6%B5%81%E8%A1%8C%E7%97%85%E5%AD%A6%E5%9F%BA%E7%A1%80%E6%95%99%E6%9D%90",
+   "summary": "风险、人时发生率与监测数据的解释。",
+   "meta": "undefined · 公共卫生教学资料"
+  },
+  {
+   "type": "source",
+   "title": "ROBINS-I V2",
+   "href": "#/library/sources?q=ROBINS-I%20V2",
+   "summary": "针对非随机干预研究特定结果的偏倚风险；官网当前将 2025 年 11 月修订版标为草稿，可能进一步变化。 原资料记录该版为草稿；版本状态以使用时官网为准。",
+   "meta": "ROBINS-I V2（非随机干预偏倚风险） · 偏倚评价工具"
+  },
+  {
+   "type": "source",
+   "title": "CDC 疫情现场调查手册",
+   "href": "#/library/sources?q=CDC%20%E7%96%AB%E6%83%85%E7%8E%B0%E5%9C%BA%E8%B0%83%E6%9F%A5%E6%89%8B%E5%86%8C",
+   "summary": "病例定义、病例清单和现场调查流程。",
+   "meta": "undefined · 官方教材"
+  },
+  {
+   "type": "source",
+   "title": "CDC Epi Info 教程",
+   "href": "#/library/sources?q=CDC%20Epi%20Info%20%E6%95%99%E7%A8%8B",
+   "summary": "例举病例线表、流行曲线、2×2 表。",
+   "meta": "CDC Epi Info 教程 · 官方软件教程"
+  },
+  {
+   "type": "source",
+   "title": "Our World in Data：年龄标化",
+   "href": "#/library/sources?q=Our%20World%20in%20Data%EF%BC%9A%E5%B9%B4%E9%BE%84%E6%A0%87%E5%8C%96",
+   "summary": "说明标准化率用于不同年龄结构群体的比较，且不等于各群体实际粗率。",
+   "meta": "undefined · 公开教学文章"
+  },
+  {
+   "type": "source",
+   "title": "dplyr 合并关系说明",
+   "href": "#/library/sources?q=dplyr%20%E5%90%88%E5%B9%B6%E5%85%B3%E7%B3%BB%E8%AF%B4%E6%98%8E",
+   "summary": "说明一对多、多对一、多对多及关系检查。",
+   "meta": "undefined · 软件官方文档"
+  },
+  {
+   "type": "source",
+   "title": "pandas merge 说明",
+   "href": "#/library/sources?q=pandas%20merge%20%E8%AF%B4%E6%98%8E",
+   "summary": "支持 `validate` 与 `indicator` 检查。",
+   "meta": "pandas 合并（merge）说明 · 软件官方文档"
+  },
+  {
+   "type": "source",
+   "title": "survival 包时间依赖协变量教程",
+   "href": "#/library/sources?q=survival%20%E5%8C%85%E6%97%B6%E9%97%B4%E4%BE%9D%E8%B5%96%E5%8D%8F%E5%8F%98%E9%87%8F%E6%95%99%E7%A8%8B",
+   "summary": "时间变化协变量、时间相关系数和常见错误。",
+   "meta": "undefined · 软件作者教程"
+  },
+  {
+   "type": "source",
+   "title": "OHDSI CohortDiagnostics",
+   "href": "#/library/sources?q=OHDSI%20CohortDiagnostics",
+   "summary": "覆盖队列规则流失、事件、观察窗口等诊断。",
+   "meta": "OHDSI 队列诊断工具 · 社区官方工具"
+  },
+  {
+   "type": "source",
+   "title": "多中心回顾性电子病历使用规程",
+   "href": "#/library/sources?q=%E5%A4%9A%E4%B8%AD%E5%BF%83%E5%9B%9E%E9%A1%BE%E6%80%A7%E7%94%B5%E5%AD%90%E7%97%85%E5%8E%86%E4%BD%BF%E7%94%A8%E8%A7%84%E7%A8%8B",
+   "summary": "覆盖多中心 EHR 数据的汇总、清洗和转化等。",
+   "meta": "undefined · 中文专业文章"
+  },
+  {
+   "type": "source",
+   "title": "临床研究的数据管理与质量控制",
+   "href": "#/library/sources?q=%E4%B8%B4%E5%BA%8A%E7%A0%94%E7%A9%B6%E7%9A%84%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86%E4%B8%8E%E8%B4%A8%E9%87%8F%E6%8E%A7%E5%88%B6",
+   "summary": "包括疑问表、核实和修改记录。",
+   "meta": "undefined · 中文专业文章"
+  },
+  {
+   "type": "source",
+   "title": "中国医院协会：临床数据挖掘基本流程",
+   "href": "#/library/sources?q=%E4%B8%AD%E5%9B%BD%E5%8C%BB%E9%99%A2%E5%8D%8F%E4%BC%9A%EF%BC%9A%E4%B8%B4%E5%BA%8A%E6%95%B0%E6%8D%AE%E6%8C%96%E6%8E%98%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B",
+   "summary": "介绍数据提取、质量核查及分析。",
+   "meta": "undefined · 专业组织文章"
+  },
+  {
+   "type": "source",
+   "title": "NHANES 抽样设计",
+   "href": "#/library/sources?q=NHANES%20%E6%8A%BD%E6%A0%B7%E8%AE%BE%E8%AE%A1",
+   "summary": "NHANES 使用复杂抽样设计。",
+   "meta": "undefined · CDC 官方教程"
+  },
+  {
+   "type": "source",
+   "title": "NHANES 权重教程",
+   "href": "#/library/sources?q=NHANES%20%E6%9D%83%E9%87%8D%E6%95%99%E7%A8%8B",
+   "summary": "变量、子样本和周期会影响适用权重。",
+   "meta": "undefined · CDC 官方教程"
+  },
+  {
+   "type": "source",
+   "title": "TRIPOD+AI 与 TRIPOD-LLM",
+   "href": "#/library/sources?q=TRIPOD%2BAI%20%E4%B8%8E%20TRIPOD-LLM",
+   "summary": "前者适用于预测模型开发、验证和更新报告；后者关注生物医学和卫生领域 LLM 报告。",
+   "meta": "TRIPOD+AI 与 TRIPOD-LLM（预测模型与 LLM 报告规范） · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "STARD 2015",
+   "href": "#/library/sources?q=STARD%202015",
+   "summary": "诊断准确性研究。",
+   "meta": "STARD 2015（诊断准确性报告规范） · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "scikit-learn 常见陷阱",
+   "href": "#/library/sources?q=scikit-learn%20%E5%B8%B8%E8%A7%81%E9%99%B7%E9%98%B1",
+   "summary": "预处理参数在训练集拟合、测试集隔离。",
+   "meta": "undefined · 软件官方文档"
+  },
+  {
+   "type": "source",
+   "title": "医疗机器学习标签泄漏框架",
+   "href": "#/library/sources?q=%E5%8C%BB%E7%96%97%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A0%87%E7%AD%BE%E6%B3%84%E6%BC%8F%E6%A1%86%E6%9E%B6",
+   "summary": "临床泄漏不能只靠“没有未来时间戳”判断。",
+   "meta": "undefined · 同行评议论文，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "PROBAST+AI",
+   "href": "#/library/sources?q=PROBAST%2BAI",
+   "summary": "预测模型研究的质量、偏倚风险与适用性评价。",
+   "meta": "PROBAST+AI（预测模型偏倚风险评价） · 同行评议工具"
+  },
+  {
+   "type": "source",
+   "title": "FUTURE-AI 国际共识",
+   "href": "#/library/sources?q=FUTURE-AI%20%E5%9B%BD%E9%99%85%E5%85%B1%E8%AF%86",
+   "summary": "公平、普适、可追溯、易用、稳健和可解释等部署考虑。",
+   "meta": "undefined · 共识指南"
+  },
+  {
+   "type": "source",
+   "title": "临床记录 AI 工具比较",
+   "href": "#/library/sources?q=%E4%B8%B4%E5%BA%8A%E8%AE%B0%E5%BD%95%20AI%20%E5%B7%A5%E5%85%B7%E6%AF%94%E8%BE%83",
+   "summary": "在两个模拟场景比较四种产品。",
+   "meta": "undefined · 研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "环境听诊式记录质量试点",
+   "href": "#/library/sources?q=%E7%8E%AF%E5%A2%83%E5%90%AC%E8%AF%8A%E5%BC%8F%E8%AE%B0%E5%BD%95%E8%B4%A8%E9%87%8F%E8%AF%95%E7%82%B9",
+   "summary": "提出对意外包含、遗漏、幻觉和偏差的评估。",
+   "meta": "undefined · 研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "DECIDE-AI 原始研究",
+   "href": "#/library/sources?q=DECIDE-AI%20%E5%8E%9F%E5%A7%8B%E7%A0%94%E7%A9%B6",
+   "summary": "早期真实临床环境下 AI 决策支持系统评价。",
+   "meta": "undefined · 报告规范论文，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "SPIRIT-AI 扩展",
+   "href": "#/library/sources?q=SPIRIT-AI%20%E6%89%A9%E5%B1%95",
+   "summary": "AI 干预试验方案。",
+   "meta": "SPIRIT-AI 扩展（AI 干预试验方案） · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "CONSORT-AI 扩展",
+   "href": "#/library/sources?q=CONSORT-AI%20%E6%89%A9%E5%B1%95",
+   "summary": "AI 干预临床试验报告；该扩展原本配合 CONSORT 2010。",
+   "meta": "CONSORT-AI 扩展（AI 干预试验报告） · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "STARD-AI 报告规范",
+   "href": "#/library/sources?q=STARD-AI%20%E6%8A%A5%E5%91%8A%E8%A7%84%E8%8C%83",
+   "summary": "AI 系统诊断准确性研究。",
+   "meta": "undefined · 报告规范论文"
+  },
+  {
+   "type": "source",
+   "title": "临床文书大模型范围综述",
+   "href": "#/library/sources?q=%E4%B8%B4%E5%BA%8A%E6%96%87%E4%B9%A6%E5%A4%A7%E6%A8%A1%E5%9E%8B%E8%8C%83%E5%9B%B4%E7%BB%BC%E8%BF%B0",
+   "summary": "总结临床笔记、出院总结等任务及可靠性问题。",
+   "meta": "undefined · 范围综述，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "MIMIC-IV Clinical Database Demo",
+   "href": "#/library/sources?q=MIMIC-IV%20Clinical%20Database%20Demo",
+   "summary": "可用于理解 ICU 数据结构，但来源是真实临床记录的演示版本，不是合成数据。入站时标明版本与访问许可、禁止识别及可否交第三方；不能把 demo 说成虚构病例。",
+   "meta": "MIMIC-IV 临床数据库演示版 · 公开演示数据"
+  },
+  {
+   "type": "source",
+   "title": "PhysioNet 受控健康数据许可示例",
+   "href": "#/library/sources?q=PhysioNet%20%E5%8F%97%E6%8E%A7%E5%81%A5%E5%BA%B7%E6%95%B0%E6%8D%AE%E8%AE%B8%E5%8F%AF%E7%A4%BA%E4%BE%8B",
+   "summary": "某版本约束受控数据使用与访问。",
+   "meta": "undefined · 数据协议"
+  },
+  {
+   "type": "source",
+   "title": "OHDSI OMOP 数据标准",
+   "href": "#/library/sources?q=OHDSI%20OMOP%20%E6%95%B0%E6%8D%AE%E6%A0%87%E5%87%86",
+   "summary": "共同数据结构与标准词汇。",
+   "meta": "undefined · 标准组织"
+  },
+  {
+   "type": "source",
+   "title": "FHIR 概览",
+   "href": "#/library/sources?q=FHIR%20%E6%A6%82%E8%A7%88",
+   "summary": "面向健康信息交换的资源规范。",
+   "meta": "undefined · HL7 官方标准"
+  },
+  {
+   "type": "source",
+   "title": "DESeq2 当前作者文档",
+   "href": "#/library/sources?q=DESeq2%20%E5%BD%93%E5%89%8D%E4%BD%9C%E8%80%85%E6%96%87%E6%A1%A3",
+   "summary": "计数分析、样本对齐、设计和比较。旧 rnaseqGene release 页面曾显示移除提示，原链接留在归档。",
+   "meta": "undefined · 官方软件文档；承接原 RNA-seq 工作流条目"
+  },
+  {
+   "type": "source",
+   "title": "OHDSI 工具与 ATLAS 课程",
+   "href": "#/library/sources?q=OHDSI%20%E5%B7%A5%E5%85%B7%E4%B8%8E%20ATLAS%20%E8%AF%BE%E7%A8%8B",
+   "summary": "队列定义、数据质量与分析工具。",
+   "meta": "undefined · 开源社区官方教程"
+  },
+  {
+   "type": "source",
+   "title": "Synthea 虚构患者数据",
+   "href": "#/library/sources?q=Synthea%20%E8%99%9A%E6%9E%84%E6%82%A3%E8%80%85%E6%95%B0%E6%8D%AE",
+   "summary": "以虚构患者和病程生成多格式教学数据。",
+   "meta": "undefined · 合成数据项目"
+  },
+  {
+   "type": "source",
+   "title": "NCBI GEO 数据组织与检索",
+   "href": "#/library/sources?q=NCBI%20GEO%20%E6%95%B0%E6%8D%AE%E7%BB%84%E7%BB%87%E4%B8%8E%E6%A3%80%E7%B4%A2",
+   "summary": "解释基因表达及其他高通量数据的组织和查询入口。",
+   "meta": "undefined · 官方数据库指南"
+  },
+  {
+   "type": "source",
+   "title": "TCIA 影像去标识知识库",
+   "href": "#/library/sources?q=TCIA%20%E5%BD%B1%E5%83%8F%E5%8E%BB%E6%A0%87%E8%AF%86%E7%9F%A5%E8%AF%86%E5%BA%93",
+   "summary": "包括 DICOM 元数据和像素中可见信息的检查流程。",
+   "meta": "undefined · 医学影像档案教程"
+  },
+  {
+   "type": "source",
+   "title": "WHO ICD-11 实施说明",
+   "href": "#/library/sources?q=WHO%20ICD-11%20%E5%AE%9E%E6%96%BD%E8%AF%B4%E6%98%8E",
+   "summary": "介绍编码工具及版本。",
+   "meta": "undefined · 国际分类官方说明"
+  },
+  {
+   "type": "source",
+   "title": "Bioconductor 单细胞分析概览",
+   "href": "#/library/sources?q=Bioconductor%20%E5%8D%95%E7%BB%86%E8%83%9E%E5%88%86%E6%9E%90%E6%A6%82%E8%A7%88",
+   "summary": "细胞质控、归一化及下游分析的组织。",
+   "meta": "undefined · 软件教学书"
+  },
+  {
+   "type": "source",
+   "title": "Bioconductor 多样本差异状态教程",
+   "href": "#/library/sources?q=Bioconductor%20%E5%A4%9A%E6%A0%B7%E6%9C%AC%E5%B7%AE%E5%BC%82%E7%8A%B6%E6%80%81%E6%95%99%E7%A8%8B",
+   "summary": "样本层面的 pseudobulk 和细胞层面混合模型等方法。",
+   "meta": "undefined · 软件教程"
+  },
+  {
+   "type": "source",
+   "title": "单细胞多受试者方法基准研究",
+   "href": "#/library/sources?q=%E5%8D%95%E7%BB%86%E8%83%9E%E5%A4%9A%E5%8F%97%E8%AF%95%E8%80%85%E6%96%B9%E6%B3%95%E5%9F%BA%E5%87%86%E7%A0%94%E7%A9%B6",
+   "summary": "把细胞当作相互独立的生物重复可能引入伪重复偏差。",
+   "meta": "undefined · 同行评议研究，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "ClinVar 分类含义",
+   "href": "#/library/sources?q=ClinVar%20%E5%88%86%E7%B1%BB%E5%90%AB%E4%B9%89",
+   "summary": "区分变异层面的分类与患者特异性解释；现有分类字段还区分不同用途。",
+   "meta": "undefined · 官方数据库文档"
+  },
+  {
+   "type": "source",
+   "title": "ClinVar 常见问题",
+   "href": "#/library/sources?q=ClinVar%20%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98",
+   "summary": "不同提交者和疾病相关分类可能不一致。",
+   "meta": "undefined · 官方数据库文档"
+  },
+  {
+   "type": "source",
+   "title": "Galaxy 单细胞数据质控与聚类教程",
+   "href": "#/library/sources?q=Galaxy%20%E5%8D%95%E7%BB%86%E8%83%9E%E6%95%B0%E6%8D%AE%E8%B4%A8%E6%8E%A7%E4%B8%8E%E8%81%9A%E7%B1%BB%E6%95%99%E7%A8%8B",
+   "summary": "逐步演示质控、参数选择和聚类；页面标注教程内容为 CC BY 4.0。",
+   "meta": "undefined · 开源教学教程"
+  },
+  {
+   "type": "source",
+   "title": "Scanpy 教程目录",
+   "href": "#/library/sources?q=Scanpy%20%E6%95%99%E7%A8%8B%E7%9B%AE%E5%BD%95",
+   "summary": "不同单细胞分析主题的入口。",
+   "meta": "undefined · 官方软件教程"
+  },
+  {
+   "type": "source",
+   "title": "MIMIC-CXR v2.1.0",
+   "href": "#/library/sources?q=MIMIC-CXR%20v2.1.0",
+   "summary": "胸片及相关文本，页面列明资质、培训和数据使用协议。",
+   "meta": "MIMIC-CXR 胸片数据库 v2.1.0 · 受控数据库"
+  },
+  {
+   "type": "source",
+   "title": "GEO 数据提交说明",
+   "href": "#/library/sources?q=GEO%20%E6%95%B0%E6%8D%AE%E6%8F%90%E4%BA%A4%E8%AF%B4%E6%98%8E",
+   "summary": "高通量组学数据与提交责任。",
+   "meta": "undefined · NCBI 官方说明"
+  },
+  {
+   "type": "source",
+   "title": "联合国人口展望",
+   "href": "#/library/sources?q=%E8%81%94%E5%90%88%E5%9B%BD%E4%BA%BA%E5%8F%A3%E5%B1%95%E6%9C%9B",
+   "summary": "公开人口估计与预测及其版本。",
+   "meta": "undefined · 国际机构人口数据"
+  },
+  {
+   "type": "source",
+   "title": "Bioconductor airway 数据",
+   "href": "#/library/sources?q=Bioconductor%20airway%20%E6%95%B0%E6%8D%AE",
+   "summary": "由真实实验获得的人体气道平滑肌细胞 RNA-seq 示例，非虚构数据。",
+   "meta": "Bioconductor airway 教学数据包 · 公开教学数据包"
+  },
+  {
+   "type": "source",
+   "title": "患者教育材料可读性研究",
+   "href": "#/library/sources?q=%E6%82%A3%E8%80%85%E6%95%99%E8%82%B2%E6%9D%90%E6%96%99%E5%8F%AF%E8%AF%BB%E6%80%A7%E7%A0%94%E7%A9%B6",
+   "summary": "简化可读性与信息完整性可能冲突。",
+   "meta": "undefined · 概念验证，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "AHRQ Health Literacy Toolkit",
+   "href": "#/library/sources?q=AHRQ%20Health%20Literacy%20Toolkit",
+   "summary": "健康素养与沟通工具，包括 teach-back。",
+   "meta": "AHRQ 健康素养工具包 · 官方工具包"
+  },
+  {
+   "type": "source",
+   "title": "CARE 病例报告清单",
+   "href": "#/library/sources?q=CARE%20%E7%97%85%E4%BE%8B%E6%8A%A5%E5%91%8A%E6%B8%85%E5%8D%95",
+   "summary": "提供病例报告应报告的信息。",
+   "meta": "undefined · 报告规范"
+  },
+  {
+   "type": "source",
+   "title": "WHO 患者安全多专业课程",
+   "href": "#/library/sources?q=WHO%20%E6%82%A3%E8%80%85%E5%AE%89%E5%85%A8%E5%A4%9A%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%A8%8B",
+   "summary": "覆盖医学、护理、助产、口腔和药学教育，页面列有中文版。",
+   "meta": "undefined · 国际机构教学资源"
+  },
+  {
+   "type": "source",
+   "title": "WHO 转诊与出入院用药安全",
+   "href": "#/library/sources?q=WHO%20%E8%BD%AC%E8%AF%8A%E4%B8%8E%E5%87%BA%E5%85%A5%E9%99%A2%E7%94%A8%E8%8D%AF%E5%AE%89%E5%85%A8",
+   "summary": "照护转换阶段的用药信息与流程。",
+   "meta": "undefined · 国际机构技术报告"
+  },
+  {
+   "type": "source",
+   "title": "AHRQ 长期照护 SBAR 教学",
+   "href": "#/library/sources?q=AHRQ%20%E9%95%BF%E6%9C%9F%E7%85%A7%E6%8A%A4%20SBAR%20%E6%95%99%E5%AD%A6",
+   "summary": "长期照护团队沟通示例。",
+   "meta": "undefined · 官方教学资源"
+  },
+  {
+   "type": "source",
+   "title": "AHRQ 出院用药核对流程",
+   "href": "#/library/sources?q=AHRQ%20%E5%87%BA%E9%99%A2%E7%94%A8%E8%8D%AF%E6%A0%B8%E5%AF%B9%E6%B5%81%E7%A8%8B",
+   "summary": "包括入院前、住院与出院用药清单之间的对照。",
+   "meta": "undefined · 官方实践指南"
+  },
+  {
+   "type": "source",
+   "title": "AHRQ 用药核对综述",
+   "href": "#/library/sources?q=AHRQ%20%E7%94%A8%E8%8D%AF%E6%A0%B8%E5%AF%B9%E7%BB%BC%E8%BF%B0",
+   "summary": "照护转接处用药变更可能有意或无意。",
+   "meta": "undefined · 患者安全综述"
+  },
+  {
+   "type": "source",
+   "title": "WHO ICOPE 第二版",
+   "href": "#/library/sources?q=WHO%20ICOPE%20%E7%AC%AC%E4%BA%8C%E7%89%88",
+   "summary": "初级保健中的老年人能力评估、个体化照护路径和随访。",
+   "meta": "undefined · 国际机构指南"
+  },
+  {
+   "type": "source",
+   "title": "WHO 护理人员老年综合照护手册",
+   "href": "#/library/sources?q=WHO%20%E6%8A%A4%E7%90%86%E4%BA%BA%E5%91%98%E8%80%81%E5%B9%B4%E7%BB%BC%E5%90%88%E7%85%A7%E6%8A%A4%E6%89%8B%E5%86%8C",
+   "summary": "跨专业老年护理的教学模块。",
+   "meta": "undefined · 国际机构教学材料"
+  },
+  {
+   "type": "source",
+   "title": "老年医学学会生成式 AI 立场声明",
+   "href": "#/library/sources?q=%E8%80%81%E5%B9%B4%E5%8C%BB%E5%AD%A6%E5%AD%A6%E4%BC%9A%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E7%AB%8B%E5%9C%BA%E5%A3%B0%E6%98%8E",
+   "summary": "涵盖老年人多病共存、功能、认知、隐私和专业监督。",
+   "meta": "undefined · 专业学会共识，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "生成式 AI 在康复中的范围综述",
+   "href": "#/library/sources?q=%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E5%9C%A8%E5%BA%B7%E5%A4%8D%E4%B8%AD%E7%9A%84%E8%8C%83%E5%9B%B4%E7%BB%BC%E8%BF%B0",
+   "summary": "研究多集中在模拟、教育和基准评价，患者结局证据有限。",
+   "meta": "undefined · 范围综述，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "老年人面向患者聊天机器人的动态系统评价",
+   "href": "#/library/sources?q=%E8%80%81%E5%B9%B4%E4%BA%BA%E9%9D%A2%E5%90%91%E6%82%A3%E8%80%85%E8%81%8A%E5%A4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%9A%84%E5%8A%A8%E6%80%81%E7%B3%BB%E7%BB%9F%E8%AF%84%E4%BB%B7",
+   "summary": "其检索时期内临床及成本效果和真实工作流实施证据有限。",
+   "meta": "undefined · 动态系统评价，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "WHO 精神、神经和物质使用障碍干预指南",
+   "href": "#/library/sources?q=WHO%20%E7%B2%BE%E7%A5%9E%E3%80%81%E7%A5%9E%E7%BB%8F%E5%92%8C%E7%89%A9%E8%B4%A8%E4%BD%BF%E7%94%A8%E9%9A%9C%E7%A2%8D%E5%B9%B2%E9%A2%84%E6%8C%87%E5%8D%97",
+   "summary": "面向经过培训且有转诊支持的非专科卫生人员。",
+   "meta": "undefined · 国际机构指南"
+  },
+  {
+   "type": "source",
+   "title": "护理教育中生成式 AI 的随机试验综述",
+   "href": "#/library/sources?q=%E6%8A%A4%E7%90%86%E6%95%99%E8%82%B2%E4%B8%AD%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E7%9A%84%E9%9A%8F%E6%9C%BA%E8%AF%95%E9%AA%8C%E7%BB%BC%E8%BF%B0",
+   "summary": "报告结果存在极高异质性和对单项研究敏感性。",
+   "meta": "undefined · 系统评价，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "儿科护理教育中生成式 AI 范围综述",
+   "href": "#/library/sources?q=%E5%84%BF%E7%A7%91%E6%8A%A4%E7%90%86%E6%95%99%E8%82%B2%E4%B8%AD%E7%94%9F%E6%88%90%E5%BC%8F%20AI%20%E8%8C%83%E5%9B%B4%E7%BB%BC%E8%BF%B0",
+   "summary": "指出研究规模、报告、能力和安全评价的不足。",
+   "meta": "undefined · 范围综述，已读摘要"
+  },
+  {
+   "type": "source",
+   "title": "WHO 大型多模态模型治理指南",
+   "href": "#/library/sources?q=WHO%20%E5%A4%A7%E5%9E%8B%E5%A4%9A%E6%A8%A1%E6%80%81%E6%A8%A1%E5%9E%8B%E6%B2%BB%E7%90%86%E6%8C%87%E5%8D%97",
+   "summary": "卫生、科研和教学等场景的伦理与治理。",
+   "meta": "undefined · 国际机构"
+  },
+  {
+   "type": "source",
+   "title": "涉及人的生命科学和医学研究伦理审查办法",
+   "href": "#/library/sources?q=%E6%B6%89%E5%8F%8A%E4%BA%BA%E7%9A%84%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%A6%E5%92%8C%E5%8C%BB%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%BC%A6%E7%90%86%E5%AE%A1%E6%9F%A5%E5%8A%9E%E6%B3%95",
+   "summary": "涉及人的样本及信息数据等研究的伦理审查。",
+   "meta": "undefined · 中国官方文件"
+  },
+  {
+   "type": "source",
+   "title": "研究者发起的临床研究管理办法",
+   "href": "#/library/sources?q=%E7%A0%94%E7%A9%B6%E8%80%85%E5%8F%91%E8%B5%B7%E7%9A%84%E4%B8%B4%E5%BA%8A%E7%A0%94%E7%A9%B6%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95",
+   "summary": "医疗卫生机构相关研究的管理框架。",
+   "meta": "undefined · 中国官方文件"
+  },
+  {
+   "type": "source",
+   "title": "ICMJE 作者与 AI 辅助技术",
+   "href": "#/library/sources?q=ICMJE%20%E4%BD%9C%E8%80%85%E4%B8%8E%20AI%20%E8%BE%85%E5%8A%A9%E6%8A%80%E6%9C%AF",
+   "summary": "作者对所提交内容负责，AI 不是作者，并应按要求说明使用。",
+   "meta": "undefined · 期刊规范"
+  },
+  {
+   "type": "source",
+   "title": "ICMJE 同行评审中的保密与 AI",
+   "href": "#/library/sources?q=ICMJE%20%E5%90%8C%E8%A1%8C%E8%AF%84%E5%AE%A1%E4%B8%AD%E7%9A%84%E4%BF%9D%E5%AF%86%E4%B8%8E%20AI",
+   "summary": "稿件保密及使用 AI 辅助审稿前向期刊申请许可。",
+   "meta": "undefined · 期刊规范"
+  },
+  {
+   "type": "source",
+   "title": "卫生健康行业人工智能应用场景参考指引",
+   "href": "#/library/sources?q=%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E8%A1%8C%E4%B8%9A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%E5%8F%82%E8%80%83%E6%8C%87%E5%BC%95",
+   "summary": "可用于梳理医疗服务管理、影像等中国语境下的场景。",
+   "meta": "undefined · 国家卫健委文件"
+  },
+  {
+   "type": "source",
+   "title": "人工智能医学影像研究伦理指引发布信息",
+   "href": "#/library/sources?q=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8C%BB%E5%AD%A6%E5%BD%B1%E5%83%8F%E7%A0%94%E7%A9%B6%E4%BC%A6%E7%90%86%E6%8C%87%E5%BC%95%E5%8F%91%E5%B8%83%E4%BF%A1%E6%81%AF",
+   "summary": "可作为医学影像研究伦理专题入口。",
+   "meta": "undefined · 科技部信息"
+  },
+  {
+   "type": "source",
+   "title": "科技伦理审查办法（试行）",
+   "href": "#/library/sources?q=%E7%A7%91%E6%8A%80%E4%BC%A6%E7%90%86%E5%AE%A1%E6%9F%A5%E5%8A%9E%E6%B3%95%EF%BC%88%E8%AF%95%E8%A1%8C%EF%BC%89",
+   "summary": "科技活动伦理审查框架。",
+   "meta": "undefined · 科技部等官方文件"
+  },
+  {
+   "type": "source",
+   "title": "NIH 数据管理与共享计划",
+   "href": "#/library/sources?q=NIH%20%E6%95%B0%E6%8D%AE%E7%AE%A1%E7%90%86%E4%B8%8E%E5%85%B1%E4%BA%AB%E8%AE%A1%E5%88%92",
+   "summary": "数据共享计划、限制和理由。",
+   "meta": "undefined · 美国资助机构政策"
+  },
+  {
+   "type": "source",
+   "title": "WHO 旧版 GHO 接口迁移说明",
+   "href": "#/library/sources?q=WHO%20%E6%97%A7%E7%89%88%20GHO%20%E6%8E%A5%E5%8F%A3%E8%BF%81%E7%A7%BB%E8%AF%B4%E6%98%8E",
+   "summary": "页面提示旧 GHO OData 接口计划停用及迁移。 此处保留的是收集时迁移提醒，不作为长期可用接口承诺。",
+   "meta": "undefined · WHO 官方通知"
+  },
+  {
+   "type": "source",
+   "title": "HealthData.gov 门户",
+   "href": "#/library/sources?q=HealthData.gov%20%E9%97%A8%E6%88%B7",
+   "summary": "首页提示计划 2026-12-10 停用并迁移到 Data.gov。 此处保留的是收集时迁移提醒，不作为长期可用接口承诺。",
+   "meta": "HealthData.gov 数据门户 · 美国官方门户"
+  },
+  {
+   "type": "source",
+   "title": "NHANES DEMO_J 文件文档",
+   "href": "#/library/sources?q=NHANES%20DEMO_J%20%E6%96%87%E4%BB%B6%E6%96%87%E6%A1%A3",
+   "summary": "人口、年龄、权重及设计字段；固定于 2017–2018 周期。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "NHANES BMX_J 文件文档",
+   "href": "#/library/sources?q=NHANES%20BMX_J%20%E6%96%87%E4%BB%B6%E6%96%87%E6%A1%A3",
+   "summary": "体格测量及 BMI；文件与变量文档配套保存。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "NHANES BPX_J 文件文档",
+   "href": "#/library/sources?q=NHANES%20BPX_J%20%E6%96%87%E4%BB%B6%E6%96%87%E6%A1%A3",
+   "summary": "血压重复测量和测量说明；不能等同临床诊断。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "survey 软件文档",
+   "href": "#/library/sources?q=survey%20%E8%BD%AF%E4%BB%B6%E6%96%87%E6%A1%A3",
+   "summary": "复杂抽样分析的实现入口。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "lme4 作者文档",
+   "href": "#/library/sources?q=lme4%20%E4%BD%9C%E8%80%85%E6%96%87%E6%A1%A3",
+   "summary": "重复测量与混合模型的实现背景。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "RoB 2",
+   "href": "#/library/sources?q=RoB%202",
+   "summary": "随机试验结果层面的偏倚风险评价，核对适用设计。",
+   "meta": "RoB 2（随机试验偏倚风险） · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "TCIA LIDC-IDRI 集合",
+   "href": "#/library/sources?q=TCIA%20LIDC-IDRI%20%E9%9B%86%E5%90%88",
+   "summary": "肺结节影像与标注入口；本次全文抓取受限，未逐文件查验。",
+   "meta": "TCIA LIDC-IDRI 肺结节影像集合 · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "ImageJ 分割文档",
+   "href": "#/library/sources?q=ImageJ%20%E5%88%86%E5%89%B2%E6%96%87%E6%A1%A3",
+   "summary": "图像分割和对象测量的方法入口。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "MIQE 2.0",
+   "href": "#/library/sources?q=MIQE%202.0",
+   "summary": "qPCR 报告规范入口；论文身份已核，全文抓取受限。",
+   "meta": "MIQE 2.0（qPCR 报告规范） · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "COSMIN 方法资源",
+   "href": "#/library/sources?q=COSMIN%20%E6%96%B9%E6%B3%95%E8%B5%84%E6%BA%90",
+   "summary": "测量工具的选择与评价；不能直接代替教育问卷验证。",
+   "meta": "undefined · 场景写作时核对的官方或原论文入口"
+  },
+  {
+   "type": "source",
+   "title": "ClinicalTrials.gov API v2",
+   "href": "#/library/sources?q=ClinicalTrials.gov%20API%20v2",
+   "summary": "临床试验登记与已提交结果；核对记录版本和结局定义。",
+   "meta": "ClinicalTrials.gov API v2 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "PubChem PUG REST API",
+   "href": "#/library/sources?q=PubChem%20PUG%20REST%20API",
+   "summary": "化合物标识、结构与性质；化合物信息不等于临床效用。",
+   "meta": "PubChem PUG REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "ChEMBL REST API",
+   "href": "#/library/sources?q=ChEMBL%20REST%20API",
+   "summary": "化合物—靶点活性记录；保留测量体系与单位。",
+   "meta": "ChEMBL REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "gnomAD GraphQL API",
+   "href": "#/library/sources?q=gnomAD%20GraphQL%20API",
+   "summary": "人群变异频率；频率不能单独给出个体致病结论。",
+   "meta": "gnomAD GraphQL 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "GWAS Catalog REST API",
+   "href": "#/library/sources?q=GWAS%20Catalog%20REST%20API",
+   "summary": "GWAS 研究及汇总关联；核对祖源、表型及效应定义。",
+   "meta": "GWAS Catalog REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "NCI GDC (TCGA) REST API",
+   "href": "#/library/sources?q=NCI%20GDC%20(TCGA)%20REST%20API",
+   "summary": "肿瘤多组学与临床数据入口；不同文件访问层级分别核对。",
+   "meta": "NCI GDC（TCGA）REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "cBioPortal REST API",
+   "href": "#/library/sources?q=cBioPortal%20REST%20API",
+   "summary": "肿瘤研究队列与分子信息；研究之间可能有患者重叠。",
+   "meta": "cBioPortal REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "CZ CELLxGENE Census",
+   "href": "#/library/sources?q=CZ%20CELLxGENE%20Census",
+   "summary": "单细胞数据发现与访问；保留供者、组织和处理版本。",
+   "meta": "CZ CELLxGENE 单细胞图谱 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "UniProt REST API",
+   "href": "#/library/sources?q=UniProt%20REST%20API",
+   "summary": "蛋白质序列和功能注释；区分实验证据与推断。",
+   "meta": "UniProt REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "RCSB PDB Data & Search API",
+   "href": "#/library/sources?q=RCSB%20PDB%20Data%20%26%20Search%20API",
+   "summary": "蛋白结构检索；区分实验结构和计算模型。",
+   "meta": "RCSB PDB 数据与检索接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "Reactome ContentService API",
+   "href": "#/library/sources?q=Reactome%20ContentService%20API",
+   "summary": "通路与生物反应知识；富集背景与版本另行记录。",
+   "meta": "Reactome 内容服务接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "UK Biobank (UKB-RAP)",
+   "href": "#/library/sources?q=UK%20Biobank%20(UKB-RAP)",
+   "summary": "前瞻性生物样本库研究入口；按项目准入与环境要求使用。",
+   "meta": "UK Biobank 研究分析平台 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "SEER · 癌症登记与生存数据",
+   "href": "#/library/sources?q=SEER%20%C2%B7%20%E7%99%8C%E7%97%87%E7%99%BB%E8%AE%B0%E4%B8%8E%E7%94%9F%E5%AD%98%E6%95%B0%E6%8D%AE",
+   "summary": "癌症登记与生存研究；按数据产品选择申请和文档。",
+   "meta": "undefined · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "EMBL-EBI Expression Atlas API",
+   "href": "#/library/sources?q=EMBL-EBI%20Expression%20Atlas%20API",
+   "summary": "表达研究及处理结果；核对平台、样本和分析口径。",
+   "meta": "EMBL-EBI 表达图谱接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "DepMap Portal API (Broad)",
+   "href": "#/library/sources?q=DepMap%20Portal%20API%20(Broad)",
+   "summary": "细胞系依赖性与扰动研究；不直接外推到患者。",
+   "meta": "DepMap 门户接口（Broad） · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "AlphaFold Protein Structure DB API",
+   "href": "#/library/sources?q=AlphaFold%20Protein%20Structure%20DB%20API",
+   "summary": "预测蛋白结构；置信度和模型局限与结构一并展示。",
+   "meta": "AlphaFold 蛋白结构库接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "EMBL-EBI BioStudies API",
+   "href": "#/library/sources?q=EMBL-EBI%20BioStudies%20API",
+   "summary": "研究归档与关联文件；数据与原文、样本表共同核对。",
+   "meta": "EMBL-EBI BioStudies 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "ENCODE Project REST API",
+   "href": "#/library/sources?q=ENCODE%20Project%20REST%20API",
+   "summary": "表观基因组实验；检查实验类型、质量和参考版本。",
+   "meta": "ENCODE 项目 REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "MetaboLights REST API (EMBL-EBI)",
+   "href": "#/library/sources?q=MetaboLights%20REST%20API%20(EMBL-EBI)",
+   "summary": "代谢组原始数据与样本信息；处理及鉴定层级需要说明。",
+   "meta": "MetaboLights REST 接口（EMBL-EBI） · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "Metabolomics Workbench REST API",
+   "href": "#/library/sources?q=Metabolomics%20Workbench%20REST%20API",
+   "summary": "代谢组研究检索与数据；核对标准化和批次。",
+   "meta": "Metabolomics Workbench REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "PRIDE Archive REST API",
+   "href": "#/library/sources?q=PRIDE%20Archive%20REST%20API",
+   "summary": "蛋白质组质谱数据；搜索数据库与鉴定控制另行记录。",
+   "meta": "PRIDE 归档 REST 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "MGnify Microbiome API",
+   "href": "#/library/sources?q=MGnify%20Microbiome%20API",
+   "summary": "微生物组与宏基因组资源；注意组成性与处理版本。",
+   "meta": "MGnify 微生物组接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "MSigDB (GSEA) Gene Sets",
+   "href": "#/library/sources?q=MSigDB%20(GSEA)%20Gene%20Sets",
+   "summary": "基因集与富集研究；核对授权、物种及版本。",
+   "meta": "MSigDB（GSEA）基因集 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "OpenNeuro GraphQL API",
+   "href": "#/library/sources?q=OpenNeuro%20GraphQL%20API",
+   "summary": "神经影像数据；研究快照、格式与访问条件逐项确认。",
+   "meta": "OpenNeuro GraphQL 接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "NCI Imaging Data Commons (IDC) API",
+   "href": "#/library/sources?q=NCI%20Imaging%20Data%20Commons%20(IDC)%20API",
+   "summary": "影像与派生对象入口；检查患者层级和关联关系。",
+   "meta": "NCI 影像数据公共平台（IDC）接口 · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "source",
+   "title": "BioImage Archive REST API (EMBL-EBI)",
+   "href": "#/library/sources?q=BioImage%20Archive%20REST%20API%20(EMBL-EBI)",
+   "summary": "显微与生物影像归档；核对尺度、样本与使用条件。",
+   "meta": "BioImage Archive REST 接口（EMBL-EBI） · 原站目录精选；使用前核对当前说明"
+  },
+  {
+   "type": "recipe",
+   "title": "01 · PubMed E-utilities 带限流精准检索",
+   "href": "#/toolkit?r=r1",
+   "summary": "使用 NCBI 官方 E-utilities 获取精确 PMID 与元数据，内置 0.35s 限流守卫，彻底告别 HTTP 429 与 AI 编造引文。",
+   "meta": "r1 · Python · PubMed API · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "02 · 患者分组五折交叉验证 Pipeline（单层评估）",
+   "href": "#/toolkit?r=r2",
+   "summary": "用 StratifiedGroupKFold 做一层患者分组五折评估，确保同一患者不跨折；缺失填补、标准化与特征选择全部锁进 Pipeline。模型参数固定，不声称完成嵌套选模。",
+   "meta": "r2 · Python · scikit-learn · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "03 · Cox 生存分析与 PH 比例风险检验",
+   "href": "#/toolkit?r=r3",
+   "summary": "在 Python 3.13+ 稳定替代编译失败的 scikit-survival，完成 Cox 回归、交叉验证 C-index 与比例风险假定检验。",
+   "meta": "r3 · Python · lifelines · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "04 · Riley (2020) 预测模型样本量计算",
+   "href": "#/toolkit?r=r4",
+   "summary": "按 BMJ 2020 准则与 TRIPOD+AI 要求计算最小样本量与允许的最大候选参数个数，彻底淘汰粗糙的 EPV≥10。",
+   "meta": "r4 · R · pmsampsize · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "05 · CT 窗宽窗位与 HU 归一化演示（合成/已脱敏影像）",
+   "href": "#/toolkit?r=r5",
+   "summary": "只演示 DICOM 像素到 HU、按肝窗/肺窗截断并归一化；不做去标识化。输入必须是已脱敏或合成影像。",
+   "meta": "r5 · Python · pydicom · 影像与组学"
+  },
+  {
+   "type": "recipe",
+   "title": "06 · 随机效应 Meta 分析（HKSJ + 95% 预测区间）",
+   "href": "#/toolkit?r=r6",
+   "summary": "在存在研究间异质性（高 I²）时，使用 REML + Knapp-Hartung (HKSJ) 校正并同时计算 95% 预测区间判断跨零风险。",
+   "meta": "r6 · R · metafor · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "07 · 期刊 170mm 精准矢量出图与字体嵌入模板",
+   "href": "#/toolkit?r=r7",
+   "summary": "解决导出后毫米尺寸漂移、字体被转路径或中英文方块乱码问题，直接对齐主流医学期刊全页/半页插图规范。",
+   "meta": "r7 · Python · Matplotlib · 图表与报告"
+  },
+  {
+   "type": "recipe",
+   "title": "08 · ClinicalTrials.gov API v2 试验检索与状态汇总",
+   "href": "#/toolkit?r=r8",
+   "summary": "使用 v2 REST 接口按疾病与干预条件分页拉取注册临床试验，统计各阶段（Phase）与招募状态，并导出核查表。",
+   "meta": "r8 · Python · ClinicalTrials v2 · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "09 · 批量核验 DOI 真实性、被引用数与 OA 全文链接",
+   "href": "#/toolkit?r=r9",
+   "summary": "输入待核查的 DOI 列表，并发受控查询 OpenAlex 与 Unpaywall，自动核对题名/年份并标出合法开放获取 PDF。",
+   "meta": "r9 · Python · OpenAlex / Unpaywall · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "10 · 患者级 Table 1 生成（缺失单列 + 组间标准化差 SMD）",
+   "href": "#/toolkit?r=r10",
+   "summary": "先按 patient_id 去重并检查无效随访，再按明确的分组编码生成基线描述统计；导出前核对组名、各组人数和总人数，任何预期组为空就停止导出。",
+   "meta": "r10 · Python · 基线描述表 · 数据清洗"
+  },
+  {
+   "type": "recipe",
+   "title": "11 · 预测模型校准曲线（Calibration）与决策曲线（DCA）",
+   "href": "#/toolkit?r=r11",
+   "summary": "依据 TRIPOD+AI 规范，同时评估临床预测模型的校准度（校准斜率/截距与平滑曲线）和临床净获益（DCA）。",
+   "meta": "r11 · R · rms / dcurves · 图表与报告"
+  },
+  {
+   "type": "recipe",
+   "title": "12 · 转录组差异分析与基因集富集（严防正常对照混入）",
+   "href": "#/toolkit?r=r12",
+   "summary": "先按样本条形码与 RIN 质控过滤，再跑 DESeq2 差异表达与 Hallmark/GO 富集，保留版本与随机种子。",
+   "meta": "r12 · R · DESeq2 / clusterProfiler · 影像与组学"
+  },
+  {
+   "type": "recipe",
+   "title": "13 · 多中心合表主键对齐与防泄漏独立审计脚本",
+   "href": "#/toolkit?r=r13",
+   "summary": "从原始 CSV 独立重算交集漏斗；先校验 train/val/external 标签与三组人数，再强制断言训练集、内部验证集与外部中心患者零重叠。",
+   "meta": "r13 · Python · 独立审计门禁 · 数据清洗"
+  },
+  {
+   "type": "recipe",
+   "title": "14 · 解析 FHIR R4 患者与检验指标（Observation）资源",
+   "href": "#/toolkit?r=r14",
+   "summary": "从标准 HL7 FHIR R4 JSON 接口提取患者人口学信息与 LOINC 标准化检验值，同时校验标本与测量单位。",
+   "meta": "r14 · Python · HL7 FHIR R4 · 协作与复现"
+  },
+  {
+   "type": "recipe",
+   "title": "15 · Excel 多表合并、字段核对与数据字典",
+   "href": "#/toolkit?r=r15",
+   "summary": "把同一表头的多个 xlsx 批量合并，先统一字段别名、拒绝空患者编号与同日重复，再输出合并表和字段字典。适合多中心、多批次回收的 Excel 数据。",
+   "meta": "r15 · Python · pandas / openpyxl · 数据清洗"
+  },
+  {
+   "type": "recipe",
+   "title": "16 · 缺失数据多重插补与完整病例敏感性分析",
+   "href": "#/toolkit?r=r16",
+   "summary": "先核对 time、event、group 是否完整，再用链式方程多重插补只处理协变量，拟合 Cox 模型并合并 20 套结果；同时跑完整病例分析。",
+   "meta": "r16 · R · mice / survival · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "17 · 倾向评分匹配（PSM）与平衡诊断",
+   "href": "#/toolkit?r=r17",
+   "summary": "用 logistic 倾向评分做 1:1 最近邻匹配，设置 0.2 倍标准差卡钳，输出匹配前后标准化均差与匹配后队列。适合观察性研究里处理组与对照组的基线可比。",
+   "meta": "r17 · R · MatchIt · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "18 · Kaplan-Meier 曲线、风险表与 log-rank",
+   "href": "#/toolkit?r=r18",
+   "summary": "输出带 95% CI、风险人数表和 log-rank P 值的 KM 曲线，直接用于生存分析主图；同时打印各组中位生存时间。",
+   "meta": "r18 · R · survminer · 图表与报告"
+  },
+  {
+   "type": "recipe",
+   "title": "19 · ROC 曲线、AUC 与 DeLong 检验",
+   "href": "#/toolkit?r=r19",
+   "summary": "在同一批患者上比较两个连续指标的 ROC/AUC，给出 95% CI、DeLong 检验 P 值与并列 ROC 图。适合诊断准确性或预测评分的初步比较。",
+   "meta": "r19 · R · pROC · 图表与报告"
+  },
+  {
+   "type": "recipe",
+   "title": "20 · Logistic 回归列线图与 Bootstrap 校准",
+   "href": "#/toolkit?r=r20",
+   "summary": "拟合多因素 logistic 回归，输出可读列线图与 Bootstrap 乐观校正校准曲线；用于把预测因子转换成床旁风险评分，并检查预测值与实际风险是否接近。",
+   "meta": "r20 · R · rms · 统计建模"
+  },
+  {
+   "type": "recipe",
+   "title": "21 · 问卷反向计分、维度得分与 Cronbach α",
+   "href": "#/toolkit?r=r21",
+   "summary": "按 1–5 分量表对反向题重新计分；先按最低作答数排除全空白和不足记录，再计算总分与各维度均分，α 使用同一批完整作答记录；总分取条目均分。",
+   "meta": "r21 · R · base · 数据清洗"
+  },
+  {
+   "type": "recipe",
+   "title": "22 · PDF 批量抽取文本与表格",
+   "href": "#/toolkit?r=r22",
+   "summary": "遍历一个文件夹里的 PDF，逐页导出文本，并把检测到的表格按行写成 CSV；适合从补充材料、扫描版指南和伦理批件中先做一轮粗提取。",
+   "meta": "r22 · Python · pdfplumber · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "23 · Word 批量替换占位符并另存",
+   "href": "#/toolkit?r=r23",
+   "summary": "对文件夹内所有 docx 做同一套占位符替换，覆盖正文段落与表格单元格，原文件不动，结果另存到新目录。适合批量生成知情同意、随访函和病例报告模板。",
+   "meta": "r23 · Python · python-docx · 协作与复现"
+  },
+  {
+   "type": "recipe",
+   "title": "24 · 文献去重与 PRISMA 筛选表",
+   "href": "#/toolkit?r=r24",
+   "summary": "把数据库导出的题名、年份、DOI 读进来，先按 DOI 和规范化题名标记重复，再生成带 include/reason 空列的筛选表，方便人工逐条判断并统计 PRISMA 数量。",
+   "meta": "r24 · Python · pandas · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "25 · Crossref 批量核验参考文献元数据",
+   "href": "#/toolkit?r=r25",
+   "summary": "输入 DOI 列表，逐条查 Crossref 的题名、年份、期刊与类型，输出可核对的 CSV；用于投稿前检查参考文献是否真实存在、年份和期刊是否写错。",
+   "meta": "r25 · Python · Crossref API · 文献与投稿"
+  },
+  {
+   "type": "recipe",
+   "title": "26 · 可复现研究项目脚手架",
+   "href": "#/toolkit?r=r26",
+   "summary": "生成 data_raw、data_clean、code、outputs、figures、docs 目录，附 README、数据字典模板、.gitignore 与环境检查脚本；默认只创建缺失文件，已有文件原样保留。",
+   "meta": "r26 · Python · pathlib · 协作与复现"
+  },
+  {
+   "type": "recipe",
+   "title": "27 · 常见研究设计的样本量速算",
+   "href": "#/toolkit?r=r27",
+   "summary": "用 pwr 快速计算两样本 t 检验、两比例比较与相关分析的样本量，并按 15% 脱落率做膨胀。适合开题前做数量级估算，不替代正式样本量论证。",
+   "meta": "r27 · R · pwr · 统计建模"
+  },
+  {
+   "type": "course",
+   "title": "赫尔辛基大学与 MinnaLearn",
+   "href": "#/roadmap?tab=open",
+   "summary": "免费公开课",
+   "meta": "不需要编程。先读 AI 的定义、局限与分类，再用三个例子区分生成、预测和自动化。 · helsinki"
+  },
+  {
+   "type": "course",
+   "title": "Microsoft",
+   "href": "#/roadmap?tab=open",
+   "summary": "MIT 课程仓库 · 简体中文",
+   "meta": "先学负责任使用和提示设计。有编程基础，再尝试检索、结构化输出或应用课。 · ms-genai"
+  },
+  {
+   "type": "course",
+   "title": "Microsoft",
+   "href": "#/roadmap?tab=open",
+   "summary": "公开课程仓库 · 简体中文",
+   "meta": "先读工具调用，再看规划与测试。尝试让 Agent 在合成表上做一次可审查的只读操作。 · ms-agents"
+  },
+  {
+   "type": "course",
+   "title": "Hugging Face",
+   "href": "#/roadmap?tab=open",
+   "summary": "Apache 2.0 课程",
+   "meta": "有 Python 基础后，从分词、模型推理和输入输出开始。试试改变同义写法，记录输出是否稳定。 · hf"
+  },
+  {
+   "type": "course",
+   "title": "Datawhale",
+   "href": "#/roadmap?tab=open",
+   "summary": "中文公开课程仓库",
+   "meta": "想读懂大模型原理，可从 NLP 基础和 Transformer 开始，再按代码课推进。 · datawhale"
+  },
+  {
+   "type": "course",
+   "title": "Google for Developers",
+   "href": "#/roadmap?tab=open",
+   "summary": "公开教程 · 可切换中文",
+   "meta": "优先学分类、阈值、混淆矩阵与数据拆分，再做站内阈值和分组练习。 · google-ml"
+  },
+  {
+   "type": "course",
+   "title": "Harvard CS50",
+   "href": "#/roadmap?tab=open",
+   "summary": "OpenCourseWare",
+   "meta": "适合已有 Python 基础的读者。先看不确定性和机器学习，再尝试编程作业。认证与课程材料的访问条件可能不同。 · cs50"
+  },
+  {
+   "type": "course",
+   "title": "fast.ai",
+   "href": "#/roadmap?tab=open",
+   "summary": "免费公开课",
+   "meta": "有编码经验后按课程的非医学数据先做分类。复盘误分类，再写出将流程迁移到医学影像要补的验证。 · fastai"
+  },
+  {
+   "type": "course",
+   "title": "The Carpentries",
+   "href": "#/roadmap?tab=open",
+   "summary": "公开科研编程教材",
+   "meta": "从读取表、多文件分析到防御式编程。完成每一节后留下一段别人能重跑的脚本。 · carpentries"
+  },
+  {
+   "type": "lesson",
+   "title": "第一次让 Agent 真正交付",
+   "href": "#/agents/first-run",
+   "summary": "一次只读任务的完整往返：它读了什么、拿什么证明读过、哪里必须停下。",
+   "meta": "入门 · 6 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "用编码 Agent 做小而可审查的修改",
+   "href": "#/agents/coding",
+   "summary": "一个函数、三种输入、一次差异：改动小到能逐行读完。",
+   "meta": "入门 · 8 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "先做固定流程，再决定是否交给 Agent",
+   "href": "#/agents/workflow",
+   "summary": "把每次都要想的步骤和需要临场判断的步骤分开，Agent 只接手后者。",
+   "meta": "设计 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "设计工具参数、返回值与失败方式",
+   "href": "#/agents/tools",
+   "summary": "一个只读工具的四次调用，看清“能执行”和“该执行”的差别。",
+   "meta": "开发 · 8 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "用 Agent 检索资料并逐条追溯证据",
+   "href": "#/agents/retrieval",
+   "summary": "三条主张、三篇文献：哪条能落到原文，哪条只能标待证。",
+   "meta": "研究 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "管理上下文，让长任务能接着做",
+   "href": "#/agents/context",
+   "summary": "第二天的会话不靠回忆，而靠一页状态：目标、口径、证据、待办。",
+   "meta": "使用 · 8 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "把常用流程做成可复用 Skill",
+   "href": "#/agents/skills",
+   "summary": "把一份重复的只读审计写成“何时用、怎么用、何时停”的说明书。",
+   "meta": "开发 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "连接 MCP 时控制读写权限",
+   "href": "#/agents/mcp",
+   "summary": "接上一个只读数据接口后，先看清它到底开放了哪些动作。",
+   "meta": "开发 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "设置人工验收、暂停与继续执行",
+   "href": "#/agents/approval",
+   "summary": "在写入报告前停一下：批准、拒绝、重复恢复各发生一次。",
+   "meta": "编排 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "给 Agent 做回归评估",
+   "href": "#/agents/evals",
+   "summary": "把三次真实失败变成固定用例，改一版就能看出是变好还是只是变了。",
+   "meta": "评估 · 9 分钟 · Agent 课"
+  },
+  {
+   "type": "lesson",
+   "title": "给并行核验设分工和停止条件",
+   "href": "#/agents/multi-agent",
+   "summary": "两条支线各做各的，冲突回主控，不让它们互相说服。",
+   "meta": "编排 · 9 分钟 · Agent 课"
+  }
+ ]
+}

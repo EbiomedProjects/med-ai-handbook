@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { parseHTML } = require('linkedom');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'app.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script, 'inline app script');
 
@@ -12,7 +12,7 @@ function setup(hash = '#/') {
   const { document, window: domWindow } = parseHTML(html);
   domWindow.HTMLElement.prototype.scrollIntoView = function () {};
   domWindow.HTMLElement.prototype.focus = function () {};
-  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/index.html', href: 'file:///C:/site/index.html', replace(v) { this.hash = v; } };
+  const location = { hash, search: '', protocol: 'file:', origin: 'null', pathname: '/C:/site/app.html', href: 'file:///C:/site/app.html', replace(v) { this.hash = v; } };
   const memory = new Map([['medai.lang', 'zh']]);
   const localStorage = { getItem(k) { return memory.get(k) ?? null; }, setItem(k, v) { memory.set(k, String(v)); } };
   class IntersectionObserver { observe() {} disconnect() {} }
@@ -77,7 +77,7 @@ const byId = Object.fromEntries(recipes.map(r => [r.id, r]));
 assert.equal(recipes.length, 27, '27 practical recipes');
 assert.equal(new Set(recipes.map(r => r.id)).size, 27, 'recipe IDs are unique');
 const recipeCats = ['数据清洗', '统计建模', '图表与报告', '文献与投稿', '影像与组学', '协作与复现'];
-const enDict = JSON.parse(html.match(/<script id="en-dict"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const enDict = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'en-dict.json'), 'utf8'));
 const enExtra = JSON.parse(html.match(/<script id="en-dict-extra"[^>]*>([\s\S]*?)<\/script>/)[1]);
 Object.assign(enDict, enExtra);
 const enKey = s => s.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
