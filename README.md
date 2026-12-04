@@ -54,6 +54,8 @@ npm ci
 npm test                 # 结构、路由、英文、回归、第二三版验收、构建校验
 npm run build            # 重建 cases/、toolkit/r21.html、sitemap、search-index
 npm run offline          # 构建后生成 offline/med-ai-handbook.zip
+npm run share            # 把 assets/share-*.svg 导出为 1200×630 PNG
+npm run perf             # 本机 Fast 3G 仿真三次冷缓存，写入 build/perf.json
 ```
 
 `npm test` 覆盖 DOM、路由、英文替换、关键交互与静态产物；不替代真实浏览器、键盘、窄屏与真实读者测试。`scan` 或 `validate` 发现问题时返回非零退出码。
