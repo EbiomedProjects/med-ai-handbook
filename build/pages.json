@@ -7,8 +7,8 @@
     "desc": "一句口语交班如何拆成 S/B/A/R 四段，否定句和缺失信息分别怎么处理。",
     "image": "share-sbar.svg",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html",
-    "bytes": 359653,
-    "gzip": 71121
+    "bytes": 367239,
+    "gzip": 72258
   },
   {
     "route": "#/evidence/systematic-review-forest",
@@ -18,8 +18,8 @@
     "desc": "同一组研究输入如何生成图、表、数字，并在手机上读取完整数值表。",
     "image": "share-forest.svg",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html",
-    "bytes": 370166,
-    "gzip": 73941
+    "bytes": 377752,
+    "gzip": 75076
   },
   {
     "route": "#/toolkit?r=r21",
@@ -29,7 +29,7 @@
     "desc": "问卷反向计分、维度得分与 Cronbach α 的可复制代码、运行输入和验收卡。",
     "image": "share-r21.svg",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/toolkit/r21.html",
-    "bytes": 540313,
-    "gzip": 107667
+    "bytes": 547899,
+    "gzip": 108796
   }
 ]

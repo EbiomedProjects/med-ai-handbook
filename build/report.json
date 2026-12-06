@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T07:15:13.351Z",
+  "generatedAt": "2026-12-06T07:35:30.301Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2066457,
-    "gzip": 679264,
-    "kbGzip": 663.3
+    "raw": 2088515,
+    "gzip": 683753,
+    "kbGzip": 667.7
   },
   "counts": {
     "themes": 6,
@@ -113,9 +113,9 @@
       "detail": "[{\"id\":\"clinical\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":334,\"en\":962},{\"id\":\"omics\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":329,\"en\":894},{\"id\":\"imaging\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":358,\"en\":1010},{\"id\":\"evidence\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":370,\"en\":1080},{\"id\":\"communication\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":330,\"en\":959},{\"id\":\"distill\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":301,\"en\":934}]"
     },
     {
-      "name": "6 theme project scenes",
+      "name": "6 theme Agent scenes",
       "ok": true,
-      "detail": "[{\"id\":\"clinical\",\"zh\":24,\"en\":41,\"leadZh\":70,\"leadEn\":222,\"steps\":3,\"source\":true,\"article\":\"nhanes-bmi-sbp\",\"theme\":\"clinical\"},{\"id\":\"omics\",\"zh\":17,\"en\":41,\"leadZh\":70,\"leadEn\":223,\"steps\":3,\"source\":true,\"article\":\"scrna-donor-level\",\"theme\":\"omics\"},{\"id\":\"imaging\",\"zh\":25,\"en\":56,\"leadZh\":61,\"leadEn\":219,\"steps\":3,\"source\":true,\"article\":\"lung-nodule-validation\",\"theme\":\"imaging\"},{\"id\":\"evidence\",\"zh\":24,\"en\":64,\"leadZh\":63,\"leadEn\":191,\"steps\":3,\"source\":true,\"article\":\"systematic-review-forest\",\"theme\":\"evidence\"},{\"id\":\"communication\",\"zh\":17,\"en\":56,\"leadZh\":59,\"leadEn\":206,\"steps\":3,\"source\":true,\"article\":\"sbar-handover\",\"theme\":\"communication\"},{\"id\":\"distill\",\"zh\":21,\"en\":62,\"leadZh\":62,\"leadEn\":197,\"steps\":3,\"source\":true,\"article\":\"project-handover-memory\",\"theme\":\"distill\"}]"
+      "detail": "[{\"id\":\"clinical\",\"zh\":24,\"en\":41,\"leadZh\":70,\"leadEn\":222,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":91,\"briefEn\":271,\"artifactZh\":76,\"artifactEn\":76,\"stopZh\":17,\"stopEn\":79,\"source\":true,\"article\":\"nhanes-bmi-sbp\",\"theme\":\"clinical\"},{\"id\":\"omics\",\"zh\":17,\"en\":41,\"leadZh\":70,\"leadEn\":223,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":78,\"briefEn\":251,\"artifactZh\":92,\"artifactEn\":92,\"stopZh\":28,\"stopEn\":90,\"source\":true,\"article\":\"scrna-donor-level\",\"theme\":\"omics\"},{\"id\":\"imaging\",\"zh\":25,\"en\":56,\"leadZh\":61,\"leadEn\":219,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":83,\"briefEn\":255,\"artifactZh\":70,\"artifactEn\":70,\"stopZh\":30,\"stopEn\":109,\"source\":true,\"article\":\"lung-nodule-validation\",\"theme\":\"imaging\"},{\"id\":\"evidence\",\"zh\":24,\"en\":63,\"leadZh\":63,\"leadEn\":191,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":79,\"briefEn\":242,\"artifactZh\":74,\"artifactEn\":74,\"stopZh\":29,\"stopEn\":101,\"source\":true,\"article\":\"systematic-review-forest\",\"theme\":\"evidence\"},{\"id\":\"communication\",\"zh\":17,\"en\":56,\"leadZh\":59,\"leadEn\":206,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":74,\"briefEn\":245,\"artifactZh\":78,\"artifactEn\":125,\"stopZh\":27,\"stopEn\":95,\"source\":true,\"article\":\"sbar-handover\",\"theme\":\"communication\"},{\"id\":\"distill\",\"zh\":21,\"en\":62,\"leadZh\":62,\"leadEn\":197,\"steps\":3,\"apps\":3,\"appFields\":true,\"briefZh\":71,\"briefEn\":211,\"artifactZh\":59,\"artifactEn\":59,\"stopZh\":26,\"stopEn\":100,\"source\":true,\"article\":\"project-handover-memory\",\"theme\":\"distill\"}]"
     },
     {
       "name": "6 distinct project-scene visuals",

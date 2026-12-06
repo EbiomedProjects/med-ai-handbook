@@ -2758,6 +2758,62 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
 .scene-timeline b{display:block;font-size:12px;line-height:1.55}
 .scene-timeline span{display:block;margin-top:4px;font-size:10.5px;line-height:1.5;color:var(--dim)}
 .scene-timeline .is-bad b,.scene-timeline .is-bad span{color:var(--danger)}
+.theme-agent-scene-section .theme-scene-head{margin-bottom:22px}
+.theme-agent-scene-section .theme-scene-tag{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc);background:var(--soft)}
+.scene-brief-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:stretch}
+.scene-brief-card,.scene-ai-apps,.scene-artifact{min-width:0;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);overflow:hidden}
+.scene-brief-card{display:flex;flex-direction:column;padding:20px 22px;background:var(--code);color:var(--code-txt);border-color:color-mix(in srgb,var(--code-txt) 20%,var(--code))}
+.scene-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font:600 10px/1.45 var(--mono);letter-spacing:.11em;color:var(--muted)}
+.scene-card-head small{font-size:10px;color:var(--muted)}
+.scene-brief-card .scene-card-head{color:var(--hero-note)}
+.scene-brief-card .scene-card-head button{padding:6px 9px;border:1px solid color-mix(in srgb,var(--code-txt) 30%,transparent);border-radius:5px;background:transparent;color:var(--code-txt);font:600 10.5px/1.4 var(--sans);letter-spacing:0;cursor:pointer}
+.scene-brief-card .scene-card-head button:hover{background:color-mix(in srgb,var(--code-txt) 12%,transparent)}
+.scene-brief-card>p{margin:0;font-size:13.5px;line-height:1.85;color:var(--code-txt)}
+.scene-copy-status{min-height:18px;margin-top:auto;padding-top:12px;font-size:11px;line-height:1.5;color:var(--hero-note)}
+.scene-ai-apps{padding:18px 20px}
+.scene-ai-apps ol{list-style:none;margin:0;padding:0}
+.scene-ai-apps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.scene-ai-apps li:first-child{padding-top:0;border-top:0}
+.scene-ai-apps li:last-child{padding-bottom:0}
+.scene-ai-apps li>span{width:26px;height:26px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line));border-radius:50%;background:var(--soft);color:var(--acc);font:600 9px/1 var(--mono)}
+.scene-ai-apps li b{display:block;font-size:13px;line-height:1.5;color:var(--txt)}
+.scene-ai-apps li p{margin:4px 0 6px;font-size:11.8px;line-height:1.65;color:var(--dim)}
+.scene-ai-apps li code{display:inline-block;padding:3px 6px;border-radius:4px;background:var(--bg2);color:var(--muted);font:10px/1.4 var(--mono);overflow-wrap:anywhere}
+.scene-role-strip{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:16px 0}
+.scene-role-strip>i{display:grid;place-items:center;color:var(--muted);font:16px/1 var(--mono);font-style:normal}
+.scene-role{min-width:0;padding:15px 16px;border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:7px;background:var(--bg)}
+.scene-role.is-human{border-top-color:var(--acc)}
+.scene-role.is-agent{border-top-color:var(--code)}
+.scene-role.is-review{border-top-color:var(--danger)}
+.scene-role small{display:block;margin-bottom:6px;font:600 9px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.scene-role b{display:block;margin-bottom:5px;font-size:12.8px;line-height:1.45;color:var(--txt)}
+.scene-role span{display:block;font-size:11.3px;line-height:1.6;color:var(--dim)}
+.agent-scene-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+.theme-agent-scene-section .theme-scene-visual{display:flex;flex-direction:column;padding:20px;background:var(--surface)}
+.scene-visual-label{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--muted);margin-bottom:16px}
+.scene-visual-caption{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--muted)}
+.scene-run-console{min-width:0;display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--code) 82%,var(--code-txt));border-radius:10px;background:var(--code);color:var(--code-txt);overflow:hidden;box-shadow:0 14px 30px color-mix(in srgb,var(--code) 12%,transparent)}
+.scene-run-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid color-mix(in srgb,var(--code-txt) 15%,transparent);font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;color:var(--hero-note)}
+.scene-run-head small{font-size:9px}
+.scene-run-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:12px 12px 0}
+.scene-run-tabs button{position:relative;border:0;border-bottom:2px solid color-mix(in srgb,var(--code-txt) 20%,transparent);background:transparent;color:color-mix(in srgb,var(--code-txt) 65%,transparent);padding:10px 6px 12px;font:600 11px/1 var(--mono);cursor:pointer}
+.scene-run-tabs button:hover{color:var(--code-txt);background:color-mix(in srgb,var(--code-txt) 7%,transparent)}
+.scene-run-tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+.scene-run-panels{padding:17px}
+.scene-run-panel h4{margin:0 0 15px;font-family:var(--serif);font-size:20px;line-height:1.4;color:var(--code-txt);font-weight:500}
+.scene-run-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--code-txt) 12%,transparent)}
+.scene-run-row small{padding-top:2px;font:600 8.5px/1.5 var(--mono);letter-spacing:.07em;color:var(--hero-note)}
+.scene-run-row p{margin:0;font-size:11.8px;line-height:1.65;color:color-mix(in srgb,var(--code-txt) 90%,transparent)}
+.scene-run-gate{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;margin-top:12px;padding:11px 12px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:5px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.scene-run-gate b{font:600 9px/1.6 var(--mono);letter-spacing:.08em;color:var(--acc)}
+.scene-run-gate span{font-size:11.3px;line-height:1.65;color:var(--code-txt)}
+.scene-artifact-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:16px;margin-top:16px}
+.scene-artifact{padding:17px 19px}
+.scene-artifact pre{margin:0;padding:14px;border-radius:6px;background:var(--code);color:var(--code-txt);font:11px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.scene-stop{display:flex;flex-direction:column;justify-content:center;padding:20px;border:1px solid color-mix(in srgb,var(--danger) 40%,var(--line));border-left:4px solid var(--danger);border-radius:8px;background:var(--dangerbg)}
+.scene-stop b{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--danger)}
+.scene-stop p{margin:9px 0 0;font-size:12.5px;line-height:1.75;color:var(--txt)}
+.theme-agent-scene-section .scene-card-head button:focus-visible,.scene-run-tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .theme-directory-group{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
 .theme-directory-group:first-child{border-top:0;padding-top:0}
 .theme-directory-group-head h3{font-family:var(--serif);font-size:18px;line-height:1.4;margin:0 0 7px}
@@ -2815,6 +2871,10 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   .theme-hero-copy,.theme-hero-question{padding:28px}
   .theme-section{grid-template-columns:140px minmax(0,1fr);gap:24px}
   .theme-scene-grid{grid-template-columns:1fr}
+  .scene-brief-grid{grid-template-columns:1fr}
+  .scene-role-strip{gap:7px}
+  .scene-role{padding:13px 12px}
+  .scene-artifact-grid{grid-template-columns:1fr}
   .theme-scene-note{border-left:3px solid var(--acc);border-radius:0 8px 8px 0}
   .theme-directory-group{grid-template-columns:140px minmax(0,1fr)}
   .theme-resource-layout{grid-template-columns:1fr}
@@ -2837,6 +2897,12 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   .theme-overview-grid{grid-template-columns:1fr}
   .theme-scene-head{display:block}
   .theme-scene-tag{display:inline-block;margin-top:10px}
+  .scene-role-strip{grid-template-columns:1fr;gap:6px}
+  .scene-role-strip>i{transform:rotate(90deg)}
+  .scene-role{padding:14px 15px}
+  .scene-role small{margin-bottom:4px}
+  .scene-run-panels{padding:15px}
+  .scene-run-panel h4{font-size:19px}
   .theme-directory-group{grid-template-columns:1fr;gap:12px}
   .theme-resource-list{grid-template-columns:1fr}
   .theme-project-teaser{grid-template-columns:1fr;padding:24px}
@@ -2851,7 +2917,13 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
   .theme-subnav{margin-top:18px;padding:6px}
   .theme-subnav button{padding:8px 10px;font-size:11.5px}
   .theme-scene-visual{padding:15px}
-  .theme-scene-note{padding:16px}
+  .theme-agent-scene-section .theme-scene-visual{padding:15px}
+  .scene-brief-card,.scene-ai-apps,.scene-artifact{padding:16px}
+  .scene-run-tabs{padding-inline:8px}
+  .scene-run-row{grid-template-columns:56px minmax(0,1fr);gap:8px}
+  .scene-run-gate{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:10px}
+  .scene-artifact pre{font-size:10.5px;padding:12px}
+  .scene-stop{padding:17px}
   .scene-flow{grid-template-columns:1fr;gap:6px}
   .scene-flow-arrow{transform:rotate(90deg);text-align:center}
   .scene-hierarchy{grid-template-columns:1fr}
@@ -7828,6 +7900,13 @@ const THEME_PROJECT_SCENES = {
     lead: ["同一批合成记录，先保留全部访谈对象，再进入体检样本，最后只保留有有效血压的人。每一步都要留下人数、排除理由和字段证据，均值才有可复算的起点。", "One synthetic batch moves from all interview records to examined participants to those with valid blood pressure. Each step keeps counts, exclusion reasons, and field evidence so the mean has a reproducible starting point."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["只读列出 12 行记录、字段缺失和权重列，不先算均值。", "Read-only inventory of 12 rows, missing fields, and weight columns before calculating a mean."], ["负责人确认体检样本与有效血压口径，批准后才进入清洗。", "The lead confirms examination and valid-BP definitions before cleaning begins."], ["复核 Agent 用独立脚本重算 9 行分母与加权均值，差异必须解释。", "The reviewer independently recomputes the nine-row denominator and weighted mean; differences must be explained."]],
+    aiApps: [
+      ["字段与表格理解", "读取数据字典，列出 12 行记录、缺失、主键和权重列。", "EVIDENCE.md", "Field and table understanding", "Read the data dictionary and list 12 rows, missingness, keys, and weight fields.", "EVIDENCE.md"],
+      ["确定性脚本执行", "按批准口径生成 12→10→9 样本流转与加权均值。", "results/table1.csv", "Deterministic script execution", "Generate the 12→10→9 sample flow and weighted mean under approved definitions.", "results/table1.csv"],
+      ["独立复算与主张审计", "用另一条路径复算分母，检查结论是否超出观察性设计。", "AUDIT.md", "Independent recomputation and claim audit", "Recompute the denominator through another path and check whether claims exceed the observational design.", "AUDIT.md"]
+    ],
+    brief: ["你是临床队列项目的执行 Agent。先只读盘点 12 行合成记录、缺失、主键与权重字段；不要算均值。提交 PROJECT.md 与 TASKS.md，等我确认分母与权重口径后再执行。", "You are the execution agent for a clinical cohort project. First inventory 12 synthetic rows, missingness, keys, and weight fields read-only; do not calculate a mean. Submit PROJECT.md and TASKS.md, then wait for my confirmation of the denominator and weight definitions."],
+    artifact: ["rows=12\nexamined=10\nvalid_bp=9\nweight_field=WTMEC2YR\nstatus=READY_FOR_REVIEW", "rows=12\nexamined=10\nvalid_bp=9\nweight_field=WTMEC2YR\nstatus=READY_FOR_REVIEW"],
     stop: ["权重或分母不清时，不生成均值结论。", "Do not generate a mean conclusion while weights or the denominator are unclear."],
     sourceLabel: ["NHANES 抽样设计", "NHANES sample design"],
     sourceHref: "https://wwwn.cdc.gov/Nchs/Nhanes/tutorials/SampleDesign.aspx",
@@ -7838,6 +7917,13 @@ const THEME_PROJECT_SCENES = {
     lead: ["单细胞数据可以画出漂亮的群集，但统计重复不在细胞层。把细胞、样本、批次和供者放在同一张层级图里，才能看清哪一步可以做检验，哪一步只能做描述。", "Single-cell data can produce attractive clusters, but statistical replication is not at the cell level. A hierarchy of cells, samples, batches, and donors shows where testing is valid and where only description is possible."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["只读核对样本表、批次、基因 ID 与参考基因组版本。", "Read-only checks of sample sheets, batches, gene IDs, and reference-genome version."], ["按供者汇总表达，生成 pseudobulk 设计矩阵并保留样本映射。", "Aggregate expression by donor, build the pseudobulk design matrix, and preserve sample mapping."], ["复核 Agent 从原始计数重建汇总，检查是否把细胞当独立重复。", "The reviewer rebuilds aggregation from raw counts and checks that cells were not treated as independent replicates."]],
+    aiApps: [
+      ["样本表与计数矩阵核对", "检查 sample_id、donor_id、batch、基因 ID 与参考版本。", "EVIDENCE.md", "Sample-sheet and count-matrix checks", "Check sample_id, donor_id, batch, gene IDs, and reference version.", "EVIDENCE.md"],
+      ["pseudobulk 汇总与设计矩阵", "按供者聚合表达，保留样本映射并生成设计矩阵。", "results/pseudobulk.csv", "Pseudobulk aggregation and design matrix", "Aggregate expression by donor, preserve sample mapping, and build the design matrix.", "results/pseudobulk.csv"],
+      ["层级与批次复核", "从原始计数重建汇总，检查独立重复与批次混杂。", "AUDIT.md", "Hierarchy and batch review", "Rebuild aggregation from raw counts and check independent replication and batch confounding.", "AUDIT.md"]
+    ],
+    brief: ["你是组学项目的执行 Agent。先只读核对样本表、计数矩阵、批次、供者与参考版本；不要筛选显著基因。提交 PROJECT.md，明确独立重复单位与设计矩阵。", "You are the execution agent for an omics project. First check the sample sheet, count matrix, batches, donors, and reference version read-only; do not select significant genes. Submit PROJECT.md with the independent replication unit and design matrix."],
+    artifact: ["donors=3\nsamples=6\ncells=18000\nunit=donor\nbatch_group=not_confounded\nstatus=READY_FOR_REVIEW", "donors=3\nsamples=6\ncells=18000\nunit=donor\nbatch_group=not_confounded\nstatus=READY_FOR_REVIEW"],
     stop: ["样本错配、参考版本混用或批次与组别完全混杂时，停止分析。", "Stop for sample mismatches, mixed reference versions, or complete batch-group confounding."],
     sourceLabel: ["DESeq2 作者文档", "DESeq2 author documentation"],
     sourceHref: "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
@@ -7848,16 +7934,30 @@ const THEME_PROJECT_SCENES = {
     lead: ["模型指标好看，不代表数据没有跨界。把患者级划分、阈值和预测文件放在同一张审计图上，先排除泄漏，再讨论敏感度、特异度和校准。", "A good model score does not prove the data stayed within bounds. Put patient-level splits, thresholds, and prediction files on one audit map; rule out leakage before discussing sensitivity, specificity, and calibration."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["生成患者—检查—序列清单，核对 DICOM 去标识与重复 ID。", "Build a patient-study-series manifest and check DICOM de-identification and duplicate IDs."], ["把预处理与模型封装进同一流水线，所有划分按 patient_id。", "Encapsulate preprocessing and modelling in one pipeline, splitting every dataset by patient_id."], ["复核 Agent 从预测文件复算阈值矩阵，并检查外部集是否参与调参。", "The reviewer recomputes threshold matrices from prediction files and checks whether external data influenced tuning."]],
+    aiApps: [
+      ["DICOM 清单与去标识检查", "建立患者—检查—序列—切片清单，核对重复 ID 与标签。", "manifest.csv", "DICOM manifest and de-identification checks", "Build a patient-study-series-slice manifest and check duplicate IDs and tags.", "manifest.csv"],
+      ["患者级划分与防泄漏训练", "把预处理与模型封装进同一流水线，所有划分按 patient_id。", "predictions.csv", "Patient-level split and leakage-safe training", "Keep preprocessing and modelling in one pipeline and split every dataset by patient_id.", "predictions.csv"],
+      ["阈值、校准与患者交集复核", "从预测文件复算阈值矩阵，并检查外部集是否参与调参。", "AUDIT.md", "Threshold, calibration, and patient-overlap review", "Recompute threshold matrices from prediction files and check whether external data influenced tuning.", "AUDIT.md"]
+    ],
+    brief: ["你是影像预测项目的执行 Agent。先建立患者—检查—序列清单，检查去标识与患者 ID；不要训练模型。提交 PROJECT.md，写清预测目标、时间零点和患者级划分。", "You are the execution agent for an imaging prediction project. First build a patient-study-series manifest and check de-identification and patient IDs; do not train a model. Submit PROJECT.md with the prediction target, time zero, and patient-level split."],
+    artifact: ["patient_overlap=P001\nsplit=train+validation\nstatus=STOP\nreason=leakage", "patient_overlap=P001\nsplit=train+validation\nstatus=STOP\nreason=leakage"],
     stop: ["患者跨集重叠、外部集参与拟合或预测文件与清单不同版时，停止。", "Stop for cross-split patient overlap, external data used in fitting, or prediction/manifest version mismatch."],
     sourceLabel: ["TRIPOD+AI 报告规范", "TRIPOD+AI reporting guidance"],
     sourceHref: "https://www.tripod-statement.org/",
     article: "lung-nodule-validation"
   },
   evidence: {
-    title: ["240 条记录走到 4 篇纳入，每一步都要能闭合", "From 240 records to four included studies, every step must close"],
+    title: ["240 条记录走到 6 篇纳入，每一步都要能闭合", "From 240 records to six included studies, every step must close"],
     lead: ["检索、去重、筛选、全文排除和最终纳入不是一段总结，而是一条能复跑的流水线。每个数字都要有检索式、日期、导出文件和排除理由支撑。", "Search, deduplication, screening, full-text exclusion, and inclusion are not a summary; they are a rerunnable pipeline. Every number needs a search string, date, export, and exclusion reason."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["逐库保存检索式、日期、命中数和导出文件，不凭记忆补文献。", "Save strings, dates, hit counts, and exports per database without inventing references."], ["把去重与全文排除理由写进台账，让 PRISMA 数字自动闭合。", "Log deduplication and full-text exclusion reasons so PRISMA numbers close."], ["复核 Agent 重新打开关键来源，检查引用是否支持对应句子。", "The reviewer reopens key sources and checks whether each citation supports its sentence."]],
+    aiApps: [
+      ["检索日志与文献去重", "逐库保存检索式、日期、命中数和导出文件，不凭记忆补文献。", "search-log.csv", "Search logs and deduplication", "Save strings, dates, hit counts, and exports per database without inventing references.", "search-log.csv"],
+      ["提取表与主张—出处映射", "每个关键主张附 PMID/DOI、原文位置与证据级别。", "claims.md", "Extraction table and claim-to-source mapping", "Attach PMID/DOI, source location, and evidence level to every key claim.", "claims.md"],
+      ["引用支持度与流程数字复核", "重新打开关键来源，复算 PRISMA 数字并检查引用是否支持句子。", "AUDIT.md", "Citation support and flow-number review", "Reopen key sources, recompute PRISMA numbers, and check whether citations support their sentences.", "AUDIT.md"]
+    ],
+    brief: ["你是循证项目的执行 Agent。只使用授权数据库和已保存材料，不凭记忆补文献。先提交 PROJECT.md，列明 PICO、纳排、检索式、证据级别与停止条件。", "You are the execution agent for an evidence project. Use only authorised databases and saved materials; never invent references from memory. First submit PROJECT.md with PICO, eligibility, search strings, evidence levels, and stop conditions."],
+    artifact: ["identified=240\ndeduplicated=200\nfull_text=35\nincluded=6\nstatus=FLOW_CLOSED", "identified=240\ndeduplicated=200\nfull_text=35\nincluded=6\nstatus=FLOW_CLOSED"],
     stop: ["来源无法核验、检索不可复跑或流程图数字不闭合时，停止写作。", "Stop writing when sources cannot be verified, searches cannot be rerun, or flow numbers do not close."],
     sourceLabel: ["PRISMA 2020", "PRISMA 2020"],
     sourceHref: "https://www.prisma-statement.org/",
@@ -7868,6 +7968,13 @@ const THEME_PROJECT_SCENES = {
     lead: ["沟通稿最容易把未知写成事实，把计划写成已执行。逐句标出事实、计划、阴性发现、未知和请求，才能既写得清楚，又不补造信息。", "Communication drafts often turn unknowns into facts and plans into completed actions. Label each sentence as fact, plan, negative finding, unknown, or request to write clearly without inventing information."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["把原文拆成句子台账，保留否定词与缺失信息。", "Split source text into a sentence ledger while preserving negation and missing information."], ["只使用已确认句子生成 SBAR 或患教稿，并给修改对照。", "Draft SBAR or patient education from confirmed sentences only, with a change comparison."], ["复核 Agent 逐句检查信息丢失、新增和请求是否明确。", "The reviewer checks every sentence for loss, addition, and request clarity."]],
+    aiApps: [
+      ["逐句信息状态标注", "把原文拆成事实、计划、阴性发现、未知与明确请求。", "sentence-ledger.csv", "Sentence-level information-state labelling", "Split source text into facts, plans, negative findings, unknowns, and explicit requests.", "sentence-ledger.csv"],
+      ["受约束改写与修改记录", "只使用已确认句子生成 SBAR 或患教稿，并给出变化对照。", "change-log.md", "Constrained rewriting and change log", "Draft SBAR or patient education from confirmed sentences only, with a change comparison.", "change-log.md"],
+      ["逐句差异与隐私复核", "检查信息丢失、新增、请求清晰度与隐私边界。", "AUDIT.md", "Sentence difference and privacy review", "Check information loss, addition, request clarity, and privacy boundaries.", "AUDIT.md"]
+    ],
+    brief: ["你是健康沟通项目的执行 Agent。只使用授权原文，不补造病史。先把句子标为事实、计划、阴性、未知或请求，再提交 PROJECT.md 与逐句台账。", "You are the execution agent for a health communication project. Use only authorised source text and never invent history. First label sentences as fact, plan, negative finding, unknown, or request, then submit PROJECT.md and the sentence ledger."],
+    artifact: ["source=\"还有事没处理\"\nstate=UNKNOWN\ndelivery=\"请确认夜间血压是否已复查。\"\nstatus=READY_FOR_REVIEW", "source=\"Something is pending\"\nstate=UNKNOWN\ndelivery=\"Please confirm whether night BP was rechecked.\"\nstatus=READY_FOR_REVIEW"],
     stop: ["否定词丢失、缺失被补全或出现越权临床建议时，停止交付。", "Stop delivery for lost negation, invented missing information, or clinical advice beyond scope."],
     sourceLabel: ["AHRQ SBAR 教学", "AHRQ SBAR teaching"],
     sourceHref: "https://www.ahrq.gov/patient-safety/settings/long-term-care/resource/facilities/ltc/mod2sess2.html",
@@ -7878,6 +7985,13 @@ const THEME_PROJECT_SCENES = {
     lead: ["项目失败后，最危险的动作是覆盖现场。把数据、脚本、结果表和图的版本放在同一条时间线上，先找到断点，再决定复用、重算还是回滚。", "After a project failure, the most dangerous action is overwriting the scene. Put data, script, result table, and figure versions on one timeline, then decide what to reuse, recompute, or roll back."],
     agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
     agentSteps: [["只读列出目录、校验值、日志和最后成功节点。", "Read-only inventory of directories, checksums, logs, and the last successful node."], ["只在批准后写到新目录，从断点恢复并更新状态页。", "Write to a new directory only after approval, resume from the checkpoint, and update the state page."], ["复核 Agent 用全新上下文只凭交接包复跑最小步骤。", "The reviewer reruns the smallest step in a fresh context using only the handover package."]],
+    aiApps: [
+      ["日志、校验值与版本盘点", "只读列出目录、校验值、日志和最后成功节点。", "EVIDENCE.md", "Log, checksum, and version inventory", "Read-only inventory of directories, checksums, logs, and the last successful node.", "EVIDENCE.md"],
+      ["断点恢复与状态页更新", "只在批准后写到新目录，从断点恢复并更新状态页。", "HANDOVER.md", "Checkpoint recovery and state-page update", "Write to a new directory only after approval, resume from the checkpoint, and update the state page.", "HANDOVER.md"],
+      ["冷启动复跑与交接验收", "用全新上下文只凭交接包复跑最小步骤。", "AUDIT.md", "Cold-start rerun and handover acceptance", "Rerun the smallest step in a fresh context using only the handover package.", "AUDIT.md"]
+    ],
+    brief: ["你是项目复盘 Agent。先只读盘点目录、日志、校验值和版本；不要删除或覆盖。提交 PROJECT.md，定位最后成功节点并提出最小恢复步骤。", "You are the project review agent. First inventory directories, logs, checksums, and versions read-only; do not delete or overwrite. Submit PROJECT.md with the last successful node and the smallest recovery step."],
+    artifact: ["result=v4\nfigure=v2\nstatus=STOP\naction=RERUN_FIGURE_FROM_V4", "result=v4\nfigure=v2\nstatus=STOP\naction=RERUN_FIGURE_FROM_V4"],
     stop: ["日志缺失、版本冲突或需要删除覆盖时，停止并保留现场。", "Stop and preserve the scene for missing logs, version conflicts, or any need to delete or overwrite."],
     sourceLabel: ["The Turing Way · 可复现研究", "The Turing Way · reproducible research"],
     sourceHref: "https://the-turing-way.netlify.app/reproducible-research/renv",
@@ -8479,21 +8593,92 @@ function themeSceneVisual(th) {
     </tbody></table></div>`;
 }
 
-function themeProjectScene(th) {
+function themeAgentScene(th) {
   const s = THEME_PROJECT_SCENES[th.id];
   if (!s) return "";
   const article = MED_ARTICLES[s.article];
-  return `<section class="theme-section" id="theme-scene" aria-labelledby="theme-scene-title">
-    ${themeSectionHead("02", "项目现场", "Project scene", "先看一个具体项目怎样留下证据。", "Start with one concrete project and the evidence it leaves.")}
+  const playbook = THEME_AGENT_PLAYBOOKS[th.id];
+  const roleTags = [t("项目负责人", "HUMAN LEAD"), t("执行 Agent", "EXECUTION AGENT"), t("独立复核 Agent", "INDEPENDENT REVIEW")];
+  return `<section class="theme-section theme-agent-scene-section" id="theme-scene" aria-labelledby="theme-scene-title">
+    ${themeSectionHead("02", "Agent 协作现场", "Agent collaboration scene", "看 AI 如何分角色完成项目，而不是只看数据结果。", "See how AI roles run the project, not just the final data.")}
     <div class="theme-section-body">
-      <div class="theme-scene-head"><div><h3 id="theme-scene-title">${themeAgentText(s.title)}</h3><p>${themeAgentText(s.lead)}</p></div><span class="theme-scene-tag">${t("静态示范 · 非练习", "STATIC WALKTHROUGH · NOT AN EXERCISE")}</span></div>
-      <div class="theme-scene-grid">
-        <div class="theme-scene-visual">${themeSceneVisual(th)}</div>
-        <aside class="theme-scene-note"><h4>${themeAgentText(s.agentTitle)}</h4><ol>${s.agentSteps.map(x => `<li>${themeAgentText(x)}</li>`).join("")}</ol><p class="theme-scene-stop"><b>${t("停止条件", "Stop condition")}</b> · ${themeAgentText(s.stop)}</p></aside>
+      <div class="theme-scene-head"><div><h3 id="theme-scene-title">${themeAgentText(s.title)}</h3><p>${themeAgentText(s.lead)}</p></div><span class="theme-scene-tag">AGENT RUN · ${t("静态示范 · 非练习", "STATIC DEMO · NOT AN EXERCISE")}</span></div>
+      <div class="scene-brief-grid">
+        <div class="scene-brief-card">
+          <div class="scene-card-head"><span>PROJECT BRIEF</span><button type="button" data-scene-copy-brief>${t("复制任务书", "Copy brief")}</button></div>
+          <p>${themeAgentText(s.brief)}</p>
+          <div class="scene-copy-status" data-scene-copy-status role="status" aria-live="polite"></div>
+        </div>
+        <div class="scene-ai-apps">
+          <div class="scene-card-head"><span>AI APPLICATIONS</span><small>03</small></div>
+          <ol>${s.aiApps.map((a, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><div><b>${themeAgentText([a[0], a[3]])}</b><p>${themeAgentText([a[1], a[4]])}</p><code>${a[2]}</code></div></li>`).join("")}</ol>
+        </div>
       </div>
-      <div class="theme-scene-source"><a href="${medHref(article)}">${t("阅读完整正文", "Read the full article")} →</a><a href="${s.sourceHref}" target="_blank" rel="noopener">${themeAgentText(s.sourceLabel)} ↗</a><span>${t("图中数字为合成演示，只用于展示核对顺序。", "Numbers are synthetic and show the checking order only.")}</span></div>
+      <div class="scene-role-strip" aria-label="${t("项目负责人、执行 Agent、独立复核 Agent 三角色", "Human lead, execution agent, and independent reviewer")}">
+        ${playbook.roles.map((r, i) => `<article class="scene-role ${i === 0 ? "is-human" : i === 1 ? "is-agent" : "is-review"}"><small>${roleTags[i]}</small><b>${themeAgentText(r.name)}</b><span>${themeAgentText(r.job)}</span></article>${i < 2 ? "<i>→</i>" : ""}`).join("")}
+      </div>
+      <div class="theme-scene-grid agent-scene-grid">
+        <div class="theme-scene-visual"><div class="scene-visual-label">${t("项目证据", "PROJECT EVIDENCE")}</div>${themeSceneVisual(th)}<div class="scene-visual-caption">${t("领域图解负责展示证据结构；Agent 运行记录负责说明谁在什么时候做了什么。", "The domain diagram shows the evidence structure; the Agent trace shows who did what and when.")}</div></div>
+        <div class="scene-run-console" data-scene-run="${th.id}">
+          <div class="scene-run-head"><span>AGENT RUN TRACE</span><small>4 GATES</small></div>
+          <div class="scene-run-tabs" role="tablist" aria-label="${t("四步协作关卡", "Four collaboration gates")}" aria-orientation="horizontal">
+            ${playbook.steps.map((step, i) => `<button type="button" role="tab" id="scene-${th.id}-tab-${i}" aria-controls="scene-${th.id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? "0" : "-1"}" data-scene-gate="${i}">${String(i + 1).padStart(2, "0")}</button>`).join("")}
+          </div>
+          <div class="scene-run-panels">
+            ${playbook.steps.map((step, i) => `<div class="scene-run-panel" role="tabpanel" id="scene-${th.id}-panel-${i}" aria-labelledby="scene-${th.id}-tab-${i}"${i === 0 ? "" : " hidden"}>
+              <h4>${themeAgentText(step.title)}</h4>
+              <div class="scene-run-row"><small>HUMAN</small><p>${themeAgentText(step.human)}</p></div>
+              <div class="scene-run-row"><small>AGENT</small><p>${themeAgentText(step.agent)}</p></div>
+              <div class="scene-run-row"><small>EVIDENCE</small><p>${themeAgentText(step.evidence)}</p></div>
+              <div class="scene-run-gate"><b>GATE</b><span>${themeAgentText(step.gate)}</span></div>
+            </div>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="scene-artifact-grid">
+        <div class="scene-artifact"><div class="scene-card-head"><span>CHECKABLE ARTIFACT</span><small>SYNTHETIC</small></div><pre>${esc(themeAgentText(s.artifact))}</pre></div>
+        <div class="scene-stop"><b>STOP CONDITION</b><p>${themeAgentText(s.stop)}</p></div>
+      </div>
+      <div class="theme-scene-source"><a href="#/${th.id}/agent">${t("打开完整 Agent 项目课", "Open the full Agent project class")} →</a><a href="${medHref(article)}">${t("阅读主题正文", "Read the theme article")} →</a><a href="${s.sourceHref}" target="_blank" rel="noopener">${themeAgentText(s.sourceLabel)} ↗</a><span>${t("图中数字为合成演示，只用于展示核对顺序。", "Numbers are synthetic and show the checking order only.")}</span></div>
     </div>
   </section>`;
+}
+
+function initThemeScene() {
+  const root = document.querySelector("[data-scene-run]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll("[data-scene-gate]")];
+  const panels = [...root.querySelectorAll(".scene-run-panel")];
+  const select = (next, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const on = i === next;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+    if (focus && tabs[next]) tabs[next].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", event => {
+      let next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next !== null) { event.preventDefault(); select(next, true); }
+    });
+  });
+  const copy = document.querySelector("[data-scene-copy-brief]");
+  const status = document.querySelector("[data-scene-copy-status]");
+  if (copy && status) copy.addEventListener("click", async () => {
+    const ok = await copyText(THEME_PROJECT_SCENES[thIdFromScene(root)].brief[lang === "en" ? 1 : 0]);
+    status.textContent = ok ? t("任务书已复制，可贴到项目会话中。", "Brief copied. Paste it into your project session.") : t("复制失败，请选中任务书手动复制。", "Copy failed. Select the brief and copy it manually.");
+  });
+}
+
+function thIdFromScene(root) {
+  return root.getAttribute("data-scene-run");
 }
 
 function themeArticleDirectory(th, arts) {
@@ -8542,12 +8727,12 @@ function renderThemeIndex(th) {
       <aside class="theme-hero-question"><span>${t("带着这个问题进入", "Enter with this question")}</span><h2>${topicText(intro.problem)}</h2><a href="${sample ? topicHref(sample.id) : medHref(start)}">${sample ? t("看可验收样板", "Open the verifiable sample") : t("读代表作", "Read the representative article")} →</a></aside>
     </header>
     <nav class="theme-rail" aria-label="${t("切换医学主题", "Switch medical theme")}">${MED_THEMES.map(x => `<a href="#/${x.id}"${x.id === th.id ? ' aria-current="page"' : ''}>${x.no} ${lang === "en" ? x.en : x.name}</a>`).join("")}</nav>
-    <nav class="theme-subnav" aria-label="${t("主题页章节", "Theme sections")}"><button type="button" class="is-active" data-theme-section-jump="theme-overview">${t("概览", "Overview")}</button><button type="button" data-theme-section-jump="theme-scene">${t("项目现场", "Project scene")}</button><button type="button" data-theme-section-jump="theme-articles">${t("文章目录", "Articles")}</button><button type="button" data-theme-section-jump="theme-resources">${t("资源与边界", "Resources")}</button><a class="theme-subnav-cta" href="#/${th.id}/agent">${t("Agent 项目课", "Agent project class")} →</a></nav>
+    <nav class="theme-subnav" aria-label="${t("主题页章节", "Theme sections")}"><button type="button" class="is-active" data-theme-section-jump="theme-overview">${t("概览", "Overview")}</button><button type="button" data-theme-section-jump="theme-scene">${t("Agent 现场", "Agent scene")}</button><button type="button" data-theme-section-jump="theme-articles">${t("文章目录", "Articles")}</button><button type="button" data-theme-section-jump="theme-resources">${t("资源与边界", "Resources")}</button><a class="theme-subnav-cta" href="#/${th.id}/agent">${t("Agent 项目课", "Agent project class")} →</a></nav>
     <section class="theme-section" id="theme-overview" aria-labelledby="theme-overview-title">
       ${themeSectionHead("01", "怎么进入这个主题", "How to enter this theme", "先走一条学习路径，再进入具体文章。", "Follow one learning path before opening individual articles.")}
       <div class="theme-section-body"><h3 id="theme-overview-title" class="sr-only">${t("主题概览", "Theme overview")}</h3><div class="theme-overview-grid"><ol class="theme-path">${pathSteps.map((step, i) => `<li><div><b>${step}</b><span>${i === 0 ? t("先确认问题与材料边界。", "Confirm the question and material boundaries first.") : i === pathSteps.length - 1 ? t("最后回到证据、产物与适用边界。", "Finish with evidence, artifacts, and scope limits.") : t("按文章中的完整流程逐步核对。", "Check each step against the article's full workflow.")}</span></div></li>`).join("")}</ol><div class="theme-start-card"><small>${sample ? t("推荐起点 · 可验收样板", "RECOMMENDED START · VERIFIABLE SAMPLE") : t("推荐起点 · 代表作", "RECOMMENDED START · REPRESENTATIVE ARTICLE")}</small><h3>${sample ? topicText(sample.title) : start.title}</h3><p>${sample ? topicText(sample.output) : start.outcome}</p><a href="${sample ? topicHref(sample.id) : medHref(start)}">${t("打开这一篇", "Open this piece")} →</a><div class="theme-start-links">${intro.tasks.map(([zh, en, href]) => `<a href="${href}">${lang === "en" ? en : zh}</a>`).join("")}</div></div></div></div>
     </section>
-    ${themeProjectScene(th)}
+    ${themeAgentScene(th)}
     ${themeArticleDirectory(th, arts)}
     ${themeResourceSection(th)}
     ${themeProjectTeaser(th)}
@@ -8557,7 +8742,7 @@ function renderThemeIndex(th) {
 function renderThemeAgentPage(th) {
   const p = THEME_AGENT_PLAYBOOKS[th.id];
   return `<div class="med-wrap theme-agent-page">
-    <header class="theme-agent-page-head"><div><a class="med-breadcrumb" href="#/${th.id}">← ${t("返回", "Back to")} ${themeDisplayName(th)}</a><span class="page-label">${t("Agent 项目课", "Agent project class")} ${th.no}</span><h1>${themeAgentText(p.title)}</h1><p>${themeAgentText(p.lead)}</p></div><div class="theme-agent-page-back"><a href="#/${th.id}">${t("先看主题项目现场", "See the theme project scene first")} →</a><a href="#/${th.id}?section=theme-articles">${t("直接看文章目录", "Go straight to articles")}</a><span>${t("执行与复核分离", "Execution and review stay separate")}</span></div></header>
+    <header class="theme-agent-page-head"><div><a class="med-breadcrumb" href="#/${th.id}">← ${t("返回", "Back to")} ${themeDisplayName(th)}</a><span class="page-label">${t("Agent 项目课", "Agent project class")} ${th.no}</span><h1>${themeAgentText(p.title)}</h1><p>${themeAgentText(p.lead)}</p></div><div class="theme-agent-page-back"><a href="#/${th.id}">${t("先看 Agent 协作现场", "See the Agent collaboration scene first")} →</a><a href="#/${th.id}?section=theme-articles">${t("直接看文章目录", "Go straight to articles")}</a><span>${t("执行与复核分离", "Execution and review stay separate")}</span></div></header>
     ${themeAgentPlaybook(th)}
     <nav class="theme-agent-page-foot" aria-label="${t("项目课导航", "Project class navigation")}"><a href="#/${th.id}">← ${t("回到主题概览", "Back to theme overview")}</a><a href="#/roadmap?tab=course">${t("全部 Agent 课程", "All Agent lessons")} →</a><a href="#/toolkit?r=r26">${t("项目脚手架模板", "Project scaffold template")} →</a></nav>
   </div>`;
@@ -8569,14 +8754,17 @@ function initThemeOverview() {
   const buttons = [...root.querySelectorAll("[data-theme-section-jump]")];
   const sections = buttons.map(b => document.getElementById(b.dataset.themeSectionJump)).filter(Boolean);
   const activate = id => buttons.forEach(b => b.classList.toggle("is-active", b.dataset.themeSectionJump === id));
+  let manualNavUntil = 0;
   buttons.forEach(button => button.addEventListener("click", () => {
     const target = document.getElementById(button.dataset.themeSectionJump);
     if (!target) return;
+    manualNavUntil = Date.now() + 900;
     target.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     activate(button.dataset.themeSectionJump);
   }));
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
+      if (Date.now() < manualNavUntil) return;
       const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (visible) activate(visible.target.id);
     }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
@@ -13824,7 +14012,7 @@ function render() {
   if (/^lab(?:\/case\/\d+)?$/.test(h)) initLab();
 
   if (mSearch) initSearchPage();
-  if (mTheme) initThemeOverview();
+  if (mTheme) { initThemeOverview(); initThemeScene(); }
   if (mThemeSection?.[2]) {
     setTimeout(() => {
       const target = document.getElementById(mThemeSection[2]);

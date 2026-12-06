@@ -83,7 +83,14 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
   assert.ok(page.document.querySelector('.theme-index'), theme + ' has the new overview structure');
   assert.ok(page.document.querySelector('.theme-hero-question'), theme + ' keeps one first-screen question');
   assert.equal(page.document.querySelectorAll('.theme-section').length, 4, theme + ' has four editorial sections');
-  assert.ok(page.document.querySelector('.theme-scene-grid'), theme + ' has its own project scene');
+  assert.ok(page.document.querySelector('.theme-scene-grid'), theme + ' has its own Agent collaboration scene');
+  assert.ok(page.document.querySelector('.theme-agent-scene-section'), theme + ' makes Agent collaboration a primary section');
+  assert.equal(page.document.querySelectorAll('.scene-ai-apps li').length, 3, theme + ' names three concrete AI applications');
+  assert.equal(page.document.querySelectorAll('.scene-role').length, 3, theme + ' shows the three collaboration roles in the scene');
+  assert.equal(page.document.querySelectorAll('[data-scene-gate]').length, 4, theme + ' shows the four-step Agent run trace');
+  assert.equal(page.document.querySelectorAll('.scene-run-panel:not([hidden])').length, 1, theme + ' keeps one run-trace panel open');
+  assert.ok(page.document.querySelector('.scene-artifact pre'), theme + ' shows a checkable artifact');
+  assert.ok(page.document.querySelector('.scene-stop'), theme + ' states a stop condition in the scene');
   assert.ok(page.document.querySelectorAll('.theme-article-row').length >= 2, theme + ' has a compact article directory');
   assert.ok(page.document.querySelectorAll('.theme-resource-item').length >= 3, theme + ' keeps common resources lightweight');
   assert.ok(page.document.querySelector('.theme-project-teaser a[href="#/' + theme + '/agent"]'), theme + ' links to a separate Agent project class');

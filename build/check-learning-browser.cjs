@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=theme-workbench-20261206';
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=agent-scene-20261206';
 const out = path.join(__dirname, '..', '.workbuddy', 'checks');
 fs.mkdirSync(out, { recursive: true });
 
@@ -113,7 +113,12 @@ async function main() {
         assert.ok(state.h1, route + ' has a heading');
         if (/^#\/(clinical|omics|imaging|evidence|communication|distill)$/.test(route)) {
           assert.equal(await cdp.eval(`document.querySelectorAll('.theme-section').length`), 4, route + ' keeps four editorial sections');
-          assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-scene-grid'))`), route + ' renders its project scene');
+          assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-agent-scene-section'))`), route + ' makes Agent collaboration a primary scene');
+          assert.equal(await cdp.eval(`document.querySelectorAll('.scene-ai-apps li').length`), 3, route + ' names three AI applications');
+          assert.equal(await cdp.eval(`document.querySelectorAll('.scene-role').length`), 3, route + ' shows three collaboration roles');
+          assert.equal(await cdp.eval(`document.querySelectorAll('[data-scene-gate]').length`), 4, route + ' shows four Agent run gates');
+          assert.equal(await cdp.eval(`document.querySelectorAll('.scene-run-panel:not([hidden])').length`), 1, route + ' keeps one run-trace panel open');
+          assert.ok(await cdp.eval(`Boolean(document.querySelector('.scene-artifact pre') && document.querySelector('.scene-stop'))`), route + ' includes a checkable artifact and stop condition');
           assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-project-teaser'))`), route + ' links to the standalone Agent class');
         }
         if (/^#\/(clinical|omics|imaging|evidence|communication|distill)\/agent$/.test(route)) {
@@ -145,6 +150,15 @@ async function main() {
   assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'STOP', 'duplicate split stops');
 
   await go('#/clinical');
+  assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-agent-scene-section'))`), 'theme overview opens with the Agent collaboration scene');
+  await click('[data-scene-gate="1"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-scene-gate="1"]').getAttribute('aria-selected')`), 'true', 'Agent run gate switches on click');
+  assert.equal(await cdp.eval(`document.querySelectorAll('.scene-run-panel:not([hidden])').length`), 1, 'Agent run trace shows one panel after clicking');
+  await cdp.eval(`document.querySelector('[data-scene-gate="1"]').dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}))`);
+  assert.equal(await cdp.eval(`document.querySelector('[data-scene-gate="3"]').getAttribute('aria-selected')`), 'true', 'Agent run gates support keyboard navigation');
+  await cdp.eval(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}})`);
+  await click('[data-scene-copy-brief]');
+  assert.match(await cdp.eval(`document.querySelector('[data-scene-copy-status]').textContent`), /已复制/, 'Agent scene brief copy reports success');
   await click('[data-theme-section-jump="theme-articles"]');
   assert.equal(await cdp.eval(`document.querySelector('[data-theme-section-jump="theme-articles"]').classList.contains('is-active')`), true, 'theme section navigation activates the article directory');
   await click('.theme-subnav-cta');
@@ -163,9 +177,9 @@ async function main() {
   await shot('agent-playbook-desktop');
   await shotFull('agent-clinical-full-desktop');
   await go('#/clinical');
-  await cdp.eval(`document.querySelector('.theme-scene-grid').scrollIntoView({block:'center'})`);
+  await cdp.eval(`document.querySelector('.theme-agent-scene-section').scrollIntoView({block:'start'})`);
   await wait(200);
-  await shot('theme-project-scene-desktop');
+  await shot('theme-agent-scene-desktop');
   await shotFull('theme-clinical-full-desktop');
   await shot('learning-demo-desktop');
 
@@ -188,9 +202,9 @@ async function main() {
   await wait(200);
   await shot('agent-playbook-mobile');
   await go('#/communication');
-  await cdp.eval(`document.querySelector('.theme-scene-grid').scrollIntoView({block:'start'})`);
+  await cdp.eval(`document.querySelector('.theme-agent-scene-section').scrollIntoView({block:'start'})`);
   await wait(200);
-  await shot('theme-project-scene-mobile');
+  await shot('theme-agent-scene-mobile');
   await shotFull('theme-communication-full-mobile');
 
   await viewport(1440, 1000, false, 'dark', true);
@@ -200,7 +214,7 @@ async function main() {
   }
   await shot('learning-demo-english-dark');
 
-  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 14 interaction assertions, 13 screenshots in ${out}`);
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, Agent scene tabs/keyboard/copy plus learning and playbook interactions, 13 screenshots in ${out}`);
   cdp.close();
 }
 main().catch(error => { console.error(error); process.exit(1); });
