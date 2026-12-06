@@ -39,6 +39,9 @@ async function main() {
   const app = setup();
   const ctx = app.context;
   const themes = vm.runInContext('MED_THEMES.map(t => ({id:t.id, name:t.name, no:t.no, slugs:medThemeArticles(t).map(a=>a.slug)}))', ctx);
+  const playbooks = vm.runInContext('Object.entries(THEME_AGENT_PLAYBOOKS).map(([id,p]) => ({id,roles:p.roles.length,steps:p.steps.length,deliverables:p.deliverables.length,lessons:p.lessons.length,promptZh:!!p.prompt[0],promptEn:!!p.prompt[1]}))', ctx);
+  assert.deepEqual(playbooks.map(p => p.id).sort(), themes.map(t => t.id).sort(), '六个主题都有专属 Agent 协作手册');
+  assert.ok(playbooks.every(p => p.roles === 3 && p.steps === 4 && p.deliverables >= 5 && p.lessons >= 3 && p.promptZh && p.promptEn), '每本手册都有三角色、四步骤、交付物、停止条件与双语任务书');
   const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
 
   /* ---------- 首页与导航 ---------- */
@@ -122,6 +125,20 @@ async function main() {
     assert.ok(app.document.querySelectorAll('#pageNav button').length > 0, th.name + ' 侧栏列出本页段落');
     assert.ok(main.querySelector('.res-table table'), th.name + ' 资源表使用统一表格结构');
     assert.match(main.querySelector('.res-table thead').textContent, /能解决什么问题/);
+    assert.ok(main.querySelector('[data-theme-agent="' + th.id + '"]'), th.name + ' 有 Agent 项目协作课');
+    assert.equal(main.querySelectorAll('.theme-agent-role').length, 3, th.name + ' 列出负责人、执行与独立复核三个角色');
+    assert.equal(main.querySelectorAll('[data-theme-agent-step]').length, 4, th.name + ' 协作流程固定为四步');
+    assert.equal(main.querySelectorAll('.theme-agent-panel').length, 4, th.name + ' 四个步骤都有可切换面板');
+    assert.equal(main.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 默认只展示一个步骤');
+    assert.match(main.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, th.name + ' 任务书要求建立项目状态文件');
+    assert.ok(main.querySelectorAll('.theme-agent-output code').length >= 5, th.name + ' 至少列出五份项目交付物');
+    assert.ok(main.querySelector('.theme-agent-stop'), th.name + ' 写明停止条件');
+    assert.ok(main.querySelectorAll('.theme-agent-links a[href^="#/agents/"]').length >= 3, th.name + ' 连接至少三节 Agent 课程');
+    assert.ok(main.querySelector('[data-scroll-agent]'), th.name + ' 首屏可直接跳到协作课');
+    const secondStep = main.querySelector('[data-theme-agent-step="1"]');
+    secondStep.click();
+    assert.equal(secondStep.getAttribute('aria-selected'), 'true', th.name + ' 步骤按钮可切换');
+    assert.equal(main.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 切换后仍只展示一个步骤');
     assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);
   }
 

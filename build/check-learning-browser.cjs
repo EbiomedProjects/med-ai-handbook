@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=learning-20261206-4';
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=agent-playbooks-20261206';
 const out = path.join(__dirname, '..', '.workbuddy', 'checks');
 fs.mkdirSync(out, { recursive: true });
 
@@ -96,7 +96,7 @@ async function main() {
   for (const [width, height, mobile] of [[1440, 1000, false], [390, 844, true], [320, 760, true]]) {
     for (const theme of ['light', 'dark']) {
       await viewport(width, height, mobile, theme, false);
-      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']) {
+      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill']) {
         const state = await go(route);
         assert.ok(state.h1, route + ' has a heading');
         checks.push(`${width} ${theme} ${route}`);
@@ -122,6 +122,21 @@ async function main() {
   assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'PASS', 'corrected split passes');
   await click('[data-topic-demo="lung"] [data-lung-split="bad"]');
   assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'STOP', 'duplicate split stops');
+
+  await go('#/clinical');
+  await click('[data-theme-agent-step="1"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-theme-agent-step="1"]').getAttribute('aria-selected')`), 'true', 'theme playbook step switches');
+  assert.equal(await cdp.eval(`document.querySelectorAll('.theme-agent-panel:not([hidden])').length`), 1, 'theme playbook shows one panel');
+  await cdp.eval(`document.querySelector('[data-theme-agent-step="1"]').dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}))`);
+  assert.equal(await cdp.eval(`document.querySelector('[data-theme-agent-step="3"]').getAttribute('aria-selected')`), 'true', 'theme playbook supports keyboard tabs');
+  await cdp.eval(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}})`);
+  await click('[data-theme-agent-copy]');
+  assert.match(await cdp.eval(`document.querySelector('[data-theme-agent-copy-status]').textContent`), /已复制/, 'theme brief copy reports success');
+  await click('[data-scroll-agent]');
+  assert.equal(await cdp.eval(`document.activeElement.id`), 'theme-agent-clinical-title', 'theme jump focuses the playbook heading');
+  await cdp.eval(`document.querySelector('[data-theme-agent="clinical"]').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('agent-playbook-desktop');
   await shot('learning-demo-desktop');
 
   await go('#/roadmap');
@@ -138,15 +153,19 @@ async function main() {
   await cdp.eval(`document.querySelector('[data-topic-demo="lung"]').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('learning-lung-mobile');
+  await go('#/omics');
+  await cdp.eval(`document.querySelector('[data-theme-agent="omics"]').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('agent-playbook-mobile');
 
   await viewport(1440, 1000, false, 'dark', true);
-  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']) {
+  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill']) {
     const state = await go(route);
     assert.doesNotMatch(await cdp.eval(`document.querySelector('#main').innerText`), /[\u4e00-\u9fff]/, route + ' English main content');
   }
   await shot('learning-demo-english-dark');
 
-  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 8 interaction assertions, 5 screenshots in ${out}`);
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 12 interaction assertions, 7 screenshots in ${out}`);
   cdp.close();
 }
 main().catch(error => { console.error(error); process.exit(1); });

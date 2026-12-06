@@ -82,6 +82,12 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
   const page = render('#/' + theme);
   assert.ok(page.document.querySelector('.theme-focus'), theme + ' has first-screen focus');
   assert.ok(page.document.querySelectorAll('.theme-tasks a').length >= 4, theme + ' has task directory');
+  assert.ok(page.document.querySelector('[data-theme-agent="' + theme + '"]'), theme + ' has an Agent project playbook');
+  assert.equal(page.document.querySelectorAll('.theme-agent-role').length, 3, theme + ' has three collaboration roles');
+  assert.equal(page.document.querySelectorAll('[data-theme-agent-step]').length, 4, theme + ' has four collaboration stages');
+  assert.match(page.document.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, theme + ' has a copyable project brief');
+  assert.ok(page.document.querySelector('.theme-agent-stop'), theme + ' states stop conditions');
+  assert.doesNotMatch(text(page), /完成练习|提交作业|提交答案|请读者完成/, theme + ' does not assign exercises');
 }
 
 /* 3. Cross-section search and ten acceptance terms. */

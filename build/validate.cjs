@@ -38,6 +38,8 @@ const sources = q('MED_SOURCES.map(s => s.n)');
 const library = q('MED_LIBRARY.map(x => x.id)');
 
 check('6 themes', themes.length === 6, String(themes.length));
+const playbooks = q('Object.entries(THEME_AGENT_PLAYBOOKS).map(([id,p]) => ({id,roles:p.roles.length,steps:p.steps.length,deliverables:p.deliverables.length,lessons:p.lessons.length,zh:p.prompt[0].length,en:p.prompt[1].length}))');
+check('6 Agent playbooks', playbooks.length === 6 && playbooks.every(p => p.roles === 3 && p.steps === 4 && p.deliverables >= 5 && p.lessons >= 3 && p.zh > 100 && p.en > 100), JSON.stringify(playbooks));
 check('31 articles', articles.length === 31, String(articles.length));
 check('31 unique article slugs', unique(articles.map(a => a.slug)), 'duplicate slug');
 check('3 topics', topics.length === 3, String(topics.length));

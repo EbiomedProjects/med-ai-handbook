@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="handbook-edition" content="medical-commons-20261202">
 <title>医学 AI 分享站 · 把答案变成可核对的证据</title>
-<meta name="description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
+<meta name="description" content="六个医学主题均含 Agent 项目协作课，另有 31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23d6f85a'/%3E%3Cpath d='M24 49H40' stroke='%23d6f85a' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -445,12 +445,12 @@ body.cursor-active .cursor-glow{opacity:1}
   if(location.hash&&location.hash!=="#/"&&!location.hash.startsWith("#/?")){location.replace("app.html"+location.hash);return}
 
   var THEMES={
-    clinical:{no:"01",en:"CLINICAL",zh:"临床与人群研究",enName:"Clinical & population",descZh:"从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。",descEn:"Cases, cohorts, and population data. Define the unit before cleaning, analysis, and interpretation."},
-    omics:{no:"02",en:"LAB & OMICS",zh:"基础实验与组学",enName:"Lab & omics",descZh:"样本、计数、差异表达与候选解释；先分清视野、孔、批次、细胞与供者的层级。",descEn:"Samples, counts, differential expression, and candidate explanations, with measurement levels kept explicit."},
-    imaging:{no:"03",en:"IMAGING & MODELS",zh:"影像与预测模型",enName:"Imaging & models",descZh:"先看分组、时间窗与阈值，再看 AUC、校准和临床效用。",descEn:"Check splits, time windows, and thresholds before AUC, calibration, and clinical utility."},
-    evidence:{no:"04",en:"EVIDENCE & WRITING",zh:"循证与论文写作",enName:"Evidence & writing",descZh:"检索、筛选、森林图与报告规范；每个数字都要能回到来源和口径。",descEn:"Search, screening, forest plots, and reporting standards, with every number traced to a source."},
-    communication:{no:"05",en:"TEACHING & COMMUNICATION",zh:"教学与健康沟通",enName:"Teaching & communication",descZh:"交班、患者解释、组会与复述确认；把已知、未知和请求分开。",descEn:"Handovers, patient explanations, meetings, and teach-back, separating facts, unknowns, and requests."},
-    distill:{no:"06",en:"RESEARCH COLLABORATION",zh:"科研协作复盘",enName:"Research collaboration",descZh:"泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。",descEn:"Leakage, failure modes, errors, and pre-delivery checks turned into reusable acceptance tests."}
+    clinical:{no:"01",en:"CLINICAL",zh:"临床与人群研究",enName:"Clinical & population",descZh:"病例、队列与人群数据；用三角色和四步关卡完成一次可复算的 Agent 项目。",descEn:"Cases, cohorts, and population data, with a three-role, four-gate Agent project that can be recomputed."},
+    omics:{no:"02",en:"LAB & OMICS",zh:"基础实验与组学",enName:"Lab & omics",descZh:"样本、计数与差异表达；让 Agent 按样本、批次和供者层级协作并独立复核。",descEn:"Samples, counts, and differential expression, with Agent work organised by sample, batch, and donor level."},
+    imaging:{no:"03",en:"IMAGING & MODELS",zh:"影像与预测模型",enName:"Imaging & models",descZh:"先管患者级划分、时间窗与阈值，再看 AUC；把防泄漏做成项目关卡。",descEn:"Manage patient-level splits, time windows, and thresholds before AUC, with leakage checks as project gates."},
+    evidence:{no:"04",en:"EVIDENCE & WRITING",zh:"循证与论文写作",enName:"Evidence & writing",descZh:"检索、筛选与写作分工；每条主张都能回到来源、流程数字和引用位置。",descEn:"Divide search, screening, and writing, with every claim traced to a source, flow number, and citation."},
+    communication:{no:"05",en:"TEACHING & COMMUNICATION",zh:"教学与健康沟通",enName:"Teaching & communication",descZh:"交班、患教与教学稿；用逐句台账区分事实、计划、未知和明确请求。",descEn:"Handovers, patient education, and teaching drafts, with sentence ledgers for facts, plans, unknowns, and requests."},
+    distill:{no:"06",en:"RESEARCH COLLABORATION",zh:"科研协作复盘",enName:"Research collaboration",descZh:"用 Agent 管版本、断点与交接；新上下文能复跑最小步骤，才算项目闭环。",descEn:"Use agents to manage versions, checkpoints, and handover; the loop closes only when a fresh context can rerun the smallest step."}
   };
   var activeTheme="clinical";
   function renderAtlas(id){var th=THEMES[id]||THEMES.clinical;activeTheme=id;var box=document.getElementById("atlas-detail");box.innerHTML='<span class="detail-no">THEME '+th.no+' / '+th.en+'</span><h3>'+(en?th.enName:th.zh)+'</h3><p>'+(en?th.descEn:th.descZh)+'</p><a href="app.html#/'+id+'">'+(en?"Enter theme":"进入主题")+' →</a>';document.querySelectorAll("[data-theme-id]").forEach(function(btn){btn.classList.toggle("is-active",btn.dataset.themeId===id)})}
@@ -473,12 +473,12 @@ body.cursor-active .cursor-glow{opacity:1}
 
   var COMMANDS=[
     {icon:"L",zh:"统一学习中心",en:"Learning center",descZh:"任务地图 · 动态示范 · 课程",descEn:"Task map · live demos · courses",href:"app.html#/roadmap",keys:"learn 学习 课程 示范 零基础"},
-    {icon:"01",zh:"临床与人群研究",en:"Clinical & population",descZh:"病例、队列与人群数据",descEn:"Cases, cohorts, population data",href:"app.html#/clinical",keys:"clinical 临床 病例 队列"},
-    {icon:"02",zh:"基础实验与组学",en:"Lab & omics",descZh:"样本、计数与差异表达",descEn:"Samples, counts, differential expression",href:"app.html#/omics",keys:"omics 组学 单细胞 转录组"},
-    {icon:"03",zh:"影像与预测模型",en:"Imaging & models",descZh:"阈值、AUC、校准与验收",descEn:"Thresholds, AUC, calibration, checks",href:"app.html#/imaging",keys:"imaging 影像 预测 model auc"},
-    {icon:"04",zh:"循证与论文写作",en:"Evidence & writing",descZh:"检索、森林图与报告规范",descEn:"Search, forest plots, reporting",href:"app.html#/evidence",keys:"evidence 循证 论文 pubmed prisma"},
-    {icon:"05",zh:"教学与健康沟通",en:"Teaching & communication",descZh:"交班、患者解释与复述",descEn:"Handover, patient explanations, teach-back",href:"app.html#/communication",keys:"communication 沟通 sbar 教学"},
-    {icon:"06",zh:"科研协作复盘",en:"Research collaboration",descZh:"泄漏、失误与交付检查",descEn:"Leakage, failures, delivery checks",href:"app.html#/distill",keys:"distill 协作 复盘 泄漏"},
+    {icon:"01",zh:"临床与人群研究",en:"Clinical & population",descZh:"三角色 · 四步关卡 · 可复算队列",descEn:"Three roles · four gates · reproducible cohort",href:"app.html#/clinical",keys:"clinical 临床 病例 队列 agent 协作 项目"},
+    {icon:"02",zh:"基础实验与组学",en:"Lab & omics",descZh:"样本层级 · 供者复核 · Agent 流水线",descEn:"Sample hierarchy · donor review · Agent pipeline",href:"app.html#/omics",keys:"omics 组学 单细胞 转录组 agent 协作 项目"},
+    {icon:"03",zh:"影像与预测模型",en:"Imaging & models",descZh:"患者级划分 · 防泄漏 · 独立验收",descEn:"Patient-level splits · leakage control · review",href:"app.html#/imaging",keys:"imaging 影像 预测 model auc agent 协作 项目"},
+    {icon:"04",zh:"循证与论文写作",en:"Evidence & writing",descZh:"检索留痕 · 主张溯源 · 引用复核",descEn:"Search logs · claim tracing · citation review",href:"app.html#/evidence",keys:"evidence 循证 论文 pubmed prisma agent 协作 项目"},
+    {icon:"05",zh:"教学与健康沟通",en:"Teaching & communication",descZh:"逐句台账 · 事实与未知 · 沟通验收",descEn:"Sentence ledger · facts and unknowns · review",href:"app.html#/communication",keys:"communication 沟通 sbar 教学 agent 协作 项目"},
+    {icon:"06",zh:"科研协作复盘",en:"Research collaboration",descZh:"版本 · 断点 · 冷启动交接",descEn:"Versions · checkpoints · cold-start handover",href:"app.html#/distill",keys:"distill 协作 复盘 泄漏 agent 项目 交接"},
     {icon:"T1",zh:"分母、权重与一张描述表",en:"Denominators, weights, one table",descZh:"可验收专题 · 数据",descEn:"Verifiable topic · data",href:"app.html#/topics/nhanes-description",keys:"nhanes 权重 分母 数据"},
     {icon:"T2",zh:"一句口语交班变成 SBAR",en:"From spoken handover to SBAR",descZh:"可验收专题 · 逐句核验",descEn:"Verifiable topic · sentence check",href:"app.html#/topics/sbar",keys:"sbar 交班 否定句"},
     {icon:"T3",zh:"阈值、分组与预测模型验收",en:"Thresholds, splits, model checks",descZh:"可验收专题 · 模型核对",descEn:"Verifiable topic · model check",href:"app.html#/topics/lung-nodule-check",keys:"lung 肺结节 混淆矩阵 阈值"},

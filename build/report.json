@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T01:06:32.906Z",
+  "generatedAt": "2026-12-06T02:58:32.278Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 1950100,
-    "gzip": 646378,
-    "kbGzip": 631.2
+    "raw": 2019873,
+    "gzip": 668080,
+    "kbGzip": 652.4
   },
   "counts": {
     "themes": 6,
@@ -105,6 +105,11 @@
       "name": "6 themes",
       "ok": true,
       "detail": "6"
+    },
+    {
+      "name": "6 Agent playbooks",
+      "ok": true,
+      "detail": "[{\"id\":\"clinical\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":334,\"en\":962},{\"id\":\"omics\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":329,\"en\":894},{\"id\":\"imaging\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":358,\"en\":1010},{\"id\":\"evidence\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":370,\"en\":1080},{\"id\":\"communication\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":330,\"en\":959},{\"id\":\"distill\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":301,\"en\":934}]"
     },
     {
       "name": "31 articles",

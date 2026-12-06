@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医学 AI 分享站</title>
-<meta name="description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。把问题、来源、抽取和验收放在同一张证据工作台上。">
+<meta name="description" content="六个医学主题均含 Agent 项目协作课，31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。把问题、来源、抽取和验收放在同一张证据工作台上。">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -2649,6 +2649,77 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
 .theme-tasks a:hover,.theme-pick a:hover{color:var(--acc-strong)}
 .theme-topic-link{margin:14px 0 0;font-size:13.5px}
 .theme-topic-link a{border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+
+/* ===== Agent project collaboration inside each medical theme ===== */
+.theme-agent-jump{border:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;padding:0 0 2px;font:inherit}
+.theme-agent{margin:30px 0 34px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface)}
+.theme-agent-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:26px;padding:26px 28px;background:var(--code);color:var(--code-txt)}
+.theme-agent-kicker{display:block;font:600 10.5px/1.5 var(--mono);letter-spacing:.12em;color:var(--hero-note);margin-bottom:10px}
+.theme-agent-head h2{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.35;margin:0 0 10px;color:var(--code-txt)}
+.theme-agent-head p{margin:0;font-size:14px;line-height:1.8;color:color-mix(in srgb,var(--code-txt) 82%,transparent)}
+.theme-agent-loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.theme-agent-loop span{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid color-mix(in srgb,var(--code-txt) 22%,transparent);border-radius:6px;font:600 11px/1.4 var(--mono);color:var(--code-txt)}
+.theme-agent-loop b{color:var(--hero-note);font-weight:700}
+.theme-agent-body{padding:22px 28px 28px}
+.theme-agent-rule{margin:0 0 18px;padding:12px 14px;border-left:3px solid var(--acc);background:var(--soft);font-size:13px;line-height:1.75;color:var(--txt)}
+.theme-agent-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.theme-agent-role{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:15px}
+.theme-agent-role small{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.08em;color:var(--acc);margin-bottom:6px}
+.theme-agent-role h3{margin:0 0 8px;font-size:15px;line-height:1.45}
+.theme-agent-role p{margin:0;font-size:12.8px;line-height:1.7;color:var(--dim)}
+.theme-agent-role p+p{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);color:var(--muted)}
+.theme-agent-workbench{display:grid;grid-template-columns:220px minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:18px 0}
+.theme-agent-steps{display:flex;flex-direction:column;background:var(--bg);border-right:1px solid var(--line)}
+.theme-agent-steps button{min-height:52px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--dim);text-align:left;padding:12px 14px;font:600 13px/1.45 var(--sans);cursor:pointer;transition:.15s}
+.theme-agent-steps button:last-child{border-bottom:0}
+.theme-agent-steps button:hover{background:var(--soft);color:var(--acc)}
+.theme-agent-steps button[aria-selected=true]{background:var(--acc);color:var(--acc-ink)}
+.theme-agent-panel{padding:20px;min-width:0}
+.theme-agent-panel[hidden]{display:none}
+.theme-agent-panel h3{margin:0 0 12px;font-family:var(--serif);font-size:19px;line-height:1.4}
+.theme-agent-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-agent-stage-card{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 13px;min-width:0}
+.theme-agent-stage-card small{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.08em;color:var(--acc);margin-bottom:5px}
+.theme-agent-stage-card p{margin:0;font-size:12.8px;line-height:1.7;color:var(--dim)}
+.theme-agent-gate{grid-column:1/-1;border-left:3px solid var(--warn);background:var(--warm);padding:10px 12px;font-size:12.8px;line-height:1.7;color:var(--txt)}
+.theme-agent-prompt{border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;margin:18px 0}
+.theme-agent-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.theme-agent-prompt-head span{font:600 10px/1.5 var(--mono);letter-spacing:.1em;color:var(--acc)}
+.theme-agent-prompt-head button{border:1px solid var(--line-strong);background:var(--surface);color:var(--txt);padding:5px 10px;border-radius:5px;font:600 12px/1.4 var(--sans);cursor:pointer}
+.theme-agent-prompt-head button:hover{border-color:var(--acc);color:var(--acc)}
+.theme-agent-prompt pre{margin:0;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.8 var(--mono);color:var(--dim);background:var(--surface)}
+.theme-agent-copy-status{margin:0;padding:0 14px;font-size:12px;line-height:1.6;color:var(--acc)}
+.theme-agent-copy-status:not(:empty){padding:8px 14px 10px;border-top:1px solid var(--line)}
+.theme-agent-head h2:focus{outline:2px solid var(--acc);outline-offset:4px}
+.theme-agent-output{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:18px}
+.theme-agent-output>div{border:1px solid var(--line);border-radius:8px;padding:15px;background:var(--bg);min-width:0}
+.theme-agent-output h3{margin:0 0 10px;font-size:14px;letter-spacing:.02em}
+.theme-agent-output ul{margin:0;padding-left:18px}
+.theme-agent-output li{font-size:12.8px;line-height:1.7;color:var(--dim);margin-block:5px}
+.theme-agent-output .theme-agent-stop{border-color:color-mix(in srgb,var(--danger) 45%,var(--line));background:var(--dangerbg)}
+.theme-agent-stop h3{color:var(--danger)}
+.theme-agent-stop p{margin:0;font-size:12.8px;line-height:1.75;color:var(--txt)}
+.theme-agent-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.theme-agent-links a{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--acc);font-size:12px;text-decoration:none}
+.theme-agent-links a:hover{border-color:var(--acc);background:var(--soft)}
+@media(max-width:900px){
+  .theme-agent-head{grid-template-columns:1fr;padding:22px}
+  .theme-agent-loop{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .theme-agent-body{padding:20px 22px 24px}
+  .theme-agent-roles{grid-template-columns:1fr}
+  .theme-agent-workbench{grid-template-columns:1fr}
+  .theme-agent-steps{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .theme-agent-steps button{min-width:150px;border-bottom:0;border-right:1px solid var(--line)}
+  .theme-agent-output{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .theme-agent-head{padding:18px}
+  .theme-agent-loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .theme-agent-body{padding:16px}
+  .theme-agent-stage-grid{grid-template-columns:1fr}
+  .theme-agent-panel{padding:16px}
+  .theme-agent-prompt pre{padding:13px;font-size:11.8px}
+}
 .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 32px}
 .topic-card{border:1px solid var(--line);padding:20px;background:var(--surface);display:flex;flex-direction:column;min-height:280px}
 .topic-card>span{font-size:11px;color:var(--acc-strong);letter-spacing:.08em;margin-bottom:12px}
@@ -4968,7 +5039,8 @@ var MED_THEMES = [
     no: "01",
     name: "临床与人群研究",
     en: "CLINICAL & POPULATION RESEARCH",
-    lead: "用调查、病历、随访和试验资料回答一个健康问题。这里的文章都从研究单位开始：一行数据到底代表一个人、一次住院，还是一条检验记录；然后再谈清洗、分析和能说到哪一步。",
+    lead: "用调查、病历、随访和试验资料回答一个健康问题。这里的文章都从研究单位开始：一行数据到底代表一个人、一次住院，还是一条检验记录；然后再谈清洗、分析和能说到哪一步。Agent 协作也从这里开始：先交口径与只读盘点，再跑分析，最后独立复核。",
+    leadEn: "Use surveys, records, follow-up, and trial data to answer a health question. Every article starts with the unit of analysis: does one row represent a person, an admission, or a test? Then come cleaning, analysis, and limits. Agent collaboration follows the same order: definitions and a read-only inventory first, analysis second, independent review last.",
     questions: [
       "公开人群调查里的关联能描述到什么程度？",
       "电子病历的三张表怎样变成一张能算的研究表？",
@@ -5024,7 +5096,8 @@ var MED_THEMES = [
     no: "02",
     name: "基础实验与组学",
     en: "LAB WORK & OMICS",
-    lead: "从实验测量、表达矩阵或细胞数据出发，走到能被别人复核的生物学描述。这里反复出现的一件事是层级：视野属于孔，孔属于批次，细胞属于供者，而统计上的独立重复只有一个层级。",
+    lead: "从实验测量、表达矩阵或细胞数据出发，走到能被别人复核的生物学描述。这里反复出现的一件事是层级：视野属于孔，孔属于批次，细胞属于供者，而统计上的独立重复只有一个层级。Agent 协作也按层级展开：先核对样本表与设计矩阵，再跑确定性分析，最后由独立复核者检查重复单位与结论边界。",
+    leadEn: "Start with experimental measurements, expression matrices, or cell data and finish with a biological description others can verify. One idea runs through every article: fields belong to wells, wells to batches, cells to donors, and only one level counts as an independent replicate. Agent collaboration follows the same hierarchy: check the sample sheet and design matrix first, run deterministic analysis second, and have an independent reviewer check replication units and claim limits last.",
     questions: [
       "显微图像的几百个视野，为什么不能算几百次独立实验？",
       "bulk RNA-seq 的差异基因从哪一步开始就可能出错？",
@@ -5074,7 +5147,8 @@ var MED_THEMES = [
     no: "03",
     name: "影像与预测模型",
     en: "IMAGING & PREDICTION",
-    lead: "先把影像与标签整理清楚，再定义预测目标、变量可用时间和划分方式，最后才轮到性能与校准。顺序颠倒，后面的数字都不可信。",
+    lead: "先把影像与标签整理清楚，再定义预测目标、变量可用时间和划分方式，最后才轮到性能与校准。顺序颠倒，后面的数字都不可信。Agent 协作把这条顺序变成项目关卡：负责人锁定目标与权限，执行 Agent 建立患者级清单和防泄漏流水线，复核 Agent 独立检查划分、阈值与外部验证。",
+    leadEn: "Organise images and labels first, then define the prediction target, variable availability time, and split strategy; performance and calibration come last. Reversing that order makes every later number untrustworthy. Agent collaboration turns the order into project gates: the lead locks the target and permissions, the execution agent builds a patient-level manifest and leakage-safe pipeline, and the reviewer independently checks splits, thresholds, and external validation.",
     questions: [
       "同一患者的多个序列、切片和派生特征，怎样跟随患者一起划分？",
       "预测目标写成“诊断肺癌”和“区分专家高怀疑评级”有什么不同？",
@@ -5121,7 +5195,8 @@ var MED_THEMES = [
     no: "04",
     name: "循证与论文写作",
     en: "EVIDENCE & WRITING",
-    lead: "从检索、筛选、偏倚评价到写作与投稿，这一栏只认可复查：检索式能不能被别人重跑，流程图上的数字能不能闭合，论文里的主要结局和注册记录是否对得上。",
+    lead: "从检索、筛选、偏倚评价到写作与投稿，这一栏只认可复查：检索式能不能被别人重跑，流程图上的数字能不能闭合，论文里的主要结局和注册记录是否对得上。Agent 协作也按证据链分工：执行 Agent 留下检索与提取台账，写作 Agent 只使用已核验条目，独立复核 Agent 逐条检查引用、数字和保密边界。",
+    leadEn: "From search and screening to appraisal, writing, and submission, this theme accepts only what can be checked: can someone rerun the search string, do the flow-diagram numbers close, and does the paper's primary outcome match the registration? Agent collaboration follows the same evidence chain: the execution agent keeps search and extraction logs, the writing agent uses only verified records, and an independent reviewer checks citations, numbers, and confidentiality boundaries.",
     questions: [
       "一次检索要留下哪些字段，别人才跑得出同样的结果？",
       "PRISMA 流程图上的 240、200、40、35、6、4 分别是什么单位？",
@@ -5175,7 +5250,8 @@ var MED_THEMES = [
     no: "05",
     name: "教学与健康沟通",
     en: "TEACHING & COMMUNICATION",
-    lead: "一边是评价教学，一边是把专业信息准确地交给学生、团队和患者。交班、患教、用药核对、老年与康复沟通、精神健康教学都要求同一件事：分清已知、未知、计划与已执行。",
+    lead: "一边是评价教学，一边是把专业信息准确地交给学生、团队和患者。交班、患教、用药核对、老年与康复沟通、精神健康教学都要求同一件事：分清已知、未知、计划与已执行。Agent 协作把这句话变成逐句台账：负责人确认事实与受众，执行 Agent 只改写不补造，复核 Agent 对照原文检查否定句、缺失信息和明确请求。",
+    leadEn: "One side evaluates teaching; the other delivers professional information accurately to students, teams, and patients. Handover, patient education, medication reconciliation, older-adult and rehabilitation communication, and mental-health teaching all require the same distinction between known, unknown, planned, and completed. Agent collaboration turns that into a sentence ledger: the lead confirms facts and audience, the execution agent rewrites without inventing, and the reviewer checks negation, missing information, and explicit requests against the source.",
     questions: [
       "一门课程的成绩提高，能不能写成课程有效？",
       "交班稿怎样从“还有事”变成一项明确请求？",
@@ -5227,7 +5303,8 @@ var MED_THEMES = [
   "no": "06",
   "name": "科研协作复盘",
   "en": "RESEARCH COLLABORATION REVIEW",
-  "lead": "把一次项目从开工、审计、排错到交接的复盘写成正文：高分从哪里来、失败停在哪一步、图表和脚本是否同版、下一个人能不能在半小时内接手。这里不放“经验之谈”，只保留能复查的动作、证据和边界。",
+  "lead": "把一次项目从开工、审计、排错到交接的复盘写成正文：高分从哪里来、失败停在哪一步、图表和脚本是否同版、下一个人能不能在半小时内接手。这里不放“经验之谈”，只保留能复查的动作、证据和边界。Agent 协作让复盘成为独立工作流：执行 Agent 重建状态与版本，复核 Agent 在全新上下文里复跑最小步骤，负责人根据证据决定恢复、回滚还是交接。",
+  "leadEn": "Turn a project into a reviewable record from kickoff through audit, debugging, and handover: where the score came from, where failure stopped, whether figures and scripts share a version, and whether the next person can take over in half an hour. There is no anecdotal advice here, only checkable actions, evidence, and limits. Agent collaboration makes the review a separate workflow: the execution agent reconstructs state and versions, the reviewer reruns the smallest step in a fresh context, and the lead decides whether to resume, roll back, or hand over.",
   "questions": [
     "一次 AUC 0.91 的项目，怎样判断是真提升还是数据泄漏？",
     "审计从一个人的手感变成一队人的清单，中间要补什么？",
@@ -7335,6 +7412,186 @@ const THEME_INTROS = {
   }
 };
 
+/* 每个医学主题的 Agent 项目协作课：角色、四步关卡、任务书、交付与停止条件。 */
+const THEME_AGENT_PLAYBOOKS = {
+  clinical: {
+    title: ["把一次队列分析拆成三个可交接角色", "Run a cohort analysis as three handoff-ready roles"],
+    lead: ["不要把“分析 NHANES”直接交给一个 Agent。负责人先锁定研究问题、分析单位、分母和权限；执行 Agent 只做盘点与确定性计算；独立复核 Agent 用另一条路径复算关键数字。任何一环缺证据，就停在待确认。", "Do not hand “analyse NHANES” to one agent without a project frame. The lead locks the question, unit of analysis, denominator, and permissions; the execution agent inventories and computes deterministically; an independent reviewer recomputes key numbers through another path. If any link lacks evidence, stop at pending confirmation."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["定义人群、暴露、结局、时间窗与数据权限；批准清洗口径和最终交付。", "Define population, exposure, outcome, time window, and data permissions; approve cleaning rules and final delivery."], limit: ["不把方法选择、因果解释和对外发布交给 Agent 自行决定。", "Do not delegate method choice, causal interpretation, or external release to the agent."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["只读盘点文件、字段、缺失与主键；按批准口径写脚本，记录命令、版本和真实输出。", "Read-only inventory of files, fields, missingness, and keys; write scripts for approved rules and log commands, versions, and actual outputs."], limit: ["不得修改原始数据，不得用自己的摘要证明自己算对了。", "Must not modify raw data or use its own summary as proof that its calculation is correct."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["在新会话中只读产物与原始材料，复算分母、权重和关键结果，给出通过、返工或停止。", "In a fresh session, read only artifacts and source material; recompute denominators, weights, and key results, then return pass, rework, or stop."], limit: ["不替执行 Agent 补数据、改口径或写赞美性结论。", "Must not invent data, change definitions, or provide a favourable review for the execution agent."]}
+    ],
+    steps: [
+      {title: ["01 任务书与口径", "01 Brief and definitions"], human: ["写清 PICO、目标人群、分析单位、主结局、可用权重和授权范围。", "Specify PICO, target population, unit of analysis, primary outcome, applicable weights, and authorised scope."], agent: ["把任务复述成字段级清单与禁止事项；信息不全时只提问，不开始计算。", "Restate the task as a field-level checklist and prohibitions; ask about gaps instead of calculating."], evidence: ["PROJECT.md、TASKS.md、数据字典版本与权限说明。", "PROJECT.md, TASKS.md, data-dictionary version, and permission note."], gate: ["分母、权重或分析单位说不清：停止，不进入清洗。", "If the denominator, weight, or analysis unit is unclear: stop before cleaning."]},
+      {title: ["02 只读盘点", "02 Read-only inventory"], human: ["确认数据来源、时间范围、去标识状态和允许读取的目录。", "Confirm source, date range, de-identification status, and permitted directories."], agent: ["列出文件、列名、行数、唯一 ID、缺失率、异常单位和重复记录；不写文件。", "List files, columns, row counts, unique IDs, missingness, unusual units, and duplicates without writing files."], evidence: ["EVIDENCE.md，附实际命令、退出码、行数与字段摘录。", "EVIDENCE.md with actual commands, exit codes, row counts, and field excerpts."], gate: ["发现可识别信息、来源不明或主键对不上：停止并交负责人确认。", "If identifiable data, unknown provenance, or mismatched keys appear: stop and escalate."]},
+      {title: ["03 生成可复核产物", "03 Produce checkable outputs"], human: ["批准纳排、去重、缺失与权重规则，明确结果只能解释到什么程度。", "Approve inclusion, deduplication, missing-data, and weighting rules; state the limits of interpretation."], agent: ["用确定性脚本生成样本流转、描述表和运行日志；所有数字回到同一份分析表。", "Use a deterministic script to produce sample flow, descriptive tables, and a run log; trace every number to one analysis table."], evidence: ["results/table1.csv、results/sample-flow.md、run.log 与脚本提交号。", "results/table1.csv, results/sample-flow.md, run.log, and script commit."], gate: ["退出码非零、样本量异常下降或权重缺失：不生成结论。", "Non-zero exit, unexpected sample loss, or missing weights: do not generate conclusions."]},
+      {title: ["04 独立复核与交接", "04 Independent review and handover"], human: ["对照验收卡决定通过、返工或扩大核验；签署最终口径。", "Use the acceptance card to pass, rework, or expand review; sign off final definitions."], agent: ["复核 Agent 用独立脚本复算分母与加权均值，检查主张是否超出设计。", "The reviewer independently recomputes denominators and weighted means and checks whether claims exceed the design."], evidence: ["AUDIT.md、HANDOVER.md、复算脚本与差异清单。", "AUDIT.md, HANDOVER.md, review script, and discrepancy list."], gate: ["复算不一致或把关联写成因果：返工，不得自动验收。", "Mismatched recomputation or causal language from an association: rework, never auto-pass."]}
+    ],
+    prompt: [`你是临床队列项目的执行 Agent。目标是使用已授权的公开或合成数据，完成一次可复算的描述性分析。
+先只读盘点：文件、字段、行数、唯一患者数、缺失率、权重字段与数据字典版本。不要修改 raw/，不要开始清洗或建模。
+向我提交 PROJECT.md 与 TASKS.md 草案，列出口径、权限、交付物和停止条件；等我确认后再执行。
+确认后只写 derived/、scripts/、results/ 与日志。每个结果必须能回到分析表、脚本和运行命令。
+停止条件：分母或权重不清、出现可识别信息、主键冲突、退出码非零、样本量异常、结果无法复算。
+不得凭记忆补数据，不得把观察性关联写成因果效应。最终交付 EVIDENCE.md、AUDIT.md 和 HANDOVER.md。`, `You are the execution agent for a clinical cohort project. Use authorised public or synthetic data to complete a reproducible descriptive analysis.
+First perform a read-only inventory: files, fields, row counts, unique patients, missingness, weight fields, and data-dictionary version. Do not modify raw/ and do not start cleaning or modelling.
+Submit drafts of PROJECT.md and TASKS.md with definitions, permissions, deliverables, and stop conditions; wait for my confirmation before executing.
+After confirmation, write only to derived/, scripts/, results/, and logs. Every result must trace to the analysis table, script, and run command.
+Stop if the denominator or weight is unclear, identifiable information appears, keys conflict, an exit code is non-zero, sample size changes unexpectedly, or a result cannot be recomputed.
+Never invent data or describe an observational association as causal. Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md.`],
+    deliverables: [["PROJECT.md", ["目标、人群、口径、权限与停止条件", "Goal, population, definitions, permissions, and stop conditions"]], ["TASKS.md", ["阶段、负责人、输入、输出与验收门", "Stages, owners, inputs, outputs, and acceptance gates"]], ["EVIDENCE.md", ["来源、命令、行数、字段与版本", "Sources, commands, row counts, fields, and versions"]], ["AUDIT.md", ["独立复算结果与差异处置", "Independent recomputation and discrepancy resolution"]], ["HANDOVER.md", ["当前版本、下一步与禁止事项", "Current version, next step, and prohibitions"]]],
+    stop: ["分母或权重不清、数据来源不明、出现可识别信息、复算不一致，或结论超出研究设计时，停止并保留现场。", "Stop and preserve the state when denominators or weights are unclear, provenance is unknown, identifiable information appears, recomputation disagrees, or claims exceed the design."],
+    lessons: [["first-run", ["第一次只读交付", "First read-only delivery"]], ["workflow", ["固定流程与人工关卡", "Fixed workflow and human gates"]], ["approval", ["验收、暂停与继续", "Approval, pause, and resume"]]]
+  },
+  omics: {
+    title: ["让组学项目按样本、批次与供者分层协作", "Coordinate omics work by sample, batch, and donor"],
+    lead: ["组学项目最容易被“跑出显著结果”带走。负责人先确认生物学问题与独立重复，执行 Agent 核对样本表和设计矩阵，复核 Agent 检查层级、对照与结论边界。这样分工不是为了多几个角色，而是让每一层错误都有独立证据。", "Omics projects are easily pulled toward “find something significant”. The lead confirms the biological question and independent replicate, the execution agent checks the sample sheet and design matrix, and the reviewer inspects hierarchy, contrasts, and claim limits. The roles exist so each layer of error has independent evidence."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["确定生物学问题、实验设计、比较关系、参考基因组与可接受结论。", "Define the biological question, experimental design, contrasts, reference genome, and acceptable claims."], limit: ["不把“细胞是否显著”直接当成“供者是否不同”。", "Must not treat cell-level significance as donor-level difference."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["核对样本表、批次、平台、计数矩阵与质控字段；按锁定设计运行可复现流程。", "Check sample sheets, batches, platforms, count matrices, and QC fields; run reproducible workflows for the locked design."], limit: ["不得替换样本、挑选对照或静默丢弃失败样本。", "Must not swap samples, choose contrasts opportunistically, or silently drop failed samples."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["从原始计数和样本表重建设计矩阵，检查重复单位、批次混杂与结果表。", "Rebuild the design matrix from raw counts and sample sheets; check replication units, batch confounding, and result tables."], limit: ["不得只阅读执行 Agent 的总结后直接签字。", "Must not sign off after reading only the execution agent's summary."]}
+    ],
+    steps: [
+      {title: ["01 锁定实验设计", "01 Lock the experimental design"], human: ["写清样本、批次、组别、供者、比较关系、参考基因组和主要结局。", "Specify samples, batches, groups, donors, contrasts, reference genome, and primary outcome."], agent: ["复述层级图与设计公式草案，指出无法从材料确认的部分。", "Restate the hierarchy and draft design formula, flagging what cannot be confirmed from the material."], evidence: ["PROJECT.md、样本表版本、设计矩阵草案。", "PROJECT.md, sample-sheet version, and draft design matrix."], gate: ["独立重复单位或比较关系不明：停止。", "Stop if the independent replication unit or contrast is unclear."]},
+      {title: ["02 数据与质控盘点", "02 Data and QC inventory"], human: ["确认数据许可、测序平台、参考版本和允许读取的范围。", "Confirm data licence, sequencing platform, reference version, and permitted read scope."], agent: ["只读检查计数维度、样本名、基因 ID、批次、表达分布、线粒体比例与双胞率。", "Read-only checks of count dimensions, sample names, gene IDs, batches, expression distribution, mitochondrial proportion, and doublet rate."], evidence: ["EVIDENCE.md、质控表、样本映射与版本记录。", "EVIDENCE.md, QC table, sample mapping, and version record."], gate: ["样本名错配、参考基因组混用或批次与组别完全混杂：停止。", "Stop for mismatched sample names, mixed reference genomes, or complete batch-group confounding."]},
+      {title: ["03 运行锁定流程", "03 Run the locked workflow"], human: ["批准质控阈值、排除理由、归一化与差异分析方案。", "Approve QC thresholds, exclusion reasons, normalisation, and differential-analysis plan."], agent: ["用脚本从原始计数生成中间表、结果表和日志；单细胞结论回到供者层面。", "Use scripts to generate intermediate tables, results, and logs from raw counts; return single-cell conclusions to the donor level."], evidence: ["scripts/、run.log、results/differential.csv、样本流转表。", "scripts/, run.log, results/differential.csv, and sample-flow table."], gate: ["发现样本互换、异常过滤或把细胞当独立重复：停止并不出图。", "Stop without plotting if samples are swapped, filtering is abnormal, or cells are treated as independent replicates."]},
+      {title: ["04 独立复核与解释", "04 Independent review and interpretation"], human: ["判断结果是否回答原问题，决定补实验、补分析还是仅报告描述。", "Decide whether results answer the original question and whether to add experiments, analysis, or descriptive reporting only."], agent: ["复核 Agent 独立重建计数汇总与比较，核对基因 ID、倍数变化和校正口径。", "The reviewer independently rebuilds count summaries and contrasts, checking gene IDs, fold changes, and adjustment definitions."], evidence: ["AUDIT.md、复算表、HANDOVER.md 与未解决项。", "AUDIT.md, recomputation table, HANDOVER.md, and open items."], gate: ["结果依赖事后换对照或无法回到供者：返工，不解释为生物学确证。", "Rework if results depend on post-hoc contrast changes or cannot return to donors; do not call them biological confirmation."]}
+    ],
+    prompt: [`你是组学项目的执行 Agent。先只读核对样本表、原始计数矩阵、批次、平台、参考基因组和基因 ID 版本。
+把样本—批次—组别—供者的层级关系写成清单，并在 PROJECT.md 中起草设计矩阵与项目边界。不要清洗、不要筛选显著基因、不要改样本名。
+等我确认设计后，只在 scripts/、derived/、results/ 写文件；原始计数只读。
+每个步骤记录输入版本、命令、退出码、样本数和排除理由。单细胞分析必须回到供者层面，不得把细胞当独立重复。
+停止条件：样本错配、参考版本混用、批次与组别完全混杂、质控异常无法解释、比较关系事后改变。
+不得生成或补造基因、样本、p 值。最终交付 EVIDENCE.md、AUDIT.md、HANDOVER.md。`, `You are the execution agent for an omics project. First read-only checks: sample sheet, raw count matrix, batches, platform, reference genome, and gene-ID version.
+Write the sample-batch-group-donor hierarchy as a checklist and draft the design matrix and project boundaries in PROJECT.md. Do not clean, select significant genes, or rename samples.
+Wait for design confirmation. Then write only to scripts/, derived/, and results/; raw counts remain read-only.
+Log input versions, commands, exit codes, sample counts, and exclusion reasons at every step. Single-cell analysis must return to the donor level; cells are not independent replicates.
+Stop for sample mismatches, mixed reference versions, complete batch-group confounding, unexplained QC anomalies, or post-hoc contrast changes.
+Never invent genes, samples, or p-values. Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md.`],
+    deliverables: [["PROJECT.md", ["生物学问题、层级、设计与权限", "Biological question, hierarchy, design, and permissions"]], ["TASKS.md", ["质控、分析、复核与停止条件", "QC, analysis, review, and stop conditions"]], ["EVIDENCE.md", ["样本表、参考版本、命令与质控", "Sample sheet, reference version, commands, and QC"]], ["AUDIT.md", ["供者层复算、对照核查与差异", "Donor-level recomputation, contrast checks, and differences"]], ["HANDOVER.md", ["当前流程、结果版本与未决问题", "Current workflow, result version, and open questions"]]],
+    stop: ["样本或参考版本错配、批次与组别完全混杂、把细胞当独立重复、结果无法回到供者，或需要事后更换对照时，停止。", "Stop for sample or reference mismatches, complete batch-group confounding, cells treated as independent replicates, results that cannot return to donors, or post-hoc contrast changes."],
+    lessons: [["workflow", ["固定流程与失败分支", "Fixed workflow and failure branches"]], ["tools", ["工具参数与失败返回", "Tool parameters and failure returns"]], ["multi-agent", ["并行核验与停止条件", "Parallel review and stop conditions"]]]
+  },
+  imaging: {
+    title: ["把影像建模项目管成一条防泄漏流水线", "Manage imaging models as a leakage-safe pipeline"],
+    lead: ["影像模型的项目管理不是“谁训练得更好”，而是谁能证明数据没有跨界。负责人锁定预测目标与时间点，执行 Agent 建立患者级清单和流水线，独立复核 Agent 检查划分、阈值、校准与外部验证。任何一次越界都先停止，再看 AUC。", "Imaging project management is not about who trains the better model but who can prove the data never crossed boundaries. The lead locks the prediction target and time point, the execution agent builds a patient-level manifest and pipeline, and the reviewer checks splits, thresholds, calibration, and external validation. Any boundary breach stops the project before AUC is discussed."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["定义预测目标、预测时点、参考标准、患者级单位和临床用途。", "Define prediction target, prediction time, reference standard, patient-level unit, and clinical use."], limit: ["不允许用测试集调阈值，也不把内部验证称为外部验证。", "Must not tune thresholds on the test set or call internal validation external."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["生成去标识影像清单、患者级划分和封装预处理/建模的脚本，保存日志。", "Create a de-identified imaging manifest, patient-level splits, and scripts that encapsulate preprocessing and modelling; preserve logs."], limit: ["不得按切片划分，不得在锁定测试集上反复试模型。", "Must not split by slices or repeatedly try models on the locked test set."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["从清单和预测文件重算混淆矩阵、阈值指标与校准，检查患者交集和外部集使用记录。", "Recompute confusion matrices, threshold metrics, and calibration from the manifest and predictions; inspect patient overlap and external-set usage."], limit: ["不得只检查最终分数，不检查数据经过哪些预处理。", "Must not inspect only the final score while ignoring preprocessing history."]}
+    ],
+    steps: [
+      {title: ["01 预测契约", "01 Prediction contract"], human: ["写清目标、时间零点、参考标签、可用变量、患者级单位和临床决策点。", "Specify target, time zero, reference label, available variables, patient-level unit, and clinical decision point."], agent: ["输出一页预测契约与字段可用时间表，标记尚不明确的标签。", "Produce a one-page prediction contract and field-availability timeline, flagging unclear labels."], evidence: ["PROJECT.md、标签定义、时间窗与权限说明。", "PROJECT.md, label definition, time window, and permission note."], gate: ["目标发生在预测时点之后，或参考标准不清：停止。", "Stop if the target occurs after the prediction time or the reference standard is unclear."]},
+      {title: ["02 患者级清单", "02 Patient-level manifest"], human: ["确认数据许可、去标识要求、纳入排除和允许使用的影像字段。", "Confirm licence, de-identification requirements, inclusion/exclusion, and permitted imaging fields."], agent: ["只读生成患者—检查—序列—切片清单，检查 DICOM 标签、重复 ID 与缺失序列。", "Read-only patient-study-series-slice manifest; inspect DICOM tags, duplicate IDs, and missing sequences."], evidence: ["EVIDENCE.md、manifest.csv、去标识检查记录。", "EVIDENCE.md, manifest.csv, and de-identification record."], gate: ["出现可识别信息、患者 ID 冲突或清单无法闭合：停止。", "Stop for identifiable information, conflicting patient IDs, or a manifest that cannot be reconciled."]},
+      {title: ["03 防泄漏训练", "03 Leakage-safe training"], human: ["批准预处理、划分、模型候选和主指标；锁定外部集只用于最终核验。", "Approve preprocessing, split, model candidates, and primary metric; lock external data for final verification only."], agent: ["把预处理与模型放进同一流水线，按患者划分，保存随机种子、参数和预测文件。", "Place preprocessing and modelling in one pipeline, split by patient, and save seeds, parameters, and prediction files."], evidence: ["scripts/、run.log、split-manifest.csv、predictions.csv。", "scripts/, run.log, split-manifest.csv, and predictions.csv."], gate: ["训练/验证/测试出现同一患者，或外部集参与调参：停止并回滚。", "Stop and roll back if a patient appears across train/validation/test or external data influenced tuning."]},
+      {title: ["04 独立验收", "04 Independent acceptance"], human: ["决定模型是否只够研究展示、是否需要外部验证或重新定义临床用途。", "Decide whether the model is research-only, needs external validation, or requires a new clinical-use definition."], agent: ["复核 Agent 独立复算阈值指标、校准与患者交集，检查每个数字的输入文件。", "The reviewer independently recomputes threshold metrics, calibration, and patient overlap, checking the input file behind every number."], evidence: ["AUDIT.md、复算表、HANDOVER.md 与模型版本。", "AUDIT.md, recomputation table, HANDOVER.md, and model version."], gate: ["预测文件与清单版本不一致、校准缺失或结论超出验证范围：返工。", "Rework if predictions and manifests are version-mismatched, calibration is absent, or claims exceed validation."]}
+    ],
+    prompt: [`你是影像预测项目的执行 Agent。先只读建立患者—检查—序列—切片清单，核对去标识、患者 ID、序列完整性和标签来源。
+在 PROJECT.md 中写清预测目标、时间零点、参考标准、变量可用时间、患者级划分和禁止事项；不要训练模型。
+等我确认后，预处理、插补、缩放、特征选择和模型必须封装在同一流水线；所有划分按 patient_id，外部集不参与调参。
+保存 split-manifest.csv、predictions.csv、随机种子、参数、命令、退出码和版本。不得按切片随机划分，不得在测试集上挑阈值。
+停止条件：出现可识别信息、患者跨集重叠、外部集参与拟合、预测文件与清单版本不一致、校准无法复算。
+最终交付 EVIDENCE.md、AUDIT.md、HANDOVER.md；不得把内部验证写成外部验证。`, `You are the execution agent for an imaging prediction project. First build a read-only patient-study-series-slice manifest and check de-identification, patient IDs, sequence completeness, and label provenance.
+In PROJECT.md, define the prediction target, time zero, reference standard, field-availability time, patient-level split, and prohibitions. Do not train a model.
+After my confirmation, preprocessing, imputation, scaling, feature selection, and modelling must stay in one pipeline; split by patient_id and keep external data out of tuning.
+Save split-manifest.csv, predictions.csv, seeds, parameters, commands, exit codes, and versions. Never split randomly by slice or choose thresholds on the test set.
+Stop for identifiable information, cross-split patient overlap, external data used in fitting, prediction/manifest version mismatch, or calibration that cannot be recomputed.
+Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md; never describe internal validation as external validation.`],
+    deliverables: [["PROJECT.md", ["预测契约、患者级单位与权限", "Prediction contract, patient-level unit, and permissions"]], ["TASKS.md", ["清单、训练、锁定测试与复核", "Manifest, training, locked test, and review"]], ["EVIDENCE.md", ["DICOM 检查、划分清单与版本", "DICOM checks, split manifest, and versions"]], ["AUDIT.md", ["患者交集、阈值、校准复算", "Patient overlap, threshold, and calibration recomputation"]], ["HANDOVER.md", ["模型版本、适用范围与未决项", "Model version, intended scope, and open items"]]],
+    stop: ["患者跨集重叠、出现可识别信息、外部集参与调参、预测文件与清单不同版，或只能给出 AUC 而无法复算阈值与校准时，停止。", "Stop for cross-split patient overlap, identifiable information, external data used in tuning, prediction/manifest version mismatch, or an AUC-only report without recomputable thresholds and calibration."],
+    lessons: [["workflow", ["固定流程与失败分支", "Fixed workflow and failure branches"]], ["coding", ["小而可审查的代码修改", "Small reviewable code changes"]], ["evals", ["回归评估与失败用例", "Regression evaluation and failure cases"]]]
+  },
+  evidence: {
+    title: ["把循证写作管成可追溯的检索—筛选—写作流水线", "Manage evidence writing as a traceable search-screen-write pipeline"],
+    lead: ["综述与投稿项目最怕“文字很完整，证据找不到”。负责人锁定方案与写作边界，执行 Agent 留下检索、筛选和提取台账，写作只消费已核验条目，独立复核 Agent 逐条检查引用、PRISMA 数字、主要结局与保密要求。", "Review and submission projects often have complete prose but untraceable evidence. The lead locks the protocol and writing boundaries, the execution agent keeps search, screening, and extraction logs, writing consumes only verified records, and the reviewer checks citations, PRISMA numbers, primary outcomes, and confidentiality requirements."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["确定研究问题、纳入标准、数据库、写作范围、投稿目标与保密等级。", "Define question, eligibility, databases, writing scope, submission target, and confidentiality level."], limit: ["不授权 Agent 凭记忆补文献，不把未读全文写成已确认。", "Must not authorise invented references or describe unread full text as confirmed."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["按批准检索式逐库运行并保存日志，完成去重、筛选、提取与主张—出处映射。", "Run approved strings database by database with logs; perform deduplication, screening, extraction, and claim-to-source mapping."], limit: ["不得改变纳入标准来“凑够文章”，不得把摘要级证据升级为全文级。", "Must not change eligibility to collect more papers or upgrade abstract-level evidence to full-text level."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["重新打开关键来源，核对作者、年份、DOI/PMID、样本量、结局和每个引用位置。", "Reopen key sources and verify authors, year, DOI/PMID, sample size, outcomes, and every citation location."], limit: ["不得只检查格式，不检查引用是否真的支持该句。", "Must not check formatting without testing whether the source supports the sentence."]}
+    ],
+    steps: [
+      {title: ["01 方案与写作契约", "01 Protocol and writing contract"], human: ["批准 PICO、纳排、数据库、时间窗、主要结局与可写结论。", "Approve PICO, eligibility, databases, date window, primary outcomes, and permitted claims."], agent: ["把方案变成检索计划、筛选字段和写作禁用清单。", "Turn the protocol into a search plan, screening fields, and writing prohibitions."], evidence: ["PROJECT.md、检索计划、筛选表结构。", "PROJECT.md, search plan, and screening-table schema."], gate: ["研究问题或纳排边界不清：停止检索与写作。", "Stop search and writing if the question or eligibility boundary is unclear."]},
+      {title: ["02 检索与筛选留痕", "02 Traceable search and screening"], human: ["确认数据库权限、检索日期范围和双人筛选责任。", "Confirm database access, search date range, and dual-screening responsibility."], agent: ["逐库保存检索式、日期、命中数、导出文件；去重与排除都记录理由。", "Save strings, dates, hit counts, and exports per database; log deduplication and exclusion reasons."], evidence: ["EVIDENCE.md、search-log.csv、PRISMA 流转底表。", "EVIDENCE.md, search-log.csv, and PRISMA flow source table."], gate: ["检索式无法复跑、导出丢失或流程图数字不闭合：停止。", "Stop if a search string cannot be rerun, exports are missing, or flow numbers do not close."]},
+      {title: ["03 提取与写作", "03 Extraction and writing"], human: ["批准提取表、证据分级和每一节可使用的材料。", "Approve the extraction table, evidence levels, and material permitted in each section."], agent: ["只从已核验记录写作；每个关键主张附 PMID/DOI、原文位置与证据级别。", "Write only from verified records; attach PMID/DOI, source location, and evidence level to each key claim."], evidence: ["extraction.csv、claims.md、稿件版本与引用台账。", "extraction.csv, claims.md, manuscript version, and citation ledger."], gate: ["找不到出处、把“未报告”写成“未做”，或引用不支持句子：停止该段。", "Stop the passage if no source is found, “not reported” becomes “not done”, or the citation does not support the sentence."]},
+      {title: ["04 独立核验与投稿交接", "04 Independent verification and submission handover"], human: ["核对主要结局、注册记录、保密与 AI 使用说明后决定是否投稿。", "Check primary outcomes, registration, confidentiality, and AI-use disclosure before deciding to submit."], agent: ["复核 Agent 逐条打开关键来源，复算流程数字并检查摘要、正文、图表与引用一致性。", "The reviewer opens key sources, recomputes flow numbers, and checks consistency across abstract, text, figures, and citations."], evidence: ["AUDIT.md、来源核验表、HANDOVER.md 与未决项。", "AUDIT.md, source-verification table, HANDOVER.md, and open items."], gate: ["文献不存在、数字对不上、主要结局与注册冲突或稿件未获授权外传：停止。", "Stop for nonexistent references, mismatched numbers, primary-outcome/registration conflict, or unauthorised manuscript upload."]}
+    ],
+    prompt: [`你是循证项目的执行 Agent。只使用我授权的数据库、检索式和已保存的全文/摘要，不得凭记忆生成文献。
+先输出 PROJECT.md：研究问题、纳排、数据库、日期范围、筛选字段、证据级别、写作边界和停止条件。
+检索时逐库保存检索式、执行日期、命中数和导出文件；去重与全文排除必须记录理由，PRISMA 数字必须能闭合。
+提取表至少含 PMID/DOI、题名、年份、研究设计、人群、样本量、结局、效应量、原文位置和证据级别；未报告就写“未报告”。
+写作时每个关键主张都要能回到提取表与来源。不得把摘要当全文，不得把预印本混同同行评审，不得补造作者或数字。
+停止条件：来源无法核验、检索不可复跑、流程数字不闭合、引用不支持句子、主要结局与注册冲突、稿件未获授权外传。
+最终交付 EVIDENCE.md、AUDIT.md、HANDOVER.md。`, `You are the execution agent for an evidence project. Use only the databases, search strings, and saved full text/abstracts I authorise; never generate references from memory.
+First produce PROJECT.md: question, eligibility, databases, date range, screening fields, evidence levels, writing boundaries, and stop conditions.
+For each database, save the search string, execution date, hit count, and export. Log deduplication and full-text exclusion reasons; PRISMA numbers must close.
+The extraction table must include at least PMID/DOI, title, year, design, population, sample size, outcome, effect, source location, and evidence level; write “not reported” when absent.
+Every key claim must trace back to the extraction table and source. Do not treat abstracts as full text, preprints as peer-reviewed articles, or invent authors or numbers.
+Stop for unverifiable sources, irreproducible searches, unclosed flow numbers, unsupported citations, primary-outcome/registration conflict, or unauthorised manuscript upload.
+Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md.`],
+    deliverables: [["PROJECT.md", ["方案、纳排、检索与写作边界", "Protocol, eligibility, search, and writing boundaries"]], ["TASKS.md", ["检索、筛选、提取、写作与复核", "Search, screening, extraction, writing, and review"]], ["EVIDENCE.md", ["检索日志、来源位置与证据级别", "Search logs, source locations, and evidence levels"]], ["AUDIT.md", ["引用、流程数字与注册对照", "Citation, flow-number, and registration checks"]], ["HANDOVER.md", ["稿件版本、未决项与投稿限制", "Manuscript version, open items, and submission constraints"]]],
+    stop: ["文献无法核验、检索不可复跑、流程数字不闭合、引用不支持句子、主要结局与注册冲突，或稿件未获授权外传时，停止。", "Stop when a reference cannot be verified, a search cannot be rerun, flow numbers do not close, a citation does not support the sentence, primary outcomes conflict with registration, or manuscript upload is unauthorised."],
+    lessons: [["retrieval", ["逐条追溯证据", "Trace evidence claim by claim"]], ["context", ["长任务上下文与状态页", "Long-task context and state pages"]], ["approval", ["人工验收与写入前暂停", "Human approval and pre-write pause"]]]
+  },
+  communication: {
+    title: ["把健康沟通做成“事实—计划—未知—请求”的协作流程", "Coordinate health communication as fact-plan-unknown-request"],
+    lead: ["沟通稿不是文学改写，而是信息状态管理。负责人确认受众、用途和临床事实，执行 Agent 逐句改写但不补造，独立复核 Agent 对照原文检查否定句、缺失信息、明确请求与隐私。这样交班、患教和教学材料才能共用一套可验收流程。", "A communication draft is not literary rewriting; it manages information state. The lead confirms audience, purpose, and clinical facts, the execution agent rewrites sentence by sentence without inventing, and the reviewer checks negation, missing information, explicit requests, and privacy against the source. Handover, patient education, and teaching materials can then share one acceptance workflow."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["确认受众、渠道、用途、原始事实、禁忌与必须保留的信息。", "Confirm audience, channel, purpose, source facts, contraindications, and information that must remain."], limit: ["不把 Agent 生成的建议当成临床事实或患者个性化医嘱。", "Must not treat agent-generated suggestions as clinical facts or personalised advice."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["把原文拆成事实、计划、阴性发现、未知与请求，再按受众生成草稿和修改记录。", "Split source text into facts, plans, negative findings, unknowns, and requests; draft for the audience with a change log."], limit: ["不得补全缺失病史、删掉否定词或把待核实写成已确认。", "Must not invent missing history, remove negation, or turn pending verification into confirmation."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["逐句对照原文与草稿，检查信息是否丢失、新增、误读或超出权限。", "Compare draft and source sentence by sentence for loss, addition, misreading, or scope violation."], limit: ["不得只看流畅度，必须检查每一句的状态标记。", "Must not judge fluency alone; every sentence needs a state check."]}
+    ],
+    steps: [
+      {title: ["01 沟通契约", "01 Communication contract"], human: ["写清受众、渠道、目的、可用原文、隐私约束和必须保留的句子。", "Specify audience, channel, purpose, source text, privacy constraints, and sentences that must remain."], agent: ["复述任务，列出已知、未知、计划与需要负责人确认的临床事实。", "Restate the task and list knowns, unknowns, plans, and clinical facts requiring lead confirmation."], evidence: ["PROJECT.md、来源版本、受众与权限说明。", "PROJECT.md, source version, audience, and permission note."], gate: ["关键临床事实缺失或用途不清：停止改写。", "Stop rewriting if key clinical facts or purpose are missing."]},
+      {title: ["02 逐句证据台账", "02 Sentence evidence ledger"], human: ["确认原文可以授权使用，标记不可外传或需去标识化的内容。", "Confirm authorised source use and flag confidential or de-identification requirements."], agent: ["为每句标注事实/计划/阴性/未知/请求，记录原文位置与是否支持改写。", "Label each sentence as fact/plan/negative/unknown/request and record source location and rewrite support."], evidence: ["EVIDENCE.md、逐句台账、否定句与缺失信息清单。", "EVIDENCE.md, sentence ledger, and negation/missing-information list."], gate: ["否定词丢失、缺失信息被补全或出现可识别信息：停止。", "Stop for lost negation, invented missing information, or identifiable information."]},
+      {title: ["03 生成沟通稿", "03 Draft communication"], human: ["批准语气、长度、格式和允许的解释范围。", "Approve tone, length, format, and permitted explanatory scope."], agent: ["只使用台账中的已确认信息生成 SBAR、患教或教学稿，并给出修改对照。", "Draft SBAR, patient education, or teaching material using only confirmed ledger entries, with a change comparison."], evidence: ["草稿、change-log.md、句子状态表。", "Draft, change-log.md, and sentence-state table."], gate: ["新增未经来源支持的断言、把未知写成事实或给出越权建议：返工。", "Rework for unsupported assertions, unknowns written as facts, or advice beyond scope."]},
+      {title: ["04 独立验收与交接", "04 Independent acceptance and handover"], human: ["决定是否采用、退回哪几句、是否需要临床人员最终签字。", "Decide whether to adopt, which sentences to return, and whether a clinician must sign off."], agent: ["复核 Agent 逐句核对原文、草稿和状态表，检查请求是否明确、隐私是否受限。", "The reviewer checks source, draft, and state table sentence by sentence, including request clarity and privacy limits."], evidence: ["AUDIT.md、HANDOVER.md、未确认信息与签署状态。", "AUDIT.md, HANDOVER.md, unconfirmed information, and sign-off status."], gate: ["关键句无来源、请求不明确、隐私未处理或需要临床判断却未标待确认：停止交付。", "Stop delivery for unsupported key sentences, unclear requests, unresolved privacy, or clinical judgment not marked pending confirmation."]}
+    ],
+    prompt: [`你是健康沟通项目的执行 Agent。只使用我提供的已授权原文和已确认事实，不得补造病史、检查结果、医嘱或患者信息。
+先输出 PROJECT.md：受众、渠道、用途、隐私约束、必须保留的信息和停止条件。
+把原文逐句标为事实、计划、阴性发现、未知或明确请求，并记录原文位置；否定词和缺失信息必须显式保留。
+等我确认台账后，按指定格式生成草稿与 change-log.md。不得删除“未做/未知/待核实”，不得把计划写成已执行，不得给出超出来源的临床建议。
+停止条件：关键事实缺失、否定词丢失、缺失被补全、出现可识别信息、新增断言无来源、请求不明确。
+最终交付 EVIDENCE.md、AUDIT.md、HANDOVER.md；需要临床判断的句子必须标为待人工确认。`, `You are the execution agent for a health-communication project. Use only the authorised source text and confirmed facts I provide; never invent history, test results, orders, or patient information.
+First produce PROJECT.md: audience, channel, purpose, privacy constraints, required information, and stop conditions.
+Label each source sentence as fact, plan, negative finding, unknown, or explicit request, with its source location. Preserve negation and missing information explicitly.
+After I confirm the ledger, draft in the requested format with change-log.md. Do not remove “not done/unknown/pending”, write plans as completed, or give clinical advice beyond the source.
+Stop for missing key facts, lost negation, invented missing information, identifiable information, unsupported assertions, or unclear requests.
+Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md; sentences requiring clinical judgment must be marked for human confirmation.`],
+    deliverables: [["PROJECT.md", ["受众、用途、隐私与沟通边界", "Audience, purpose, privacy, and communication boundaries"]], ["TASKS.md", ["台账、改写、复核与签署", "Ledger, rewrite, review, and sign-off"]], ["EVIDENCE.md", ["逐句状态、原文位置与缺失信息", "Sentence states, source locations, and missing information"]], ["AUDIT.md", ["信息丢失、新增与越权检查", "Loss, addition, and scope checks"]], ["HANDOVER.md", ["草稿版本、待确认句与签署状态", "Draft version, pending sentences, and sign-off status"]]],
+    stop: ["关键事实缺失、否定词丢失、缺失信息被补全、出现可识别信息、新增断言无来源、请求不明确，或需要临床判断却未标待确认时，停止。", "Stop for missing key facts, lost negation, invented missing information, identifiable information, unsupported assertions, unclear requests, or clinical judgment not marked pending confirmation."],
+    lessons: [["retrieval", ["主张与出处逐条对应", "Map claims to sources"]], ["approval", ["写入前预览与人工批准", "Preview and human approval before writing"]], ["evals", ["把沟通失败固定成回归用例", "Turn communication failures into regression cases"]]]
+  },
+  distill: {
+    title: ["用复盘 Agent 管版本、断点与交接", "Use review agents to manage versions, checkpoints, and handover"],
+    lead: ["项目复盘不是写一篇感想，而是让另一个人能沿着证据恢复现场。负责人定义当前目标与禁止事项，执行 Agent 重建版本、日志和断点，独立复核 Agent 在全新上下文里复跑最小步骤。能复跑、能解释、能交接，才算闭环。", "A project review is not a reflective essay; it lets another person recover the state from evidence. The lead defines the current goal and prohibitions, the execution agent reconstructs versions, logs, and checkpoints, and the reviewer reruns the smallest step in a fresh context. The loop closes only when the project can be rerun, explained, and handed over."],
+    roles: [
+      {name: ["项目负责人（人）", "Project lead (human)"], job: ["确认当前目标、允许操作、交付标准、恢复策略与交接对象。", "Confirm current goal, permitted actions, delivery standard, recovery strategy, and handover recipient."], limit: ["不让 Agent 用覆盖原文件来证明问题已解决。", "Must not let an agent overwrite originals to claim the problem is solved."]},
+      {name: ["执行 Agent", "Execution agent"], job: ["只读重建目录、版本、日志、校验值和最后成功节点；在批准后生成新目录中的恢复产物。", "Read-only reconstruction of directories, versions, logs, checksums, and last successful node; after approval, produce recovery artifacts in a new directory."], limit: ["不得删除现场、重置历史或在没有日志时猜断点。", "Must not delete the scene, reset history, or guess checkpoints without logs."]},
+      {name: ["独立复核 Agent", "Independent reviewer"], job: ["在新会话只凭交接包复跑最小步骤，核对表、图、正文与版本矩阵。", "In a fresh session, rerun the smallest step using only the handover package; check tables, figures, text, and version matrix."], limit: ["不得依赖前任口头解释或执行 Agent 的旧记忆。", "Must not rely on oral explanations or the execution agent's old memory."]}
+    ],
+    steps: [
+      {title: ["01 冻结项目状态", "01 Freeze project state"], human: ["写清当前目标、当前版本、允许写入目录、禁止操作和恢复成功标准。", "Define current goal, current version, writable directories, prohibited actions, and recovery success criteria."], agent: ["只读列出目录、文件、版本、校验值、日志和未决问题，起草状态页。", "Read-only listing of directories, files, versions, checksums, logs, and open issues; draft the state page."], evidence: ["PROJECT.md、TASKS.md、当前版本矩阵。", "PROJECT.md, TASKS.md, and current version matrix."], gate: ["不知道哪份是当前版、哪些目录可写或什么算恢复成功：停止。", "Stop if the current version, writable directories, or recovery success criteria are unknown."]},
+      {title: ["02 审计现场与断点", "02 Audit the scene and checkpoint"], human: ["确认哪些产物可复用、哪些必须重算，批准读取日志与依赖信息。", "Confirm which artifacts can be reused or must be rerun; approve access to logs and dependency information."], agent: ["核对退出码、最后成功节点、产物完整性、环境版本和路径；不写原目录。", "Check exit codes, last successful node, artifact integrity, environment versions, and paths without writing to originals."], evidence: ["EVIDENCE.md、checkpoint.md、校验值与失败分类。", "EVIDENCE.md, checkpoint.md, checksums, and failure classification."], gate: ["日志缺失、产物半写入、版本不一致或需要删除/覆盖：停止并请求批准。", "Stop and request approval for missing logs, partial writes, version mismatch, or any need to delete/overwrite."]},
+      {title: ["03 最小恢复与文档化", "03 Minimal recovery and documentation"], human: ["批准恢复范围、输出目录和回滚方案。", "Approve recovery scope, output directory, and rollback plan."], agent: ["只从断点继续，输出到新目录；更新状态页、目录地图和复跑命令。", "Resume only from the checkpoint into a new directory; update state page, directory map, and rerun command."], evidence: ["run.log、恢复产物、更新后的 PROJECT.md 与 TASKS.md。", "run.log, recovered artifacts, and updated PROJECT.md and TASKS.md."], gate: ["需要扩大范围、重跑全部步骤或覆盖唯一成功产物：暂停。", "Pause if scope must expand, all steps must rerun, or the only successful artifact would be overwritten."]},
+      {title: ["04 冷启动复核与交接", "04 Cold-start review and handover"], human: ["确认接手人、验收结果和未决项责任人。", "Confirm recipient, acceptance result, and owner for open items."], agent: ["复核 Agent 只用交接包复跑最小步骤，核对表、图、正文和版本；记录卡点。", "The reviewer reruns the smallest step using only the handover package, checks tables, figures, text, and versions, and records blockers."], evidence: ["AUDIT.md、HANDOVER.md、复跑记录与未决清单。", "AUDIT.md, HANDOVER.md, rerun record, and open-item list."], gate: ["无法复跑、数字对不上、版本来源不明或接手人找不到当前结果：返工。", "Rework if the project cannot be rerun, numbers disagree, version provenance is unclear, or the recipient cannot find current results."]}
+    ],
+    prompt: [`你是科研项目的复盘执行 Agent。先只读审计现场，不删除、不覆盖、不重置任何文件或历史。
+输出 PROJECT.md：当前目标、当前版本、可写目录、禁止操作、恢复成功标准和停止条件。
+列出目录地图、文件版本、校验值、环境、最后成功节点、失败类型和可复用产物；证据不足就标“未知”，不要猜断点。
+等我批准后，只从断点恢复到新目录，保留原现场；更新状态页、目录地图和一条可复跑命令。
+停止条件：日志缺失、产物半写入、版本冲突、需要删除或覆盖、范围扩大、复跑结果不一致。
+最终交付 EVIDENCE.md、AUDIT.md、HANDOVER.md；HANDOVER.md 必须让新会话只靠文档复跑最小步骤。`, `You are the review execution agent for a research project. First audit the scene read-only; do not delete, overwrite, or reset any file or history.
+Produce PROJECT.md: current goal, current version, writable directories, prohibited actions, recovery success criteria, and stop conditions.
+List the directory map, file versions, checksums, environment, last successful node, failure type, and reusable artifacts. Mark insufficient evidence as “unknown”; do not guess checkpoints.
+After my approval, resume only from the checkpoint into a new directory and preserve the original scene. Update the state page, directory map, and one rerun command.
+Stop for missing logs, partial writes, version conflicts, any need to delete or overwrite, scope expansion, or inconsistent rerun results.
+Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md; HANDOVER.md must let a fresh session rerun the smallest step using documentation alone.`],
+    deliverables: [["PROJECT.md", ["当前目标、版本、权限与恢复标准", "Current goal, version, permissions, and recovery criteria"]], ["TASKS.md", ["审计、恢复、复核与交接任务", "Audit, recovery, review, and handover tasks"]], ["EVIDENCE.md", ["日志、校验值、断点与版本矩阵", "Logs, checksums, checkpoint, and version matrix"]], ["AUDIT.md", ["冷启动复跑与表图正文一致性", "Cold-start rerun and table-figure-text consistency"]], ["HANDOVER.md", ["目录地图、下一步、未决项与联系人", "Directory map, next step, open items, and contacts"]]],
+    stop: ["日志缺失、产物半写入、版本冲突、需要删除或覆盖、恢复范围扩大、复跑结果不一致，或交接包无法让新会话复跑时，停止。", "Stop for missing logs, partial writes, version conflicts, any need to delete or overwrite, expanded recovery scope, inconsistent reruns, or a handover package that a fresh session cannot use."],
+    lessons: [["context", ["长任务上下文与接续卡", "Long-task context and continuation cards"]], ["skills", ["把复盘流程做成可复用 Skill", "Turn review workflows into reusable skills"]], ["multi-agent", ["独立复核与冲突回主控", "Independent review and conflict escalation"]]]
+  }
+};
+
 const TOPIC_META = [
   {id: "nhanes-description", theme: "clinical", title: ["从 NHANES 原始记录到一张描述表", "From raw NHANES records to a descriptive table"], kicker: ["专题样板 01 · 分母与权重", "TOPIC 01 · DENOMINATOR & WEIGHTS"], lead: ["一张均值表最容易错的地方不是小数点，而是“谁进了分母”。这份样板把 12 条合成记录走成 12→10→9 的样本流转，并用同一批记录复算加权均值。", "The easiest place to go wrong in a mean table is not the decimal point but who enters the denominator. This sample follows 12 synthetic records through a 12→10→9 flow and recomputes the weighted mean from the same rows."], audience: ["正在读 NHANES 文章、准备做第一张描述表的医学生", "Medical students reading the NHANES article and preparing a first descriptive table"], nature: ["合成记录；权重与人数均为演示值，不代表任何真实 NHANES 估计。", "Synthetic records; weights and counts are illustrative, not a real NHANES estimate."], output: ["样本流转、未加权与加权均值、可逐行复算的字段表", "Sample flow, unweighted and weighted means, and a row-level table that can be recomputed"], article: "nhanes-bmi-sbp", template: "r10", source: "NHANES"},
   {id: "sbar", theme: "communication", title: ["从交班记录到 SBAR：否定句与缺失信息怎么处理", "From a handover note to SBAR: negation and missing information"], kicker: ["专题样板 02 · 逐句核验", "TOPIC 02 · SENTENCE CHECK"], lead: ["把一句口语交班拆成四段，不是把原话换个顺序。每一句要标明它是事实、计划、阴性发现还是待核实；缺失的信息要进入请求，而不是被补成事实。", "Turning a spoken handover into four sections is not reordering the original words. Each sentence must be marked as fact, plan, negative finding, or unknown; missing information belongs in the request, not in an invented fact."], audience: ["护理、临床轮转与模拟教学中的交班练习", "Handover practice in nursing, clinical rotations, and simulation teaching"], nature: ["虚构教学情境；不是真实患者记录，也不构成临床建议。", "Fictional teaching scenario; not a patient record and not clinical advice."], output: ["四段交班稿、逐句核验表、否定句与缺失信息两个对照", "A four-part handover, sentence-level check, and two contrasts for negation and missing information"], article: "sbar-handover", template: "r21", source: "SBAR"},
@@ -7775,6 +8032,103 @@ function initSearchPage() {
   };
 }
 
+function themeAgentText(value) {
+  if (Array.isArray(value)) return lang === "en" ? (value[1] || value[0]) : value[0];
+  return String(value || "");
+}
+
+function themeAgentPlaybook(th) {
+  const p = THEME_AGENT_PLAYBOOKS[th.id];
+  if (!p) return "";
+  const rootId = "theme-agent-" + th.id;
+  return `<section class="theme-agent" id="${rootId}" data-theme-agent="${th.id}" aria-labelledby="${rootId}-title">
+    <header class="theme-agent-head">
+      <div>
+        <span class="theme-agent-kicker">AGENT PROJECT PLAYBOOK · ${th.no}</span>
+        <h2 id="${rootId}-title" tabindex="-1">${themeAgentText(p.title)}</h2>
+        <p>${themeAgentText(p.lead)}</p>
+      </div>
+      <div class="theme-agent-loop" aria-label="${t("四步协作闭环", "Four-step collaboration loop")}">
+        <span><b>01</b>${t("任务书", "BRIEF")}</span>
+        <span><b>02</b>${t("证据盘点", "EVIDENCE")}</span>
+        <span><b>03</b>${t("可复核产物", "ARTIFACT")}</span>
+        <span><b>04</b>${t("独立验收", "REVIEW")}</span>
+      </div>
+    </header>
+    <div class="theme-agent-body">
+      <p class="theme-agent-rule"><b>${t("协作原则", "Collaboration rule")}</b>${t("：一个 Agent 可以分时扮演多个角色，但不能用同一次生成同时充当执行证据和验收结论。复核必须使用独立上下文，并回到原始材料或可复算产物。", ": one agent may play several roles at different times, but the same generation cannot serve as both execution evidence and acceptance. Review needs an independent context and must return to source material or recomputable artifacts.")}</p>
+      <div class="theme-agent-roles">
+        ${p.roles.map((r, i) => `<article class="theme-agent-role"><small>ROLE ${String(i + 1).padStart(2, "0")}</small><h3>${themeAgentText(r.name)}</h3><p>${themeAgentText(r.job)}</p><p><b>${t("边界", "Limit")}</b> · ${themeAgentText(r.limit)}</p></article>`).join("")}
+      </div>
+      <div class="theme-agent-workbench">
+        <div class="theme-agent-steps" role="tablist" aria-label="${t("协作步骤", "Collaboration steps")}" aria-orientation="vertical">
+          ${p.steps.map((s, i) => `<button type="button" role="tab" id="${rootId}-tab-${i}" aria-controls="${rootId}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? "0" : "-1"}" data-theme-agent-step="${i}">${themeAgentText(s.title)}</button>`).join("")}
+        </div>
+        <div class="theme-agent-panels">
+          ${p.steps.map((s, i) => `<div class="theme-agent-panel" role="tabpanel" id="${rootId}-panel-${i}" aria-labelledby="${rootId}-tab-${i}"${i === 0 ? "" : " hidden"}>
+            <h3>${themeAgentText(s.title)}</h3>
+            <div class="theme-agent-stage-grid">
+              <div class="theme-agent-stage-card"><small>${t("人的责任", "HUMAN")}</small><p>${themeAgentText(s.human)}</p></div>
+              <div class="theme-agent-stage-card"><small>${t("Agent 的动作", "AGENT")}</small><p>${themeAgentText(s.agent)}</p></div>
+              <div class="theme-agent-stage-card"><small>${t("必须留下", "EVIDENCE")}</small><p>${themeAgentText(s.evidence)}</p></div>
+              <div class="theme-agent-gate"><b>${t("通过条件", "Gate")}</b> · ${themeAgentText(s.gate)}</div>
+            </div>
+          </div>`).join("")}
+        </div>
+      </div>
+      <div class="theme-agent-prompt">
+        <div class="theme-agent-prompt-head"><span>${t("可复制项目任务书", "COPYABLE PROJECT BRIEF")}</span><button type="button" data-theme-agent-copy>${t("复制任务书", "Copy brief")}</button></div>
+        <pre data-theme-agent-prompt>${esc(themeAgentText(p.prompt))}</pre>
+        <div class="theme-agent-copy-status" data-theme-agent-copy-status role="status" aria-live="polite"></div>
+      </div>
+      <div class="theme-agent-output">
+        <div><h3>${t("项目交付物", "Project deliverables")}</h3><ul>${p.deliverables.map(d => `<li><code>${esc(d[0])}</code> · ${themeAgentText(d[1])}</li>`).join("")}</ul></div>
+        <div class="theme-agent-stop"><h3>${t("遇到这些情况就停止", "Stop when any of these occur")}</h3><p>${themeAgentText(p.stop)}</p></div>
+      </div>
+      <nav class="theme-agent-links" aria-label="${t("相关 Agent 课程", "Related Agent lessons")}">${p.lessons.map(l => `<a href="#/agents/${l[0]}">${themeAgentText(l[1])} →</a>`).join("")}<a href="#/roadmap?tab=course">${t("查看全部 Agent 课", "All Agent lessons")} →</a></nav>
+    </div>
+  </section>`;
+}
+
+function initThemeAgent() {
+  const root = document.querySelector("[data-theme-agent]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll("[data-theme-agent-step]")];
+  const panels = [...root.querySelectorAll(".theme-agent-panel")];
+  const select = (next, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const on = i === next;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+    if (focus && tabs[next]) tabs[next].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", event => {
+      let next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % tabs.length;
+      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next !== null) { event.preventDefault(); select(next, true); }
+    });
+  });
+  const copy = root.querySelector("[data-theme-agent-copy]");
+  const prompt = root.querySelector("[data-theme-agent-prompt]");
+  const status = root.querySelector("[data-theme-agent-copy-status]");
+  if (copy && prompt) copy.addEventListener("click", async () => {
+    const ok = await copyText(prompt.textContent);
+    if (status) status.textContent = ok ? t("任务书已复制，可贴到你的项目会话中。", "Brief copied. Paste it into your project session.") : t("复制失败，请选中任务书手动复制。", "Copy failed. Select the brief and copy it manually.");
+  });
+  document.querySelectorAll("[data-scroll-agent]").forEach(button => button.addEventListener("click", () => {
+    root.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    const heading = root.querySelector("h2");
+    if (heading) heading.focus({ preventScroll: true });
+  }));
+}
+
 function renderThemeIndex(th) {
   const arts = medThemeArticles(th);
   return `<div class="med-wrap wf-home">
@@ -7782,7 +8136,7 @@ function renderThemeIndex(th) {
       <a class="med-breadcrumb" href="#/">← ${t("医学 AI 分享站", "Med AI Hub")}</a>
       <span class="page-label">${t("医学主题", "Medical theme")} ${th.no} · ${th.en}</span>
       <h1>${th.name}</h1>
-      <p>${th.lead}</p>
+      <p>${lang === "en" ? (th.leadEn || th.lead) : th.lead}</p>
       <div class="medv-rail" aria-label="${t("切换医学主题", "Switch medical theme")}">${MED_THEMES.map(x => `<a href="#/${x.id}"${x.id === th.id ? ' aria-current="page"' : ''}>${x.no} ${x.name}</a>`).join("")}</div>
     </header>
     ${(() => {
@@ -7797,6 +8151,7 @@ function renderThemeIndex(th) {
           <h2>${topicText(intro.problem)}</h2>
           <p>${t("先带着这个问题读；读完能用一篇正文、一张表或一段代码回答，才算真的读懂。", "Read with this question in mind. You have understood it only when an article, a table, or a piece of code can answer ith.")}</p>
           <a class="theme-start" href="${sample ? topicHref(sample.id) : medHref(start)}">${sample ? t("看专题样板", "Open the topic") : t("从这篇开始", "Start here")} →</a>
+          <button type="button" class="theme-start theme-agent-jump" data-scroll-agent>${t("看 Agent 协作任务", "Open Agent collaboration task")} →</button>
         </div>
         <div class="theme-pick">
           <span>${sample ? t("可验收样板", "Verifiable sample") : t("代表作", "Representative article")}</span>
@@ -7809,6 +8164,7 @@ function renderThemeIndex(th) {
         </div>
       </section>`;
     })()}
+    ${themeAgentPlaybook(th)}
     <section class="blk">
       <h2><i>01</i>这里可以看到什么</h2>
       <div class="medv-brief">
@@ -13072,6 +13428,7 @@ function render() {
   if (/^lab(?:\/case\/\d+)?$/.test(h)) initLab();
 
   if (mSearch) initSearchPage();
+  if (mTheme) initThemeAgent();
   if (h === "agents/patterns") initAgents();
   if (h === "practice") initPractice();
   if (scenario) {
