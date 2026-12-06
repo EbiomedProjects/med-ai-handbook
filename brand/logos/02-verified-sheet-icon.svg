@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">核验页 Verified Sheet</title>
+  <desc id="desc">一页结构化证据加上核验印章的原创医学 AI 标识</desc>
+  <rect width="64" height="64" rx="16" fill="#12211C"/>
+  <rect x="16" y="12" width="31" height="39" rx="5" fill="none" stroke="#F1EEE5" stroke-width="3"/>
+  <g stroke="#F1EEE5" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+    <path d="M23 22H40"/>
+    <path d="M23 29H40"/>
+    <path d="M23 36H34"/>
+  </g>
+  <rect x="35" y="35" width="19" height="19" rx="5.5" fill="#D6F85A"/>
+  <path d="M40 44.5L43.2 47.7L49 40.8" fill="none" stroke="#12211C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

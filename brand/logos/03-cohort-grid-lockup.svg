@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 88" role="img" aria-labelledby="title desc">
+  <title id="title">队列格 Cohort Grid 字标</title>
+  <desc id="desc">医学 AI 分享站完整横版字标</desc>
+  <g transform="translate(8 12)">
+    <rect width="64" height="64" rx="16" fill="#12211C"/>
+    <g fill="#F1EEE5">
+      <rect x="13" y="13" width="12" height="12" rx="3" opacity=".25"/><rect x="26" y="13" width="12" height="12" rx="3" opacity=".45"/><rect x="39" y="13" width="12" height="12" rx="3" opacity=".25"/>
+      <rect x="13" y="26" width="12" height="12" rx="3" opacity=".45"/><rect x="39" y="26" width="12" height="12" rx="3" opacity=".35"/>
+      <rect x="13" y="39" width="12" height="12" rx="3" opacity=".3"/><rect x="26" y="39" width="12" height="12" rx="3" opacity=".55"/>
+    </g>
+    <rect x="26" y="26" width="12" height="12" rx="3" fill="#D6F85A"/>
+    <path d="M28.8 32L31.2 34.4L35.4 29.5" fill="none" stroke="#12211C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="39" y="39" width="12" height="12" rx="3" fill="#F26445"/><circle cx="45" cy="45" r="2.1" fill="#12211C"/>
+  </g>
+  <path d="M84 23V65" stroke="#12211C" stroke-opacity=".18"/>
+  <text x="102" y="40" fill="#12211C" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700" letter-spacing="-.5">医学 AI 分享站</text>
+  <text x="103" y="60" fill="#59645D" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.5">EVIDENCE WORKBENCH</text>
+</svg>

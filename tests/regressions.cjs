@@ -35,9 +35,10 @@ go(app, '#/evidence/systematic-review-forest?sec=results');
 assert.match(app.document.querySelector('#main h1').textContent, /从文献检索到一张森林图/);
 assert.match(app.document.title, /从文献检索到一张森林图/);
 assert.ok(app.document.getElementById('sec-results'), 'section anchor survives query route');
-const jumpLinks = [...app.document.querySelectorAll('.medv-jump a')].map(a => a.getAttribute('href'));
-assert.equal(jumpLinks.length, 7);
-assert.ok(jumpLinks.every(href => href.startsWith('#/evidence/systematic-review-forest?sec=')), 'all section links keep article path');
+const jumpButtons = [...app.document.querySelectorAll('.reader-jump button[data-reader-target]')];
+assert.ok(jumpButtons.length >= 7, 'reader jump covers all seven body sections');
+assert.ok(jumpButtons.every(button => app.document.getElementById(button.dataset.readerTarget)), 'reader jump targets stay inside the current article');
+assert.equal(app.document.querySelectorAll('.medv-jump a').length, 0, 'reader jump no longer replaces the article route with hash anchors');
 
 /* Resource filter is a directory filter, not a global search claim. */
 go(app, '#/library?q=' + encodeURIComponent('" onfocus="alert(1)'));
@@ -47,11 +48,16 @@ assert.equal(search.value, '" onfocus="alert(1)');
 assert.equal(search.getAttribute('onfocus'), null);
 assert.equal(search.getAttribute('aria-label'), '按名称或用途检索');
 
-/* Home offers three real starting points. */
+/* Home offers three task entries plus three directly verifiable topics. */
 go(app, '#/');
-const actions = [...app.document.querySelectorAll('.home-actions a')];
+const actions = [...app.document.querySelectorAll('.task-row a')];
 assert.equal(actions.length, 3);
 assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=r1']);
+const topics = [...app.document.querySelectorAll('.topic-card')];
+assert.equal(topics.length, 3);
+assert.deepEqual(topics.map(a => a.getAttribute('href')), ['#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']);
+assert.equal(app.document.querySelectorAll('[data-console-tab]').length, 3);
+assert.ok(app.document.getElementById('commandDialog'));
 
 /* Disclosure generator starts blank and does not assert unconfirmed facts. */
 go(app, '#/refs');

@@ -1,0 +1,152 @@
+/* Browser acceptance for the unified learning system.
+   Requires Chrome with --remote-debugging-port=9223 and a local HTTP server. */
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=learning-20261206-4';
+const out = path.join(__dirname, '..', '.workbuddy', 'checks');
+fs.mkdirSync(out, { recursive: true });
+
+class CDP {
+  constructor(url) {
+    this.ws = new WebSocket(url);
+    this.id = 0;
+    this.pending = new Map();
+    this.errors = [];
+    this.ws.addEventListener('message', event => {
+      const msg = JSON.parse(event.data);
+      if (msg.id) {
+        const item = this.pending.get(msg.id);
+        if (!item) return;
+        this.pending.delete(msg.id);
+        if (msg.error) item.reject(new Error(JSON.stringify(msg.error)));
+        else item.resolve(msg.result);
+      } else if (msg.method === 'Runtime.exceptionThrown') {
+        this.errors.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text || 'runtime exception');
+      }
+    });
+  }
+  ready() {
+    return new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve, { once: true });
+      this.ws.addEventListener('error', reject, { once: true });
+    });
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async eval(expression) {
+    const result = await this.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
+    return result.result.value;
+  }
+  close() { this.ws.close(); }
+}
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function main() {
+  const targets = await (await fetch('http://127.0.0.1:9223/json/list')).json();
+  const page = targets.find(t => t.type === 'page');
+  assert.ok(page, 'Chrome page target exists');
+  const cdp = new CDP(page.webSocketDebuggerUrl);
+  await cdp.ready();
+  await cdp.send('Page.enable');
+  await cdp.send('Runtime.enable');
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Page.navigate', { url: base + '#/' });
+  await wait(800);
+
+  async function viewport(width, height, mobile, theme = 'light', english = false, reduced = true) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }] });
+    await cdp.eval(`localStorage.setItem('medai.theme', ${JSON.stringify(theme)});localStorage.setItem('medai.lang', ${JSON.stringify(english ? 'en' : 'zh')});`);
+    await cdp.send('Page.reload', { ignoreCache: true });
+    await wait(500);
+  }
+  async function go(route) {
+    cdp.errors.length = 0;
+    await cdp.send('Page.navigate', { url: base + route });
+    await wait(700);
+    const state = await cdp.eval(`({title:document.title,h1:document.querySelector('#main h1')?.textContent||'',w:innerWidth,cw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,body:document.body.className})`);
+    if (state.sw > state.cw) {
+      const offenders = await cdp.eval(`[...document.querySelectorAll('#main *')].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,cls:el.className?.toString().slice(0,80),left:Math.round(r.left),right:Math.round(r.right),w:Math.round(r.width)}}).filter(x=>x.right>document.documentElement.clientWidth+1||x.left < -1).slice(0,12)`);
+      console.error('OVERFLOW', route, offenders, await cdp.eval(`(() => {const el=document.querySelector('.lh-demo-card');const p=el.parentElement;return {card:getComputedStyle(el).minWidth,grid:getComputedStyle(p).gridTemplateColumns,width:getComputedStyle(p).width,overflow:getComputedStyle(p).overflow,rule:[...document.styleSheets].flatMap(s=>[...s.cssRules]).filter(r=>r.selectorText==='.lh-demo-card').map(r=>({css:r.cssText,parent:r.parentRule?.conditionText||null})),rules:[...document.styleSheets].map(s=>s.cssRules.length)}})()`));
+    }
+    assert.ok(state.sw <= state.cw, route + ' has no horizontal overflow at ' + state.w + 'px: ' + JSON.stringify(state));
+    assert.deepEqual(cdp.errors, [], route + ' has no runtime errors');
+    return state;
+  }
+  async function click(selector) {
+    const ok = await cdp.eval(`(() => {const el=document.querySelector(${JSON.stringify(selector)});if(!el)return false;el.click();return true})()`);
+    assert.ok(ok, 'click target exists: ' + selector);
+    await wait(120);
+  }
+  async function shot(name) {
+    const result = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(result.data, 'base64'));
+  }
+
+  const checks = [];
+  for (const [width, height, mobile] of [[1440, 1000, false], [390, 844, true], [320, 760, true]]) {
+    for (const theme of ['light', 'dark']) {
+      await viewport(width, height, mobile, theme, false);
+      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']) {
+        const state = await go(route);
+        assert.ok(state.h1, route + ' has a heading');
+        checks.push(`${width} ${theme} ${route}`);
+      }
+    }
+  }
+
+  await viewport(1440, 1000, false, 'light', false);
+  await go('#/roadmap?tab=demo');
+  assert.equal(await cdp.eval(`document.querySelectorAll('.lh-demo-card').length`), 3, 'demo gallery has three topics');
+  await click('[data-topic-demo="nhanes"] [data-nhanes-stage="0"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="nhanes"] [data-nhanes-count]').textContent`), '12', 'NHANES all-record step');
+  await click('[data-topic-demo="nhanes"] [data-nhanes-stage="1"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="nhanes"] [data-nhanes-count]').textContent`), '10', 'NHANES examined step');
+  await click('[data-topic-demo="nhanes"] [data-nhanes-stage="2"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="nhanes"] [data-nhanes-count]').textContent`), '9', 'NHANES valid-BP step');
+  assert.ok(await cdp.eval(`document.querySelectorAll('[data-topic-demo="nhanes"] [data-row-stage].is-muted').length`) > 0, 'NHANES excluded rows are visibly muted');
+  await click('[data-topic-demo="sbar"] [data-sbar-index="1"]');
+  assert.match(await cdp.eval(`document.querySelector('[data-topic-demo="sbar"] [data-sbar-action]').textContent`), /待核实/, 'SBAR unknown sentence handling');
+  await click('[data-topic-demo="lung"] [data-lung-threshold="0.9"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-cell="tp"] b').textContent`), '1', 'lung threshold TP');
+  await click('[data-topic-demo="lung"] [data-lung-split="good"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'PASS', 'corrected split passes');
+  await click('[data-topic-demo="lung"] [data-lung-split="bad"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'STOP', 'duplicate split stops');
+  await shot('learning-demo-desktop');
+
+  await go('#/roadmap');
+  await shot('learning-map-desktop');
+  await go('#/topics/nhanes-description');
+  await cdp.eval(`document.querySelector('[data-topic-demo="nhanes"]').scrollIntoView({block:'center'})`);
+  await wait(200);
+  await shot('learning-nhanes-desktop');
+
+  await viewport(390, 844, true, 'light', false);
+  await go('#/roadmap?tab=demo');
+  await shot('learning-demo-mobile');
+  await go('#/topics/lung-nodule-check');
+  await cdp.eval(`document.querySelector('[data-topic-demo="lung"]').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('learning-lung-mobile');
+
+  await viewport(1440, 1000, false, 'dark', true);
+  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']) {
+    const state = await go(route);
+    assert.doesNotMatch(await cdp.eval(`document.querySelector('#main').innerText`), /[\u4e00-\u9fff]/, route + ' English main content');
+  }
+  await shot('learning-demo-english-dark');
+
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 8 interaction assertions, 5 screenshots in ${out}`);
+  cdp.close();
+}
+main().catch(error => { console.error(error); process.exit(1); });

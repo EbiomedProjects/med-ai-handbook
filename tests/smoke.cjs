@@ -42,10 +42,21 @@ async function main() {
   const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
 
   /* ---------- 首页与导航 ---------- */
-  assert.equal(app.document.querySelectorAll('.cat-list li').length, 0, '首页目录已移除');
+  assert.equal(app.document.querySelectorAll('.theme-node[data-theme-id]').length, 6, '首页图谱列出六个医学主题');
+  assert.equal(app.document.querySelectorAll('.task-row a').length, 3, '首页列出三个任务入口');
+  assert.equal(app.document.querySelectorAll('.topic-card').length, 3, '首页列出三篇可验收专题');
+  assert.equal(app.document.querySelectorAll('.theme-node[data-theme-id], .task-row a, .topic-card').length, 12, '首页保留六主题、三任务、三专题的真实信息架构');
   assert.equal(app.document.querySelector('.latest-home'), null, '首页不再渲染空的“最新推送”占位');
-  assert.equal([...app.document.querySelectorAll('.home-actions a')].length, 3, '首页有三个真实入口');
+  assert.equal(app.document.querySelectorAll('[data-console-tab]').length, 3, '证据工作台有来源、抽取、验收三个步骤');
+  assert.equal(app.document.querySelectorAll('[data-ledger-group]').length, 6, '资源台账覆盖六类真实内容');
+  assert.ok(app.document.getElementById('commandDialog'), '首页有快速搜索命令面板');
   assert.equal(app.document.querySelectorAll('.top-nav a[data-topnav]').length, 4, '顶部导航收为四组');
+  assert.ok(app.document.querySelector('.brand .med-brandmark svg'), '完整应用顶栏使用枢轴 M 原创 Logo');
+  assert.match(html, /M15 47V18L32 35L49 18V47/, '完整应用内联枢轴 M 图形');
+  assert.match(html, /rel="icon"[^>]+M15 47V18L32 35L49 18V47/, '完整应用 favicon 使用枢轴 M');
+  const lightHome = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(lightHome, /class="brand-mark"[\s\S]{0,320}?<svg/, '轻首页顶栏使用枢轴 M 原创 Logo');
+  assert.match(lightHome, /rel="icon"[^>]+M15 47V18L32 35L49 18V47/, '轻首页 favicon 使用枢轴 M');
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]'), '顶部导航有医学主题');
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="learn"]'), '顶部导航有学习路线');
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="resources"]'), '顶部导航有资料与工具');
@@ -54,7 +65,7 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏保留全部推文入口');
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]').hidden, '无推文时侧栏入口隐藏');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
-  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 分享站/);
+  assert.match(app.document.querySelector('#main h1').textContent, /把答案|变成可核对/);
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]').getAttribute('href') === '#/map', '四组导航的医学主题落到主题索引');
   for (const th of themes) {
     assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);
@@ -67,12 +78,14 @@ async function main() {
   assert.equal(app.document.querySelectorAll('.toc').length, 0, '右侧重复目录已移除');
   assert.equal(app.document.querySelectorAll('.sb-badge').length, 0, '侧栏无计数徽标');
   const learnLink = app.document.querySelector('.sb-top a[href="#/roadmap"]');
-  assert.ok(learnLink && /学习路线与课程/.test(learnLink.textContent), '侧栏把路线与课程合成一个入口');
+  assert.ok(learnLink && /统一学习中心/.test(learnLink.textContent), '侧栏把统一学习中心合成一个入口');
   assert.equal(app.document.querySelectorAll('.sb-top a[href="#/agents"], .sb-top a[href="#/practice/resources"]').length, 0, '侧栏不再单列课程与公开课');
   assert.ok(app.document.querySelector('.sb-top a[href="#/library/sources"]'), '侧栏直达 135 条资料入口');
   go(app, '#/roadmap');
   assert.equal(app.document.querySelectorAll('.lh-path').length, 3, '合并页列出三条路线');
-  assert.equal(app.document.querySelectorAll('.lh-tab').length, 3, '合并页有三个分组');
+  assert.equal(app.document.querySelectorAll('.lh-tab').length, 4, '合并页有任务、示范、课程、公开课四个分组');
+  assert.ok(app.document.querySelector('.lh-tab[href="#/roadmap?tab=demo"]'), '合并页有动态示范入口');
+  assert.doesNotMatch(app.document.querySelector('#main').textContent, /完成练习|布置练习|提交作业|打卡任务/, '统一学习页不布置练习');
   go(app, '#/roadmap?tab=course');
   assert.equal(app.document.querySelectorAll('.lh-course').length, vm.runInContext('AGENT_LESSONS.length', ctx), '站内课程全部列出');
   assert.ok(app.document.querySelector('.lh-course[href="#/agents/first-run"]'), '课程条目直达单节页');
@@ -134,7 +147,7 @@ async function main() {
     });
     assert.ok(main.querySelector('.medv-nature'), art.slug + ' 标明场景性质');
     assert.ok(main.querySelector('.medv-brief'), art.slug + ' 有首屏三联');
-    assert.ok(main.querySelectorAll('.medv-jump a').length === 7, art.slug + ' 文内跳转 7 个');
+    assert.ok(main.querySelectorAll('.reader-jump button').length >= 7, art.slug + ' 文内跳转覆盖七个正文部分');
     const rel = main.querySelectorAll('.medv-rel a').length;
     assert.ok(rel >= 1, art.slug + ' 至少一条相关阅读');
     assert.ok(main.querySelector('.page-foot .pf-links a'), art.slug + ' 有上下篇导航');
@@ -231,7 +244,7 @@ async function main() {
 
   /* ---------- 深链定位到具体内容 ---------- */
   go(app, '#/');
-  assert.ok(!app.document.getElementById('med-home-search'), '首页不再有全局搜索框');
+  assert.ok(app.document.getElementById('med-home-search'), '首页保留资源搜索入口');
   go(app, '#/toolkit?d=5');
   assert.equal(app.document.querySelectorAll('.tk-hit').length, 1, '接口命中定位到具体卡片');
   go(app, '#/agent-guide/sources?item=A012');
@@ -274,7 +287,7 @@ async function main() {
   const blocked = setup({ blockedStorage: true });
   go(blocked, '#/clinical/nhanes-bmi-sbp');
   assert.match(blocked.document.querySelector('#main h1').textContent, /NHANES/);
-  console.log(`PASS: 6 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, no global search, kept sections.`);
+  console.log(`PASS: 6 themes, ${articles.length} articles, ${hashes.length} internal anchors, legacy redirects, 12 homepage entries, evidence console, homepage search, kept sections.`);
   console.log('Non-visual checks only: inspect layouts and assistive technology in a real browser.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -9,7 +9,8 @@
     "validate": "node build/validate.cjs",
     "offline": "node build/build.cjs && pwsh -NoProfile -File build/offline.ps1",
     "share": "node build/share-png.cjs",
-    "perf": "node build/perf.cjs"
+    "perf": "node build/perf.cjs",
+    "test:browser": "node build/check-learning-browser.cjs"
   },
   "devDependencies": {
     "linkedom": "0.18.15"

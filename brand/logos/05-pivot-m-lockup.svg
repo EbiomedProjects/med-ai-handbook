@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 88" role="img" aria-labelledby="title desc">
+  <title id="title">枢轴 M Pivot M 字标</title>
+  <desc id="desc">医学 AI 分享站完整横版字标</desc>
+  <g transform="translate(8 12)">
+    <rect width="64" height="64" rx="16" fill="#12211C"/>
+    <path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#F1EEE5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="35" r="4.6" fill="#D6F85A"/>
+    <path d="M24 49H40" stroke="#D6F85A" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <path d="M84 23V65" stroke="#12211C" stroke-opacity=".18"/>
+  <text x="102" y="40" fill="#12211C" font-family="Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700" letter-spacing="-.5">医学 AI 分享站</text>
+  <text x="103" y="60" fill="#59645D" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.5">EVIDENCE WORKBENCH</text>
+</svg>

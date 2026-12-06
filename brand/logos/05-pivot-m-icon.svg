@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">枢轴 M Pivot M</title>
+  <desc id="desc">由证据路径构成的紧凑 M 字母标，中心点代表人工核验</desc>
+  <rect width="64" height="64" rx="16" fill="#12211C"/>
+  <path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#F1EEE5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="35" r="4.6" fill="#D6F85A"/>
+  <path d="M24 49H40" stroke="#D6F85A" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+</svg>

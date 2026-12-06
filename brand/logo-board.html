@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医学 AI 分享站 · 原创 Logo 探索</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --paper:#f1eee5;--paper-2:#e7e2d5;--panel:#faf8f1;--ink:#12211c;--dim:#59645d;--muted:#7b847d;
+  --line:rgba(18,33,28,.16);--line-strong:rgba(18,33,28,.3);--acid:#d6f85a;--coral:#f26445;--mint:#9fd8b6;--forest:#10231e;
+  --shadow:0 30px 80px -42px rgba(18,33,28,.45);--shadow-sm:0 14px 34px -24px rgba(18,33,28,.35);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d1512;--paper-2:#121d18;--panel:#15201b;--ink:#eef2e8;--dim:#a3afa6;--muted:#839087;
+  --line:rgba(238,242,232,.15);--line-strong:rgba(238,242,232,.3);--forest:#07100d;
+  --shadow:0 30px 90px -40px rgba(0,0,0,.85);--shadow-sm:0 14px 34px -22px rgba(0,0,0,.7);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--acid);color:#12211c}
+:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.shell{width:min(1280px,calc(100% - 48px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(18px)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+.kicker{font:700 10px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.topbar .kicker span{color:var(--coral)}
+.theme-toggle{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:999px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.theme-toggle i{width:9px;height:9px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 4px color-mix(in srgb,var(--acid) 18%,transparent)}
+.hero{padding:86px 0 54px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:64px;align-items:end}
+.hero h1{max-width:820px;margin:18px 0 0;font:650 clamp(42px,5.4vw,76px)/1.1 var(--serif);letter-spacing:-.055em}
+.hero h1 em{color:var(--coral);font-style:normal;white-space:nowrap}
+.hero p{max-width:520px;margin:0;color:var(--dim);font-size:16px;line-height:1.9}
+.rule{height:1px;background:var(--line);margin:42px 0}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.principle{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.principle b{display:block;font-size:13px}
+.principle span{display:block;margin-top:5px;color:var(--muted);font-size:11.5px;line-height:1.6}
+.recommend{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;margin:34px 0 0;padding:24px;border:1px solid color-mix(in srgb,var(--acid) 55%,var(--line));border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,var(--acid) 13%,var(--panel)),var(--panel))}
+.recommend .num{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--ink);color:var(--acid);font:700 18px/1 var(--mono)}
+.recommend b{display:block;font:650 20px/1.35 var(--serif)}
+.recommend p{margin:5px 0 0;color:var(--dim);font-size:13px}
+.recommend a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;white-space:nowrap}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:0 0 26px}
+.section-head h2{margin:7px 0 0;font:650 clamp(30px,3.5vw,46px)/1.15 var(--serif);letter-spacing:-.04em}
+.section-head p{max-width:430px;margin:0;color:var(--dim);font-size:13px}
+.logo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.logo-card{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow-sm)}
+.logo-card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);border-color:color-mix(in srgb,var(--acid) 60%,var(--line))}
+.card-copy{padding:28px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.card-index{color:var(--coral);font:700 11px/1 var(--mono);letter-spacing:.12em}
+.badge{padding:5px 8px;border-radius:999px;background:var(--acid);color:#12211c;font:700 9px/1 var(--mono);letter-spacing:.08em}
+.card-copy h3{margin:18px 0 2px;font:650 28px/1.2 var(--serif);letter-spacing:-.03em}
+.card-en{color:var(--muted);font:700 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.card-desc{min-height:74px;margin:18px 0;color:var(--dim);font-size:13.5px;line-height:1.85}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tags span{padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:10.5px}
+.downloads{display:flex;flex-wrap:wrap;gap:8px}
+.downloads a{padding:8px 11px;border:1px solid var(--line-strong);border-radius:9px;font-size:11px;font-weight:700;transition:.2s}
+.downloads a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card-visual{position:relative;display:grid;place-items:center;min-height:330px;padding:34px;background:var(--paper-2);border-left:1px solid var(--line)}
+.split-stage{display:grid;grid-template-columns:1fr 1fr;width:min(100%,430px);overflow:hidden;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.stage{display:grid;place-items:center;min-height:220px}
+.stage.light{background:#f1eee5}
+.stage.dark{background:#10231e}
+.stage img{width:104px;height:104px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.18))}
+.size-row{display:flex;align-items:end;justify-content:center;gap:22px;margin-top:26px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.size-item{display:grid;justify-items:center;gap:7px;color:var(--muted);font:600 9px/1 var(--mono)}
+.size-item img{display:block}
+.lockup-wrap{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.lockup-wrap img{display:block;width:100%;height:auto}
+.lockup-light{display:block}
+.lockup-dark{display:none}
+[data-theme="dark"] .lockup-light{display:none}
+[data-theme="dark"] .lockup-dark{display:block}
+[data-theme="dark"] .lockup-wrap{background:var(--forest)}
+.usage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.usage-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.usage-card b{display:block;margin-bottom:7px;font-size:13px}
+.usage-card p{margin:0;color:var(--dim);font-size:12px;line-height:1.75}
+.palette{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.swatch{display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font:600 10px/1 var(--mono)}
+.swatch i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+footer{padding:50px 0 70px;color:var(--muted);font-size:11.5px}
+footer .shell{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}.principles{grid-template-columns:repeat(2,1fr)}.logo-grid{grid-template-columns:1fr}.logo-card.featured{grid-template-columns:1fr}.card-visual{border-left:0;border-top:1px solid var(--line)}.usage{grid-template-columns:1fr}.recommend{grid-template-columns:auto 1fr}.recommend a{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:560px){
+  .shell{width:min(100% - 28px,1280px)}.topbar-inner{min-height:60px}.hero{padding:58px 0 38px}.hero h1{font-size:42px}.principles{grid-template-columns:1fr}.card-copy{padding:22px}.card-visual{padding:22px;min-height:290px}.stage{min-height:170px}.stage img{width:82px;height:82px}.size-row{gap:14px;padding:13px 10px}.section-head{display:block}.section-head p{margin-top:14px}footer .shell{display:block}
+}
+@media (prefers-reduced-motion:no-preference){
+  .logo-card{animation:rise .6s both}.logo-card:nth-child(2){animation-delay:.06s}.logo-card:nth-child(3){animation-delay:.12s}.logo-card:nth-child(4){animation-delay:.18s}.logo-card:nth-child(5){animation-delay:.24s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="kicker">Med AI Hub <span>/</span> Identity Exploration 01</div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅背景"><i aria-hidden="true"></i><span>切换深色</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">Original identity · No borrowed gestures</div>
+        <h1>不是另一个 AI 星芒，<br>而是一套<em>证据标识</em>。</h1>
+      </div>
+      <p>围绕“来源 → 抽取 → 验收”的独特流程设计。全部使用自有几何语言、深森林绿与酸性绿，不采用放射星芒、橙色太阳花、陶土色或手绘不规则放射元素。</p>
+    </div>
+    <div class="rule"></div>
+    <div class="principles">
+      <div class="principle"><b>来源可见</b><span>图形必须能解释“证据从哪里来”。</span></div>
+      <div class="principle"><b>核验明确</b><span>小尺寸下仍保留“通过 / 待复核”的信号。</span></div>
+      <div class="principle"><b>医学可信</b><span>避免generic 科技光效与医疗十字套路。</span></div>
+      <div class="principle"><b>系统可延展</b><span>图标、字标、深浅背景与 favicon 均可用。</span></div>
+    </div>
+    <div class="recommend">
+      <div class="num">01</div>
+      <div><b>优先推荐：汇证 Converge</b><p>三个来源汇聚到一个核验勾选，最准确地表达站点核心价值；轮廓清晰，缩小到 24px 仍可识别，并且与现有 Evidence Workbench 天然一致。</p></div>
+      <a href="logos/01-converge-lockup.svg" download>下载推荐字标 ↓</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="concepts">
+    <div class="section-head">
+      <div><div class="kicker">Five directions</div><h2 id="concepts">5 个原创方向</h2></div>
+      <p>每个方向都提供图标版、浅色字标与深色字标。点击卡片底部链接即可下载 SVG。</p>
+    </div>
+    <div class="logo-grid">
+      <article class="logo-card featured" id="logo-01">
+        <div class="card-copy">
+          <div class="card-top"><span class="card-index">01 / CONVERGE</span><span class="badge">推荐</span></div>
+          <h3>汇证</h3><div class="card-en">Sources become checkable evidence</div>
+          <p class="card-desc">三个独立来源沿路径汇聚，最终落为一个明确勾选。它把“找资料”和“验收结果”压进同一个轮廓，适合作为主品牌标识。</p>
+          <div class="tags"><span>来源汇聚</span><span>人工核验</span><span>高识别度</span><span>适合 favicon</span></div>
+          <div class="downloads"><a href="logos/01-converge-icon.svg" download>图标 SVG</a><a href="logos/01-converge-lockup.svg" download>浅色字标</a><a href="logos/01-converge-lockup-dark.svg" download>深色字标</a></div>
+        </div>
+        <div class="card-visual">
+          <div>
+            <div class="split-stage"><div class="stage light"><img src="logos/01-converge-icon.svg" alt="汇证 Logo 浅色背景"></div><div class="stage dark"><img src="logos/01-converge-icon.svg" alt="汇证 Logo 深色背景"></div></div>
+            <div class="size-row"><span class="size-item">16px<img src="logos/01-converge-icon.svg" width="16" height="16" alt=""></span><span class="size-item">24px<img src="logos/01-converge-icon.svg" width="24" height="24" alt=""></span><span class="size-item">32px<img src="logos/01-converge-icon.svg" width="32" height="32" alt=""></span><span class="size-item">48px<img src="logos/01-converge-icon.svg" width="48" height="48" alt=""></span></div>
+            <div class="lockup-wrap"><img class="lockup-light" src="logos/01-converge-lockup.svg" alt="汇证浅色字标"><img class="lockup-dark" src="logos/01-converge-lockup-dark.svg" alt="汇证深色字标"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="logo-card" id="logo-02">
+        <div class="card-copy">
+          <div class="card-top"><span class="card-index">02 / VERIFIED SHEET</span></div>
+          <h3>核验页</h3><div class="card-en">A record with a human stamp</div>
+          <p class="card-desc">一页结构化证据，加一枚偏移的核验印章。气质更“编辑、严谨、文档化”，适合强调论文、指南和字段追溯。</p>
+          <div class="tags"><span>结构化抽取</span><span>论文气质</span><span>印章记忆点</span></div>
+          <div class="downloads"><a href="logos/02-verified-sheet-icon.svg" download>图标 SVG</a><a href="logos/02-verified-sheet-lockup.svg" download>浅色字标</a><a href="logos/02-verified-sheet-lockup-dark.svg" download>深色字标</a></div>
+        </div>
+        <div class="card-visual">
+          <div>
+            <div class="split-stage"><div class="stage light"><img src="logos/02-verified-sheet-icon.svg" alt="核验页 Logo 浅色背景"></div><div class="stage dark"><img src="logos/02-verified-sheet-icon.svg" alt="核验页 Logo 深色背景"></div></div>
+            <div class="lockup-wrap"><img class="lockup-light" src="logos/02-verified-sheet-lockup.svg" alt="核验页浅色字标"><img class="lockup-dark" src="logos/02-verified-sheet-lockup-dark.svg" alt="核验页深色字标"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="logo-card" id="logo-03">
+        <div class="card-copy">
+          <div class="card-top"><span class="card-index">03 / COHORT GRID</span></div>
+          <h3>队列格</h3><div class="card-en">Data with a review state</div>
+          <p class="card-desc">九格队列中，一格通过、一格待复核。它直接对应数据库、队列研究与人工验收，数据感最强，也最适合做动态状态标识。</p>
+          <div class="tags"><span>队列研究</span><span>数据库接口</span><span>状态系统</span></div>
+          <div class="downloads"><a href="logos/03-cohort-grid-icon.svg" download>图标 SVG</a><a href="logos/03-cohort-grid-lockup.svg" download>浅色字标</a><a href="logos/03-cohort-grid-lockup-dark.svg" download>深色字标</a></div>
+        </div>
+        <div class="card-visual">
+          <div>
+            <div class="split-stage"><div class="stage light"><img src="logos/03-cohort-grid-icon.svg" alt="队列格 Logo 浅色背景"></div><div class="stage dark"><img src="logos/03-cohort-grid-icon.svg" alt="队列格 Logo 深色背景"></div></div>
+            <div class="lockup-wrap"><img class="lockup-light" src="logos/03-cohort-grid-lockup.svg" alt="队列格浅色字标"><img class="lockup-dark" src="logos/03-cohort-grid-lockup-dark.svg" alt="队列格深色字标"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="logo-card" id="logo-04">
+        <div class="card-copy">
+          <div class="card-top"><span class="card-index">04 / EVIDENCE PRISM</span></div>
+          <h3>证据棱镜</h3><div class="card-en">Raw data refracts into evidence</div>
+          <p class="card-desc">三个数据面汇聚成一个立体证据体，正面保留核验勾选。它比纯文档标多一层“AI 转换”的含义，适合科技与医学并重的品牌。</p>
+          <div class="tags"><span>AI 转换</span><span>多源数据</span><span>立体记忆点</span></div>
+          <div class="downloads"><a href="logos/04-evidence-prism-icon.svg" download>图标 SVG</a><a href="logos/04-evidence-prism-lockup.svg" download>浅色字标</a><a href="logos/04-evidence-prism-lockup-dark.svg" download>深色字标</a></div>
+        </div>
+        <div class="card-visual">
+          <div>
+            <div class="split-stage"><div class="stage light"><img src="logos/04-evidence-prism-icon.svg" alt="证据棱镜 Logo 浅色背景"></div><div class="stage dark"><img src="logos/04-evidence-prism-icon.svg" alt="证据棱镜 Logo 深色背景"></div></div>
+            <div class="lockup-wrap"><img class="lockup-light" src="logos/04-evidence-prism-lockup.svg" alt="证据棱镜浅色字标"><img class="lockup-dark" src="logos/04-evidence-prism-lockup-dark.svg" alt="证据棱镜深色字标"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="logo-card" id="logo-05">
+        <div class="card-copy">
+          <div class="card-top"><span class="card-index">05 / PIVOT M</span></div>
+          <h3>枢轴 M</h3><div class="card-en">A compact monogram for Med</div>
+          <p class="card-desc">用两条证据路径构成 M，中心酸性点代表人工核验。它最紧凑、最中性，适合作为侧栏、 favicon 和移动端只显示图形的场景。</p>
+          <div class="tags"><span>字母标</span><span>移动端友好</span><span>侧栏紧凑</span></div>
+          <div class="downloads"><a href="logos/05-pivot-m-icon.svg" download>图标 SVG</a><a href="logos/05-pivot-m-lockup.svg" download>浅色字标</a><a href="logos/05-pivot-m-lockup-dark.svg" download>深色字标</a></div>
+        </div>
+        <div class="card-visual">
+          <div>
+            <div class="split-stage"><div class="stage light"><img src="logos/05-pivot-m-icon.svg" alt="枢轴 M Logo 浅色背景"></div><div class="stage dark"><img src="logos/05-pivot-m-icon.svg" alt="枢轴 M Logo 深色背景"></div></div>
+            <div class="lockup-wrap"><img class="lockup-light" src="logos/05-pivot-m-lockup.svg" alt="枢轴 M 浅色字标"><img class="lockup-dark" src="logos/05-pivot-m-lockup-dark.svg" alt="枢轴 M 深色字标"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rule" aria-label="使用建议"></section>
+  <section aria-labelledby="usage">
+    <div class="section-head"><div><div class="kicker">System notes</div><h2 id="usage">使用建议</h2></div><p>先选方向，再补单色、反白、社交分享图和站点 favicon 的最终适配。</p></div>
+    <div class="usage">
+      <div class="usage-card"><b>主品牌建议</b><p>若只选一个，推荐 01 汇证：语义最完整，且能自然延伸为“来源 / 抽取 / 验收”的动效系统。</p></div>
+      <div class="usage-card"><b>产品内建议</b><p>侧栏与移动端可用 05 枢轴 M；证据卡、验收弹窗与专题页可用 02 核验页作为状态图标。</p></div>
+      <div class="usage-card"><b>需要避开</b><p>不使用放射星芒、橙色太阳花、陶土色、手绘放射线与医疗十字作为主标识，避免与现有 AI 品牌语言混淆。</p></div>
+    </div>
+    <div class="palette" aria-label="品牌色板">
+      <span class="swatch"><i style="background:#12211c"></i>#12211C</span>
+      <span class="swatch"><i style="background:#f1eee5"></i>#F1EEE5</span>
+      <span class="swatch"><i style="background:#d6f85a"></i>#D6F85A</span>
+      <span class="swatch"><i style="background:#f26445"></i>#F26445</span>
+      <span class="swatch"><i style="background:#9fd8b6"></i>#9FD8B6</span>
+    </div>
+  </section>
+</main>
+<footer><div class="shell"><span>Med AI Hub · Original identity exploration</span><span>SVG / 2026-12-05</span></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  var button=document.getElementById('themeToggle');
+  var label=button.querySelector('span');
+  var saved='';
+  try{saved=localStorage.getItem('medai.logo-board-theme')||''}catch(e){}
+  var requestedTheme=new URLSearchParams(location.search).get('theme');
+  var theme=requestedTheme==='dark'?'dark':(saved==='dark'?'dark':'light');
+  function apply(next){
+    root.dataset.theme=next;
+    label.textContent=next==='dark'?'切换浅色':'切换深色';
+    button.setAttribute('aria-pressed',next==='dark'?'true':'false');
+  }
+  apply(theme);
+  var requested=new URLSearchParams(location.search).get('view');
+  if(requested&&document.getElementById(requested)){
+    document.documentElement.style.scrollBehavior='auto';
+    requestAnimationFrame(function(){document.getElementById(requested).scrollIntoView({block:'start'})});
+  }
+  button.addEventListener('click',function(){
+    var next=root.dataset.theme==='dark'?'light':'dark';
+    apply(next);
+    try{localStorage.setItem('medai.logo-board-theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

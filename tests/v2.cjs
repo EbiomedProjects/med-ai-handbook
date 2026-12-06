@@ -60,7 +60,20 @@ let nhanes = render('#/topics/nhanes-description');
 assert.match(text(nhanes), /12/);
 assert.match(text(nhanes), /10/);
 assert.match(text(nhanes), /9/);
-assert.ok(nhanes.document.querySelectorAll('.topic-flow div').length === 3, 'NHANES flow has three denominators');
+assert.ok(nhanes.document.querySelectorAll('.topic-demo-table tbody tr').length === 12, 'NHANES demo has all twelve source rows');
+assert.equal(nhanes.document.querySelectorAll('[data-nhanes-stage]').length, 4, 'NHANES demo has four watchable steps');
+for (const id of ['nhanes-description', 'sbar', 'lung-nodule-check']) {
+  const page = render('#/topics/' + id);
+  assert.ok(page.document.querySelector('[data-topic-demo]'), id + ' has a live demonstration');
+  assert.ok(page.document.querySelector('#sec-acceptance'), id + ' has an acceptance card');
+  assert.ok(page.document.querySelector('#sec-evidence'), id + ' has supporting evidence');
+  assert.ok(page.document.querySelectorAll('#sec-evidence a[href^="https://"]').length >= 3, id + ' links at least three official sources');
+  assert.ok(page.document.querySelector('.lh-pack'), id + ' has an optional teaching pack');
+  assert.doesNotMatch(text(page), /完成练习|提交作业|提交答案|请读者完成/, id + ' does not assign exercises');
+}
+app = render('#/roadmap?tab=demo');
+assert.equal(app.document.querySelectorAll('.lh-demo-card').length, 3, 'demo gallery contains three topics');
+assert.equal(app.document.querySelectorAll('[data-topic-demo]').length, 3, 'demo gallery contains three interactive demonstrations');
 let lung = render('#/topics/lung-nodule-check');
 assert.match(text(lung), /TP/);
 assert.match(text(lung), /PPV/);
