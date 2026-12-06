@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=agent-playbooks-20261206';
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=theme-workbench-20261206';
 const out = path.join(__dirname, '..', '.workbuddy', 'checks');
 fs.mkdirSync(out, { recursive: true });
 
@@ -87,8 +87,20 @@ async function main() {
     assert.ok(ok, 'click target exists: ' + selector);
     await wait(120);
   }
+  async function closeMenu() {
+    await cdp.eval(`if (document.body.classList.contains('nav') && typeof setMenu === 'function') setMenu(false, false);`);
+    await wait(80);
+  }
   async function shot(name) {
+    await closeMenu();
     const result = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(result.data, 'base64'));
+  }
+  async function shotFull(name) {
+    await closeMenu();
+    const metrics = await cdp.send('Page.getLayoutMetrics');
+    const size = metrics.cssContentSize;
+    const result = await cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 } });
     fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(result.data, 'base64'));
   }
 
@@ -96,9 +108,18 @@ async function main() {
   for (const [width, height, mobile] of [[1440, 1000, false], [390, 844, true], [320, 760, true]]) {
     for (const theme of ['light', 'dark']) {
       await viewport(width, height, mobile, theme, false);
-      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill']) {
+      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent']) {
         const state = await go(route);
         assert.ok(state.h1, route + ' has a heading');
+        if (/^#\/(clinical|omics|imaging|evidence|communication|distill)$/.test(route)) {
+          assert.equal(await cdp.eval(`document.querySelectorAll('.theme-section').length`), 4, route + ' keeps four editorial sections');
+          assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-scene-grid'))`), route + ' renders its project scene');
+          assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-project-teaser'))`), route + ' links to the standalone Agent class');
+        }
+        if (/^#\/(clinical|omics|imaging|evidence|communication|distill)\/agent$/.test(route)) {
+          assert.equal(await cdp.eval(`document.querySelectorAll('.theme-agent-role').length`), 3, route + ' shows three roles');
+          assert.equal(await cdp.eval(`document.querySelectorAll('[data-theme-agent-step]').length`), 4, route + ' shows four gates');
+        }
         checks.push(`${width} ${theme} ${route}`);
       }
     }
@@ -124,6 +145,11 @@ async function main() {
   assert.equal(await cdp.eval(`document.querySelector('[data-topic-demo="lung"] [data-lung-stop] b').textContent`), 'STOP', 'duplicate split stops');
 
   await go('#/clinical');
+  await click('[data-theme-section-jump="theme-articles"]');
+  assert.equal(await cdp.eval(`document.querySelector('[data-theme-section-jump="theme-articles"]').classList.contains('is-active')`), true, 'theme section navigation activates the article directory');
+  await click('.theme-subnav-cta');
+  await wait(250);
+  assert.equal(await cdp.eval(`location.hash`), '#/clinical/agent', 'theme overview opens the standalone Agent project class');
   await click('[data-theme-agent-step="1"]');
   assert.equal(await cdp.eval(`document.querySelector('[data-theme-agent-step="1"]').getAttribute('aria-selected')`), 'true', 'theme playbook step switches');
   assert.equal(await cdp.eval(`document.querySelectorAll('.theme-agent-panel:not([hidden])').length`), 1, 'theme playbook shows one panel');
@@ -132,11 +158,15 @@ async function main() {
   await cdp.eval(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}})`);
   await click('[data-theme-agent-copy]');
   assert.match(await cdp.eval(`document.querySelector('[data-theme-agent-copy-status]').textContent`), /已复制/, 'theme brief copy reports success');
-  await click('[data-scroll-agent]');
-  assert.equal(await cdp.eval(`document.activeElement.id`), 'theme-agent-clinical-title', 'theme jump focuses the playbook heading');
   await cdp.eval(`document.querySelector('[data-theme-agent="clinical"]').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('agent-playbook-desktop');
+  await shotFull('agent-clinical-full-desktop');
+  await go('#/clinical');
+  await cdp.eval(`document.querySelector('.theme-scene-grid').scrollIntoView({block:'center'})`);
+  await wait(200);
+  await shot('theme-project-scene-desktop');
+  await shotFull('theme-clinical-full-desktop');
   await shot('learning-demo-desktop');
 
   await go('#/roadmap');
@@ -153,19 +183,24 @@ async function main() {
   await cdp.eval(`document.querySelector('[data-topic-demo="lung"]').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('learning-lung-mobile');
-  await go('#/omics');
+  await go('#/omics/agent');
   await cdp.eval(`document.querySelector('[data-theme-agent="omics"]').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('agent-playbook-mobile');
+  await go('#/communication');
+  await cdp.eval(`document.querySelector('.theme-scene-grid').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('theme-project-scene-mobile');
+  await shotFull('theme-communication-full-mobile');
 
   await viewport(1440, 1000, false, 'dark', true);
-  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill']) {
+  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent']) {
     const state = await go(route);
     assert.doesNotMatch(await cdp.eval(`document.querySelector('#main').innerText`), /[\u4e00-\u9fff]/, route + ' English main content');
   }
   await shot('learning-demo-english-dark');
 
-  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 12 interaction assertions, 7 screenshots in ${out}`);
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, 14 interaction assertions, 13 screenshots in ${out}`);
   cdp.close();
 }
 main().catch(error => { console.error(error); process.exit(1); });

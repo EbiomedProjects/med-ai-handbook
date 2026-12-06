@@ -80,14 +80,24 @@ assert.match(text(lung), /PPV/);
 assert.ok(/P001/.test(text(lung)), 'duplicate patient visible');
 for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication', 'distill']) {
   const page = render('#/' + theme);
-  assert.ok(page.document.querySelector('.theme-focus'), theme + ' has first-screen focus');
-  assert.ok(page.document.querySelectorAll('.theme-tasks a').length >= 4, theme + ' has task directory');
-  assert.ok(page.document.querySelector('[data-theme-agent="' + theme + '"]'), theme + ' has an Agent project playbook');
-  assert.equal(page.document.querySelectorAll('.theme-agent-role').length, 3, theme + ' has three collaboration roles');
-  assert.equal(page.document.querySelectorAll('[data-theme-agent-step]').length, 4, theme + ' has four collaboration stages');
-  assert.match(page.document.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, theme + ' has a copyable project brief');
-  assert.ok(page.document.querySelector('.theme-agent-stop'), theme + ' states stop conditions');
+  assert.ok(page.document.querySelector('.theme-index'), theme + ' has the new overview structure');
+  assert.ok(page.document.querySelector('.theme-hero-question'), theme + ' keeps one first-screen question');
+  assert.equal(page.document.querySelectorAll('.theme-section').length, 4, theme + ' has four editorial sections');
+  assert.ok(page.document.querySelector('.theme-scene-grid'), theme + ' has its own project scene');
+  assert.ok(page.document.querySelectorAll('.theme-article-row').length >= 2, theme + ' has a compact article directory');
+  assert.ok(page.document.querySelectorAll('.theme-resource-item').length >= 3, theme + ' keeps common resources lightweight');
+  assert.ok(page.document.querySelector('.theme-project-teaser a[href="#/' + theme + '/agent"]'), theme + ' links to a separate Agent project class');
+  assert.equal(page.document.querySelector('[data-theme-agent]'), null, theme + ' keeps the long playbook off the overview page');
   assert.doesNotMatch(text(page), /完成练习|提交作业|提交答案|请读者完成/, theme + ' does not assign exercises');
+
+  const agent = render('#/' + theme + '/agent');
+  assert.ok(agent.document.querySelector('.theme-agent-page'), theme + ' has a standalone Agent project route');
+  assert.ok(agent.document.querySelector('[data-theme-agent="' + theme + '"]'), theme + ' has an Agent project playbook');
+  assert.equal(agent.document.querySelectorAll('.theme-agent-role').length, 3, theme + ' has three collaboration roles');
+  assert.equal(agent.document.querySelectorAll('[data-theme-agent-step]').length, 4, theme + ' has four collaboration stages');
+  assert.match(agent.document.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, theme + ' has a copyable project brief');
+  assert.ok(agent.document.querySelector('.theme-agent-stop'), theme + ' states stop conditions');
+  assert.doesNotMatch(text(agent), /完成练习|提交作业|提交答案|请读者完成/, theme + ' project class does not assign exercises');
 }
 
 /* 3. Cross-section search and ten acceptance terms. */

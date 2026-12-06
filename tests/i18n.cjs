@@ -35,6 +35,7 @@ const routes = vm.runInContext(`(() => {
   const r = ['#/', '#/topics', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/search', '#/search?q=SBAR', '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/library', '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?q=SBAR', '#/toolkit?r=r21', '#/toolkit?view=cookbook&r=r3', '#/not-a-real-page'];
   MED_THEMES.forEach(th => {
     r.push('#/' + th.id);
+    r.push('#/' + th.id + '/agent');
     medThemeArticles(th).forEach(a => r.push('#/' + th.id + '/' + a.slug));
   });
   Object.keys(ADV).forEach(k => r.push('#/adv/' + k));

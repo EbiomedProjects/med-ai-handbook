@@ -40,6 +40,9 @@ const library = q('MED_LIBRARY.map(x => x.id)');
 check('6 themes', themes.length === 6, String(themes.length));
 const playbooks = q('Object.entries(THEME_AGENT_PLAYBOOKS).map(([id,p]) => ({id,roles:p.roles.length,steps:p.steps.length,deliverables:p.deliverables.length,lessons:p.lessons.length,zh:p.prompt[0].length,en:p.prompt[1].length}))');
 check('6 Agent playbooks', playbooks.length === 6 && playbooks.every(p => p.roles === 3 && p.steps === 4 && p.deliverables >= 5 && p.lessons >= 3 && p.zh > 100 && p.en > 100), JSON.stringify(playbooks));
+const scenes = q('Object.entries(THEME_PROJECT_SCENES).map(([id,s]) => ({id,zh:s.title[0].length,en:s.title[1].length,leadZh:s.lead[0].length,leadEn:s.lead[1].length,steps:s.agentSteps.length,source:/^https:\\/\\//.test(s.sourceHref),article:s.article,theme:MED_ARTICLES[s.article]?.theme||""}))');
+check('6 theme project scenes', scenes.length === 6 && scenes.every(s => themes.includes(s.id) && s.zh > 8 && s.en > 8 && s.leadZh > 40 && s.leadEn > 40 && s.steps === 3 && s.source && s.theme === s.id), JSON.stringify(scenes));
+check('6 distinct project-scene visuals', new Set(q('MED_THEMES.map(t => themeSceneVisual(t))')).size === 6, 'each theme needs its own visual grammar');
 check('31 articles', articles.length === 31, String(articles.length));
 check('31 unique article slugs', unique(articles.map(a => a.slug)), 'duplicate slug');
 check('3 topics', topics.length === 3, String(topics.length));
@@ -73,7 +76,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   entry,
   bytes: { raw, gzip, kbGzip: +(gzip / 1024).toFixed(1) },
-  counts: { themes: themes.length, articles: articles.length, topics: topics.length, recipes: recipes.length, courses: courses.length, sources: sources.length, library: library.length, search: index.length },
+  counts: { themes: themes.length, articles: articles.length, topics: topics.length, recipes: recipes.length, courses: courses.length, sources: sources.length, library: library.length, search: index.length, projectScenes: scenes.length },
   termHits,
   checks
 };

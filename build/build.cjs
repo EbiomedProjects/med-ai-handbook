@@ -106,6 +106,7 @@ const base = 'https://ebiomedprojects.github.io/med-ai-handbook/';
 const urls = [
   '', 'app.html', 'cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html',
   ...themes.map(t => 'app.html#/' + t.id),
+  ...themes.map(t => 'app.html#/' + t.id + '/agent'),
   ...topics.map(t => 'app.html#/topics/' + t.id),
   ...articles.map(a => 'app.html#/' + a.theme + '/' + a.slug)
 ];

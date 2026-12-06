@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-06T02:58:32.278Z",
+  "generatedAt": "2026-12-06T07:15:13.351Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2019873,
-    "gzip": 668080,
-    "kbGzip": 652.4
+    "raw": 2066457,
+    "gzip": 679264,
+    "kbGzip": 663.3
   },
   "counts": {
     "themes": 6,
@@ -14,7 +14,8 @@
     "courses": 9,
     "sources": 135,
     "library": 49,
-    "search": 265
+    "search": 265,
+    "projectScenes": 6
   },
   "termHits": [
     {
@@ -110,6 +111,16 @@
       "name": "6 Agent playbooks",
       "ok": true,
       "detail": "[{\"id\":\"clinical\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":334,\"en\":962},{\"id\":\"omics\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":329,\"en\":894},{\"id\":\"imaging\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":358,\"en\":1010},{\"id\":\"evidence\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":370,\"en\":1080},{\"id\":\"communication\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":330,\"en\":959},{\"id\":\"distill\",\"roles\":3,\"steps\":4,\"deliverables\":5,\"lessons\":3,\"zh\":301,\"en\":934}]"
+    },
+    {
+      "name": "6 theme project scenes",
+      "ok": true,
+      "detail": "[{\"id\":\"clinical\",\"zh\":24,\"en\":41,\"leadZh\":70,\"leadEn\":222,\"steps\":3,\"source\":true,\"article\":\"nhanes-bmi-sbp\",\"theme\":\"clinical\"},{\"id\":\"omics\",\"zh\":17,\"en\":41,\"leadZh\":70,\"leadEn\":223,\"steps\":3,\"source\":true,\"article\":\"scrna-donor-level\",\"theme\":\"omics\"},{\"id\":\"imaging\",\"zh\":25,\"en\":56,\"leadZh\":61,\"leadEn\":219,\"steps\":3,\"source\":true,\"article\":\"lung-nodule-validation\",\"theme\":\"imaging\"},{\"id\":\"evidence\",\"zh\":24,\"en\":64,\"leadZh\":63,\"leadEn\":191,\"steps\":3,\"source\":true,\"article\":\"systematic-review-forest\",\"theme\":\"evidence\"},{\"id\":\"communication\",\"zh\":17,\"en\":56,\"leadZh\":59,\"leadEn\":206,\"steps\":3,\"source\":true,\"article\":\"sbar-handover\",\"theme\":\"communication\"},{\"id\":\"distill\",\"zh\":21,\"en\":62,\"leadZh\":62,\"leadEn\":197,\"steps\":3,\"source\":true,\"article\":\"project-handover-memory\",\"theme\":\"distill\"}]"
+    },
+    {
+      "name": "6 distinct project-scene visuals",
+      "ok": true,
+      "detail": "each theme needs its own visual grammar"
     },
     {
       "name": "31 articles",

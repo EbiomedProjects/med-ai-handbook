@@ -31,6 +31,7 @@ function render(hash) {
 
 const ROUTES = [
   '#/', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/topics', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/search', '#/search?q=SBAR', '#/search?q=MIMIC-IV',
+  '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent', '#/clinical?section=theme-articles',
   '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/cases', '#/library',
   '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/distill', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?sec=s1', '#/library/sources?q=SBAR', '#/toolkit?d=5', '#/toolkit?r=0', '#/toolkit?r=r21', '#/toolkit?view=cookbook&r=r3', '#/not-a-real-page',
   '#/adv/a1', '#/adv/a26', '#/agents/first-run', '#/agents/patterns',

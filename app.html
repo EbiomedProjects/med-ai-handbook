@@ -2650,6 +2650,229 @@ a.card .start-action{margin-top:auto;padding-top:4px;font-size:13px;font-weight:
 .theme-topic-link{margin:14px 0 0;font-size:13.5px}
 .theme-topic-link a{border-bottom:1px solid var(--line-strong);padding-bottom:2px}
 
+/* ===== Theme index: editorial overview, project scene, directory, resources ===== */
+.theme-index{--theme-rule:var(--line);--theme-soft:var(--soft)}
+.theme-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);margin:18px 0 0;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--surface)}
+.theme-hero-copy{padding:34px 36px 30px;min-width:0}
+.theme-hero-copy .page-label{display:inline-flex;align-items:center;gap:8px;color:var(--acc);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.theme-hero-copy .page-label:before{content:"";width:22px;height:1px;background:currentColor}
+.theme-hero h1{font-family:var(--serif);font-size:clamp(38px,4.6vw,60px);line-height:1.12;letter-spacing:-.035em;margin:16px 0 14px;font-weight:600}
+.theme-hero-lead{font-size:15px;line-height:1.9;color:var(--dim);max-width:62ch;margin:0 0 22px}
+.theme-hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:16px;border-top:1px solid var(--line);font:11px/1.5 var(--mono);color:var(--muted)}
+.theme-hero-meta b{color:var(--txt);font-weight:600}
+.theme-hero-question{position:relative;padding:34px;background:var(--code);color:var(--code-txt);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.theme-hero-question:before{content:"?";position:absolute;right:12px;top:-42px;font:200px/1 var(--serif);color:color-mix(in srgb,var(--code-txt) 8%,transparent);pointer-events:none}
+.theme-hero-question span{position:relative;font:600 10px/1.5 var(--mono);letter-spacing:.13em;color:var(--hero-note);text-transform:uppercase}
+.theme-hero-question h2{position:relative;font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.55;margin:0;color:var(--code-txt);font-weight:500}
+.theme-hero-question a{position:relative;align-self:flex-start;color:var(--code-txt);font-size:13px;border-bottom:1px solid color-mix(in srgb,var(--code-txt) 45%,transparent);padding-bottom:3px}
+.theme-rail{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-top:0;background:var(--surface);border-radius:0 0 10px 10px;scrollbar-width:thin}
+.theme-rail a{flex:1;min-width:132px;padding:11px 14px;border-right:1px solid var(--line);color:var(--muted);font:11px/1.4 var(--mono);text-decoration:none;white-space:nowrap}
+.theme-rail a:last-child{border-right:0}
+.theme-rail a:hover{color:var(--acc);background:var(--soft)}
+.theme-rail a[aria-current=page]{color:var(--acc-ink);background:var(--acc);font-weight:700}
+.theme-subnav{position:sticky;top:62px;z-index:30;display:flex;align-items:center;gap:4px;margin:26px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px color-mix(in srgb,var(--code) 7%,transparent)}
+.theme-subnav button{flex:0 0 auto;border:0;background:transparent;color:var(--dim);padding:9px 13px;border-radius:6px;font:600 12px/1.4 var(--sans);cursor:pointer}
+.theme-subnav button:hover{color:var(--acc);background:var(--soft)}
+.theme-subnav button.is-active{color:var(--acc-ink);background:var(--acc)}
+.theme-subnav .theme-subnav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding-inline:14px;color:var(--code-txt);background:var(--code);text-decoration:none}
+.theme-subnav .theme-subnav-cta:hover{color:var(--code-txt);background:color-mix(in srgb,var(--code) 86%,var(--acc))}
+.theme-section{display:grid;grid-template-columns:170px minmax(0,1fr);gap:34px;padding:46px 0;border-bottom:1px solid var(--theme-rule);scroll-margin-top:132px}
+.theme-section-head{min-width:0}
+.theme-section-num{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.12em;color:var(--acc);margin-bottom:8px}
+.theme-section-head h2{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 8px;font-weight:600}
+.theme-section-head p{font-size:12.5px;line-height:1.7;color:var(--muted);margin:0}
+.theme-section-body{min-width:0}
+.theme-overview-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);gap:28px;align-items:start}
+.theme-path{list-style:none;margin:0;padding:0;counter-reset:theme-step}
+.theme-path li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:0 0 22px;counter-increment:theme-step}
+.theme-path li:last-child{padding-bottom:0}
+.theme-path li:before{content:counter(theme-step,decimal-leading-zero);width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font:600 10px/1 var(--mono);color:var(--acc);background:var(--surface)}
+.theme-path li:not(:last-child):after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:1px;background:var(--line)}
+.theme-path b{display:block;font-size:14.5px;line-height:1.55;margin:3px 0 3px}
+.theme-path span{display:block;font-size:12.8px;line-height:1.7;color:var(--dim)}
+.theme-start-card{position:relative;padding:22px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);overflow:hidden}
+.theme-start-card:after{content:"→";position:absolute;right:18px;top:14px;font:20px/1 var(--mono);color:var(--line-strong)}
+.theme-start-card small{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.1em;color:var(--acc);margin-bottom:10px}
+.theme-start-card h3{font-family:var(--serif);font-size:21px;line-height:1.45;margin:0 20px 10px 0}
+.theme-start-card p{font-size:13px;line-height:1.75;color:var(--dim);margin:0 0 16px}
+.theme-start-card a{font-size:13px;font-weight:650;color:var(--acc)}
+.theme-start-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.theme-start-links a{padding:6px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;text-decoration:none;color:var(--dim)}
+.theme-start-links a:hover{border-color:var(--acc);color:var(--acc)}
+.theme-scene-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.theme-scene-head h3{font-family:var(--serif);font-size:clamp(22px,2.5vw,30px);line-height:1.4;margin:0 0 8px;font-weight:600}
+.theme-scene-head p{font-size:13.5px;line-height:1.8;color:var(--dim);margin:0;max-width:70ch}
+.theme-scene-tag{flex:0 0 auto;padding:6px 9px;border:1px solid var(--line);border-radius:999px;font:10px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.theme-scene-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:18px;align-items:stretch}
+.theme-scene-visual{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:22px}
+.theme-scene-note{padding:20px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0}
+.theme-scene-note h4{font-size:13px;margin:0 0 12px;color:var(--txt)}
+.theme-scene-note ol{margin:0;padding-left:18px}
+.theme-scene-note li{font-size:12.5px;line-height:1.75;color:var(--dim);margin:0 0 9px}
+.theme-scene-stop{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--danger)}
+.theme-scene-source{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:11.5px;color:var(--muted)}
+.theme-scene-source a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.scene-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:4px 0 20px}
+.scene-flow-node{padding:16px 12px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface);text-align:center;border-radius:6px}
+.scene-flow-node b{display:block;font-family:var(--serif);font-size:36px;line-height:1;color:var(--txt)}
+.scene-flow-node span{display:block;margin-top:7px;font-size:11.5px;line-height:1.45;color:var(--dim)}
+.scene-flow-arrow{font:18px/1 var(--mono);color:var(--muted)}
+.scene-table-wrap{overflow-x:auto}
+.scene-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
+.scene-table th{text-align:left;font:600 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);padding:8px 9px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+.scene-table td{padding:9px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+.scene-table tr:last-child td{border-bottom:0}
+.scene-table .is-good{color:var(--acc);font-weight:700}
+.scene-table .is-bad{color:var(--danger);font-weight:700}
+.scene-hierarchy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.scene-hierarchy>div{position:relative;padding:16px 14px;border:1px solid var(--line);background:var(--surface);border-radius:7px}
+.scene-hierarchy>div:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font:14px/1 var(--mono);z-index:2}
+.scene-hierarchy small{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--acc);margin-bottom:6px}
+.scene-hierarchy b{display:block;font-family:var(--serif);font-size:25px;line-height:1.1;margin-bottom:5px}
+.scene-hierarchy span{font-size:11.5px;line-height:1.5;color:var(--dim)}
+.scene-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px}
+.scene-split>div{padding:14px 12px;border:1px solid var(--line);border-top:3px solid var(--acc);background:var(--surface);border-radius:6px}
+.scene-split>div.is-bad{border-top-color:var(--danger);background:var(--dangerbg)}
+.scene-split small{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.scene-split b{display:block;font-size:12.5px;line-height:1.65;color:var(--txt)}
+.scene-split .is-bad b{color:var(--danger)}
+.scene-prisma{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.scene-prisma>div{position:relative;padding:13px 9px;border:1px solid var(--line);background:var(--surface);border-radius:6px;text-align:center}
+.scene-prisma>div:not(:last-child):after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--muted);font:12px/1 var(--mono);z-index:2}
+.scene-prisma b{display:block;font-family:var(--serif);font-size:24px;line-height:1.1}
+.scene-prisma span{display:block;margin-top:5px;font-size:10.5px;line-height:1.45;color:var(--dim)}
+.scene-prisma>div:last-child{border-color:var(--acc);background:var(--soft)}
+.scene-ledger{display:grid;grid-template-columns:1fr 110px 1.15fr;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-bottom:16px}
+.scene-ledger>div{padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--dim)}
+.scene-ledger>div:nth-child(3n){border-right:0}
+.scene-ledger>div:nth-last-child(-n+3){border-bottom:0}
+.scene-ledger .ledger-head{background:var(--bg2);font:600 9.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.scene-ledger .ledger-unknown{color:var(--danger);font-weight:700}
+.scene-ledger .ledger-request{color:var(--acc);font-weight:700}
+.scene-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:6px 0 20px}
+.scene-timeline>div{position:relative;padding:16px 10px 12px;border-top:2px solid var(--line-strong)}
+.scene-timeline>div:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong)}
+.scene-timeline>div.is-bad{border-top-color:var(--danger)}
+.scene-timeline>div.is-bad:before{border-color:var(--danger);background:var(--dangerbg)}
+.scene-timeline small{display:block;font:600 9.5px/1.4 var(--mono);color:var(--muted);margin-bottom:6px}
+.scene-timeline b{display:block;font-size:12px;line-height:1.55}
+.scene-timeline span{display:block;margin-top:4px;font-size:10.5px;line-height:1.5;color:var(--dim)}
+.scene-timeline .is-bad b,.scene-timeline .is-bad span{color:var(--danger)}
+.theme-directory-group{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.theme-directory-group:first-child{border-top:0;padding-top:0}
+.theme-directory-group-head h3{font-family:var(--serif);font-size:18px;line-height:1.4;margin:0 0 7px}
+.theme-directory-group-head p{font-size:12.3px;line-height:1.7;color:var(--muted);margin:0}
+.theme-directory-group-head span{display:inline-block;margin-top:9px;font:10px/1.4 var(--mono);color:var(--acc)}
+.theme-article-list{min-width:0}
+.theme-article-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:start;padding:15px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:inherit}
+.theme-article-row:last-child{border-bottom:0}
+.theme-article-row:hover .theme-article-row-title{color:var(--acc)}
+.theme-article-row-num{font:600 10px/1.5 var(--mono);color:var(--muted);padding-top:4px}
+.theme-article-row-title{display:block;font-size:15.5px;line-height:1.55;font-weight:700;margin-bottom:5px;transition:color .15s}
+.theme-article-row-question{display:block;font-size:12.8px;line-height:1.7;color:var(--dim)}
+.theme-article-row-outcome{display:block;margin-top:5px;font-size:11.8px;line-height:1.65;color:var(--muted)}
+.theme-article-row-arrow{font:14px/1.5 var(--mono);color:var(--line-strong);padding-top:3px}
+.theme-article-row:hover .theme-article-row-arrow{color:var(--acc)}
+.theme-article-row.is-featured{grid-template-columns:38px minmax(0,1fr) auto;padding:20px;margin:0 0 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--soft)}
+.theme-article-row.is-featured .theme-article-row-num{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--acc-ink);padding:0}
+.theme-article-row.is-featured .theme-article-row-title{font-family:var(--serif);font-size:21px;line-height:1.4}
+.theme-directory-ref{display:block;padding:13px 15px;border-left:2px solid var(--acc);background:var(--soft);text-decoration:none;color:inherit;margin-top:10px}
+.theme-directory-ref b{display:block;font-size:13px;color:var(--acc);margin-bottom:4px}
+.theme-directory-ref span{font-size:12px;line-height:1.65;color:var(--dim)}
+.theme-resource-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:28px;align-items:start}
+.theme-resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.theme-resource-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.theme-resource-item:hover b{color:var(--acc)}
+.theme-resource-item i{font:normal 10px/1.6 var(--mono);color:var(--muted);padding-top:2px}
+.theme-resource-item b{display:block;font-size:12.8px;line-height:1.55;margin-bottom:3px}
+.theme-resource-item span{display:block;font-size:11.8px;line-height:1.65;color:var(--muted)}
+.theme-boundary{padding:18px 0;border-top:1px solid var(--line)}
+.theme-boundary:first-child{padding-top:0;border-top:0}
+.theme-boundary h4{font-size:12.5px;margin:0 0 7px;color:var(--txt)}
+.theme-boundary p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.theme-boundary.is-stop{border-left:3px solid var(--danger);padding-left:14px}
+.theme-boundary.is-stop h4{color:var(--danger)}
+.theme-project-teaser{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr) auto;gap:26px;align-items:center;margin:38px 0 12px;padding:28px 30px;border-radius:14px;background:var(--code);color:var(--code-txt)}
+.theme-project-teaser small{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.12em;color:var(--hero-note);margin-bottom:8px}
+.theme-project-teaser h2{font-family:var(--serif);font-size:25px;line-height:1.4;margin:0 0 8px;color:var(--code-txt)}
+.theme-project-teaser p{font-size:12.8px;line-height:1.75;color:color-mix(in srgb,var(--code-txt) 78%,transparent);margin:0}
+.theme-teaser-roles{display:flex;flex-direction:column;gap:7px}
+.theme-teaser-roles span{padding:8px 10px;border:1px solid color-mix(in srgb,var(--code-txt) 20%,transparent);border-radius:5px;font:10.5px/1.45 var(--mono);color:var(--code-txt)}
+.theme-project-teaser a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:7px;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.theme-project-teaser a:hover{filter:brightness(1.05)}
+.theme-agent-page{max-width:1140px}
+.theme-agent-page-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:28px;align-items:end;margin:18px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.theme-agent-page-head h1{font-family:var(--serif);font-size:clamp(32px,4vw,48px);line-height:1.2;margin:10px 0 10px}
+.theme-agent-page-head p{font-size:14px;line-height:1.8;color:var(--dim);margin:0;max-width:62ch}
+.theme-agent-page-back{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.theme-agent-page-back a{font-size:12.5px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.theme-agent-page-back span{font:10px/1.5 var(--mono);color:var(--muted)}
+.theme-agent-page .theme-agent{margin-top:0}
+.theme-agent-page-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.theme-agent-page-foot a{font-size:13px;color:var(--acc)}
+@media(max-width:1000px){
+  .theme-hero{grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)}
+  .theme-hero-copy,.theme-hero-question{padding:28px}
+  .theme-section{grid-template-columns:140px minmax(0,1fr);gap:24px}
+  .theme-scene-grid{grid-template-columns:1fr}
+  .theme-scene-note{border-left:3px solid var(--acc);border-radius:0 8px 8px 0}
+  .theme-directory-group{grid-template-columns:140px minmax(0,1fr)}
+  .theme-resource-layout{grid-template-columns:1fr}
+  .theme-project-teaser{grid-template-columns:1fr auto}
+  .theme-teaser-roles{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .theme-hero{grid-template-columns:1fr}
+  .theme-hero-copy,.theme-hero-question{padding:24px}
+  .theme-hero-question{gap:16px}
+  .theme-subnav{top:56px;overflow-x:auto;scrollbar-width:none}
+  .theme-subnav::-webkit-scrollbar{display:none}
+  .theme-subnav button{flex:0 0 auto}
+  .theme-subnav .theme-subnav-cta{margin-left:0}
+  .theme-section{grid-template-columns:1fr;gap:18px;padding:34px 0;scroll-margin-top:118px}
+  .theme-section-head{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}
+  .theme-section-num{grid-row:1/3;margin:0}
+  .theme-section-head h2{font-size:22px;margin-bottom:4px}
+  .theme-section-head p{grid-column:2}
+  .theme-overview-grid{grid-template-columns:1fr}
+  .theme-scene-head{display:block}
+  .theme-scene-tag{display:inline-block;margin-top:10px}
+  .theme-directory-group{grid-template-columns:1fr;gap:12px}
+  .theme-resource-list{grid-template-columns:1fr}
+  .theme-project-teaser{grid-template-columns:1fr;padding:24px}
+  .theme-project-teaser a{justify-self:start}
+  .theme-agent-page-head{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:520px){
+  .theme-hero-copy,.theme-hero-question{padding:20px}
+  .theme-hero h1{font-size:36px}
+  .theme-hero-lead{font-size:14px}
+  .theme-rail a{min-width:118px;padding:10px 11px}
+  .theme-subnav{margin-top:18px;padding:6px}
+  .theme-subnav button{padding:8px 10px;font-size:11.5px}
+  .theme-scene-visual{padding:15px}
+  .theme-scene-note{padding:16px}
+  .scene-flow{grid-template-columns:1fr;gap:6px}
+  .scene-flow-arrow{transform:rotate(90deg);text-align:center}
+  .scene-hierarchy{grid-template-columns:1fr}
+  .scene-hierarchy>div:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-13px;transform:translateX(50%)}
+  .scene-split{grid-template-columns:1fr}
+  .scene-prisma{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scene-prisma>div:nth-child(2n):after{display:none}
+  .scene-ledger{grid-template-columns:1fr}
+  .scene-ledger>div{border-right:0}
+  .scene-ledger>div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .scene-ledger>div:last-child{border-bottom:0}
+  .scene-timeline{grid-template-columns:1fr;gap:0}
+  .scene-timeline>div{padding:12px 10px 12px 18px;border-top:0;border-left:2px solid var(--line-strong)}
+  .scene-timeline>div:before{left:-5px;top:14px}
+  .scene-timeline>div.is-bad{border-left-color:var(--danger)}
+  .theme-article-row,.theme-article-row.is-featured{grid-template-columns:28px minmax(0,1fr);padding:14px 0}
+  .theme-article-row.is-featured{padding:16px}
+  .theme-article-row-arrow{display:none}
+  .theme-article-row.is-featured .theme-article-row-title{font-size:19px}
+}
+
 /* ===== Agent project collaboration inside each medical theme ===== */
 .theme-agent-jump{border:0;border-bottom:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;padding:0 0 2px;font:inherit}
 .theme-agent{margin:30px 0 34px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -5080,6 +5303,7 @@ var MED_THEMES = [
       }
     ],
     path: "临床与人群研究 → 人群调查 → 从 NHANES 数据看 BMI 与血压的关联 → 读数据、清洗、设计与图表解释。",
+    pathEn: "Clinical & Population Research → Population surveys → From NHANES data to BMI and blood pressure associations → Read data, cleaning, design, and figure interpretation.",
     resources: [
       ["NHANES 抽样设计", "https://wwwn.cdc.gov/Nchs/Nhanes/tutorials/SampleDesign.aspx", "解释为什么普通回归不能替代复杂抽样分析。"],
       ["NHANES 权重教程", "https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx", "体检、实验室与子样本权重的选择依据。"],
@@ -5131,6 +5355,7 @@ var MED_THEMES = [
       }
     ],
     path: "基础实验与组学 → 转录组 → 从表达计数到差异基因与候选解释 → 读样本对齐、设计与结果说明。",
+    pathEn: "Lab Work & Omics → Transcriptomics → From expression counts to differential genes and candidate interpretation → Read sample alignment, design, and result interpretation.",
     resources: [
       ["DESeq2 当前作者文档", "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html", "计数模型、设计公式与结果提取的官方入口。"],
       ["Bioconductor airway 数据", "https://www.bioconductor.org/packages/release/data/experiment/html/airway.html", "真实实验来源的示例计数矩阵。"],
@@ -5178,6 +5403,7 @@ var MED_THEMES = [
       }
     ],
     path: "影像与预测模型 → 模型验证与解释 → 从肺结节标注到模型验证报告 → 读划分清单、混淆矩阵与适用边界。",
+    pathEn: "Imaging & Prediction → Model validation and interpretation → From lung-nodule annotation to a model validation report → Read split manifests, confusion matrices, and scope limits.",
     resources: [
       ["TCIA LIDC-IDRI 集合", "https://www.cancerimagingarchive.net/collection/lidc-idri/", "肺结节影像与标注入口；本次全文抓取受限，未逐文件查验。"],
       ["TCIA 影像去标识知识库", "https://wiki.cancerimagingarchive.net/pages/viewpage.action?pageId=24283801", "DICOM 元数据与像素中可见信息的检查流程。"],
@@ -5233,6 +5459,7 @@ var MED_THEMES = [
       }
     ],
     path: "循证与论文写作 → 系统评价 → 从文献检索到一张森林图 → 读检索日志、纳排流转与合并算例。",
+    pathEn: "Evidence & Writing → Systematic reviews → From literature search to a forest plot → Read search logs, screening flow, and pooling examples.",
     resources: [
       ["PubMed User Guide（PubMed 使用指南）", "https://pubmed.ncbi.nlm.nih.gov/help/", "字段、Search Details 与导出的官方说明。"],
       ["Cochrane Handbook（Cochrane 系统评价手册）", "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current", "方案、检索、偏倚与综合的方法学手册。"],
@@ -5285,6 +5512,7 @@ var MED_THEMES = [
       }
     ],
     path: "教学与健康沟通 → 患者材料 → 让患教材料适合读者 → 读原文、改写与审校对照。",
+    pathEn: "Teaching & Communication → Patient materials → Make patient education fit the reader → Read source text, rewriting, and review comparisons.",
     resources: [
       ["AHRQ Health Literacy Toolkit（健康素养工具包）", "https://www.ahrq.gov/health-literacy/improve/precautions/index.html", "健康素养与 teach-back 的官方工具包。"],
       ["患者教育材料可读性研究", "https://pubmed.ncbi.nlm.nih.gov/37603843/", "简化可读性与信息完整性可能冲突。"],
@@ -5341,6 +5569,7 @@ var MED_THEMES = [
     }
   ],
   "path": "科研协作复盘 → 项目复盘 → 从一次 0.91 的模型回到验证流程 → 看划分、事件数、审计与交付证据。",
+  "pathEn": "Research Collaboration Review → Project retrospective → From an AUC 0.91 model back to the validation workflow → Review splits, event counts, audit, and delivery evidence.",
   "resources": [
     [
       "TRIPOD+AI 报告规范",
@@ -7592,6 +7821,70 @@ Final deliverables are EVIDENCE.md, AUDIT.md, and HANDOVER.md; HANDOVER.md must 
   }
 };
 
+/* 六个主题的项目现场：用不同图解替代重复的说明卡片。 */
+const THEME_PROJECT_SCENES = {
+  clinical: {
+    title: ["12 → 10 → 9：一个分母是怎样被审出来的", "12 → 10 → 9: how a denominator is audited"],
+    lead: ["同一批合成记录，先保留全部访谈对象，再进入体检样本，最后只保留有有效血压的人。每一步都要留下人数、排除理由和字段证据，均值才有可复算的起点。", "One synthetic batch moves from all interview records to examined participants to those with valid blood pressure. Each step keeps counts, exclusion reasons, and field evidence so the mean has a reproducible starting point."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["只读列出 12 行记录、字段缺失和权重列，不先算均值。", "Read-only inventory of 12 rows, missing fields, and weight columns before calculating a mean."], ["负责人确认体检样本与有效血压口径，批准后才进入清洗。", "The lead confirms examination and valid-BP definitions before cleaning begins."], ["复核 Agent 用独立脚本重算 9 行分母与加权均值，差异必须解释。", "The reviewer independently recomputes the nine-row denominator and weighted mean; differences must be explained."]],
+    stop: ["权重或分母不清时，不生成均值结论。", "Do not generate a mean conclusion while weights or the denominator are unclear."],
+    sourceLabel: ["NHANES 抽样设计", "NHANES sample design"],
+    sourceHref: "https://wwwn.cdc.gov/Nchs/Nhanes/tutorials/SampleDesign.aspx",
+    article: "nhanes-bmi-sbp"
+  },
+  omics: {
+    title: ["细胞很多，独立重复只有 3 个供者", "Many cells, only three independent donors"],
+    lead: ["单细胞数据可以画出漂亮的群集，但统计重复不在细胞层。把细胞、样本、批次和供者放在同一张层级图里，才能看清哪一步可以做检验，哪一步只能做描述。", "Single-cell data can produce attractive clusters, but statistical replication is not at the cell level. A hierarchy of cells, samples, batches, and donors shows where testing is valid and where only description is possible."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["只读核对样本表、批次、基因 ID 与参考基因组版本。", "Read-only checks of sample sheets, batches, gene IDs, and reference-genome version."], ["按供者汇总表达，生成 pseudobulk 设计矩阵并保留样本映射。", "Aggregate expression by donor, build the pseudobulk design matrix, and preserve sample mapping."], ["复核 Agent 从原始计数重建汇总，检查是否把细胞当独立重复。", "The reviewer rebuilds aggregation from raw counts and checks that cells were not treated as independent replicates."]],
+    stop: ["样本错配、参考版本混用或批次与组别完全混杂时，停止分析。", "Stop for sample mismatches, mixed reference versions, or complete batch-group confounding."],
+    sourceLabel: ["DESeq2 作者文档", "DESeq2 author documentation"],
+    sourceHref: "https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html",
+    article: "scrna-donor-level"
+  },
+  imaging: {
+    title: ["P001 同时出现在训练与验证：先停，不看 AUC", "P001 appears in training and validation: stop before AUC"],
+    lead: ["模型指标好看，不代表数据没有跨界。把患者级划分、阈值和预测文件放在同一张审计图上，先排除泄漏，再讨论敏感度、特异度和校准。", "A good model score does not prove the data stayed within bounds. Put patient-level splits, thresholds, and prediction files on one audit map; rule out leakage before discussing sensitivity, specificity, and calibration."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["生成患者—检查—序列清单，核对 DICOM 去标识与重复 ID。", "Build a patient-study-series manifest and check DICOM de-identification and duplicate IDs."], ["把预处理与模型封装进同一流水线，所有划分按 patient_id。", "Encapsulate preprocessing and modelling in one pipeline, splitting every dataset by patient_id."], ["复核 Agent 从预测文件复算阈值矩阵，并检查外部集是否参与调参。", "The reviewer recomputes threshold matrices from prediction files and checks whether external data influenced tuning."]],
+    stop: ["患者跨集重叠、外部集参与拟合或预测文件与清单不同版时，停止。", "Stop for cross-split patient overlap, external data used in fitting, or prediction/manifest version mismatch."],
+    sourceLabel: ["TRIPOD+AI 报告规范", "TRIPOD+AI reporting guidance"],
+    sourceHref: "https://www.tripod-statement.org/",
+    article: "lung-nodule-validation"
+  },
+  evidence: {
+    title: ["240 条记录走到 4 篇纳入，每一步都要能闭合", "From 240 records to four included studies, every step must close"],
+    lead: ["检索、去重、筛选、全文排除和最终纳入不是一段总结，而是一条能复跑的流水线。每个数字都要有检索式、日期、导出文件和排除理由支撑。", "Search, deduplication, screening, full-text exclusion, and inclusion are not a summary; they are a rerunnable pipeline. Every number needs a search string, date, export, and exclusion reason."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["逐库保存检索式、日期、命中数和导出文件，不凭记忆补文献。", "Save strings, dates, hit counts, and exports per database without inventing references."], ["把去重与全文排除理由写进台账，让 PRISMA 数字自动闭合。", "Log deduplication and full-text exclusion reasons so PRISMA numbers close."], ["复核 Agent 重新打开关键来源，检查引用是否支持对应句子。", "The reviewer reopens key sources and checks whether each citation supports its sentence."]],
+    stop: ["来源无法核验、检索不可复跑或流程图数字不闭合时，停止写作。", "Stop writing when sources cannot be verified, searches cannot be rerun, or flow numbers do not close."],
+    sourceLabel: ["PRISMA 2020", "PRISMA 2020"],
+    sourceHref: "https://www.prisma-statement.org/",
+    article: "systematic-review-forest"
+  },
+  communication: {
+    title: ["一句“还有事”缺的是请求，不是修辞", "“Something is pending” lacks a request, not better prose"],
+    lead: ["沟通稿最容易把未知写成事实，把计划写成已执行。逐句标出事实、计划、阴性发现、未知和请求，才能既写得清楚，又不补造信息。", "Communication drafts often turn unknowns into facts and plans into completed actions. Label each sentence as fact, plan, negative finding, unknown, or request to write clearly without inventing information."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["把原文拆成句子台账，保留否定词与缺失信息。", "Split source text into a sentence ledger while preserving negation and missing information."], ["只使用已确认句子生成 SBAR 或患教稿，并给修改对照。", "Draft SBAR or patient education from confirmed sentences only, with a change comparison."], ["复核 Agent 逐句检查信息丢失、新增和请求是否明确。", "The reviewer checks every sentence for loss, addition, and request clarity."]],
+    stop: ["否定词丢失、缺失被补全或出现越权临床建议时，停止交付。", "Stop delivery for lost negation, invented missing information, or clinical advice beyond scope."],
+    sourceLabel: ["AHRQ SBAR 教学", "AHRQ SBAR teaching"],
+    sourceHref: "https://www.ahrq.gov/patient-safety/settings/long-term-care/resource/facilities/ltc/mod2sess2.html",
+    article: "sbar-handover"
+  },
+  distill: {
+    title: ["数据到 v4，图还停在 v2：交接先查版本", "Data is at v4 but the figure is still v2: check versions first"],
+    lead: ["项目失败后，最危险的动作是覆盖现场。把数据、脚本、结果表和图的版本放在同一条时间线上，先找到断点，再决定复用、重算还是回滚。", "After a project failure, the most dangerous action is overwriting the scene. Put data, script, result table, and figure versions on one timeline, then decide what to reuse, recompute, or roll back."],
+    agentTitle: ["Agent 在这项目里做什么", "What the agent does in this project"],
+    agentSteps: [["只读列出目录、校验值、日志和最后成功节点。", "Read-only inventory of directories, checksums, logs, and the last successful node."], ["只在批准后写到新目录，从断点恢复并更新状态页。", "Write to a new directory only after approval, resume from the checkpoint, and update the state page."], ["复核 Agent 用全新上下文只凭交接包复跑最小步骤。", "The reviewer reruns the smallest step in a fresh context using only the handover package."]],
+    stop: ["日志缺失、版本冲突或需要删除覆盖时，停止并保留现场。", "Stop and preserve the scene for missing logs, version conflicts, or any need to delete or overwrite."],
+    sourceLabel: ["The Turing Way · 可复现研究", "The Turing Way · reproducible research"],
+    sourceHref: "https://the-turing-way.netlify.app/reproducible-research/renv",
+    article: "project-handover-memory"
+  }
+};
+
 const TOPIC_META = [
   {id: "nhanes-description", theme: "clinical", title: ["从 NHANES 原始记录到一张描述表", "From raw NHANES records to a descriptive table"], kicker: ["专题样板 01 · 分母与权重", "TOPIC 01 · DENOMINATOR & WEIGHTS"], lead: ["一张均值表最容易错的地方不是小数点，而是“谁进了分母”。这份样板把 12 条合成记录走成 12→10→9 的样本流转，并用同一批记录复算加权均值。", "The easiest place to go wrong in a mean table is not the decimal point but who enters the denominator. This sample follows 12 synthetic records through a 12→10→9 flow and recomputes the weighted mean from the same rows."], audience: ["正在读 NHANES 文章、准备做第一张描述表的医学生", "Medical students reading the NHANES article and preparing a first descriptive table"], nature: ["合成记录；权重与人数均为演示值，不代表任何真实 NHANES 估计。", "Synthetic records; weights and counts are illustrative, not a real NHANES estimate."], output: ["样本流转、未加权与加权均值、可逐行复算的字段表", "Sample flow, unweighted and weighted means, and a row-level table that can be recomputed"], article: "nhanes-bmi-sbp", template: "r10", source: "NHANES"},
   {id: "sbar", theme: "communication", title: ["从交班记录到 SBAR：否定句与缺失信息怎么处理", "From a handover note to SBAR: negation and missing information"], kicker: ["专题样板 02 · 逐句核验", "TOPIC 02 · SENTENCE CHECK"], lead: ["把一句口语交班拆成四段，不是把原话换个顺序。每一句要标明它是事实、计划、阴性发现还是待核实；缺失的信息要进入请求，而不是被补成事实。", "Turning a spoken handover into four sections is not reordering the original words. Each sentence must be marked as fact, plan, negative finding, or unknown; missing information belongs in the request, not in an invented fact."], audience: ["护理、临床轮转与模拟教学中的交班练习", "Handover practice in nursing, clinical rotations, and simulation teaching"], nature: ["虚构教学情境；不是真实患者记录，也不构成临床建议。", "Fictional teaching scenario; not a patient record and not clinical advice."], output: ["四段交班稿、逐句核验表、否定句与缺失信息两个对照", "A four-part handover, sentence-level check, and two contrasts for negation and missing information"], article: "sbar-handover", template: "r21", source: "SBAR"},
@@ -8037,6 +8330,10 @@ function themeAgentText(value) {
   return String(value || "");
 }
 
+function themeDisplayName(th) {
+  return lang === "en" ? (NAV_I18N.sb[th.id]?.[1] || th.en) : th.name;
+}
+
 function themeAgentPlaybook(th) {
   const p = THEME_AGENT_PLAYBOOKS[th.id];
   if (!p) return "";
@@ -8129,75 +8426,163 @@ function initThemeAgent() {
   }));
 }
 
-function renderThemeIndex(th) {
-  const arts = medThemeArticles(th);
-  return `<div class="med-wrap wf-home">
-    <header class="wf-head">
-      <a class="med-breadcrumb" href="#/">← ${t("医学 AI 分享站", "Med AI Hub")}</a>
-      <span class="page-label">${t("医学主题", "Medical theme")} ${th.no} · ${th.en}</span>
-      <h1>${th.name}</h1>
-      <p>${lang === "en" ? (th.leadEn || th.lead) : th.lead}</p>
-      <div class="medv-rail" aria-label="${t("切换医学主题", "Switch medical theme")}">${MED_THEMES.map(x => `<a href="#/${x.id}"${x.id === th.id ? ' aria-current="page"' : ''}>${x.no} ${x.name}</a>`).join("")}</div>
-    </header>
-    ${(() => {
-      const intro = THEME_INTROS[th.id];
-      if (!intro) return "";
-      const start = MED_ARTICLES[intro.start];
-      const sample = intro.sample ? TOPIC_META.find(x => x.id === intro.sample) : null;
-      const pick = sample || start;
-      return `<section class="theme-focus" aria-label="${t("主题导览", "Theme guide")}">
-        <div class="theme-problem">
-          <span>${t("真实问题", "Real question")}</span>
-          <h2>${topicText(intro.problem)}</h2>
-          <p>${t("先带着这个问题读；读完能用一篇正文、一张表或一段代码回答，才算真的读懂。", "Read with this question in mind. You have understood it only when an article, a table, or a piece of code can answer ith.")}</p>
-          <a class="theme-start" href="${sample ? topicHref(sample.id) : medHref(start)}">${sample ? t("看专题样板", "Open the topic") : t("从这篇开始", "Start here")} →</a>
-          <button type="button" class="theme-start theme-agent-jump" data-scroll-agent>${t("看 Agent 协作任务", "Open Agent collaboration task")} →</button>
-        </div>
-        <div class="theme-pick">
-          <span>${sample ? t("可验收样板", "Verifiable sample") : t("代表作", "Representative article")}</span>
-          <a href="${sample ? topicHref(sample.id) : medHref(start)}"><b>${sample ? topicText(sample.title) : start.title}</b><small>${sample ? topicText(sample.output) : start.outcome}</small></a>
-        </div>
-        <div class="theme-tasks">
-          <span>${t("按任务进入", "Enter by task")}</span>
-          ${intro.tasks.map(([zh, en, href]) => `<a href="${href}">${lang === "en" ? en : zh} <i>→</i></a>`).join("")}
-          <a href="#/search?q=${encodeURIComponent(th.name)}">${t("检索本主题", "Search this theme")} <i>→</i></a>
-        </div>
-      </section>`;
-    })()}
-    ${themeAgentPlaybook(th)}
-    <section class="blk">
-      <h2><i>01</i>这里可以看到什么</h2>
-      <div class="medv-brief">
-        <div><small>读法</small><p>医学主题 → 问题类型 → 具体文章。文章内部按“问题、材料来源、完整流程、方法解释、成果、质量说明”的顺序展开。</p></div>
-        <div><small>规模</small><p>${th.groups.length} 个问题类型，${arts.length} 篇完整正文。同一篇正文只维护一份，其他位置用相关链接引用。</p></div>
-        <div><small>一条读者路径</small><p>${th.path}</p></div>
+function themeSectionHead(num, zh, en, descZh, descEn) {
+  return `<header class="theme-section-head"><span class="theme-section-num">${num}</span><h2>${t(zh, en)}</h2><p>${t(descZh, descEn)}</p></header>`;
+}
+
+function themeSceneVisual(th) {
+  if (th.id === "clinical") return `<div class="scene-flow">
+      <div class="scene-flow-node"><b>12</b><span>${t("全部访谈记录", "All interview records")}</span></div><i class="scene-flow-arrow">→</i>
+      <div class="scene-flow-node"><b>10</b><span>${t("进入体检样本", "Examined participants")}</span></div><i class="scene-flow-arrow">→</i>
+      <div class="scene-flow-node"><b>9</b><span>${t("有效血压记录", "Valid BP records")}</span></div>
+    </div><div class="scene-table-wrap"><table class="scene-table"><thead><tr><th>${t("阶段", "Stage")}</th><th>${t("保留", "Kept")}</th><th>${t("排除", "Excluded")}</th><th>${t("证据字段", "Evidence field")}</th></tr></thead><tbody>
+      <tr><td>${t("访谈", "Interview")}</td><td>12</td><td>0</td><td><code>interview_id</code></td></tr>
+      <tr><td>${t("体检", "Examination")}</td><td>10</td><td>2</td><td><code>exam = true</code></td></tr>
+      <tr><td>${t("有效血压", "Valid BP")}</td><td class="is-good">9</td><td>1</td><td><code>sbp1 / sbp2</code></td></tr>
+    </tbody></table></div>`;
+  if (th.id === "omics") return `<div class="scene-hierarchy">
+      <div><small>DONOR</small><b>3</b><span>${t("独立重复", "independent replicates")}</span></div>
+      <div><small>SAMPLE</small><b>6</b><span>${t("每个供者两份样本", "two samples per donor")}</span></div>
+      <div><small>CELL</small><b>18,000</b><span>${t("用于描述，不独立检验", "description, not independent tests")}</span></div>
+    </div><div class="scene-table-wrap"><table class="scene-table"><thead><tr><th>sample_id</th><th>donor_id</th><th>batch</th><th>group</th></tr></thead><tbody>
+      <tr><td>S01</td><td>D01</td><td>B1</td><td>${t("处理", "Treatment")}</td></tr><tr><td>S02</td><td>D01</td><td>B2</td><td>${t("对照", "Control")}</td></tr><tr><td>S03</td><td>D02</td><td>B1</td><td>${t("处理", "Treatment")}</td></tr>
+    </tbody></table></div>`;
+  if (th.id === "imaging") return `<div class="scene-split">
+      <div><small>TRAIN</small><b>P001–P008</b></div>
+      <div class="is-bad"><small>VALIDATION</small><b>P009–P012<br>P001 · ${t("重叠", "overlap")}</b></div>
+      <div><small>TEST</small><b>P013–P016</b></div>
+    </div><div class="scene-table-wrap"><table class="scene-table"><thead><tr><th>${t("阈值", "Threshold")}</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th></tr></thead><tbody>
+      <tr><td>0.50</td><td>6</td><td>4</td><td>2</td><td>8</td></tr><tr><td>0.70</td><td>4</td><td>1</td><td>4</td><td>11</td></tr>
+    </tbody></table></div>`;
+  if (th.id === "evidence") return `<div class="scene-prisma">
+      <div><b>240</b><span>${t("检索记录", "records identified")}</span></div><div><b>200</b><span>${t("去重后筛选", "after deduplication")}</span></div><div><b>35</b><span>${t("全文", "full texts")}</span></div><div><b>6</b><span>${t("纳入研究", "included studies")}</span></div><div><b>4</b><span>${t("报告研究", "reported studies")}</span></div>
+    </div><div class="scene-table-wrap"><table class="scene-table"><thead><tr><th>${t("主张", "Claim")}</th><th>${t("来源", "Source")}</th><th>${t("状态", "Status")}</th></tr></thead><tbody>
+      <tr><td>${t("按患者级划分可降低泄漏", "Patient-level splits reduce leakage")}</td><td>PMID · ${t("已核对", "verified")}</td><td class="is-good">SUPPORTED</td></tr>
+      <tr><td>${t("所有研究都做了外部验证", "All studies used external validation")}</td><td>${t("原文未报告", "not reported")}</td><td class="is-bad">HOLD</td></tr>
+    </tbody></table></div>`;
+  if (th.id === "communication") return `<div class="scene-ledger">
+      <div class="ledger-head">${t("原句", "Source sentence")}</div><div class="ledger-head">${t("状态", "State")}</div><div class="ledger-head">${t("交付句", "Delivered sentence")}</div>
+      <div>${t("“还有事没处理”", "“Something is still pending”")}</div><div class="ledger-unknown">${t("未知", "UNKNOWN")}</div><div>${t("“请确认夜间血压是否已复查。”", "“Please confirm whether night BP was rechecked.”")}</div>
+      <div>${t("“没有胸痛。”", "“No chest pain.”")}</div><div>${t("阴性发现", "NEGATIVE")}</div><div>${t("保留“没有”，不改写成无症状。", "Keep the negation; do not rewrite as “asymptomatic”.")}</div>
+      <div>${t("“准备请心内科会诊。”", "“Cardiology consult is planned.”")}</div><div>${t("计划", "PLAN")}</div><div>${t("保留“计划”，不写成已会诊。", "Keep “planned”; do not write “consulted”.")}</div>
+    </div>`;
+  return `<div class="scene-timeline">
+      <div><small>RAW</small><b>data v1</b><span>${t("只读冻结", "read-only freeze")}</span></div>
+      <div><small>DERIVED</small><b>table v2</b><span>${t("口径已锁定", "definitions locked")}</span></div>
+      <div><small>SCRIPT</small><b>commit v3</b><span>${t("可复跑", "rerunnable")}</span></div>
+      <div><small>RESULT</small><b>result v4</b><span>${t("当前结果", "current result")}</span></div>
+      <div class="is-bad"><small>FIGURE</small><b>figure v2</b><span>${t("版本落后", "stale version")}</span></div>
+    </div><div class="scene-table-wrap"><table class="scene-table"><thead><tr><th>${t("对象", "Object")}</th><th>${t("当前版", "Current")}</th><th>${t("处理", "Action")}</th></tr></thead><tbody>
+      <tr><td>${t("结果表", "Result table")}</td><td>v4</td><td class="is-good">${t("复用", "REUSE")}</td></tr>
+      <tr><td>${t("图表", "Figure")}</td><td>v2</td><td class="is-bad">${t("从 v4 重跑", "RERUN FROM V4")}</td></tr>
+      <tr><td>${t("正文人数", "Text count")}</td><td>386</td><td>${t("与图表逐点核对", "check against figure")}</td></tr>
+    </tbody></table></div>`;
+}
+
+function themeProjectScene(th) {
+  const s = THEME_PROJECT_SCENES[th.id];
+  if (!s) return "";
+  const article = MED_ARTICLES[s.article];
+  return `<section class="theme-section" id="theme-scene" aria-labelledby="theme-scene-title">
+    ${themeSectionHead("02", "项目现场", "Project scene", "先看一个具体项目怎样留下证据。", "Start with one concrete project and the evidence it leaves.")}
+    <div class="theme-section-body">
+      <div class="theme-scene-head"><div><h3 id="theme-scene-title">${themeAgentText(s.title)}</h3><p>${themeAgentText(s.lead)}</p></div><span class="theme-scene-tag">${t("静态示范 · 非练习", "STATIC WALKTHROUGH · NOT AN EXERCISE")}</span></div>
+      <div class="theme-scene-grid">
+        <div class="theme-scene-visual">${themeSceneVisual(th)}</div>
+        <aside class="theme-scene-note"><h4>${themeAgentText(s.agentTitle)}</h4><ol>${s.agentSteps.map(x => `<li>${themeAgentText(x)}</li>`).join("")}</ol><p class="theme-scene-stop"><b>${t("停止条件", "Stop condition")}</b> · ${themeAgentText(s.stop)}</p></aside>
       </div>
-      <p class="theme-topic-link"><a href="#/topics">${t("三篇可验收专题：分母、逐句核验、阈值与分组", "Three verifiable topics: denominators, sentence checks, thresholds and splits")} →</a></p>
-      <div class="medv-jump">${arts.map((a, i) => `<a href="${medHref(a)}">${String(i + 1).padStart(2, "0")} ${a.title}</a>`).join("")}</div>
+      <div class="theme-scene-source"><a href="${medHref(article)}">${t("阅读完整正文", "Read the full article")} →</a><a href="${s.sourceHref}" target="_blank" rel="noopener">${themeAgentText(s.sourceLabel)} ↗</a><span>${t("图中数字为合成演示，只用于展示核对顺序。", "Numbers are synthetic and show the checking order only.")}</span></div>
+    </div>
+  </section>`;
+}
+
+function themeArticleDirectory(th, arts) {
+  let flat = 0;
+  return `<section class="theme-section" id="theme-articles" aria-labelledby="theme-articles-title">
+    ${themeSectionHead("03", "文章目录", "Article directory", "按问题类型找正文，不重复展示完整流程。", "Find articles by question type without repeating the full workflow.")}
+    <div class="theme-section-body">
+      <h3 id="theme-articles-title" class="sr-only">${t("文章目录", "Article directory")}</h3>
+      ${th.groups.map(g => `<div class="theme-directory-group">
+        <div class="theme-directory-group-head"><h3>${g.name}</h3><p>${g.desc}</p><span>${(g.articles || []).length ? (g.articles || []).length + " " + t("篇", "ARTICLES") : t("相关阅读", "RELATED")}</span></div>
+        <div class="theme-article-list">
+          ${(g.articles || []).map(slug => { const a = MED_ARTICLES[slug]; if (!a) return ""; const i = flat++; return `<a class="theme-article-row${i === 0 ? " is-featured" : ""}" href="${medHref(a)}"><span class="theme-article-row-num">${String(i + 1).padStart(2, "0")}</span><span><b class="theme-article-row-title">${a.title}</b><span class="theme-article-row-question">${a.question}</span><span class="theme-article-row-outcome">${t("产物", "Output")} · ${a.outcome}</span></span><i class="theme-article-row-arrow">→</i></a>`; }).join("")}
+          ${(g.refs || []).map(r => `<a class="theme-directory-ref" href="${r.href}"><b>${r.label} →</b><span>${r.note}</span></a>`).join("")}
+        </div>
+      </div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function themeResourceSection(th) {
+  return `<section class="theme-section" id="theme-resources" aria-labelledby="theme-resources-title">
+    ${themeSectionHead("04", "资源与边界", "Resources & limits", "常用入口保持轻量，完整清单留在资料库。", "Keep common links light; the full registry stays in the library.")}
+    <div class="theme-section-body">
+      <h3 id="theme-resources-title" class="sr-only">${t("资源与边界", "Resources & limits")}</h3>
+      <div class="theme-resource-layout">
+        <div><div class="theme-resource-list">${th.resources.map((r, i) => `<a class="theme-resource-item" href="${r[1]}" target="_blank" rel="noopener"><i>${String(i + 1).padStart(2, "0")}</i><span><b>${r[0]}</b><span>${r[2]}</span></span></a>`).join("")}</div><div class="theme-start-links"><a href="#/library/sources">${t(`资料入口总表 · ${MED_SOURCES.length} 条`, `Source directory · ${MED_SOURCES.length} entries`)} →</a><a href="#/toolkit">${t("数据库与接口", "Databases & APIs")} →</a><a href="#/search?q=${encodeURIComponent(th.name)}">${t("检索本主题", "Search this theme")} →</a></div></div>
+        <aside><div class="theme-boundary"><h4>${t("模拟与构造说明", "Simulation and synthetic data")}</h4><p>${t("正文使用真实方法来源，人数、表格与算例均为构造或合成演示。图表部分保留编排与图注方案，不伪装成已生成结果。", "Articles use real methodological sources; counts, tables, and examples are constructed or synthetic. Figures remain layout and caption plans, not fabricated outputs.")}</p></div><div class="theme-boundary"><h4>${t("来源核验层次", "Evidence verification level")}</h4><p>${t("摘要级、全文级和访问受限状态分开标注。链接可访问不等于可转载，使用前按当前官方说明核对版本与许可。", "Abstract-level, full-text, and access-restricted status are marked separately. An accessible link is not a reuse licence; check the current official terms.")}</p></div><div class="theme-boundary is-stop"><h4>${t("不要跨过的边界", "Do not cross")}</h4><p>${t("不把合成数据写成真实队列，不把观察性关联写成因果，不让 Agent 自行补造缺失证据。", "Do not present synthetic data as a real cohort, observational association as causation, or let an agent invent missing evidence.")}</p></div></aside>
+      </div>
+    </div>
+  </section>`;
+}
+
+function themeProjectTeaser(th) {
+  const p = THEME_AGENT_PLAYBOOKS[th.id];
+  return `<section class="theme-project-teaser"><div><small>AGENT PROJECT · ${th.no}</small><h2>${t("把本主题做成一个可交接的 Agent 项目", "Run this theme as a handoff-ready Agent project")}</h2><p>${t("从任务书到独立验收，查看三角色分工、四步关卡、可复制任务书与停止条件。", "From brief to independent review: see the three roles, four gates, copyable brief, and stop conditions.")}</p></div><div class="theme-teaser-roles">${p.roles.map(r => `<span>${themeAgentText(r.name)}</span>`).join("")}</div><a href="#/${th.id}/agent">${t("进入 Agent 项目课", "Open Agent project class")} →</a></section>`;
+}
+
+function renderThemeIndex(th) {
+  const arts = medThemeArticles(th), intro = THEME_INTROS[th.id];
+  const start = MED_ARTICLES[intro.start];
+  const sample = intro.sample ? TOPIC_META.find(x => x.id === intro.sample) : null;
+  const pathSteps = (lang === "en" && th.pathEn ? th.pathEn : th.path).split("→").map(x => x.trim()).filter(Boolean);
+  return `<div class="med-wrap theme-index" data-theme-overview="${th.id}">
+    <header class="theme-hero">
+      <div class="theme-hero-copy"><span class="page-label">${t("医学主题", "Medical theme")} ${th.no} · ${th.en}</span><h1>${themeDisplayName(th)}</h1><p class="theme-hero-lead">${lang === "en" ? (th.leadEn || th.lead) : th.lead}</p><div class="theme-hero-meta"><span><b>${arts.length}</b> ${t("篇正文", "articles")}</span><span><b>${th.groups.length}</b> ${t("类问题", "question types")}</span><span><b>3</b> ${t("个协作角色", "collaboration roles")}</span><span><b>4</b> ${t("道项目关卡", "project gates")}</span></div></div>
+      <aside class="theme-hero-question"><span>${t("带着这个问题进入", "Enter with this question")}</span><h2>${topicText(intro.problem)}</h2><a href="${sample ? topicHref(sample.id) : medHref(start)}">${sample ? t("看可验收样板", "Open the verifiable sample") : t("读代表作", "Read the representative article")} →</a></aside>
+    </header>
+    <nav class="theme-rail" aria-label="${t("切换医学主题", "Switch medical theme")}">${MED_THEMES.map(x => `<a href="#/${x.id}"${x.id === th.id ? ' aria-current="page"' : ''}>${x.no} ${lang === "en" ? x.en : x.name}</a>`).join("")}</nav>
+    <nav class="theme-subnav" aria-label="${t("主题页章节", "Theme sections")}"><button type="button" class="is-active" data-theme-section-jump="theme-overview">${t("概览", "Overview")}</button><button type="button" data-theme-section-jump="theme-scene">${t("项目现场", "Project scene")}</button><button type="button" data-theme-section-jump="theme-articles">${t("文章目录", "Articles")}</button><button type="button" data-theme-section-jump="theme-resources">${t("资源与边界", "Resources")}</button><a class="theme-subnav-cta" href="#/${th.id}/agent">${t("Agent 项目课", "Agent project class")} →</a></nav>
+    <section class="theme-section" id="theme-overview" aria-labelledby="theme-overview-title">
+      ${themeSectionHead("01", "怎么进入这个主题", "How to enter this theme", "先走一条学习路径，再进入具体文章。", "Follow one learning path before opening individual articles.")}
+      <div class="theme-section-body"><h3 id="theme-overview-title" class="sr-only">${t("主题概览", "Theme overview")}</h3><div class="theme-overview-grid"><ol class="theme-path">${pathSteps.map((step, i) => `<li><div><b>${step}</b><span>${i === 0 ? t("先确认问题与材料边界。", "Confirm the question and material boundaries first.") : i === pathSteps.length - 1 ? t("最后回到证据、产物与适用边界。", "Finish with evidence, artifacts, and scope limits.") : t("按文章中的完整流程逐步核对。", "Check each step against the article's full workflow.")}</span></div></li>`).join("")}</ol><div class="theme-start-card"><small>${sample ? t("推荐起点 · 可验收样板", "RECOMMENDED START · VERIFIABLE SAMPLE") : t("推荐起点 · 代表作", "RECOMMENDED START · REPRESENTATIVE ARTICLE")}</small><h3>${sample ? topicText(sample.title) : start.title}</h3><p>${sample ? topicText(sample.output) : start.outcome}</p><a href="${sample ? topicHref(sample.id) : medHref(start)}">${t("打开这一篇", "Open this piece")} →</a><div class="theme-start-links">${intro.tasks.map(([zh, en, href]) => `<a href="${href}">${lang === "en" ? en : zh}</a>`).join("")}</div></div></div></div>
     </section>
-    ${th.groups.map(g => `<section class="blk medv-group">
-      <div class="medv-group-head"><h2>${g.name}</h2><span>${(g.articles || []).length ? g.articles.length + " 篇" : "相关阅读"}</span></div>
-      <p>${g.desc}</p>
-      ${(g.articles || []).map(s => { const a = MED_ARTICLES[s]; if (!a) return ""; return `<a class="medv-item" href="${medHref(a)}">
-        <b>${a.title}<em>${a.kicker.split("·")[0].trim()}</em></b>
-        <span>场景：${a.question}</span>
-        <span>过程：${a.process}</span>
-        <span>成果：${a.outcome}</span></a>`; }).join("")}
-      ${(g.refs || []).map(r => `<div class="medv-ref"><b><a href="${r.href}">${r.label} →</a></b><span>${r.note}</span></div>`).join("")}
-    </section>`).join("")}
-    <section class="blk">
-      <h2><i>02</i>本主题常用入口</h2>
-      <p>资源按场景挂着，只列与本主题直接相关的少量入口；完整清单在<a href="#/library/sources">资料入口总表（${MED_SOURCES.length} 条）</a>，可调用接口在<a href="#/toolkit">数据库与接口</a>。</p>
-      <div class="res-table"><table><thead><tr><th>入口</th><th>它能解决什么问题</th></tr></thead><tbody>
-      ${th.resources.map(r => `<tr><td><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></td><td>${r[2]}</td></tr>`).join("")}
-      </tbody></table></div>
-    </section>
-    <section class="blk">
-      <h2><i>03</i>阅读前先知道</h2>
-      <div class="callout warn"><b>模拟与构造说明</b><p>这里的正文用于展示完整流程：真实数据库、方法与报告规范提供依据，构造的人数、表格与算例在各篇开头单独标注。图表部分是编排与图注方案，没有实际生成 PCA、UMAP、ROC、校准曲线或统计显著性。</p></div>
-      <div class="callout note"><b>来源核验层次</b><p>文献保留摘要级与访问受限状态；标注“已读摘要”的条目没有做全文核实。链接可访问不等于可转载，使用前按当前官方说明核对版本与许可。</p></div>
-    </section>
+    ${themeProjectScene(th)}
+    ${themeArticleDirectory(th, arts)}
+    ${themeResourceSection(th)}
+    ${themeProjectTeaser(th)}
   </div>`;
+}
+
+function renderThemeAgentPage(th) {
+  const p = THEME_AGENT_PLAYBOOKS[th.id];
+  return `<div class="med-wrap theme-agent-page">
+    <header class="theme-agent-page-head"><div><a class="med-breadcrumb" href="#/${th.id}">← ${t("返回", "Back to")} ${themeDisplayName(th)}</a><span class="page-label">${t("Agent 项目课", "Agent project class")} ${th.no}</span><h1>${themeAgentText(p.title)}</h1><p>${themeAgentText(p.lead)}</p></div><div class="theme-agent-page-back"><a href="#/${th.id}">${t("先看主题项目现场", "See the theme project scene first")} →</a><a href="#/${th.id}?section=theme-articles">${t("直接看文章目录", "Go straight to articles")}</a><span>${t("执行与复核分离", "Execution and review stay separate")}</span></div></header>
+    ${themeAgentPlaybook(th)}
+    <nav class="theme-agent-page-foot" aria-label="${t("项目课导航", "Project class navigation")}"><a href="#/${th.id}">← ${t("回到主题概览", "Back to theme overview")}</a><a href="#/roadmap?tab=course">${t("全部 Agent 课程", "All Agent lessons")} →</a><a href="#/toolkit?r=r26">${t("项目脚手架模板", "Project scaffold template")} →</a></nav>
+  </div>`;
+}
+
+function initThemeOverview() {
+  const root = document.querySelector("[data-theme-overview]");
+  if (!root) return;
+  const buttons = [...root.querySelectorAll("[data-theme-section-jump]")];
+  const sections = buttons.map(b => document.getElementById(b.dataset.themeSectionJump)).filter(Boolean);
+  const activate = id => buttons.forEach(b => b.classList.toggle("is-active", b.dataset.themeSectionJump === id));
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.themeSectionJump);
+    if (!target) return;
+    target.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    activate(button.dataset.themeSectionJump);
+  }));
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) activate(visible.target.id);
+    }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+    window.__medThemeOverviewCleanup = () => observer.disconnect();
+  }
 }
 
 function inlineCaseCard(x) {
@@ -12671,10 +13056,13 @@ function applyLangChrome() {
 const navHistory = [];
 let isGoingBack = false;
 function routeTitle(raw) {
-  const h = String(raw || "").replace(/^#\/?/, "");
+  const h = String(raw || "").replace(/^#\/?/, "").split("?")[0];
   if (!h) return "首页";
   const mth = MED_THEMES.find(t => t.id === h);
   if (mth) return mth.name;
+  const magent = /^([a-z]+)\/agent$/.exec(h);
+  const agentTheme = magent ? MED_THEMES.find(t => t.id === magent[1]) : null;
+  if (agentTheme) return themeAgentText(THEME_AGENT_PLAYBOOKS[agentTheme.id].title);
   const mar = /^([a-z]+)\/([a-z0-9-]+)$/.exec(h);
   if (mar && MED_ARTICLES[mar[2]]) return MED_ARTICLES[mar[2]].title;
   if (h === "work" || h === "tasks" || h === "results" || h === "practice") return "临床与人群研究";
@@ -13310,6 +13698,10 @@ function render() {
     try { window.__medReaderCleanup(); } catch (error) {}
     delete window.__medReaderCleanup;
   }
+  if (typeof window.__medThemeOverviewCleanup === "function") {
+    try { window.__medThemeOverviewCleanup(); } catch (error) {}
+    delete window.__medThemeOverviewCleanup;
+  }
   document.querySelectorAll(".demo").forEach(d => { if (d._dispose) d._dispose(); });
   paintSbThemes();
   const sbm = document.getElementById("sbmods"); if (sbm) sbm.innerHTML = MODS.map(m => '<a href="#/' + m.id + '" class="' + (location.hash.replace(/^#\/?/, "") === m.id ? "on" : "") + '" style="--mc:' + m.c + '"><i></i>' + m.n + ' ' + m.name + '</a>').join("");
@@ -13324,7 +13716,10 @@ function render() {
     return;
   }
   let html, showMedHome = false, notFound = false;
-  const mTheme = MED_THEMES.find(t => t.id === h);
+  const mThemeSection = /^([a-z]+)(?:\?section=(theme-overview|theme-scene|theme-articles|theme-resources))?$/.exec(h);
+  const mTheme = MED_THEMES.find(t => t.id === (mThemeSection?.[1] || h));
+  const mThemeAgent = /^([a-z]+)\/agent$/.exec(h);
+  const agentTheme = mThemeAgent ? MED_THEMES.find(t => t.id === mThemeAgent[1]) : null;
   const mArt = /^([a-z]+)\/([a-z0-9-]+)(?:\?sec=([a-z-]+))?$/.exec(h);
   const article = mArt && MED_ARTICLES[mArt[2]] && MED_ARTICLES[mArt[2]].theme === mArt[1] ? MED_ARTICLES[mArt[2]] : null;
   const mOp = /^op\/([\d.]+)$/.exec(h), mCh = /^ch\/(\d+)$/.exec(h), mApx = /^apx\/(.+)$/.exec(h);
@@ -13350,7 +13745,8 @@ function render() {
   if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : t("三篇可验收专题", "Three verifiable topics")) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (mSearch) { html = renderSearch(mSearch[1] || ""); document.title = t("全站检索", "Search") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (article) { html = renderThemeArticle(article); document.title = article.title + " · 医学 AI 分享站"; }
-  else if (mTheme) { html = renderThemeIndex(mTheme); document.title = mTheme.name + " · 医学 AI 分享站"; }
+  else if (agentTheme) { html = renderThemeAgentPage(agentTheme); document.title = themeAgentText(THEME_AGENT_PLAYBOOKS[agentTheme.id].title) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
+  else if (mTheme) { html = renderThemeIndex(mTheme); document.title = mTheme.name + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (latestPage) { html = renderLatest(); document.title = "全部推文 · 医学 AI 分享站"; }
   else if (h === "v2") { html = renderV2Index(); document.title = "手册 · 重构版 · 医学 AI 分享站"; }
   else if (mV2C) { html = v2ChOf(+mV2C[1]) ? renderV2Chapter(+mV2C[1]) : renderV2Index(); }
@@ -13390,7 +13786,7 @@ function render() {
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
   else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 把答案变成可核对的证据", "Med AI Hub · turn answers into checkable evidence"); }
   else { notFound = true; html = renderNotFound(h); document.title = t("页面未找到", "Page not found") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
-  const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : null);
+  const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : (agentTheme ? agentTheme.id : null));
   const medPage = showMedHome || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
   document.body.classList.toggle("med-page", medPage);
   const frontPage = medPage || Boolean(mLearn) || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || h === "agents/patterns" || h === "practice/resources" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
@@ -13428,7 +13824,14 @@ function render() {
   if (/^lab(?:\/case\/\d+)?$/.test(h)) initLab();
 
   if (mSearch) initSearchPage();
-  if (mTheme) initThemeAgent();
+  if (mTheme) initThemeOverview();
+  if (mThemeSection?.[2]) {
+    setTimeout(() => {
+      const target = document.getElementById(mThemeSection[2]);
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }, 0);
+  }
+  if (agentTheme) initThemeAgent();
   if (h === "agents/patterns") initAgents();
   if (h === "practice") initPractice();
   if (scenario) {
@@ -13454,7 +13857,7 @@ function render() {
     a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "latest" && h === "latest") || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
-    a.classList.toggle("on", a.getAttribute("href") === "#/" + h);
+    a.classList.toggle("on", a.dataset.nav === curMedTheme || a.getAttribute("href") === "#/" + h);
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
@@ -13502,7 +13905,9 @@ function tocBlocksOf() {
   const headTxt = h => { const c = h.cloneNode(true); c.querySelectorAll("i, .dm-count").forEach(x => x.remove()); return clean(c.textContent); };
   const out = [];
   let last = "";
+  let visited = 0;
   for (const h of heads) {
+    visited++;
     const txt = headTxt(h);
     if (!txt || txt === last) continue;
     last = txt;
@@ -13515,9 +13920,9 @@ function tocBlocksOf() {
       const t = li.querySelector(".cat-main b") || li.querySelector(".cat-main");
       return t ? { el: li, txt: clean(t.textContent) } : null;
     }).filter(Boolean);
-    if (list.length > out.length) return { list: list.slice(0, 48), total: list.length };
+    if (list.length > out.length) return { list: list.slice(0, 48), total: list.length, truncated: list.length > 48 };
   }
-  return { list: out, total: heads.length };
+  return { list: out, total: out.length, truncated: visited < heads.length };
 }
 function buildToc() {
   const list = $("#pageNav");
@@ -13526,14 +13931,15 @@ function buildToc() {
   tocBlocks = picked.list.map(x => x.el);
   tocBlocks.forEach((b, i) => { if (!b.id) b.id = "toc-" + i; });
   const items = picked.list.map((x, i) => x.txt ? { id: x.el.id, txt: x.txt, n: i + 1 } : null).filter(Boolean);
+  const truncated = Boolean(picked.truncated);
   tocCount = items.length;
-  tocLabel = picked.total > items.length ? items.length + "/" + picked.total + " 节" : items.length + " 节";
+  tocLabel = truncated ? items.length + "/" + picked.total + t(" 节", " sections") : items.length + t(" 节", " sections");
   const pageBlock = list.closest(".sb-page");
   if (pageBlock) pageBlock.hidden = !items.length;
   list.innerHTML = items.length
     ? items.map(it => `<button type="button" data-t="${esc(it.id)}" title="${esc(it.txt)}"><i>${String(it.n).padStart(2, "0")}</i><span>${esc(it.txt)}</span></button>`).join("")
-      + (picked.total > items.length ? `<div class="sb-none">内容较长，仅列出前 ${items.length} 节。</div>` : "")
-    : `<div class="sb-none">本页没有可跳转的段落。</div>`;
+      + (truncated ? `<div class="sb-none">${t(`内容较长，仅列出前 ${items.length} 节。`, `Long page; showing the first ${items.length} sections.`)}</div>` : "")
+    : `<div class="sb-none">${t("本页没有可跳转的段落。", "No jump targets on this page.")}</div>`;
   const crumb = $("#sbCrumb");
   if (crumb) {
     const h1 = document.querySelector("#main h1");

@@ -1,4 +1,4 @@
-/* Non-visual DOM checks for the five medical-theme sections.
+/* Non-visual DOM checks for the six medical-theme sections.
    These do not replace browser or accessibility testing. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -118,29 +118,45 @@ async function main() {
     assert.equal(main.querySelectorAll('h1').length, 1);
     assert.match(main.querySelector('h1').textContent, new RegExp(th.name));
     assert.ok(app.document.body.classList.contains('med-page'), th.name + ' 使用主题页版式');
-    assert.equal(app.document.querySelectorAll('.medv-item').length, th.slugs.length, th.name + ' 列出全部文章');
-    assert.equal(app.document.querySelectorAll('.medv-jump a').length, th.slugs.length, th.name + ' 文内跳转覆盖全部文章');
+    assert.ok(main.querySelector('.theme-index[data-theme-overview="' + th.id + '"]'), th.name + ' 使用新的主题概览结构');
+    assert.ok(main.querySelector('.theme-hero-question'), th.name + ' 首屏保留一个核心问题');
+    assert.equal(main.querySelectorAll('.theme-rail a').length, 6, th.name + ' 可以在六个主题间切换');
+    assert.equal(main.querySelectorAll('.theme-subnav button').length, 4, th.name + ' 主题章节导航固定为四段');
+    assert.equal(main.querySelectorAll('.theme-section').length, 4, th.name + ' 首页按概览、项目现场、文章目录、资源与边界组织');
+    assert.ok(main.querySelector('.theme-scene-grid'), th.name + ' 有主题专属项目现场');
+    assert.equal(main.querySelectorAll('.theme-article-row').length, th.slugs.length, th.name + ' 文章目录列出全部文章');
+    assert.equal(main.querySelectorAll('.theme-resource-item').length, vm.runInContext('MED_THEMES.find(t => t.id === "' + th.id + '").resources.length', ctx), th.name + ' 常用资源保持轻量列表');
+    assert.ok(main.querySelector('.theme-project-teaser a[href="#/' + th.id + '/agent"]'), th.name + ' 首页提供独立 Agent 项目课入口');
+    assert.equal(main.querySelector('[data-theme-agent]'), null, th.name + ' Agent 长手册不再堆在主题首页');
     assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === 'themes'), '顶部导航高亮医学主题 ' + th.name);
     assert.ok([...app.document.querySelectorAll('.sb-top a.on')].some(a => a.getAttribute('href') === '#/' + th.id), '侧栏高亮 ' + th.name);
     assert.ok(app.document.querySelectorAll('#pageNav button').length > 0, th.name + ' 侧栏列出本页段落');
-    assert.ok(main.querySelector('.res-table table'), th.name + ' 资源表使用统一表格结构');
-    assert.match(main.querySelector('.res-table thead').textContent, /能解决什么问题/);
-    assert.ok(main.querySelector('[data-theme-agent="' + th.id + '"]'), th.name + ' 有 Agent 项目协作课');
-    assert.equal(main.querySelectorAll('.theme-agent-role').length, 3, th.name + ' 列出负责人、执行与独立复核三个角色');
-    assert.equal(main.querySelectorAll('[data-theme-agent-step]').length, 4, th.name + ' 协作流程固定为四步');
-    assert.equal(main.querySelectorAll('.theme-agent-panel').length, 4, th.name + ' 四个步骤都有可切换面板');
-    assert.equal(main.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 默认只展示一个步骤');
-    assert.match(main.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, th.name + ' 任务书要求建立项目状态文件');
-    assert.ok(main.querySelectorAll('.theme-agent-output code').length >= 5, th.name + ' 至少列出五份项目交付物');
-    assert.ok(main.querySelector('.theme-agent-stop'), th.name + ' 写明停止条件');
-    assert.ok(main.querySelectorAll('.theme-agent-links a[href^="#/agents/"]').length >= 3, th.name + ' 连接至少三节 Agent 课程');
-    assert.ok(main.querySelector('[data-scroll-agent]'), th.name + ' 首屏可直接跳到协作课');
-    const secondStep = main.querySelector('[data-theme-agent-step="1"]');
+    assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);
+
+    go(app, '#/' + th.id + '/agent');
+    const agentMain = app.document.querySelector('#main');
+    assert.ok(agentMain.querySelector('.theme-agent-page'), th.name + ' Agent 项目课使用独立页面');
+    assert.match(agentMain.querySelector('h1').textContent, /Agent|角色|项目|协作|循证|沟通|影像|组学|队列|复盘/);
+    assert.ok(agentMain.querySelector('[data-theme-agent="' + th.id + '"]'), th.name + ' 独立页保留完整协作手册');
+    assert.equal(agentMain.querySelectorAll('.theme-agent-role').length, 3, th.name + ' 列出负责人、执行与独立复核三个角色');
+    assert.equal(agentMain.querySelectorAll('[data-theme-agent-step]').length, 4, th.name + ' 协作流程固定为四步');
+    assert.equal(agentMain.querySelectorAll('.theme-agent-panel').length, 4, th.name + ' 四个步骤都有可切换面板');
+    assert.equal(agentMain.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 默认只展示一个步骤');
+    assert.match(agentMain.querySelector('[data-theme-agent-prompt]').textContent, /PROJECT\.md/, th.name + ' 任务书要求建立项目状态文件');
+    assert.ok(agentMain.querySelectorAll('.theme-agent-output code').length >= 5, th.name + ' 至少列出五份项目交付物');
+    assert.ok(agentMain.querySelector('.theme-agent-stop'), th.name + ' 写明停止条件');
+    assert.ok(agentMain.querySelectorAll('.theme-agent-links a[href^="#/agents/"]').length >= 3, th.name + ' 连接至少三节 Agent 课程');
+    assert.ok(agentMain.querySelector('.theme-agent-page-foot a[href="#/' + th.id + '"]'), th.name + ' 可以返回主题概览');
+    assert.ok([...app.document.querySelectorAll('.top-nav a.on')].some(a => a.dataset.topnav === 'themes'), 'Agent 项目页仍高亮医学主题 ' + th.name);
+    assert.ok([...app.document.querySelectorAll('.sb-top a.on')].some(a => a.getAttribute('href') === '#/' + th.id), 'Agent 项目页侧栏高亮 ' + th.name);
+    const secondStep = agentMain.querySelector('[data-theme-agent-step="1"]');
     secondStep.click();
     assert.equal(secondStep.getAttribute('aria-selected'), 'true', th.name + ' 步骤按钮可切换');
-    assert.equal(main.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 切换后仍只展示一个步骤');
-    assert.doesNotMatch(main.textContent, /完成练习|提交作业|提交答案|请读者完成/);
+    assert.equal(agentMain.querySelectorAll('.theme-agent-panel:not([hidden])').length, 1, th.name + ' 切换后仍只展示一个步骤');
+    assert.doesNotMatch(agentMain.textContent, /完成练习|提交作业|提交答案|请读者完成/);
   }
+  go(app, '#/clinical?section=theme-articles');
+  assert.ok(app.document.querySelector('.theme-index[data-theme-overview="clinical"]'), '主题章节深链仍渲染主题概览');
 
   /* ---------- 文章页 ---------- */
   const sectionIds = ['sec-problem', 'sec-materials', 'sec-workflow', 'sec-method', 'sec-results', 'sec-quality', 'sec-sources'];
@@ -230,7 +246,7 @@ async function main() {
   vm.runInContext('render()', oldCase.context, { timeout: 10000 });
   assert.equal(oldCase.location.hash, '#/imaging/prediction-target-and-timing', '旧实例条目落到对应文章');
   go(app, '#/distill');
-  assert.equal(app.document.querySelectorAll('.medv-item').length, 6, '科研协作复盘成为第六个主题');
+  assert.equal(app.document.querySelectorAll('.theme-article-row').length, 6, '科研协作复盘成为第六个主题');
   assert.match(app.document.querySelector('#main h1').textContent, /科研协作复盘/);
   go(app, '#/adv');
   assert.ok(app.document.querySelector('#main h1'));
