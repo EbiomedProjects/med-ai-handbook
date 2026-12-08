@@ -195,8 +195,9 @@ async function main() {
       const len = blk.textContent.replace(/^\s*\d+\s*/, '').trim().length;
       assert.ok(len >= minChars[id], art.slug + ' · ' + sectionNames[i] + ' 正文过短：' + len);
     });
-    assert.ok(main.querySelector('.medv-nature'), art.slug + ' 标明场景性质');
-    assert.ok(main.querySelector('.medv-brief'), art.slug + ' 有首屏三联');
+    assert.ok(main.querySelector('.reader-proof'), art.slug + ' 首屏保留证据契约');
+    assert.equal(main.querySelectorAll('.reader-proof-row').length, 3, art.slug + ' 证据契约包含数据、过程与产物');
+    assert.ok(!main.querySelector('.medv-brief, .medv-nature'), art.slug + ' 不在正文前重复首屏信息');
     assert.ok(main.querySelectorAll('.reader-jump button').length >= 7, art.slug + ' 文内跳转覆盖七个正文部分');
     const rel = main.querySelectorAll('.medv-rel a').length;
     assert.ok(rel >= 1, art.slug + ' 至少一条相关阅读');
@@ -318,8 +319,9 @@ async function main() {
   assert.equal([...app.document.querySelectorAll('script[src], link[rel="stylesheet"][href], img[src], iframe[src]')]
     .filter(el => /^https?:/i.test(el.getAttribute('src') || el.getAttribute('href') || '')).length, 0, '无远程运行时资源');
   assert.ok(vm.runInContext('AGENT_SOURCES.filter(s => s.u).length', ctx) >= 11, '教程资料库保留官方外链条目');
-  assert.match(html, /@media\s*\(max-width:\s*900px\)[^}]*\.medv-brief/s, '窄屏下三联降为单栏');
-  assert.ok(html.includes('grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))') || html.includes('.medv-brief{'), '新组件使用现有栅格写法');
+  assert.match(html, /--doc-size:\s*17px/, '正文使用统一阅读字号');
+  assert.match(html, /body\.reader-page \.reader-jump\{display:none\}/, '桌面端只保留一个文内导航');
+  assert.match(html, /body\.reader-page \.sb-page\{display:none\}/, '桌面端侧栏不再重复本文目录');
   assert.ok(!/<div class="medv-fig">[^<]*<img/.test(html), '图表框内不含图片');
 
   /* ---------- 链接完整性：站内 hash 都必须能渲染 ---------- */

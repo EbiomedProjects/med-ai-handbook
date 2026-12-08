@@ -53,7 +53,8 @@ let app = render('#/topics');
 assert.equal(app.document.querySelectorAll('.topic-card').length, 3, 'three topic cards');
 for (const id of ['nhanes-description', 'sbar', 'lung-nodule-check']) {
   const page = render('#/topics/' + id);
-  assert.ok(page.document.querySelector('.article-preview'), id + ' has audience/nature/output');
+  assert.ok(page.document.querySelector('.reader-proof'), id + ' has audience/nature/output in the evidence contract');
+  assert.ok(!page.document.querySelector('.article-preview'), id + ' does not repeat the contract in the body');
   assert.ok(page.document.querySelectorAll('.blk').length >= 4, id + ' has sections');
 }
 let nhanes = render('#/topics/nhanes-description');
@@ -125,8 +126,9 @@ assert.equal(render('#/search?q=SBAR&type=topic').document.querySelectorAll('.se
 const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({theme:a.theme,slug:a.slug}))', setup().context);
 for (const a of articles) {
   const r = render('#/' + a.theme + '/' + a.slug);
-  assert.ok(r.document.querySelector('.article-preview'), a.slug + ' preview');
-  assert.equal(r.document.querySelectorAll('.article-preview .ap-grid > div').length, 3, a.slug + ' three preview fields');
+  assert.ok(r.document.querySelector('.reader-proof'), a.slug + ' evidence contract');
+  assert.equal(r.document.querySelectorAll('.reader-proof-row').length, 3, a.slug + ' three contract fields');
+  assert.ok(!r.document.querySelector('.article-preview, .medv-brief, .medv-nature'), a.slug + ' body starts without duplicated preview cards');
   assert.ok(r.document.querySelector('.article-handoff'), a.slug + ' handoff');
 }
 

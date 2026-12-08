@@ -30,21 +30,21 @@ cases/              预生成静态正文：sbar.html、forest.html
 toolkit/r21.html    预生成模板 21
 assets/share-*.svg  分享图（1200×630）
 assets/share-*.png  分享图 PNG 导出
-assets/en-dict.json 英文词典（英文模式按需加载）
+assets/en-dict.js   英文词典（英文模式按需加载）
 search-index.json   265 条跨栏目索引
 sitemap.xml         规范链接与入口清单
 offline/            断网包（ZIP + manifest）
 build/
   build.cjs         生成静态页、sitemap、检索索引
   validate.cjs      字段、引用、样本流转与检索覆盖校验
-  check-learning-browser.cjs  学习中心、专题、六主题 Agent 协作现场与独立 Agent 项目课的浏览器矩阵和交互验收
+  check-learning-browser.cjs  学习中心、文章、专题、六主题 Agent 协作现场、资料库与工具页的浏览器矩阵、可读性与交互验收
   offline.ps1       生成断网 ZIP
 tests/
   smoke.cjs         结构、路由、旧链接、课程与资源
   scan.cjs          52 条主路由与站内锚点
   i18n.cjs          104 条路由的英文覆盖与侧栏一致性
   regressions.cjs   搜索转义、稳定模板链接、未知路由、森林图等
-  v2.cjs            专题、跨栏目检索、预览字段、登记字段、静态页与预算
+  v2.cjs            专题、跨栏目检索、证据契约、登记字段、静态页与预算
 REVIEW.md           五项试读任务与记录表
 ```
 
@@ -69,6 +69,7 @@ npm run test:browser     # 需先启动本地 HTTP 服务与带 9223 调试端�
 - 每个主题的 Agent 现场都包含 `PROJECT BRIEF`、三类主题专属 `AI APPLICATIONS`、项目负责人/执行 Agent/独立复核 Agent 三角色、四步 `AGENT RUN TRACE`、可核验产物片段与停止条件；任务书可复制，运行关卡支持点击和键盘切换。
 - 六个主题都有独立 Agent 项目协作课（`#/{theme}/agent`）：项目负责人、执行 Agent、独立复核 Agent 三角色，任务书、证据盘点、可复核产物、独立验收四步关卡，以及可复制双语任务书、项目交付物、停止条件和相关课程。
 - 统一学习中心不按学生/教师拆分，也不布置练习、作业或打卡；原本需要操作理解的内容改为动态或完整静态示范。
+- 正文采用 Readability OS v3：17px / 1.85 行高、约 760px 阅读列、紧凑证据 Hero 与开放编辑式分节；桌面端只保留一条文内目录，手机端保留紧凑章节跳转，不在正文前重复展示首屏信息。
 - NHANES 专题的 12→10→9 与权重是演示值；肺结节评分与分组是合成数据，不构成模型性能或临床结论。
 - 三篇专题的官方资料只支持方法要点，不为站内合成数字、虚构患者或示例分组背书。
 - 可复制模板只演示方法，不承诺直接用于真实未脱敏数据；影像模板区分“窗宽窗位演示”和“去标识化流程”。

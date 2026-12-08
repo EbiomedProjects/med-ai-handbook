@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=agent-scene-20261206';
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=readability-os-20261206';
 const out = path.join(__dirname, '..', '.workbuddy', 'checks');
 fs.mkdirSync(out, { recursive: true });
 
@@ -72,7 +72,7 @@ async function main() {
   async function go(route) {
     cdp.errors.length = 0;
     await cdp.send('Page.navigate', { url: base + route });
-    await wait(700);
+    await wait(1000);
     const state = await cdp.eval(`({title:document.title,h1:document.querySelector('#main h1')?.textContent||'',w:innerWidth,cw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,body:document.body.className})`);
     if (state.sw > state.cw) {
       const offenders = await cdp.eval(`[...document.querySelectorAll('#main *')].map(el=>{const r=el.getBoundingClientRect();return {tag:el.tagName,cls:el.className?.toString().slice(0,80),left:Math.round(r.left),right:Math.round(r.right),w:Math.round(r.width)}}).filter(x=>x.right>document.documentElement.clientWidth+1||x.left < -1).slice(0,12)`);
@@ -108,9 +108,24 @@ async function main() {
   for (const [width, height, mobile] of [[1440, 1000, false], [390, 844, true], [320, 760, true]]) {
     for (const theme of ['light', 'dark']) {
       await viewport(width, height, mobile, theme, false);
-      for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent']) {
+      for (const route of ['#/', '#/clinical/nhanes-bmi-sbp', '#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent', '#/library', '#/toolkit?r=r1']) {
         const state = await go(route);
         assert.ok(state.h1, route + ' has a heading');
+        if (route === '#/clinical/nhanes-bmi-sbp') {
+          assert.equal(await cdp.eval(`document.querySelectorAll('.reader-proof-row').length`), 3, route + ' keeps one three-field evidence contract');
+          assert.ok(await cdp.eval(`!document.querySelector('.article-preview, .medv-brief, .medv-nature')`), route + ' does not repeat the contract in the body');
+          const reading = await cdp.eval(`(() => {const p=document.querySelector('.reader-flow .blk > p');const flow=document.querySelector('.reader-flow');const block=document.querySelector('.reader-flow > .blk');return {font:parseFloat(getComputedStyle(p).fontSize),width:flow.getBoundingClientRect().width,bg:getComputedStyle(block).backgroundColor,radius:getComputedStyle(block).borderRadius,jump:getComputedStyle(document.querySelector('.reader-jump')).display,side:getComputedStyle(document.querySelector('.sb-page')).display}})()`);
+          assert.ok(reading.font >= 16.5, route + ' body text stays at least 16.5px');
+          assert.ok(reading.width <= 761, route + ' body column stays within the readable measure');
+          assert.equal(reading.bg, 'rgba(0, 0, 0, 0)', route + ' body sections are not cards');
+          assert.equal(reading.radius, '0px', route + ' body sections use editorial rules');
+          if (width > 900) {
+            assert.equal(reading.jump, 'none', route + ' desktop hides the duplicate jump bar');
+            assert.equal(reading.side, 'none', route + ' desktop sidebar hides the duplicate page outline');
+          } else {
+            assert.notEqual(reading.jump, 'none', route + ' mobile keeps the compact jump bar');
+          }
+        }
         if (/^#\/(clinical|omics|imaging|evidence|communication|distill)$/.test(route)) {
           assert.equal(await cdp.eval(`document.querySelectorAll('.theme-section').length`), 4, route + ' keeps four editorial sections');
           assert.ok(await cdp.eval(`Boolean(document.querySelector('.theme-agent-scene-section'))`), route + ' makes Agent collaboration a primary scene');
@@ -189,6 +204,14 @@ async function main() {
   await cdp.eval(`document.querySelector('[data-topic-demo="nhanes"]').scrollIntoView({block:'center'})`);
   await wait(200);
   await shot('learning-nhanes-desktop');
+  await go('#/clinical/nhanes-bmi-sbp');
+  await cdp.eval(`document.querySelector('.reader-flow').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('article-reader-desktop');
+  await go('#/library');
+  await shot('library-desktop');
+  await go('#/toolkit?r=r1');
+  await shot('toolkit-desktop');
 
   await viewport(390, 844, true, 'light', false);
   await go('#/roadmap?tab=demo');
@@ -197,6 +220,10 @@ async function main() {
   await cdp.eval(`document.querySelector('[data-topic-demo="lung"]').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('learning-lung-mobile');
+  await go('#/clinical/nhanes-bmi-sbp');
+  await cdp.eval(`document.querySelector('.reader-flow').scrollIntoView({block:'start'})`);
+  await wait(200);
+  await shot('article-reader-mobile');
   await go('#/omics/agent');
   await cdp.eval(`document.querySelector('[data-theme-agent="omics"]').scrollIntoView({block:'start'})`);
   await wait(200);
@@ -208,13 +235,13 @@ async function main() {
   await shotFull('theme-communication-full-mobile');
 
   await viewport(1440, 1000, false, 'dark', true);
-  for (const route of ['#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent']) {
+  for (const route of ['#/', '#/clinical/nhanes-bmi-sbp', '#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent', '#/library', '#/toolkit?r=r1']) {
     const state = await go(route);
     assert.doesNotMatch(await cdp.eval(`document.querySelector('#main').innerText`), /[\u4e00-\u9fff]/, route + ' English main content');
   }
   await shot('learning-demo-english-dark');
 
-  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, Agent scene tabs/keyboard/copy plus learning and playbook interactions, 13 screenshots in ${out}`);
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, readability tokens plus Agent scene tabs/keyboard/copy and learning interactions, 16 screenshots in ${out}`);
   cdp.close();
 }
 main().catch(error => { console.error(error); process.exit(1); });

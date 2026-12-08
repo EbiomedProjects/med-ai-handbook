@@ -4077,6 +4077,349 @@ body.reader-ready .reader-flow>.blk.in,body.reader-ready .reader-flow>section.bl
   .reader-jump,.reader-rail-nav button,.reader-flow>.blk,.reader-flow>section.blk,.med-directory .med-topics>a,.med-directory .med-collection article,.toolkit .tk-card{transition:none!important}
 }
 
+/* ================= Readability OS v3 · editorial documentation layer =================
+   One reading scale for long-form articles, Agent project classes, catalogues and tools.
+   The workbench identity stays in the hero and evidence components; the body reads like documentation. */
+:root{
+  --doc-measure:74ch;--doc-size:17px;--doc-leading:1.85;
+  --doc-rule:var(--rw-line,var(--line));--doc-ink:var(--rw-ink,var(--txt));--doc-dim:var(--rw-dim,var(--dim));
+}
+html{scroll-padding-top:84px}
+body{font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#main a,#main button{-webkit-tap-highlight-color:transparent}
+#main :is(p,li):not(.reader-flow :is(p,li)){text-wrap:pretty}
+.doc:not(.med-reader){max-width:820px;padding:36px 44px 88px}
+.doc:not(.med-reader) .blk>p,.doc:not(.med-reader) .blk>ul>li,.doc:not(.med-reader) .blk>ol>li,.doc:not(.med-reader) .hb p,.doc:not(.med-reader) .hb li{font-size:16.5px;line-height:1.85}
+.doc:not(.med-reader) .blk h2{font-size:26px;line-height:1.3}
+
+/* Long-form reader: compact evidence header, open editorial body. */
+body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
+.reader-hero{padding:30px 34px;border-radius:18px;box-shadow:0 22px 60px -38px rgba(7,16,13,.55)}
+.reader-hero::before{background-size:28px 28px;opacity:.24}
+.reader-hero::after{width:440px;height:440px;right:-120px;top:-170px;opacity:.75}
+.reader-hero-grid{grid-template-columns:minmax(0,1.52fr) minmax(280px,.48fr);gap:34px}
+.reader-kicker{margin-bottom:18px;font-size:10.5px}
+.reader-crumb{margin-bottom:13px;font-size:12px}
+.reader-hero h1{font-size:clamp(35px,3.65vw,52px);line-height:1.12;letter-spacing:-.038em}
+.reader-hero-copy>p{max-width:62ch;margin-top:18px;font-size:16px;line-height:1.8}
+.reader-meta{margin-top:20px}
+.reader-meta span{font-size:10px;padding:5px 9px}
+.reader-proof{padding:15px;border-radius:14px}
+.reader-proof-head{font-size:9px}
+.reader-proof-row{padding:11px 0}
+.reader-proof-row p{font-size:12.5px;line-height:1.7}
+.reader-proof-row small{font-size:8.5px}
+.reader-proof-foot{font-size:10.5px}
+.reader-jump{top:62px;max-width:992px;margin:14px auto 24px;padding:8px 12px;border-radius:10px;box-shadow:none;background:color-mix(in srgb,var(--rw-panel) 96%,transparent)}
+.reader-jump>span{font-size:9px}
+.reader-jump button{padding:6px 10px;font-size:12px}
+.reader-layout{grid-template-columns:180px minmax(0,760px);gap:52px;justify-content:center}
+.reader-rail-inner{top:98px;padding:8px 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.reader-rail-label{font-size:9px}
+.reader-rail-nav{margin:12px 0 18px}
+.reader-rail-nav button{grid-template-columns:24px minmax(0,1fr);padding:7px 8px 7px 12px;border-left:2px solid transparent;border-radius:0;font-size:13px;line-height:1.5}
+.reader-rail-nav button i{font-size:9px}
+.reader-rail-nav button:hover{background:transparent;color:var(--rw-coral)}
+.reader-rail-nav button.is-active{border-left-color:var(--rw-coral);background:transparent;color:var(--rw-ink);font-weight:650}
+.reader-rail-nav button.is-active i{color:var(--rw-coral)}
+.reader-progress>div{font-size:10.5px}
+.reader-rail-inner>p{font-size:11px;line-height:1.65}
+.reader-flow>.blk,.reader-flow>section.blk{margin:0;padding:34px 0 10px;border:0;border-top:1px solid var(--rw-line);border-radius:0;background:transparent;box-shadow:none;scroll-margin-top:126px}
+.reader-flow>.blk:first-child,.reader-flow>section.blk:first-child{padding-top:0;border-top:0}
+.reader-flow>.blk::before,.reader-flow>section.blk::before{left:0;right:auto;top:-1px;width:44px;height:2px}
+.reader-flow>.blk.is-active,.reader-flow>section.blk.is-active{border-color:var(--rw-line);box-shadow:none}
+.reader-flow .blk h2{grid-template-columns:42px minmax(0,1fr);gap:14px;margin-bottom:20px;padding-bottom:14px;font-size:clamp(25px,2.4vw,31px);line-height:1.3;letter-spacing:-.025em}
+.reader-flow .blk h2 i{width:38px;height:38px;border-radius:8px;font-size:14px}
+.reader-flow .blk h3{margin:30px 0 12px;font-size:21px;line-height:1.45}
+.reader-flow .blk>p,.reader-flow .blk>ul>li,.reader-flow .blk>ol>li,.reader-flow .blk .hb p,.reader-flow .blk .hb li{font-size:var(--doc-size);line-height:var(--doc-leading);color:var(--rw-dim)}
+.reader-flow .blk>p,.reader-flow .blk .hb p{margin:0 0 18px}
+.reader-flow .blk>ul,.reader-flow .blk>ol,.reader-flow .blk .hb ul,.reader-flow .blk .hb ol{margin:0 0 22px;padding-left:24px}
+.reader-flow .blk>ul>li+li,.reader-flow .blk>ol>li+li,.reader-flow .blk .hb li+li{margin-top:9px}
+.reader-flow .blk p b,.reader-flow .blk li b{font-weight:650}
+.reader-flow .blk a:not(.btn):not(.medv-rel a):not(.topic-links a){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.reader-flow .blk code{font-size:.88em}
+.reader-flow .article-preview{margin:0 0 8px;border:0;border-bottom:1px solid var(--rw-line);border-radius:0;background:transparent;box-shadow:none}
+.reader-flow .ap-head{padding:0 0 10px;background:transparent;color:var(--rw-muted);font-size:9px}
+.reader-flow .ap-head span{color:var(--rw-coral)}
+.reader-flow .ap-grid>div{padding:15px 18px 15px 0}
+.reader-flow .ap-grid p{font-size:13.5px;line-height:1.7}
+.reader-flow .medv-brief p{font-size:13px;line-height:1.7}
+.reader-flow .callout{margin:24px 0;padding:17px 20px 17px 54px;border-radius:10px;box-shadow:none}
+.reader-flow .callout b{font-size:15px}
+.reader-flow .callout p{font-size:15px;line-height:1.8}
+.reader-flow .res-table{border-radius:10px;box-shadow:none}
+.reader-flow .res-table table{min-width:620px;font-size:14px;line-height:1.65}
+.reader-flow .res-table th{padding:10px 12px;font-size:10px}
+.reader-flow .res-table td{padding:11px 12px}
+.reader-flow .codewrap{border-radius:12px;box-shadow:0 18px 44px -30px rgba(0,0,0,.7)}
+.reader-flow .codebar{padding:10px 14px}
+.reader-flow .codebar span{font-size:10px}
+.reader-flow pre.code,.reader-flow .code{padding:18px;font-size:13.5px;line-height:1.8}
+.reader-flow ol.steps li{padding:14px 16px 14px 52px;font-size:15px;line-height:1.8}
+.reader-flow .inline-case{padding:22px;border-radius:12px;box-shadow:none}
+.reader-flow .ic-take{font-size:14px}
+.reader-flow .medv-rel{grid-template-columns:1fr;gap:0;border-top:1px solid var(--rw-line)}
+.reader-flow .medv-rel a{padding:14px 0;border:0;border-bottom:1px solid var(--rw-line);border-radius:0;background:transparent}
+.reader-flow .medv-rel a:hover{padding-left:8px;background:transparent;box-shadow:none}
+.reader-flow .medv-rel b{font-size:15px}
+.reader-flow .medv-rel span{font-size:13px}
+.reader-flow .topic-links{grid-template-columns:1fr;gap:0;border-top:1px solid var(--rw-line)}
+.reader-flow .topic-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:14px 0;border:0;border-bottom:1px solid var(--rw-line);border-radius:0;background:transparent}
+.reader-flow .topic-links a:hover{padding-left:8px;background:transparent;box-shadow:none}
+.reader-flow .topic-links b{font-size:15px}
+.reader-flow .topic-links span{font-size:13px;text-align:right}
+.reader-flow .article-handoff{margin-top:30px;padding:22px;border-radius:14px}
+.reader-flow .article-handoff b{font-size:15px}
+.reader-flow .article-handoff small{font-size:12px}
+.reader-flow .pf-ctx,.reader-flow .pf-a{font-size:12px}
+.reader-flow .topic-demo{padding:18px;border-radius:12px}
+.reader-flow .topic-demo-status{font-size:13.5px}
+.reader-flow .topic-demo-controls button,.reader-flow .topic-split-controls button{font-size:12px}
+.reader-flow .topic-demo-table table{font-size:13px}
+.reader-flow .topic-source-card b{font-size:15px}
+.reader-flow .topic-source-card p{font-size:13.5px}
+.reader-flow .topic-source-card small{font-size:10px}
+.reader-flow .topic-stop p{font-size:13.5px}
+
+/* Theme pages: keep the project scene, reduce dashboard microtype. */
+.theme-index{max-width:1180px;margin-inline:auto;padding:18px 28px 80px}
+.theme-hero{border-radius:16px}
+.theme-hero-copy{padding:30px 34px 28px}
+.theme-hero h1{font-size:clamp(38px,4vw,52px)}
+.theme-hero-lead{font-size:16px;line-height:1.85}
+.theme-hero-meta{font-size:12px}
+.theme-hero-question{padding:30px}
+.theme-hero-question h2{font-size:23px}
+.theme-rail a{font-size:12px}
+.theme-subnav button{font-size:13px}
+.theme-section{grid-template-columns:150px minmax(0,1fr);gap:40px;padding:50px 0}
+.theme-section-head h2{font-size:26px}
+.theme-section-head p{font-size:13.5px;line-height:1.75}
+.theme-path b{font-size:16px}
+.theme-path span{font-size:14px}
+.theme-start-card p{font-size:14.5px}
+.theme-scene-head p{font-size:15px}
+.theme-scene-tag{font-size:11px}
+.scene-brief-card>p{font-size:15px;line-height:1.85}
+.scene-card-head{font-size:11px}
+.scene-ai-apps li b{font-size:14.5px}
+.scene-ai-apps li p{font-size:13.5px;line-height:1.7}
+.scene-ai-apps li code{font-size:11px}
+.scene-role b{font-size:14px}
+.scene-role span{font-size:13px;line-height:1.65}
+.scene-visual-caption{font-size:12.5px}
+.scene-run-head{font-size:10.5px}
+.scene-run-panel h4{font-size:22px}
+.scene-run-row p{font-size:13.5px;line-height:1.75}
+.scene-run-row small{font-size:9.5px}
+.scene-run-gate span{font-size:13px;line-height:1.7}
+.scene-artifact pre{font-size:12.5px;line-height:1.75}
+.scene-stop p{font-size:14.5px;line-height:1.8}
+.theme-scene-source{font-size:12.5px}
+.theme-directory-group-head h3{font-size:20px}
+.theme-directory-group-head p{font-size:13.5px}
+.theme-article-row-title{font-size:17px}
+.theme-article-row-question{font-size:14px}
+.theme-article-row-outcome{font-size:13px}
+.theme-resource-item b{font-size:14px}
+.theme-resource-item span{font-size:13px}
+.theme-boundary h4{font-size:14px}
+.theme-boundary p{font-size:13.5px}
+.theme-project-teaser p{font-size:14px}
+.theme-agent-page{max-width:1100px}
+.theme-agent-rule{font-size:14.5px}
+.theme-agent-role h3{font-size:16px}
+.theme-agent-role p,.theme-agent-stage-card p,.theme-agent-gate{font-size:14px}
+.theme-agent-panel h3{font-size:21px}
+.theme-agent-prompt pre{font-size:13px;line-height:1.8}
+.theme-agent-output p,.theme-agent-output li{font-size:14px}
+
+/* Learning center: task map and lessons read as an index, not a card wall. */
+.learning.lh{max-width:1160px;margin-inline:auto;padding:18px 28px 80px}
+.learning-intro{padding:34px 0 28px}
+.learning-intro h1{font-size:clamp(36px,4vw,48px);line-height:1.16}
+.learning-intro p{font-size:16px;line-height:1.85}
+.lh-system{grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:34px;margin:24px 0 8px;padding:22px 0;border:0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);border-radius:0;background:transparent}
+.lh-system-main,.lh-system-side{padding:0;border:0;border-radius:0;background:transparent}
+.lh-system-flow>div{padding:4px 12px;border:0;border-left:2px solid var(--coral);border-radius:0;background:transparent}
+.lh-system-flow b{font-size:20px}
+.lh-system-flow span{font-size:12.5px;line-height:1.65}
+.lh-system-side p{font-size:14.5px;line-height:1.8}
+.lh-system-tags span{font-size:11px}
+.lh-tabs{display:flex;gap:0;margin:22px 0 8px;border-bottom:1px solid var(--line-strong)}
+.lh-tab{padding:14px 22px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent}
+.lh-tab.on{border-bottom-color:var(--coral);box-shadow:none}
+.lh-tab span{font-size:17px}
+.lh-tab small{font-size:13px}
+.lh-head{align-items:baseline;gap:28px;padding-bottom:12px;margin-bottom:18px}
+.lh-head h2{font-size:27px}
+.lh-head p{font-size:14.5px;line-height:1.75}
+.lh-paths{gap:28px}
+.lh-path{padding:18px 0 0;border:0;border-top:2px solid var(--line-strong);border-radius:0;background:transparent}
+.lh-path h3{font-size:20px}
+.lh-path>p{font-size:15px;line-height:1.8}
+.lh-path li{padding:11px 0}
+.lh-path li b{font-size:15.5px}
+.lh-path li span{font-size:14px;line-height:1.7}
+.lh-taskmap{gap:26px}
+.lh-taskmap article{gap:8px;padding:18px 0;border:0;border-top:1px solid var(--line-strong);border-radius:0;background:transparent}
+.lh-taskmap h3{font-size:19px}
+.lh-taskmap p{font-size:14.5px;line-height:1.8}
+.lh-taskmap a{font-size:14px}
+.lh-demo-card{padding:26px 0;border:0;border-top:1px solid var(--line-strong);border-radius:0;background:transparent}
+.lh-demo-card h3{font-size:24px}
+.lh-demo-card header p{font-size:14.5px;line-height:1.8}
+.lh-pack{border-radius:0;background:transparent}
+.lh-pack p,.lh-pack li{font-size:14px;line-height:1.8}
+.lh-course{font-size:15px}
+.lh-card{padding:20px 0;border:0;border-top:1px solid var(--line-strong);border-radius:0;background:transparent}
+.lh-card p{font-size:14.5px;line-height:1.8}
+.lh-note{font-size:13.5px;line-height:1.75}
+
+/* Catalogues and tools: larger record text, calmer chrome. */
+.med-directory,.toolkit{max-width:1180px;margin-inline:auto;padding:20px 28px 80px}
+.med-directory .med-library-intro,.toolkit .lab-intro{padding:30px 34px;border-radius:16px}
+.med-directory .med-library-intro h1,.toolkit .lab-intro h1{font-size:clamp(36px,3.8vw,50px)}
+.med-directory .med-library-intro>p,.toolkit .lab-intro .page-lead{font-size:15.5px;line-height:1.85}
+.med-directory .med-topics p{font-size:13.5px;line-height:1.75}
+.med-directory .med-collection article{padding:21px 6px 21px 2px}
+.med-directory .med-record-text h2{font-size:19px}
+.med-directory .med-record-text>p{font-size:14px;line-height:1.8}
+.med-directory .med-record-text details,.med-directory .resource-registry{font-size:12.5px}
+.med-directory .med-record-meta{font-size:11.5px}
+.med-directory .med-toolbar{font-size:12.5px}
+.med-directory .med-toolbar select{font-size:12.5px}
+.toolkit .tk-card h3{font-size:19px}
+.toolkit .tk-sub{font-size:13.5px;line-height:1.8}
+.toolkit .tk-pitfall{font-size:12.5px;line-height:1.75}
+.toolkit .lab-head p{font-size:13.5px;line-height:1.75}
+.toolkit .tk-pillar b{font-size:15px}
+.toolkit .tk-pillar span{font-size:11.5px}
+
+/* Home: keep the product stage, raise the reading floor. */
+.evidence-home .hero{padding-top:62px;padding-bottom:54px}
+.evidence-home .hero-lead{font-size:17px;line-height:1.85}
+.evidence-home .command-search input{font-size:16px}
+.evidence-home .task-row a{font-size:13px}
+.evidence-home .section-shell{padding-block:78px}
+.evidence-home .section-heading p{font-size:15px;line-height:1.85}
+.evidence-home .workflow-step p{font-size:14px;line-height:1.8}
+.evidence-home .topic-card p{font-size:14.5px;line-height:1.8}
+.evidence-home .ledger-row b{font-size:19px}
+.evidence-home .ledger-row small{font-size:12.5px}
+.evidence-home .ledger-desc{font-size:14px}
+.evidence-home .closing-inner p{font-size:15px;line-height:1.85}
+
+/* Desktop readers need one in-page navigation, not three competing copies. */
+@media(min-width:901px){
+  body.reader-page .sb-page{display:none}
+  body.reader-page .reader-jump{display:none}
+}
+
+@media(max-width:1080px){
+  .reader-hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)}
+  .reader-layout{grid-template-columns:160px minmax(0,1fr);gap:30px}
+  .theme-section{grid-template-columns:130px minmax(0,1fr);gap:28px}
+  .lh-system{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  body.reader-page .med-reader{padding:16px 20px 72px}
+  .reader-hero-grid{grid-template-columns:1fr}
+  .reader-hero{padding:28px}
+  .reader-jump{position:static;max-width:none;margin:14px 0 22px}
+  .reader-layout{grid-template-columns:minmax(0,760px);justify-content:center}
+  .reader-rail{display:none}
+  .reader-flow>.blk,.reader-flow>section.blk{scroll-margin-top:84px}
+  .theme-index,.learning.lh,.med-directory,.toolkit{padding-inline:20px}
+  .theme-section{grid-template-columns:1fr;gap:18px;padding:38px 0}
+  .theme-section-head{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline}
+  .theme-section-num{grid-row:1/3;margin:0}
+  .theme-section-head p{grid-column:2}
+  .lh-tabs{overflow-x:auto}
+  .lh-tab{flex:0 0 auto;padding-inline:16px}
+  .lh-paths,.lh-taskmap{grid-template-columns:1fr;gap:18px}
+  .med-directory .med-library-intro,.toolkit .lab-intro{padding:28px}
+}
+@media(max-width:640px){
+  :root{--doc-size:16.5px;--doc-leading:1.85}
+  body.reader-page .med-reader{padding:10px 14px 56px}
+  .reader-hero{padding:23px 19px;border-radius:15px}
+  .reader-hero h1{font-size:clamp(32px,9.2vw,40px);line-height:1.14}
+  .reader-hero-copy>p{margin-top:15px;font-size:15px;line-height:1.8}
+  .reader-kicker{margin-bottom:16px;font-size:9px}
+  .reader-crumb{font-size:10.5px}
+  .reader-meta span{font-size:8.5px}
+  .reader-proof-row p{font-size:12px}
+  .reader-proof-foot{font-size:10px}
+  .reader-jump{padding:7px 8px;gap:8px}
+  .reader-jump>span{font-size:8px}
+  .reader-jump button{padding:6px 8px;font-size:11px}
+  .reader-flow>.blk,.reader-flow>section.blk{padding:27px 0 6px}
+  .reader-flow .blk h2{grid-template-columns:34px minmax(0,1fr);gap:10px;margin-bottom:16px;font-size:23px}
+  .reader-flow .blk h2 i{width:32px;height:32px;font-size:12px}
+  .reader-flow .blk h3{margin-top:24px;font-size:19px}
+  .reader-flow .blk>p,.reader-flow .blk>ul>li,.reader-flow .blk>ol>li,.reader-flow .blk .hb p,.reader-flow .blk .hb li{font-size:var(--doc-size);line-height:var(--doc-leading)}
+  .reader-flow .callout{margin:20px 0;padding:16px 15px 16px 49px}
+  .reader-flow .callout::before{left:14px;top:17px}
+  .reader-flow .callout::after{left:49px}
+  .reader-flow .callout b,.reader-flow .callout p{font-size:14.5px}
+  .reader-flow .res-table table{min-width:560px;font-size:13px}
+  .reader-flow pre.code,.reader-flow .code{padding:15px;font-size:12px;line-height:1.75}
+  .reader-flow .topic-links a{grid-template-columns:1fr;gap:3px}
+  .reader-flow .topic-links span{text-align:left}
+  .reader-flow .topic-demo{padding:13px}
+  .theme-index,.learning.lh,.med-directory,.toolkit{padding:10px 14px 52px}
+  .theme-hero-copy,.theme-hero-question{padding:22px 20px}
+  .theme-hero h1{font-size:36px}
+  .theme-hero-lead{font-size:15px}
+  .theme-hero-meta{font-size:11px}
+  .theme-subnav button{font-size:12px}
+  .theme-section-head h2{font-size:23px}
+  .theme-section-head p{font-size:13px}
+  .theme-scene-head h3{font-size:24px}
+  .theme-scene-head p{font-size:14.5px}
+  .scene-brief-card>p{font-size:14.5px}
+  .scene-ai-apps li b{font-size:14px}
+  .scene-ai-apps li p{font-size:13px}
+  .scene-role b{font-size:13.5px}
+  .scene-role span{font-size:12.5px}
+  .scene-run-panel h4{font-size:20px}
+  .scene-run-row p,.scene-run-gate span{font-size:13px}
+  .scene-stop p{font-size:14px}
+  .theme-article-row-title{font-size:16px}
+  .theme-article-row-question{font-size:13.5px}
+  .theme-article-row-outcome{font-size:12.5px}
+  .learning-intro{padding-top:26px}
+  .learning-intro h1{font-size:35px}
+  .learning-intro p{font-size:15px}
+  .lh-system-flow{grid-template-columns:1fr 1fr}
+  .lh-system-side p{font-size:14px}
+  .lh-head{display:block}
+  .lh-head h2{font-size:24px}
+  .lh-head p{margin-top:7px;font-size:14px}
+  .lh-path>p,.lh-taskmap p{font-size:14.5px}
+  .lh-demo-card h3{font-size:22px}
+  .lh-demo-card header p{font-size:14px}
+  .med-directory .med-library-intro,.toolkit .lab-intro{padding:24px 19px}
+  .med-directory .med-library-intro h1,.toolkit .lab-intro h1{font-size:34px}
+  .med-directory .med-library-intro>p,.toolkit .lab-intro .page-lead{font-size:14.5px}
+  .med-directory .med-record-text h2{font-size:17px}
+  .med-directory .med-record-text>p{font-size:13.5px}
+  .toolkit .tk-card h3{font-size:18px}
+  .toolkit .tk-sub{font-size:13px}
+  .evidence-home .hero{padding-top:42px;padding-bottom:46px}
+  .evidence-home .hero-lead{font-size:15.5px}
+  .evidence-home .task-row a{font-size:11.5px}
+  .evidence-home .section-shell{padding-block:58px}
+  .evidence-home .section-heading p{font-size:14.5px}
+  .evidence-home .workflow-step p,.evidence-home .topic-card p{font-size:14px}
+  .evidence-home .ledger-row b{font-size:16px}
+  .evidence-home .ledger-row small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reader-hero,.med-directory .med-library-intro,.toolkit .lab-intro{animation:none!important}
+  .reader-flow>.blk,.reader-flow>section.blk{transition:none!important}
+}
 
 .static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}</style>
 </head>
@@ -4108,21 +4451,6 @@ body.reader-ready .reader-flow>.blk.in,body.reader-ready .reader-flow>section.bl
     <p>每个结论，都要能回到材料、字段或验收条件。</p>
   </div></aside>
       <div class="reader-flow">
-        <section class="article-preview" aria-label="读之前">
-    <div class="ap-head"><span>读之前</span><small>系统评价 · 合并算例 · 构造研究 · 约 15 分钟</small></div>
-    <div class="ap-grid">
-      <div><small>适读对象</small><p>准备做系统评价或投稿的本科生、研究生</p></div>
-      <div><small>数据性质</small><p>模拟“出院后随访方案是否减少再入院”的干预评价。所有检索数及 R01–R04 四项研究均为虚构，不能当作已检索文献或真实干预证据。本文实际核对了构造事件表的合并算例。</p></div>
-      <div><small>可复核产物</small><p>检索流转 240→6 篇报告/4 项研究、提取字段表、RR 0.647（近似区间 0.500–0.839）的算例、森林图与 PRISMA 图安排。</p></div>
-    </div>
-  </section>
-        <div class="medv-brief reader-brief">
-          <div><small>医学问题</small><p>出院后结构化随访能否减少再入院，四项研究能不能合并，合并出来的数字是什么。</p></div>
-          <div><small>会展示的完整过程</small><p>写方案 → 逐库检索并留日志 → 去重与双人筛选 → 提取与偏倚评价 → 合并算例 → 森林图与解释。</p></div>
-          <div><small>可以看到的成果</small><p>检索流转 240→6 篇报告/4 项研究、提取字段表、RR 0.647（近似区间 0.500–0.839）的算例、森林图与 PRISMA 图安排。</p></div>
-        </div>
-        <div class="callout warn medv-nature"><b>场景性质</b><p>模拟“出院后随访方案是否减少再入院”的干预评价。所有检索数及 R01–R04 四项研究均为虚构，不能当作已检索文献或真实干预证据。本文实际核对了构造事件表的合并算例。</p></div>
-        <p class="medv-note">系统评价 · 合并算例 · 构造研究 · 约 15 分钟</p>
         <section data-reader-index="1" class="blk reader-section in is-active" id="sec-problem"><h2 id="toc-0"><i>01</i>问题</h2><p>团队把问题限定为成年出院患者、结构化随访方案、常规照护和规定时间窗内再入院，纳入相应随机试验。不同病种、干预强度和随访长度是否适合合并，先在方案中说明，而不是把题名含“随访”的文章全部放进同一森林图。</p>
 <p>研究方案还规定数据库、注册平台、日期与语言范围、结局优先顺序、重复报告处理、偏倚评价、效应指标和综合方法。注册是否适用、何时完成以及后续偏离都如实报告。</p></section><section data-reader-index="2" class="blk reader-section in" id="sec-materials"><h2 id="toc-1"><i>02</i>材料来源</h2><p>检索从 <a href="https://pubmed.ncbi.nlm.nih.gov/help/" target="_blank" rel="noopener">PubMed 官方指南</a>核对字段与主题词，按问题补充其他适用数据库和试验注册记录。检索式在各平台单独适配，保存平台、完整式子、运行日期、限制和实际命中数。本文没有执行该题目的正式检索，所以下面流程中的数字只承担算例作用。</p>
 <p>题录以 NBIB、RIS 等格式导出，全文单独保存来源和许可，证据表定位到页码、表格或段落。PubMed 元数据不等于可自由转载全文；同一试验的论文、会议报告和注册结果需要关联到同一个 <code>study_id</code>。</p>
