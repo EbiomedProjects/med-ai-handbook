@@ -4418,6 +4418,166 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
   .reader-hero,.med-directory .med-library-intro,.toolkit .lab-intro{animation:none!important}
   .reader-flow>.blk,.reader-flow>section.blk{transition:none!important}
 }
+/* ================= Documentation System v4 · product-grade handbook ================= */
+:root{
+  --ds-max:1240px;--ds-reading:760px;--ds-radius:12px;
+  --ds-rule:var(--rw-line,var(--line));--ds-rule-strong:var(--rw-line-strong,var(--line-strong));
+  --ds-ink:var(--rw-ink,var(--txt));--ds-dim:var(--rw-dim,var(--dim));--ds-muted:var(--rw-muted,var(--muted));
+  --ds-panel:var(--rw-panel,var(--surface));--ds-paper:var(--rw-paper,var(--bg));
+  --ds-accent:var(--rw-coral,var(--acc));--ds-signal:var(--rw-acid,var(--acc-fill));
+}
+.med-page .topbar{border-bottom:1px solid var(--med-line);box-shadow:none}
+.med-page .sidebar{width:264px;padding:20px 14px 64px}
+.med-page .sb-top a,.med-page .sb-wf{min-height:36px;font-size:13.5px;line-height:1.45}
+.med-page .sb-group-lbl{font-size:10.5px;letter-spacing:.1em}
+.med-page .sb-outline button{font-size:13px;line-height:1.5}
+
+/* Documentation landing: no sidebar, one clear entry path, one worked example. */
+@media(min-width:901px){
+  body.home-page .shell{display:block}
+  body.home-page .sidebar{display:none}
+}
+.evidence-home{background:var(--ew-paper)}
+.evidence-home .hero{grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:56px;max-width:var(--ds-max);min-height:0;padding:58px 32px 52px}
+.evidence-home .hero::before{opacity:.28}
+.evidence-home .hero::after{right:-220px;top:-120px;width:520px;height:520px;opacity:.55}
+.evidence-home .issue-line{margin-bottom:22px;font-size:10.5px;letter-spacing:.1em}
+.evidence-home .hero h1{font-size:clamp(40px,4vw,56px);line-height:1.12;letter-spacing:-.04em}
+.evidence-home .hero-lead{max-width:62ch;margin-top:20px;font-size:17px;line-height:1.85}
+.evidence-home .command-search{max-width:680px;margin-top:26px;border-radius:12px;box-shadow:none}
+.evidence-home .command-search:focus-within{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ew-coral) 18%,transparent)}
+.evidence-home .task-row a{padding:8px 12px;border-radius:8px;background:var(--ew-panel)}
+.evidence-home .hero-product{perspective:none}
+.evidence-home .product-window{transform:none!important;border-radius:14px;box-shadow:0 24px 60px -42px rgba(18,33,28,.55)}
+.evidence-home .floating-proof{display:none}
+.evidence-home .hero-stats{max-width:680px;margin-top:28px}
+.evidence-home .hero-stats strong{font-size:30px}
+.evidence-home .hero-stats span{font-size:12px}
+.evidence-home .signal-strip{border-block:1px solid var(--ew-line);background:transparent}
+.evidence-home .signal-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(var(--ds-max),calc(100% - 64px));margin:auto;padding:0;animation:none!important}
+.evidence-home .signal-track>span{display:flex;align-items:center;gap:10px;padding:15px 18px;border-right:1px solid var(--ew-line);color:var(--ew-dim);font-size:13px;font-weight:600;white-space:normal}
+.evidence-home .signal-track>span:last-child{border-right:0}
+.evidence-home .signal-track span::after{content:none}
+.evidence-home .signal-track b{color:var(--ew-coral);font:700 10px/1 var(--mono)}
+.evidence-home .section-shell{width:min(var(--ds-max),100%);margin-inline:auto;padding:72px 32px}
+.evidence-home .section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.52fr);gap:48px;align-items:end;margin-bottom:34px}
+.evidence-home .section-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:-.03em}
+.evidence-home .section-heading p{max-width:46ch;margin:0;font-size:15px;line-height:1.8}
+.evidence-home .workflow{background:transparent;color:var(--ew-ink)}
+.evidence-home .workflow .section-kicker{color:var(--ew-coral)}
+.evidence-home .workflow .section-heading h2{color:var(--ew-ink)}
+.evidence-home .workflow .section-heading p{color:var(--ew-dim)}
+.evidence-home .workflow-step h3{color:var(--ew-ink)}
+.evidence-home .workflow-step p{color:var(--ew-dim)}
+.evidence-home .workflow-step .step-top span{color:var(--ew-muted)}
+.evidence-home .workflow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--ew-line-strong)}
+.evidence-home .workflow-step{min-height:0;padding:24px 22px 26px;border:0;border-right:1px solid var(--ew-line);border-radius:0;background:transparent;box-shadow:none}
+.evidence-home .workflow-step:last-child{border-right:0}
+.evidence-home .workflow-step:hover{transform:none;box-shadow:none}
+.evidence-home .step-top{margin-bottom:18px}
+.evidence-home .step-top span{font-size:10px;letter-spacing:.1em}
+.evidence-home .step-top b{font-size:13px;color:var(--ew-coral)}
+.evidence-home .workflow-step h3{font:650 19px/1.45 var(--sans);letter-spacing:-.01em}
+.evidence-home .workflow-step p{font-size:14.5px;line-height:1.8}
+.evidence-home .step-visual{display:none}
+.evidence-home .theme-directory{border-top:1px solid var(--ew-line-strong)}
+.evidence-home .atlas{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:48px;align-items:start}
+.evidence-home .atlas .section-heading{display:block;margin:0;position:sticky;top:96px}
+.evidence-home .atlas .section-heading p{margin-top:16px}
+.evidence-home .theme-directory-row{display:grid;grid-template-columns:54px minmax(0,1fr) 210px;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--ew-line)}
+.evidence-home .theme-directory-no{padding-top:4px;color:var(--ew-coral);font:700 12px/1 var(--mono)}
+.evidence-home .theme-directory-title{display:inline-block;color:var(--ew-ink);font:650 21px/1.4 var(--sans);letter-spacing:-.015em}
+.evidence-home .theme-directory-title:hover{color:var(--ew-coral)}
+.evidence-home .theme-directory-main p{max-width:70ch;margin:7px 0 0;color:var(--ew-dim);font-size:14.5px;line-height:1.8}
+.evidence-home .theme-directory-meta{display:flex;flex-direction:column;align-items:flex-end;gap:9px;padding-top:3px;color:var(--ew-muted);font-size:12.5px}
+.evidence-home .theme-directory-meta a{color:var(--ew-ink);font-weight:650}
+.evidence-home .theme-directory-meta a:hover{color:var(--ew-coral)}
+.evidence-home .topics-grid{gap:20px}
+.evidence-home .topic-card{min-height:0;padding:22px;border-radius:var(--ds-radius);background:var(--ew-panel);box-shadow:none}
+.evidence-home .topic-card:hover{transform:none;border-color:var(--ew-line-strong);box-shadow:0 18px 40px -32px rgba(18,33,28,.4)}
+.evidence-home .topic-card h3{margin:14px 0 9px;font:650 20px/1.45 var(--sans);letter-spacing:-.015em}
+.evidence-home .topic-card p{font-size:14px;line-height:1.8}
+.evidence-home .topic-visual{min-height:132px;margin-top:18px;border-radius:10px}
+.evidence-home .topic-link{margin-top:18px}
+.evidence-home .closing{border-top:1px solid var(--ew-line);background:transparent;padding:56px 32px 64px}
+.evidence-home .closing-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:min(var(--ds-max),100%);margin:auto}
+.evidence-home .closing-inner h2{color:var(--ew-ink);font-size:clamp(30px,3vw,40px);line-height:1.2}
+.evidence-home .closing-inner p{max-width:56ch;margin:12px 0 0;color:var(--ew-dim);font-size:15px;line-height:1.8}
+.evidence-home .closing-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+.evidence-home .closing-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:650}
+.evidence-home .closing-primary{background:var(--ew-ink);color:var(--ew-paper)!important}
+.evidence-home .closing-primary:hover{background:var(--ew-coral);color:#fff!important}
+.evidence-home .closing-secondary{border:1px solid var(--ew-line-strong);color:var(--ew-ink)!important}
+.evidence-home .closing-secondary:hover{border-color:var(--ew-ink)}
+
+/* Long-form pages: technical headings, quiet tables, explicit code affordances. */
+.reader-flow .blk h2{display:block;margin-bottom:22px;padding:0;border:0;font:650 clamp(26px,2.3vw,31px)/1.32 var(--sans);letter-spacing:-.02em}
+.reader-flow .blk h2 i{display:block;width:auto;height:auto;margin:0 0 9px;padding:0;border-radius:0;background:transparent;color:var(--rw-coral);font:700 11px/1 var(--mono);letter-spacing:.12em}
+.reader-flow .blk.is-active h2 i,.reader-flow>section.blk.is-active h2 i{background:transparent;color:var(--rw-coral)}
+.reader-flow .blk h3{font:650 20px/1.5 var(--sans);letter-spacing:-.01em}
+.reader-flow .res-table{border:1px solid var(--rw-line);border-radius:10px;background:var(--rw-panel)}
+.reader-flow .res-table table{font-size:14px}
+.reader-flow .res-table th{padding:11px 12px;border-bottom:2px solid var(--rw-ink);background:transparent;color:var(--rw-ink);font-size:11px;letter-spacing:.06em}
+.reader-flow .res-table td{padding:12px;border-bottom:1px solid var(--rw-line);background:transparent}
+.reader-flow .res-table tbody tr:last-child td{border-bottom:0}
+.reader-flow .res-table td{font-variant-numeric:tabular-nums}
+.reader-flow .res-table:focus-visible{outline:2px solid var(--rw-coral);outline-offset:2px}
+.reader-flow pre.res-pre{position:relative;padding-right:76px;border-radius:10px;background:var(--rw-panel)}
+.reader-flow .doc-copy-button{position:absolute;top:10px;right:10px;z-index:2;padding:5px 9px;border:1px solid var(--rw-line-strong);border-radius:6px;background:var(--rw-paper);color:var(--rw-dim);font:600 11px/1.3 var(--sans);cursor:pointer}
+.reader-flow .doc-copy-button:hover{border-color:var(--rw-ink);color:var(--rw-ink)}
+.reader-flow .doc-copy-button:focus-visible{outline:2px solid var(--rw-coral);outline-offset:2px}
+.reader-flow .callout{border-radius:8px}
+.reader-rail-nav button{font-size:13.5px}
+
+/* Agent scenes read as a runbook: brief, roles, trace, artifact, stop. */
+.theme-agent-scene-section .scene-brief-grid{align-items:start}
+.theme-agent-scene-section .scene-brief-card,.theme-agent-scene-section .scene-ai-apps,.theme-agent-scene-section .scene-artifact{border-radius:8px;box-shadow:none}
+.theme-agent-scene-section .scene-brief-card{justify-content:flex-start;padding:22px 24px}
+.theme-agent-scene-section .scene-brief-card>p{max-width:62ch}
+.theme-agent-scene-section .scene-role-strip{gap:0;border-block:1px solid var(--line-strong)}
+.theme-agent-scene-section .scene-role-strip>i{padding:0 6px}
+.theme-agent-scene-section .scene-role{padding:18px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent}
+.theme-agent-scene-section .scene-role:last-of-type{border-right:0}
+.theme-agent-scene-section .scene-role small{font-size:9.5px}
+.theme-agent-scene-section .scene-role b{font-size:15px}
+.theme-agent-scene-section .scene-role span{font-size:13.5px;line-height:1.7}
+.theme-agent-scene-section .scene-run-console{border-radius:8px;box-shadow:none}
+.theme-agent-scene-section .scene-run-panel h4{font-family:var(--sans);font-weight:650}
+.theme-agent-scene-section .scene-stop{border-radius:6px}
+
+@media(max-width:1080px){
+  .evidence-home .hero{grid-template-columns:1fr;gap:38px}
+  .evidence-home .hero-product{max-width:760px}
+  .evidence-home .section-heading{grid-template-columns:1fr;gap:14px}
+  .evidence-home .atlas{grid-template-columns:1fr;gap:28px}
+  .evidence-home .atlas .section-heading{position:static}
+  .evidence-home .workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evidence-home .workflow-step:nth-child(2){border-right:0}
+  .evidence-home .workflow-step:nth-child(-n+2){border-bottom:1px solid var(--ew-line)}
+}
+@media(max-width:720px){
+  .evidence-home .hero{padding:38px 18px 34px}
+  .evidence-home .hero h1{font-size:clamp(34px,10vw,42px)}
+  .evidence-home .hero-lead{font-size:15.5px}
+  .evidence-home .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+  .evidence-home .hero-stats div:nth-child(3){padding-left:0;border-left:0}
+  .evidence-home .signal-track{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .evidence-home .signal-track>span:nth-child(2){border-right:0}
+  .evidence-home .signal-track>span:nth-child(-n+2){border-bottom:1px solid var(--ew-line)}
+  .evidence-home .section-shell{padding:54px 18px}
+  .evidence-home .workflow-grid{grid-template-columns:1fr}
+  .evidence-home .workflow-step,.evidence-home .workflow-step:nth-child(2){border-right:0;border-bottom:1px solid var(--ew-line)}
+  .evidence-home .workflow-step:last-child{border-bottom:0}
+  .evidence-home .theme-directory-row{grid-template-columns:38px minmax(0,1fr);gap:8px 14px}
+  .evidence-home .theme-directory-meta{grid-column:2;align-items:flex-start;flex-direction:row;gap:14px;padding-top:0}
+  .evidence-home .topics-grid{grid-template-columns:1fr}
+  .evidence-home .closing{padding:44px 18px 52px}
+  .evidence-home .closing-inner{display:block}
+  .evidence-home .closing-actions{margin-top:24px}
+  .reader-flow pre.res-pre{padding-right:15px;padding-top:44px}
+  .theme-agent-scene-section .scene-role-strip{border-block:0}
+  .theme-agent-scene-section .scene-role{border-right:0;border-bottom:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -11771,14 +11931,6 @@ function renderHome() {
     [MED_SOURCES.length, t("资料入口", "source entries")],
     [TOOLKIT_DATASETS.length, t("数据库接口", "database APIs")]
   ];
-  const themes = [
-    ["clinical", t("临床与人群", "Clinical")],
-    ["omics", t("基础与组学", "Lab & omics")],
-    ["imaging", t("影像与模型", "Imaging")],
-    ["evidence", t("循证与写作", "Evidence")],
-    ["communication", t("教学与沟通", "Communication")],
-    ["distill", t("协作与复盘", "Collaboration")]
-  ];
   const ledger = [
     ["read", "#/map", t("医学主题", "Medical themes"), t("临床、组学、影像、循证、沟通、协作", "Clinical, omics, imaging, evidence, communication, collaboration"), t("从问题进入完整正文", "Enter full articles through real questions"), String(MED_THEMES.length).padStart(2, "0")],
     ["read", "#/map", t("完整正文", "Full articles"), t("材料来源、流程、产物与核对", "Sources, workflow, outputs, and checks"), t("不是摘要卡片，是可复算过程", "Recomputable process, not summary cards"), String(articleCount)],
@@ -11790,9 +11942,9 @@ function renderHome() {
   return `<div class="med-wrap evidence-home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI FIELD NOTES</span><span>VOL. 07 / 2026</span><button class="ew-command-open" type="button" data-command-open aria-label="${escAttr(t("打开快速搜索", "Open quick search"))}">⌘K <span>${t("快速搜索", "Quick search")}</span></button></div>
-        <h1 id="hero-title"><span class="line"><span>${t("把答案，", "Turn answers,")}</span></span><span class="line"><span>${t("变成<em>可核对</em>的证据。", "into <em>checkable</em> evidence.")}</span></span></h1>
-        <p class="hero-lead">${t("不是再给你一份 AI 摘要，而是把问题、来源、抽取和验收放在同一张工作台上。六个医学主题，三十一篇完整正文，每一步都知道自己从哪里来。", "Not another AI summary. A workbench where the question, sources, extraction, and checks stay together. Six medical themes and 31 full articles, with every step traced back to its origin.")}</p>
+        <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI DOCUMENTATION</span><span>${t("6 个主题 · 31 篇正文", "6 THEMES · 31 ARTICLES")}</span><button class="ew-command-open" type="button" data-command-open aria-label="${escAttr(t("打开快速搜索", "Open quick search"))}">⌘K <span>${t("快速搜索", "Quick search")}</span></button></div>
+        <h1 id="hero-title"><span class="line"><span>${t("医学 AI 文档，", "Medical AI documentation,")}</span></span><span class="line"><span>${t("从真实问题走到<em>可核对</em>的证据。", "from real questions to <em>checkable</em> evidence.")}</span></span></h1>
+        <p class="hero-lead">${t("六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。", "Six medical themes, 31 full articles, and three verifiable topics. Enter through a real question, then move through sources, workflow, code, and checks. Agents execute and review independently; people approve.")}</p>
         <form id="med-home-search" class="command-search" role="search">
           <span class="search-glyph" aria-hidden="true">⌕</span>
           <input type="search" name="q" inputmode="search" aria-label="${escAttr(t("查找医学资源", "Search medical resources"))}" placeholder="${escAttr(t("搜解剖、指南、统计或 PubMed…", "Search anatomy, guidelines, stats, or PubMed…"))}">
@@ -11846,12 +11998,12 @@ function renderHome() {
       </div>
     </section>
 
-    <div class="signal-strip" aria-hidden="true"><div class="signal-track">
-      <span>QUESTION → SOURCE → EXTRACT → VERIFY</span><span>TRACEABLE EVIDENCE</span><span>REPRODUCIBLE BY DESIGN</span><span>HUMAN IN THE LOOP</span><span>QUESTION → SOURCE → EXTRACT → VERIFY</span><span>TRACEABLE EVIDENCE</span><span>REPRODUCIBLE BY DESIGN</span><span>HUMAN IN THE LOOP</span>
+    <div class="signal-strip" aria-label="${escAttr(t("证据工作流", "Evidence workflow"))}"><div class="signal-track">
+      <span><b>01</b>${t("问题", "Question")}</span><span><b>02</b>${t("来源", "Source")}</span><span><b>03</b>${t("抽取", "Extract")}</span><span><b>04</b>${t("验收", "Verify")}</span>
     </div></div>
 
     <section class="workflow section-shell" aria-labelledby="workflow-title">
-      <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title">${t("不是更快地说，而是更快地核对。", "Not faster claims. Faster checks.")}</h2></div><p>${t("把真实研究流程压缩成四个可见动作。每个动作都有输入、产物和停止条件，AI 只负责提议，不负责替你批准。", "Four visible actions from a real research workflow. Each has an input, an output, and a stop condition. AI proposes; it never approves for you.")}</p></div>
+      <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title">${t("四步完成一次可复核的 AI 协作。", "Four steps for a reviewable AI collaboration.")}</h2></div><p>${t("每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。", "Each step states its input, output, and stop condition. Execution and review stay separate, and final approval remains human.")}</p></div>
       <div class="workflow-grid">
         <article class="workflow-step reveal" data-step="0"><div class="step-top"><span>ASK</span><b>01</b></div><h3>${t("先把问题说清楚", "Frame the question")}</h3><p>${t("人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。", "Population, intervention, outcome, time window. If the question is vague, stop and add constraints.")}</p><div class="step-visual"><div class="mini-query"><i></i><span>PICO / research question</span></div></div></article>
         <article class="workflow-step reveal d1" data-step="1"><div class="step-top"><span>SOURCE</span><b>02</b></div><h3>${t("让来源排成队", "Line up the sources")}</h3><p>${t("指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。", "Guidelines, papers, datasets, and teaching notes stay distinct. A working link is not a reuse licence.")}</p><div class="step-visual"><div class="mini-sources"><i></i><i></i><i></i></div></div></article>
@@ -11861,11 +12013,13 @@ function renderHome() {
     </section>
 
     <section class="atlas section-shell" id="atlas" aria-labelledby="atlas-title">
-      <div class="atlas-copy reveal"><span class="section-kicker">KNOWLEDGE ATLAS / 06 THEMES</span><h2 id="atlas-title">${t("六个主题，不是六个孤岛。", "Six themes, not six silos.")}</h2><p>${t("临床问题会走到数据，数据会回到证据，证据又必须被讲清楚。点一个节点，看它和谁相连。", "Clinical questions lead to data, data returns to evidence, and evidence must be communicated. Select a node to see its connections.")}</p><div class="atlas-detail" id="atlas-detail" aria-live="polite"><span class="detail-no">THEME 01 / CLINICAL</span><h3>${t("临床与人群研究", "Clinical & population")}</h3><p>${t("从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。", "Cases, cohorts, and population data. Define the unit before cleaning, analysis, and interpretation.")}</p><a href="#/clinical">${t("进入主题", "Enter theme")} →</a></div></div>
-      <div class="atlas-map reveal d1" aria-label="${escAttr(t("六个医学主题关系图", "Map of six medical themes"))}">
-        <svg class="atlas-lines" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="260" x2="108" y2="125"/><line x1="300" y1="260" x2="288" y2="78"/><line x1="300" y1="260" x2="474" y2="130"/><line x1="300" y1="260" x2="492" y2="364"/><line x1="300" y1="260" x2="300" y2="437"/><line x1="300" y1="260" x2="102" y2="374"/><circle cx="300" cy="260" r="4"/></svg>
-        <div class="atlas-center"><div><b>06</b><span>THEMES<br>${articleCount} ARTICLES</span></div></div>
-        ${themes.map(([id, label], i) => `<button class="theme-node node-${id}${i === 0 ? " is-active" : ""}" type="button" data-theme-id="${id}" aria-pressed="${i === 0}"><i></i><span>${label}</span></button>`).join("")}
+      <div class="section-heading reveal"><div><span class="section-kicker">KNOWLEDGE DIRECTORY / 06 THEMES</span><h2 id="atlas-title">${t("六个主题，按问题进入。", "Six themes, entered through real questions.")}</h2></div><p>${t("每个主题都包含完整正文与独立 Agent 项目课。先看问题，再决定读方法、查来源还是直接运行代码。", "Every theme includes full articles and a standalone Agent project class. Start with the question, then choose methods, sources, or runnable code.")}</p></div>
+      <div class="theme-directory reveal d1">
+        ${MED_THEMES.map(th => {
+          const detail = MED_HOME_THEME_DETAILS[th.id];
+          const count = medThemeArticles(th).length;
+          return `<div class="theme-directory-row"><span class="theme-directory-no">${th.no}</span><div class="theme-directory-main"><a class="theme-directory-title" href="#/${th.id}">${t(detail[0], detail[1])}</a><p>${t(detail[3], detail[4])}</p></div><div class="theme-directory-meta"><span>${count} ${t("篇正文", "articles")}</span><a href="#/${th.id}/agent">${t("Agent 项目课", "Agent project class")} →</a></div></div>`;
+        }).join("")}
       </div>
     </section>
 
@@ -11886,7 +12040,7 @@ function renderHome() {
       </div>
     </section>
 
-    <section class="closing"><div class="closing-inner"><h2>${t("从一个真实问题开始。", "Start with a real question.")}</h2><p>${t("不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。", "No coding or installation required to start. Choose a task you need now, then decide which tools it requires.")}</p></div></section>
+    <section class="closing"><div class="closing-inner"><div><h2>${t("从一个真实问题开始。", "Start with a real question.")}</h2><p>${t("不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。", "No coding or installation required to start. Choose a task you need now, then decide which tools it requires.")}</p></div><div class="closing-actions"><a class="closing-primary" href="#/roadmap">${t("打开学习中心", "Open learning center")} →</a><a class="closing-secondary" href="#/clinical">${t("从临床主题开始", "Start with clinical research")}</a></div></div></section>
 
     <dialog class="command-dialog" id="commandDialog" aria-label="${escAttr(t("快速搜索", "Quick search"))}">
       <div class="command-input-row"><span>⌕</span><input id="commandInput" type="search" autocomplete="off" placeholder="${escAttr(t("搜索主题、专题或资源…", "Search themes, topics, or resources…"))}" aria-label="${escAttr(t("搜索主题、专题或资源", "Search themes, topics, or resources"))}"><kbd>ESC</kbd></div>
@@ -13654,6 +13808,44 @@ function normalizeLegacyLinks() {
   });
 }
 
+function initDocSemantics() {
+  const main = document.getElementById("main");
+  if (!main) return;
+  const copyLabel = lang === "en" ? "Copy" : "复制";
+  const copiedLabel = lang === "en" ? "Copied" : "已复制";
+  main.querySelectorAll("pre.res-pre").forEach(pre => {
+    if (pre.querySelector(".doc-copy-button")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "doc-copy-button";
+    button.textContent = copyLabel;
+    button.setAttribute("aria-live", "polite");
+    button.setAttribute("aria-label", lang === "en" ? "Copy code" : "复制代码");
+    button.addEventListener("click", async () => {
+      const clone = pre.cloneNode(true);
+      clone.querySelectorAll("button").forEach(node => node.remove());
+      const ok = await copyText(clone.textContent || "");
+      button.textContent = ok ? copiedLabel : (lang === "en" ? "Select text" : "请手动复制");
+      window.setTimeout(() => { button.textContent = copyLabel; }, 1600);
+    });
+    pre.appendChild(button);
+  });
+  main.querySelectorAll("table").forEach(table => {
+    const heads = [...table.querySelectorAll("thead th")].map(cell => cell.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+    if (heads.length && !table.getAttribute("aria-label")) table.setAttribute("aria-label", lang === "en" ? "Data table" : heads.join(" / "));
+  });
+  const schedule = window.requestAnimationFrame || (callback => setTimeout(callback, 0));
+  schedule(() => {
+    main.querySelectorAll(".res-table").forEach(box => {
+      const table = box.querySelector("table");
+      if (!table || box.scrollWidth <= box.clientWidth + 1) return;
+      box.setAttribute("tabindex", "0");
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", table.getAttribute("aria-label") || (lang === "en" ? "Data table" : "数据表"));
+    });
+  });
+}
+
 function initMedReader() {
   if (typeof window.__medReaderCleanup === "function") {
     try { window.__medReaderCleanup(); } catch (error) {}
@@ -14295,11 +14487,12 @@ function render() {
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学 AI 分享站"; }
   else if (mLearn) { html = renderLearnHub(mLearn[1] || "route"); document.title = "统一学习中心 · 医学 AI 分享站"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
-  else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 把答案变成可核对的证据", "Med AI Hub · turn answers into checkable evidence"); }
+  else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 医学 AI 文档与项目协作手册", "Med AI Hub · medical AI documentation and project collaboration handbook"); }
   else { notFound = true; html = renderNotFound(h); document.title = t("页面未找到", "Page not found") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : (agentTheme ? agentTheme.id : null));
   const medPage = showMedHome || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
   document.body.classList.toggle("med-page", medPage);
+  document.body.classList.toggle("home-page", showMedHome);
   const frontPage = medPage || Boolean(mLearn) || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || h === "agents/patterns" || h === "practice/resources" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
   document.body.classList.toggle("front-page", frontPage);
   const foot = pageFooter(h);
@@ -14399,6 +14592,7 @@ function render() {
       const disclosure = card.closest('.lab-disclosure'); if (disclosure) disclosure.open = true; card.querySelector("details").open = true; card.scrollIntoView({block:"center"}); } }
   initMedRedesign(showMedHome);
   initMedReader();
+  initDocSemantics();
 }
 
 /* ================= 左侧栏本页导航：进度 + 段落跳转 ================= */

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=readability-os-20261206';
+const base = process.env.MED_BASE || 'http://127.0.0.1:8766/app.html?v=documentation-v4-20261209';
 const out = path.join(__dirname, '..', '.workbuddy', 'checks');
 fs.mkdirSync(out, { recursive: true });
 
@@ -111,14 +111,24 @@ async function main() {
       for (const route of ['#/', '#/clinical/nhanes-bmi-sbp', '#/roadmap', '#/roadmap?tab=demo', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/clinical', '#/omics', '#/imaging', '#/evidence', '#/communication', '#/distill', '#/clinical/agent', '#/omics/agent', '#/imaging/agent', '#/evidence/agent', '#/communication/agent', '#/distill/agent', '#/library', '#/toolkit?r=r1']) {
         const state = await go(route);
         assert.ok(state.h1, route + ' has a heading');
+        if (route === '#/') {
+          assert.equal(await cdp.eval(`document.querySelectorAll('.theme-directory-row').length`), 6, route + ' keeps six themes as a documentation directory');
+          assert.ok(await cdp.eval(`!document.querySelector('.atlas-map, .theme-node')`), route + ' no longer uses the decorative radial atlas');
+          assert.ok(await cdp.eval(`document.body.classList.contains('home-page')`), route + ' marks the documentation landing page');
+          assert.equal(await cdp.eval(`getComputedStyle(document.querySelector('.workflow')).backgroundColor`), 'rgba(0, 0, 0, 0)', route + ' workflow is not a dark dashboard band');
+          if (width > 900) assert.equal(await cdp.eval(`getComputedStyle(document.querySelector('.sidebar')).display`), 'none', route + ' desktop landing page hides the global sidebar');
+        }
         if (route === '#/clinical/nhanes-bmi-sbp') {
           assert.equal(await cdp.eval(`document.querySelectorAll('.reader-proof-row').length`), 3, route + ' keeps one three-field evidence contract');
           assert.ok(await cdp.eval(`!document.querySelector('.article-preview, .medv-brief, .medv-nature')`), route + ' does not repeat the contract in the body');
-          const reading = await cdp.eval(`(() => {const p=document.querySelector('.reader-flow .blk > p');const flow=document.querySelector('.reader-flow');const block=document.querySelector('.reader-flow > .blk');return {font:parseFloat(getComputedStyle(p).fontSize),width:flow.getBoundingClientRect().width,bg:getComputedStyle(block).backgroundColor,radius:getComputedStyle(block).borderRadius,jump:getComputedStyle(document.querySelector('.reader-jump')).display,side:getComputedStyle(document.querySelector('.sb-page')).display}})()`);
+          const reading = await cdp.eval(`(() => {const p=document.querySelector('.reader-flow .blk > p');const flow=document.querySelector('.reader-flow');const block=document.querySelector('.reader-flow > .blk');const number=block.querySelector('h2 i');return {font:parseFloat(getComputedStyle(p).fontSize),width:flow.getBoundingClientRect().width,bg:getComputedStyle(block).backgroundColor,radius:getComputedStyle(block).borderRadius,jump:getComputedStyle(document.querySelector('.reader-jump')).display,side:getComputedStyle(document.querySelector('.sb-page')).display,numberBg:getComputedStyle(number).backgroundColor,copy:document.querySelectorAll('.reader-flow .doc-copy-button').length,tableLabel:document.querySelector('.reader-flow table')?.getAttribute('aria-label')||''}})()`);
           assert.ok(reading.font >= 16.5, route + ' body text stays at least 16.5px');
           assert.ok(reading.width <= 761, route + ' body column stays within the readable measure');
           assert.equal(reading.bg, 'rgba(0, 0, 0, 0)', route + ' body sections are not cards');
           assert.equal(reading.radius, '0px', route + ' body sections use editorial rules');
+          assert.equal(reading.numberBg, 'rgba(0, 0, 0, 0)', route + ' section numbers are labels, not filled badges');
+          assert.ok(reading.copy >= 1, route + ' exposes a copy action for code');
+          assert.ok(reading.tableLabel, route + ' tables expose a descriptive accessible label');
           if (width > 900) {
             assert.equal(reading.jump, 'none', route + ' desktop hides the duplicate jump bar');
             assert.equal(reading.side, 'none', route + ' desktop sidebar hides the duplicate page outline');
@@ -208,6 +218,9 @@ async function main() {
   await cdp.eval(`document.querySelector('.reader-flow').scrollIntoView({block:'start'})`);
   await wait(200);
   await shot('article-reader-desktop');
+  await cdp.eval(`Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}})`);
+  await click('.reader-flow .doc-copy-button');
+  assert.match(await cdp.eval(`document.querySelector('.reader-flow .doc-copy-button').textContent`), /已复制/, 'article code copy reports success');
   await go('#/library');
   await shot('library-desktop');
   await go('#/toolkit?r=r1');
@@ -241,7 +254,24 @@ async function main() {
   }
   await shot('learning-demo-english-dark');
 
-  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, readability tokens plus Agent scene tabs/keyboard/copy and learning interactions, 16 screenshots in ${out}`);
+  const origin = new URL(base).origin;
+  for (const [width, height, mobile] of [[1440, 1000, false], [390, 844, true]]) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+    cdp.errors.length = 0;
+    await cdp.eval(`localStorage.setItem('medai.theme','light');localStorage.setItem('medai.lang','zh')`);
+    await cdp.send('Page.navigate', { url: origin + '/index.html?v=documentation-v4-20261209' });
+    await wait(900);
+    const lite = await cdp.eval(`({h1:document.querySelector('#main h1')?.textContent||'',rows:document.querySelectorAll('.theme-directory-row').length,atlas:Boolean(document.querySelector('.atlas-map')),cw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,search:getComputedStyle(document.querySelector('.command-trigger'),'::before').content})`);
+    assert.match(lite.h1, /医学 AI 文档/, 'lite homepage states the documentation purpose');
+    assert.equal(lite.rows, 6, 'lite homepage keeps six themes as a directory');
+    assert.equal(lite.atlas, false, 'lite homepage removes the decorative atlas');
+    assert.ok(lite.sw <= lite.cw, 'lite homepage has no horizontal overflow at ' + width + 'px');
+    if (mobile) assert.match(lite.search, /⌕/, 'lite mobile search trigger keeps a visible glyph');
+    assert.deepEqual(cdp.errors, [], 'lite homepage has no runtime errors');
+    await shot(width > 900 ? 'lite-home-desktop' : 'lite-home-mobile');
+  }
+
+  console.log(`BROWSER OK: ${checks.length} viewport/theme/route checks, documentation landing, readability tokens, code copy, Agent scene tabs/keyboard/copy and learning interactions, 18 screenshots in ${out}`);
   cdp.close();
 }
 main().catch(error => { console.error(error); process.exit(1); });

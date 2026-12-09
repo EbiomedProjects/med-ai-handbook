@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="handbook-edition" content="medical-commons-20261202">
-<title>医学 AI 分享站 · 把答案变成可核对的证据</title>
+<title>医学 AI 分享站 · 医学 AI 文档与项目协作手册</title>
 <meta name="description" content="六个医学主题均含 Agent 项目协作课，另有 31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23d6f85a'/%3E%3Cpath d='M24 49H40' stroke='%23d6f85a' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -285,6 +285,47 @@ body{font-size:16px}
 @media(max-width:620px){
   .hero{padding-top:38px;padding-bottom:48px}.hero-lead{font-size:15.5px}.task-row a{font-size:11.5px}.hero-stats span{font-size:10.5px}.section-shell{padding-block:58px}.section-heading p,.workflow-step p,.topic-card p,.atlas-copy p,.atlas-detail p,.closing p{font-size:14px}.ledger-row b{font-size:16px}.ledger-row small{font-size:11px}
 }
+/* Documentation System v4 · documentation landing */
+:root{--ds-max:1240px;--ds-radius:12px}
+.site-header{height:64px;border-bottom-color:var(--os-line);box-shadow:none}
+.hero{grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:56px;max-width:var(--ds-max);min-height:0;padding:58px 32px 52px}
+.hero::before{opacity:.28}.hero::after{right:-220px;top:-120px;width:520px;height:520px;opacity:.55}
+.issue-line{margin-bottom:22px;font-size:10.5px;letter-spacing:.1em}
+.hero h1{font-size:clamp(40px,4vw,56px);line-height:1.12;letter-spacing:-.04em}
+.hero-lead{max-width:62ch;margin-top:20px;font-size:17px;line-height:1.85}
+.command-search{max-width:680px;margin-top:26px;border-radius:12px;box-shadow:none}
+.command-search:focus-within{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--os-coral) 18%,transparent)}
+.task-row a{padding:8px 12px;border-radius:8px;background:var(--os-panel)}
+.hero-product{perspective:none}.product-window{transform:none!important;border-radius:14px;box-shadow:0 24px 60px -42px rgba(18,33,28,.55)}
+.floating-proof{display:none}.hero-stats{max-width:680px;margin-top:28px}.hero-stats strong{font-size:30px}.hero-stats span{font-size:12px}
+.signal-strip{border-block:1px solid var(--os-line);background:transparent}
+.signal-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(var(--ds-max),calc(100% - 64px));margin:auto;padding:0;animation:none!important}
+.signal-track>span{display:flex;align-items:center;gap:10px;padding:15px 18px;border-right:1px solid var(--os-line);color:var(--os-dim);font-size:13px;font-weight:600;white-space:normal}
+.signal-track>span:last-child{border-right:0}.signal-track span::after{content:none}.signal-track b{color:var(--os-coral);font:700 10px/1 var(--os-mono)}
+.section-shell{width:min(var(--ds-max),100%);margin-inline:auto;padding:72px 32px}
+.section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.52fr);gap:48px;align-items:end;margin-bottom:34px}
+.section-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:-.03em}.section-heading p{max-width:46ch;margin:0;font-size:15px;line-height:1.8}
+.workflow{background:transparent;color:var(--os-ink)}
+.workflow .section-kicker{color:var(--os-coral)}.workflow .section-heading h2{color:var(--os-ink)}.workflow .section-heading p{color:var(--os-dim)}.workflow-step h3{color:var(--os-ink)}.workflow-step p{color:var(--os-dim)}.workflow-step .step-top span{color:var(--os-muted)}
+.workflow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--os-line-strong)}
+.workflow-step{min-height:0;padding:24px 22px 26px;border:0;border-right:1px solid var(--os-line);border-radius:0;background:transparent;box-shadow:none}
+.workflow-step:last-child{border-right:0}.workflow-step:hover{transform:none;box-shadow:none}.step-top{margin-bottom:18px}.step-top span{font-size:10px;letter-spacing:.1em}.step-top b{font-size:13px;color:var(--os-coral)}
+.workflow-step h3{font:650 19px/1.45 var(--os-sans);letter-spacing:-.01em}.workflow-step p{font-size:14.5px;line-height:1.8}.step-visual{display:none}
+.theme-directory{border-top:1px solid var(--os-line-strong)}
+.atlas{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:48px;align-items:start}.atlas .section-heading{display:block;margin:0;position:sticky;top:96px}.atlas .section-heading p{margin-top:16px}
+.theme-directory-row{display:grid;grid-template-columns:54px minmax(0,1fr) 210px;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--os-line)}
+.theme-directory-no{padding-top:4px;color:var(--os-coral);font:700 12px/1 var(--os-mono)}
+.theme-directory-title{display:inline-block;color:var(--os-ink);font:650 21px/1.4 var(--os-sans);letter-spacing:-.015em}.theme-directory-title:hover{color:var(--os-coral)}
+.theme-directory-main p{max-width:70ch;margin:7px 0 0;color:var(--os-dim);font-size:14.5px;line-height:1.8}
+.theme-directory-meta{display:flex;flex-direction:column;align-items:flex-end;gap:9px;padding-top:3px;color:var(--os-muted);font-size:12.5px}.theme-directory-meta a{color:var(--os-ink);font-weight:650}.theme-directory-meta a:hover{color:var(--os-coral)}
+.topics-grid{gap:20px}.topic-card{min-height:0;padding:22px;border-radius:var(--ds-radius);background:var(--os-panel);box-shadow:none}.topic-card:hover{transform:none;border-color:var(--os-line-strong);box-shadow:0 18px 40px -32px rgba(18,33,28,.4)}
+.topic-card h3{margin:14px 0 9px;font:650 20px/1.45 var(--os-sans);letter-spacing:-.015em}.topic-card p{font-size:14px;line-height:1.8}.topic-visual{min-height:132px;margin-top:18px;border-radius:10px}.topic-link{margin-top:18px}
+.closing{border-top:1px solid var(--os-line);background:transparent;padding:56px 32px 64px}.closing-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:min(var(--ds-max),100%);margin:auto;padding:0}
+.closing-inner h2{color:var(--os-ink);font-size:clamp(30px,3vw,40px);line-height:1.2}.closing-inner p{max-width:56ch;margin:12px 0 0;color:var(--os-dim);font-size:15px;line-height:1.8}
+.closing-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}.closing-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:650}
+.closing-primary{background:var(--os-ink);color:var(--os-paper)!important}.closing-primary:hover{background:var(--os-coral);color:#fff!important}.closing-secondary{border:1px solid var(--os-line-strong);color:var(--os-ink)!important}.closing-secondary:hover{border-color:var(--os-ink)}
+@media(max-width:1080px){.hero{grid-template-columns:1fr;gap:38px}.hero-product{max-width:760px}.section-heading{grid-template-columns:1fr;gap:14px}.atlas{grid-template-columns:1fr;gap:28px}.atlas .section-heading{position:static}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-step:nth-child(2){border-right:0}.workflow-step:nth-child(-n+2){border-bottom:1px solid var(--os-line)}}
+@media(max-width:720px){.command-trigger::before{content:"⌕";font-size:17px;color:var(--os-dim)}.issue-line span:last-child{display:none}.hero{padding:38px 18px 34px}.hero h1{font-size:clamp(34px,10vw,42px)}.hero-lead{font-size:15.5px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.hero-stats div:nth-child(3){padding-left:0;border-left:0}.signal-track{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.signal-track>span:nth-child(2){border-right:0}.signal-track>span:nth-child(-n+2){border-bottom:1px solid var(--os-line)}.section-shell{padding:54px 18px}.workflow-grid{grid-template-columns:1fr}.workflow-step,.workflow-step:nth-child(2){border-right:0;border-bottom:1px solid var(--os-line)}.workflow-step:last-child{border-bottom:0}.theme-directory-row{grid-template-columns:38px minmax(0,1fr);gap:8px 14px}.theme-directory-meta{grid-column:2;align-items:flex-start;flex-direction:row;gap:14px;padding-top:0}.topics-grid{grid-template-columns:1fr}.closing{padding:44px 18px 52px}.closing-inner{display:block}.closing-actions{margin-top:24px}}
 </style>
 </head>
 <body>
@@ -319,9 +360,9 @@ body{font-size:16px}
 <div class="evidence-home" id="top">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI FIELD NOTES</span><span>VOL. 07 / 2026</span></div>
-      <h1 id="hero-title"><span class="line"><span data-zh="把答案，" data-en="Turn answers,">把答案，</span></span><span class="line"><span data-zh-html="变成<em>可核对</em>的证据。" data-en-html="into <em>checkable</em> evidence.">变成<em>可核对</em>的证据。</span></span></h1>
-      <p class="hero-lead" data-zh="不是再给你一份 AI 摘要，而是把问题、来源、抽取和验收放在同一张工作台上。六个医学主题，三十一篇完整正文，每一步都知道自己从哪里来。" data-en="Not another AI summary. A workbench where the question, sources, extraction, and checks stay together. Six medical themes and 31 full articles, with every step traced back to its origin.">不是再给你一份 AI 摘要，而是把问题、来源、抽取和验收放在同一张工作台上。六个医学主题，三十一篇完整正文，每一步都知道自己从哪里来。</p>
+      <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI DOCUMENTATION</span><span data-zh="6 个主题 · 31 篇正文" data-en="6 THEMES · 31 ARTICLES">6 个主题 · 31 篇正文</span></div>
+      <h1 id="hero-title"><span class="line"><span data-zh="医学 AI 文档，" data-en="Medical AI documentation,">医学 AI 文档，</span></span><span class="line"><span data-zh-html="从真实问题走到<em>可核对</em>的证据。" data-en-html="from real questions to <em>checkable</em> evidence.">从真实问题走到<em>可核对</em>的证据。</span></span></h1>
+      <p class="hero-lead" data-zh="六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。" data-en="Six medical themes, 31 full articles, and three verifiable topics. Enter through a real question, then move through sources, workflow, code, and checks. Agents execute and review independently; people approve.">六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。</p>
       <form id="med-home-search" class="command-search" role="search">
         <span class="search-glyph" aria-hidden="true">⌕</span>
         <input type="search" name="q" inputmode="search" aria-label="查找医学资源" data-zh-aria="查找医学资源" data-en-aria="Search medical resources" placeholder="搜解剖、指南、统计或 PubMed…" data-zh-placeholder="搜解剖、指南、统计或 PubMed…" data-en-placeholder="Search anatomy, guidelines, stats, or PubMed…">
@@ -379,12 +420,12 @@ body{font-size:16px}
     </div>
   </section>
 
-  <div class="signal-strip" aria-hidden="true"><div class="signal-track">
-    <span>QUESTION → SOURCE → EXTRACT → VERIFY</span><span>TRACEABLE EVIDENCE</span><span>REPRODUCIBLE BY DESIGN</span><span>HUMAN IN THE LOOP</span><span>QUESTION → SOURCE → EXTRACT → VERIFY</span><span>TRACEABLE EVIDENCE</span><span>REPRODUCIBLE BY DESIGN</span><span>HUMAN IN THE LOOP</span>
+  <div class="signal-strip" aria-label="证据工作流" data-zh-aria="证据工作流" data-en-aria="Evidence workflow"><div class="signal-track">
+    <span><b>01</b><span data-zh="问题" data-en="Question">问题</span></span><span><b>02</b><span data-zh="来源" data-en="Source">来源</span></span><span><b>03</b><span data-zh="抽取" data-en="Extract">抽取</span></span><span><b>04</b><span data-zh="验收" data-en="Verify">验收</span></span>
   </div></div>
 
   <section class="workflow section-shell" aria-labelledby="workflow-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title" data-zh="不是更快地说，而是更快地核对。" data-en="Not faster claims. Faster checks.">不是更快地说，而是更快地核对。</h2></div><p data-zh="把真实研究流程压缩成四个可见动作。每个动作都有输入、产物和停止条件，AI 只负责提议，不负责替你批准。" data-en="Four visible actions from a real research workflow. Each has an input, an output, and a stop condition. AI proposes; it never approves for you.">把真实研究流程压缩成四个可见动作。每个动作都有输入、产物和停止条件，AI 只负责提议，不负责替你批准。</p></div>
+    <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title" data-zh="四步完成一次可复核的 AI 协作。" data-en="Four steps for a reviewable AI collaboration.">四步完成一次可复核的 AI 协作。</h2></div><p data-zh="每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。" data-en="Each step states its input, output, and stop condition. Execution and review stay separate, and final approval remains human.">每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。</p></div>
     <div class="workflow-grid">
       <article class="workflow-step reveal" data-step="0"><div class="step-top"><span>ASK</span><b>01</b></div><h3 data-zh="先把问题说清楚" data-en="Frame the question">先把问题说清楚</h3><p data-zh="人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。" data-en="Population, intervention, outcome, time window. If the question is vague, stop and add constraints.">人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。</p><div class="step-visual"><div class="mini-query"><i></i><span>PICO / research question</span></div></div></article>
       <article class="workflow-step reveal d1" data-step="1"><div class="step-top"><span>SOURCE</span><b>02</b></div><h3 data-zh="让来源排成队" data-en="Line up the sources">让来源排成队</h3><p data-zh="指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。" data-en="Guidelines, papers, datasets, and teaching notes stay distinct. A working link is not a reuse licence.">指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。</p><div class="step-visual"><div class="mini-sources"><i></i><i></i><i></i></div></div></article>
@@ -394,16 +435,14 @@ body{font-size:16px}
   </section>
 
   <section class="atlas section-shell" id="atlas" aria-labelledby="atlas-title">
-    <div class="atlas-copy reveal"><span class="section-kicker">KNOWLEDGE ATLAS / 06 THEMES</span><h2 id="atlas-title" data-zh="六个主题，不是六个孤岛。" data-en="Six themes, not six silos.">六个主题，不是六个孤岛。</h2><p data-zh="临床问题会走到数据，数据会回到证据，证据又必须被讲清楚。点一个节点，看它和谁相连。" data-en="Clinical questions lead to data, data returns to evidence, and evidence must be communicated. Select a node to see its connections.">临床问题会走到数据，数据会回到证据，证据又必须被讲清楚。点一个节点，看它和谁相连。</p><div class="atlas-detail" id="atlas-detail" aria-live="polite"><span class="detail-no">THEME 01 / CLINICAL</span><h3>临床与人群研究</h3><p>从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。</p><a href="app.html#/clinical">进入主题 →</a></div></div>
-    <div class="atlas-map reveal d1" aria-label="六个医学主题关系图" data-zh-aria="六个医学主题关系图" data-en-aria="Map of six medical themes">
-      <svg class="atlas-lines" viewBox="0 0 600 520" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="260" x2="108" y2="125"/><line x1="300" y1="260" x2="288" y2="78"/><line x1="300" y1="260" x2="474" y2="130"/><line x1="300" y1="260" x2="492" y2="364"/><line x1="300" y1="260" x2="300" y2="437"/><line x1="300" y1="260" x2="102" y2="374"/><circle cx="300" cy="260" r="4"/></svg>
-      <div class="atlas-center"><div><b>06</b><span>THEMES<br>31 ARTICLES</span></div></div>
-      <button class="theme-node node-clinical is-active" type="button" data-theme-id="clinical"><i></i><span data-zh="临床与人群" data-en="Clinical">临床与人群</span></button>
-      <button class="theme-node node-omics" type="button" data-theme-id="omics"><i></i><span data-zh="基础与组学" data-en="Lab & omics">基础与组学</span></button>
-      <button class="theme-node node-imaging" type="button" data-theme-id="imaging"><i></i><span data-zh="影像与模型" data-en="Imaging">影像与模型</span></button>
-      <button class="theme-node node-evidence" type="button" data-theme-id="evidence"><i></i><span data-zh="循证与写作" data-en="Evidence">循证与写作</span></button>
-      <button class="theme-node node-communication" type="button" data-theme-id="communication"><i></i><span data-zh="教学与沟通" data-en="Communication">教学与沟通</span></button>
-      <button class="theme-node node-distill" type="button" data-theme-id="distill"><i></i><span data-zh="协作与复盘" data-en="Collaboration">协作与复盘</span></button>
+    <div class="section-heading reveal"><div><span class="section-kicker">KNOWLEDGE DIRECTORY / 06 THEMES</span><h2 id="atlas-title" data-zh="六个主题，按问题进入。" data-en="Six themes, entered through real questions.">六个主题，按问题进入。</h2></div><p data-zh="每个主题都包含完整正文与独立 Agent 项目课。先看问题，再决定读方法、查来源还是直接运行代码。" data-en="Every theme includes full articles and a standalone Agent project class. Start with the question, then choose methods, sources, or runnable code.">每个主题都包含完整正文与独立 Agent 项目课。先看问题，再决定读方法、查来源还是直接运行代码。</p></div>
+    <div class="theme-directory reveal d1">
+      <div class="theme-directory-row"><span class="theme-directory-no">01</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/clinical" data-zh="临床与人群研究" data-en="Clinical & population">临床与人群研究</a><p data-zh="从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。" data-en="Cases, cohorts, and population data. Define the unit before cleaning, analysis, and interpretation.">从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。</p></div><div class="theme-directory-meta"><span data-zh="6 篇正文" data-en="6 articles">6 篇正文</span><a href="app.html#/clinical/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
+      <div class="theme-directory-row"><span class="theme-directory-no">02</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/omics" data-zh="基础实验与组学" data-en="Lab & omics">基础实验与组学</a><p data-zh="样本、计数、差异表达与候选解释；先分清视野、孔、批次、细胞与供者的层级。" data-en="Samples, counts, differential expression, and candidate explanations, with measurement levels kept explicit.">样本、计数、差异表达与候选解释；先分清视野、孔、批次、细胞与供者的层级。</p></div><div class="theme-directory-meta"><span data-zh="4 篇正文" data-en="4 articles">4 篇正文</span><a href="app.html#/omics/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
+      <div class="theme-directory-row"><span class="theme-directory-no">03</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/imaging" data-zh="影像与预测模型" data-en="Imaging & models">影像与预测模型</a><p data-zh="先看分组、时间窗与阈值，再看 AUC、校准和临床效用。" data-en="Check splits, time windows, and thresholds before AUC, calibration, and clinical utility.">先看分组、时间窗与阈值，再看 AUC、校准和临床效用。</p></div><div class="theme-directory-meta"><span data-zh="2 篇正文" data-en="2 articles">2 篇正文</span><a href="app.html#/imaging/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
+      <div class="theme-directory-row"><span class="theme-directory-no">04</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/evidence" data-zh="循证与论文写作" data-en="Evidence & writing">循证与论文写作</a><p data-zh="检索、筛选、森林图与报告规范；每个数字都要能回到来源和口径。" data-en="Search, screening, forest plots, and reporting standards, with every number traced to a source.">检索、筛选、森林图与报告规范；每个数字都要能回到来源和口径。</p></div><div class="theme-directory-meta"><span data-zh="4 篇正文" data-en="4 articles">4 篇正文</span><a href="app.html#/evidence/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
+      <div class="theme-directory-row"><span class="theme-directory-no">05</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/communication" data-zh="教学与健康沟通" data-en="Teaching & communication">教学与健康沟通</a><p data-zh="交班、患者解释、组会与复述确认；把已知、未知和请求分开。" data-en="Handovers, patient explanations, meetings, and teach-back, separating facts, unknowns, and requests.">交班、患者解释、组会与复述确认；把已知、未知和请求分开。</p></div><div class="theme-directory-meta"><span data-zh="9 篇正文" data-en="9 articles">9 篇正文</span><a href="app.html#/communication/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
+      <div class="theme-directory-row"><span class="theme-directory-no">06</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/distill" data-zh="科研协作复盘" data-en="Research collaboration">科研协作复盘</a><p data-zh="泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。" data-en="Leakage, failure modes, errors, and pre-delivery checks turned into reusable acceptance tests.">泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。</p></div><div class="theme-directory-meta"><span data-zh="6 篇正文" data-en="6 articles">6 篇正文</span><a href="app.html#/distill/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
     </div>
   </section>
 
@@ -429,7 +468,7 @@ body{font-size:16px}
     </div>
   </section>
 
-  <section class="closing"><div class="closing-inner"><h2 data-zh="从一个真实问题开始。" data-en="Start with a real question.">从一个真实问题开始。</h2><p data-zh="不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。" data-en="No coding or installation required to start. Choose a task you need now, then decide which tools it requires.">不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。</p></div></section>
+  <section class="closing"><div class="closing-inner"><div><h2 data-zh="从一个真实问题开始。" data-en="Start with a real question.">从一个真实问题开始。</h2><p data-zh="不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。" data-en="No coding or installation required to start. Choose a task you need now, then decide which tools it requires.">不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。</p></div><div class="closing-actions"><a class="closing-primary" href="app.html#/roadmap" data-zh="打开学习中心 →" data-en="Open learning center →">打开学习中心 →</a><a class="closing-secondary" href="app.html#/clinical" data-zh="从临床主题开始" data-en="Start with clinical research">从临床主题开始</a></div></div></section>
 </div>
 </main>
 
@@ -454,29 +493,17 @@ body{font-size:16px}
   function on(target,type,handler,options){target.addEventListener(type,handler,options);cleanups.push(function(){target.removeEventListener(type,handler,options)})}
   function paintTheme(){var dark=root.dataset.theme==="dark";themeBtn.textContent=dark?"☀":"◐";themeBtn.setAttribute("aria-label",dark?(en?"Switch to light mode":"切换到浅色模式"):(en?"Switch to dark mode":"切换到深色模式"));themeBtn.setAttribute("aria-pressed",String(dark))}
   function applyLang(){
-    root.lang=en?"en":"zh-CN";document.title=en?"Med AI Hub · turn answers into checkable evidence":"医学 AI 分享站 · 把答案变成可核对的证据";
+    root.lang=en?"en":"zh-CN";document.title=en?"Med AI Hub · medical AI documentation and project collaboration handbook":"医学 AI 分享站 · 医学 AI 文档与项目协作手册";
     document.querySelectorAll("[data-zh]").forEach(function(el){el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-zh")});
     document.querySelectorAll("[data-zh-html]").forEach(function(el){el.innerHTML=en?el.getAttribute("data-en-html"):el.getAttribute("data-zh-html")});
     document.querySelectorAll("[data-zh-aria]").forEach(function(el){el.setAttribute("aria-label",en?el.getAttribute("data-en-aria"):el.getAttribute("data-zh-aria"))});
     document.querySelectorAll("[data-zh-placeholder]").forEach(function(el){el.setAttribute("placeholder",en?el.getAttribute("data-en-placeholder"):el.getAttribute("data-zh-placeholder"))});
-    langLink.textContent=en?"中文":"EN";langLink.href=en?"?lang=zh":"?lang=en";paintTheme();updateLedgerCount();renderAtlas(activeTheme);
+    langLink.textContent=en?"中文":"EN";langLink.href=en?"?lang=zh":"?lang=en";paintTheme();updateLedgerCount();
   }
   themeBtn.addEventListener("click",function(){var next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("medai.theme",next)}catch(e){}paintTheme()});
   langLink.addEventListener("click",function(){try{localStorage.setItem("medai.lang",en?"zh":"en")}catch(e){}});
   if(params.get("lang")==="zh"||params.get("lang")==="en"){try{localStorage.setItem("medai.lang",params.get("lang"))}catch(e){}}
   if(location.hash&&location.hash!=="#/"&&!location.hash.startsWith("#/?")){location.replace("app.html"+location.hash);return}
-
-  var THEMES={
-    clinical:{no:"01",en:"CLINICAL",zh:"临床与人群研究",enName:"Clinical & population",descZh:"病例、队列与人群数据；用三角色和四步关卡完成一次可复算的 Agent 项目。",descEn:"Cases, cohorts, and population data, with a three-role, four-gate Agent project that can be recomputed."},
-    omics:{no:"02",en:"LAB & OMICS",zh:"基础实验与组学",enName:"Lab & omics",descZh:"样本、计数与差异表达；让 Agent 按样本、批次和供者层级协作并独立复核。",descEn:"Samples, counts, and differential expression, with Agent work organised by sample, batch, and donor level."},
-    imaging:{no:"03",en:"IMAGING & MODELS",zh:"影像与预测模型",enName:"Imaging & models",descZh:"先管患者级划分、时间窗与阈值，再看 AUC；把防泄漏做成项目关卡。",descEn:"Manage patient-level splits, time windows, and thresholds before AUC, with leakage checks as project gates."},
-    evidence:{no:"04",en:"EVIDENCE & WRITING",zh:"循证与论文写作",enName:"Evidence & writing",descZh:"检索、筛选与写作分工；每条主张都能回到来源、流程数字和引用位置。",descEn:"Divide search, screening, and writing, with every claim traced to a source, flow number, and citation."},
-    communication:{no:"05",en:"TEACHING & COMMUNICATION",zh:"教学与健康沟通",enName:"Teaching & communication",descZh:"交班、患教与教学稿；用逐句台账区分事实、计划、未知和明确请求。",descEn:"Handovers, patient education, and teaching drafts, with sentence ledgers for facts, plans, unknowns, and requests."},
-    distill:{no:"06",en:"RESEARCH COLLABORATION",zh:"科研协作复盘",enName:"Research collaboration",descZh:"用 Agent 管版本、断点与交接；新上下文能复跑最小步骤，才算项目闭环。",descEn:"Use agents to manage versions, checkpoints, and handover; the loop closes only when a fresh context can rerun the smallest step."}
-  };
-  var activeTheme="clinical";
-  function renderAtlas(id){var th=THEMES[id]||THEMES.clinical;activeTheme=id;var box=document.getElementById("atlas-detail");box.innerHTML='<span class="detail-no">THEME '+th.no+' / '+th.en+'</span><h3>'+(en?th.enName:th.zh)+'</h3><p>'+(en?th.descEn:th.descZh)+'</p><a href="app.html#/'+id+'">'+(en?"Enter theme":"进入主题")+' →</a>';document.querySelectorAll("[data-theme-id]").forEach(function(btn){btn.classList.toggle("is-active",btn.dataset.themeId===id)})}
-  document.querySelectorAll("[data-theme-id]").forEach(function(btn){btn.addEventListener("click",function(){renderAtlas(btn.dataset.themeId)})});
 
   var consoleTabs=[...document.querySelectorAll("[data-console-tab]")];
   var consolePanels=[...document.querySelectorAll("[data-panel]")];

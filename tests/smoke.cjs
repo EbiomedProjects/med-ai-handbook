@@ -45,10 +45,10 @@ async function main() {
   const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({slug:a.slug, theme:a.theme, title:a.title}))', ctx);
 
   /* ---------- 首页与导航 ---------- */
-  assert.equal(app.document.querySelectorAll('.theme-node[data-theme-id]').length, 6, '首页图谱列出六个医学主题');
+  assert.equal(app.document.querySelectorAll('.theme-directory-row').length, 6, '首页目录列出六个医学主题');
   assert.equal(app.document.querySelectorAll('.task-row a').length, 3, '首页列出三个任务入口');
   assert.equal(app.document.querySelectorAll('.topic-card').length, 3, '首页列出三篇可验收专题');
-  assert.equal(app.document.querySelectorAll('.theme-node[data-theme-id], .task-row a, .topic-card').length, 12, '首页保留六主题、三任务、三专题的真实信息架构');
+  assert.equal(app.document.querySelectorAll('.theme-directory-row, .task-row a, .topic-card').length, 12, '首页保留六主题、三任务、三专题的真实信息架构');
   assert.equal(app.document.querySelector('.latest-home'), null, '首页不再渲染空的“最新推送”占位');
   assert.equal(app.document.querySelectorAll('[data-console-tab]').length, 3, '证据工作台有来源、抽取、验收三个步骤');
   assert.equal(app.document.querySelectorAll('[data-ledger-group]').length, 6, '资源台账覆盖六类真实内容');
@@ -68,7 +68,7 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏保留全部推文入口');
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]').hidden, '无推文时侧栏入口隐藏');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
-  assert.match(app.document.querySelector('#main h1').textContent, /把答案|变成可核对/);
+  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 文档|真实问题/);
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]').getAttribute('href') === '#/map', '四组导航的医学主题落到主题索引');
   for (const th of themes) {
     assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);
