@@ -10,6 +10,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医学 AI 分享站</title>
 <meta name="description" content="六个医学主题均含 Agent 项目协作课，31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。把问题、来源、抽取和验收放在同一张证据工作台上。">
+<link rel="canonical" href="https://ebiomedprojects.github.io/med-ai-handbook/app.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="医学 AI 分享站">
+<meta property="og:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
+<meta property="og:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
+<meta property="og:url" content="https://ebiomedprojects.github.io/med-ai-handbook/app.html">
+<meta property="og:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
+<meta name="twitter:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。">
+<meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -12216,6 +12229,7 @@ function renderMedLibrary(key, query) {
     <a class="med-breadcrumb" href="#/">← 医学 AI 分享站</a>
     <h1>${group ? group[1] : '全站资源总库'}</h1><p>${group ? group[2] : '站内各板块的入口都在这里，另外收了 49 项公开的医学教材、指南和证据库。要找能直接调用的接口，去“数据库与接口”那一页。'}</p>
     <div class="directory-metrics" aria-label="${t("资源规模", "Resource scale")}"><div><b>6</b><span>${t("医学主题", "themes")}</span></div><div><b>31</b><span>${t("完整正文", "articles")}</span></div><div><b>${MED_SOURCES.length}</b><span>${t("资料入口", "sources")}</span></div><div><b>${TOOLKIT_DATASETS.length}</b><span>${t("数据库接口", "APIs")}</span></div></div>
+    <p style="margin:10px 0 0;color:var(--med-dim);font-size:13px;line-height:1.7">${t("口径：6 个主题和 31 篇正文是站内原创内容；135 条资料入口和 109 个数据库接口是对外部资源的登记，按用途分组，不含站内正文。", "Scope: 6 themes and 31 articles are original site content; 135 source entries and 109 database APIs are registered external resources, grouped by use, and do not include site articles.")}</p>
     ${medSearchForm('med-library-search', query, t("搜解剖、指南、统计或 PubMed…", "Search anatomy, guidelines, stats, or PubMed…"))}
     <nav class="med-filter" aria-label="按领域切换">${[['','全部资源'], ...MED_LIBRARY_GROUPS].map(([id,label]) =>
       `<a href="${medLibraryRoute(id)}"${id === (group?.[0] || '') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}<a href="#/library/sources">资料入口总表 · ${MED_SOURCES.length}</a></nav>
@@ -14607,7 +14621,14 @@ function tocBlocksOf() {
     return h.textContent.trim().length > 0;
   });
   const clean = t => t.trim().replace(/\s+/g, " ").replace(/^\d{1,2}(?:\.\d+)?\s+(?=\D)/, "");
-  const headTxt = h => { const c = h.cloneNode(true); c.querySelectorAll("i, .dm-count").forEach(x => x.remove()); return clean(c.textContent); };
+  const headTxt = h => {
+    const c = h.cloneNode(true);
+    c.querySelectorAll("i, .dm-count").forEach(x => x.remove());
+    let txt = clean(c.textContent);
+    const owner = h.closest("article")?.querySelector(".med-owner");
+    if (owner) { const org = clean(owner.textContent); if (org && !txt.includes(org)) txt += " · " + org; }
+    return txt;
+  };
   const out = [];
   let last = "";
   let visited = 0;
@@ -14637,12 +14658,14 @@ function buildToc() {
   tocBlocks.forEach((b, i) => { if (!b.id) b.id = "toc-" + i; });
   const items = picked.list.map((x, i) => x.txt ? { id: x.el.id, txt: x.txt, n: i + 1 } : null).filter(Boolean);
   const truncated = Boolean(picked.truncated);
+  const hasExternal = picked.list.some(x => x.el.querySelector?.("a[target=\"_blank\"]"));
   tocCount = items.length;
   tocLabel = truncated ? items.length + "/" + picked.total + t(" 节", " sections") : items.length + t(" 节", " sections");
   const pageBlock = list.closest(".sb-page");
   if (pageBlock) pageBlock.hidden = !items.length;
   list.innerHTML = items.length
-    ? items.map(it => `<button type="button" data-t="${esc(it.id)}" title="${esc(it.txt)}"><i>${String(it.n).padStart(2, "0")}</i><span>${esc(it.txt)}</span></button>`).join("")
+    ? (hasExternal ? `<div class="sb-none">${t("带 ↗ 的条目指向外部资源，点它只会定位到本页的卡片。", "Items marked ↗ point to external resources; clicking only scrolls to the card on this page.")}</div>` : "")
+      + items.map(it => `<button type="button" data-t="${esc(it.id)}" title="${esc(it.txt)}"><i>${String(it.n).padStart(2, "0")}</i><span>${esc(it.txt)}</span></button>`).join("")
       + (truncated ? `<div class="sb-none">${t(`内容较长，仅列出前 ${items.length} 节。`, `Long page; showing the first ${items.length} sections.`)}</div>` : "")
     : `<div class="sb-none">${t("本页没有可跳转的段落。", "No jump targets on this page.")}</div>`;
   const crumb = $("#sbCrumb");
@@ -15245,5 +15268,19 @@ render();
 
 </script>
 <!-- EN-DICT-END -->
+<script data-share-sync>
+/* Keep share-card titles in sync with the route title. */
+(function(){
+  var titleEl=document.querySelector("title");
+  if(!titleEl||!("MutationObserver" in window))return;
+  function sync(){
+    var value=titleEl.textContent.trim();
+    if(!value)return;
+    document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(function(meta){meta.setAttribute("content",value)});
+  }
+  new MutationObserver(sync).observe(titleEl,{childList:true,characterData:true,subtree:true});
+  sync();
+})();
+</script>
 </body>
 </html>

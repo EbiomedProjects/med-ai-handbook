@@ -6,9 +6,10 @@
     "kicker": "教学与沟通 · SBAR",
     "desc": "一句口语交班如何拆成 S/B/A/R 四段，否定句和缺失信息分别怎么处理。",
     "image": "share-sbar.svg",
+    "imagePng": "share-sbar.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html",
-    "bytes": 399153,
-    "gzip": 78049
+    "bytes": 399386,
+    "gzip": 78083
   },
   {
     "route": "#/evidence/systematic-review-forest",
@@ -17,9 +18,10 @@
     "kicker": "循证与论文写作 · 森林图",
     "desc": "同一组研究输入如何生成图、表、数字，并在手机上读取完整数值表。",
     "image": "share-forest.svg",
+    "imagePng": "share-forest.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html",
-    "bytes": 409578,
-    "gzip": 80906
+    "bytes": 409813,
+    "gzip": 80935
   },
   {
     "route": "#/toolkit?r=r21",
@@ -28,8 +30,9 @@
     "kicker": "数据库、接口与科研工具 · 模板",
     "desc": "问卷反向计分、维度得分与 Cronbach α 的可复制代码、运行输入和验收卡。",
     "image": "share-r21.svg",
+    "imagePng": "share-r21.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/toolkit/r21.html",
-    "bytes": 581101,
-    "gzip": 114689
+    "bytes": 581333,
+    "gzip": 114718
   }
 ]

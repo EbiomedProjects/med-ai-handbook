@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-09",
   "files": [
     "index.html",
     "app.html",
     "search-index.json",
     "sitemap.xml",
-    "assets/en-dict.json",
     "assets/en-dict.js",
     "cases/sbar.html",
     "cases/forest.html",

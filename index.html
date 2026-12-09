@@ -6,6 +6,19 @@
 <meta name="handbook-edition" content="medical-commons-20261202">
 <title>医学 AI 分享站 · 医学 AI 文档与项目协作手册</title>
 <meta name="description" content="六个医学主题均含 Agent 项目协作课，另有 31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
+<link rel="canonical" href="https://ebiomedprojects.github.io/med-ai-handbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="医学 AI 分享站">
+<meta property="og:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
+<meta property="og:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
+<meta property="og:url" content="https://ebiomedprojects.github.io/med-ai-handbook/">
+<meta property="og:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
+<meta name="twitter:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。">
+<meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23d6f85a'/%3E%3Cpath d='M24 49H40' stroke='%23d6f85a' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -291,7 +304,7 @@ body{font-size:16px}
 .hero{grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:56px;max-width:var(--ds-max);min-height:0;padding:58px 32px 52px}
 .hero::before{opacity:.28}.hero::after{right:-220px;top:-120px;width:520px;height:520px;opacity:.55}
 .issue-line{margin-bottom:22px;font-size:10.5px;letter-spacing:.1em}
-.hero h1{font-size:clamp(40px,4vw,56px);line-height:1.12;letter-spacing:-.04em}
+.hero h1{font-size:clamp(38px,3vw,44px);line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
 .hero-lead{max-width:62ch;margin-top:20px;font-size:17px;line-height:1.85}
 .command-search{max-width:680px;margin-top:26px;border-radius:12px;box-shadow:none}
 .command-search:focus-within{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--os-coral) 18%,transparent)}
@@ -326,9 +339,23 @@ body{font-size:16px}
 .closing-primary{background:var(--os-ink);color:var(--os-paper)!important}.closing-primary:hover{background:var(--os-coral);color:#fff!important}.closing-secondary{border:1px solid var(--os-line-strong);color:var(--os-ink)!important}.closing-secondary:hover{border-color:var(--os-ink)}
 @media(max-width:1080px){.hero{grid-template-columns:1fr;gap:38px}.hero-product{max-width:760px}.section-heading{grid-template-columns:1fr;gap:14px}.atlas{grid-template-columns:1fr;gap:28px}.atlas .section-heading{position:static}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-step:nth-child(2){border-right:0}.workflow-step:nth-child(-n+2){border-bottom:1px solid var(--os-line)}}
 @media(max-width:720px){.command-trigger::before{content:"⌕";font-size:17px;color:var(--os-dim)}.issue-line span:last-child{display:none}.hero{padding:38px 18px 34px}.hero h1{font-size:clamp(34px,10vw,42px)}.hero-lead{font-size:15.5px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.hero-stats div:nth-child(3){padding-left:0;border-left:0}.signal-track{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.signal-track>span:nth-child(2){border-right:0}.signal-track>span:nth-child(-n+2){border-bottom:1px solid var(--os-line)}.section-shell{padding:54px 18px}.workflow-grid{grid-template-columns:1fr}.workflow-step,.workflow-step:nth-child(2){border-right:0;border-bottom:1px solid var(--os-line)}.workflow-step:last-child{border-bottom:0}.theme-directory-row{grid-template-columns:38px minmax(0,1fr);gap:8px 14px}.theme-directory-meta{grid-column:2;align-items:flex-start;flex-direction:row;gap:14px;padding-top:0}.topics-grid{grid-template-columns:1fr}.closing{padding:44px 18px 52px}.closing-inner{display:block}.closing-actions{margin-top:24px}}
+/* Audit 2026-12-09 · skip link, mobile nav, strip captions */
+.skip-link{position:fixed;left:0;top:0;z-index:400;padding:10px 16px;border-radius:0 0 10px 0;background:var(--os-ink);color:var(--os-paper);font-size:13px;font-weight:650;transform:translateY(-130%);transition:transform .2s var(--os-ease)}
+.skip-link:focus{transform:none}
+.nav-toggle{display:none}
+.mobile-nav{position:absolute;top:100%;left:0;right:0;z-index:99;display:none;padding:6px 18px 14px;border-bottom:1px solid var(--os-line-strong);background:var(--os-paper);box-shadow:0 26px 48px -34px rgba(18,33,28,.55)}
+.mobile-nav.is-open{display:block}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--os-line);color:var(--os-ink);font-size:15px;font-weight:650}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav a::after{content:"→";color:var(--os-muted);font:600 12px/1 var(--os-mono)}
+.signal-track .signal-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0;font:inherit;letter-spacing:normal;white-space:normal}
+.signal-track .signal-text>span{display:block;padding:0;color:var(--os-ink);font:650 13px/1.4 var(--os-sans);letter-spacing:normal;white-space:normal}
+.signal-track .signal-text small{color:var(--os-muted);font-size:11.5px;font-weight:500;line-height:1.5;letter-spacing:0}
+@media(max-width:1120px){.nav-toggle{display:grid}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <a class="brand" href="#top" aria-label="医学 AI 分享站首页">
@@ -353,7 +380,15 @@ body{font-size:16px}
     <button class="command-trigger" type="button" data-command-open aria-label="打开快速搜索"><span data-zh="快速搜索" data-en="Quick search">快速搜索</span><kbd>⌘K</kbd></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">◐</button>
     <a class="lang-btn" id="lang" href="?lang=en">EN</a>
+    <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开主导航" data-zh-aria="打开主导航" data-en-aria="Open main navigation"><span aria-hidden="true">☰</span></button>
   </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="主导航（移动端）" data-zh-aria="主导航（移动端）" data-en-aria="Main navigation (mobile)">
+    <a href="app.html#/roadmap" data-zh="学习中心" data-en="Learn">学习中心</a>
+    <a href="app.html#/map" data-zh="医学主题" data-en="Themes">医学主题</a>
+    <a href="app.html#/topics" data-zh="可验收专题" data-en="Topics">可验收专题</a>
+    <a href="app.html#/library" data-zh="资料库" data-en="Library">资料库</a>
+    <a href="app.html#/toolkit" data-zh="代码与接口" data-en="Code &amp; APIs">代码与接口</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -365,7 +400,7 @@ body{font-size:16px}
       <p class="hero-lead" data-zh="六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。" data-en="Six medical themes, 31 full articles, and three verifiable topics. Enter through a real question, then move through sources, workflow, code, and checks. Agents execute and review independently; people approve.">六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。</p>
       <form id="med-home-search" class="command-search" role="search">
         <span class="search-glyph" aria-hidden="true">⌕</span>
-        <input type="search" name="q" inputmode="search" aria-label="查找医学资源" data-zh-aria="查找医学资源" data-en-aria="Search medical resources" placeholder="搜解剖、指南、统计或 PubMed…" data-zh-placeholder="搜解剖、指南、统计或 PubMed…" data-en-placeholder="Search anatomy, guidelines, stats, or PubMed…">
+        <input type="search" name="q" inputmode="search" aria-label="查找医学资源" data-zh-aria="查找医学资源" data-en-aria="Search medical resources" placeholder="搜解剖、指南、统计或 PubMed…" data-zh-placeholder="搜解剖、指南、统计或 PubMed…" data-en-placeholder="Search anatomy, guidelines, stats, or PubMed…" data-zh-placeholder-short="搜解剖、指南或 PubMed" data-en-placeholder-short="Search anatomy, guidelines, PubMed">
         <button type="submit"><span data-zh="查资源" data-en="Search">查资源</span><span aria-hidden="true">→</span></button>
       </form>
       <nav class="task-row" aria-label="三个任务入口" data-zh-aria="三个任务入口" data-en-aria="Three task entries">
@@ -421,7 +456,7 @@ body{font-size:16px}
   </section>
 
   <div class="signal-strip" aria-label="证据工作流" data-zh-aria="证据工作流" data-en-aria="Evidence workflow"><div class="signal-track">
-    <span><b>01</b><span data-zh="问题" data-en="Question">问题</span></span><span><b>02</b><span data-zh="来源" data-en="Source">来源</span></span><span><b>03</b><span data-zh="抽取" data-en="Extract">抽取</span></span><span><b>04</b><span data-zh="验收" data-en="Verify">验收</span></span>
+    <span><b>01</b><span class="signal-text"><span data-zh="问题" data-en="Question">问题</span><small data-zh="人群、干预、结局先定下来" data-en="Fix population, intervention, outcome">人群、干预、结局先定下来</small></span></span><span><b>02</b><span class="signal-text"><span data-zh="来源" data-en="Source">来源</span><small data-zh="指南、原文、数据分开标注" data-en="Label guidelines, papers, data apart">指南、原文、数据分开标注</small></span></span><span><b>03</b><span class="signal-text"><span data-zh="抽取" data-en="Extract">抽取</span><small data-zh="只留能回到原文的字段" data-en="Keep only what maps back">只留能回到原文的字段</small></span></span><span><b>04</b><span class="signal-text"><span data-zh="验收" data-en="Verify">验收</span><small data-zh="复算、反例、边界逐项过" data-en="Recompute, test counterexamples">复算、反例、边界逐项过</small></span></span>
   </div></div>
 
   <section class="workflow section-shell" aria-labelledby="workflow-title">
@@ -492,12 +527,13 @@ body{font-size:16px}
   var cleanups=[];
   function on(target,type,handler,options){target.addEventListener(type,handler,options);cleanups.push(function(){target.removeEventListener(type,handler,options)})}
   function paintTheme(){var dark=root.dataset.theme==="dark";themeBtn.textContent=dark?"☀":"◐";themeBtn.setAttribute("aria-label",dark?(en?"Switch to light mode":"切换到浅色模式"):(en?"Switch to dark mode":"切换到深色模式"));themeBtn.setAttribute("aria-pressed",String(dark))}
+  function paintPlaceholder(){var narrow=innerWidth<=620;document.querySelectorAll("[data-zh-placeholder]").forEach(function(el){var short=el.getAttribute(en?"data-en-placeholder-short":"data-zh-placeholder-short");el.setAttribute("placeholder",narrow&&short?short:(en?el.getAttribute("data-en-placeholder"):el.getAttribute("data-zh-placeholder")))})}
   function applyLang(){
     root.lang=en?"en":"zh-CN";document.title=en?"Med AI Hub · medical AI documentation and project collaboration handbook":"医学 AI 分享站 · 医学 AI 文档与项目协作手册";
     document.querySelectorAll("[data-zh]").forEach(function(el){el.textContent=en?el.getAttribute("data-en"):el.getAttribute("data-zh")});
     document.querySelectorAll("[data-zh-html]").forEach(function(el){el.innerHTML=en?el.getAttribute("data-en-html"):el.getAttribute("data-zh-html")});
     document.querySelectorAll("[data-zh-aria]").forEach(function(el){el.setAttribute("aria-label",en?el.getAttribute("data-en-aria"):el.getAttribute("data-zh-aria"))});
-    document.querySelectorAll("[data-zh-placeholder]").forEach(function(el){el.setAttribute("placeholder",en?el.getAttribute("data-en-placeholder"):el.getAttribute("data-zh-placeholder"))});
+    paintPlaceholder();
     langLink.textContent=en?"中文":"EN";langLink.href=en?"?lang=zh":"?lang=en";paintTheme();updateLedgerCount();
   }
   themeBtn.addEventListener("click",function(){var next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("medai.theme",next)}catch(e){}paintTheme()});
@@ -559,6 +595,14 @@ body{font-size:16px}
   function paintProgress(){var max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;progress.style.width=(p*100)+"%"}
   on(window,"scroll",paintProgress,{passive:true});on(window,"resize",paintProgress);paintProgress();
   if(!reduced&&window.matchMedia("(pointer:fine)").matches){var glow=document.createElement("div");glow.className="cursor-glow";glow.setAttribute("aria-hidden","true");document.body.appendChild(glow);var gx=innerWidth/2,gy=innerHeight/2,raf=0;function loop(){glow.style.transform="translate3d("+gx+"px,"+gy+"px,0)";document.body.classList.add("cursor-active");raf=requestAnimationFrame(loop)}on(window,"pointermove",function(e){gx=e.clientX;gy=e.clientY;if(!raf)loop()},{passive:true});on(document,"pointerleave",function(){document.body.classList.remove("cursor-active")});cleanups.push(function(){cancelAnimationFrame(raf);document.body.classList.remove("cursor-active");if(glow.isConnected)glow.remove()})}
+  var navToggle=document.getElementById("navToggle"),mobileNav=document.getElementById("mobileNav");
+  if(navToggle&&mobileNav){
+    function closeNav(){mobileNav.classList.remove("is-open");navToggle.setAttribute("aria-expanded","false")}
+    navToggle.addEventListener("click",function(){var open=mobileNav.classList.toggle("is-open");navToggle.setAttribute("aria-expanded",String(open))});
+    mobileNav.querySelectorAll("a").forEach(function(link){link.addEventListener("click",closeNav)});
+    document.addEventListener("keydown",function(event){if(event.key==="Escape")closeNav()});
+    on(window,"resize",function(){if(innerWidth>1120)closeNav();paintPlaceholder()});
+  }
   window.__medHomeCleanup=function(){cleanups.forEach(function(fn){try{fn()}catch(e){}});document.body.classList.remove("os-ready","cursor-active")};
   applyLang();
 })();
