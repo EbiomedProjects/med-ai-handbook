@@ -9,36 +9,48 @@
 
 | 模块 | 内容 | 入口 |
 |---|---|---|
-| 轻首页 | 首屏只含用途、三个任务入口、SBAR 精选与两条延伸；gzip 约 5.5 KB | `/` |
+| 轻首页 | 首屏主张、四步协作流程、六个主题、三篇专题、入口账（6 项，可按用途筛选）；gzip 约 23 KB | `/` |
 | 完整应用 | 六个主题、31 篇文章、课程、资源、模板与检索 | `app.html#/...` |
 | 医学主题 | 临床与人群、基础实验与组学、影像与预测模型、循证与论文写作、教学与健康沟通、科研协作复盘；每页按“概览 → Agent 协作现场 → 文章目录 → 资源与边界”组织，Agent 项目课独立成页 | `#/clinical` 等；项目课为 `#/clinical/agent` 等 |
 | 三篇专题 | NHANES 分母与权重、SBAR 逐句核验、肺结节阈值与分组 | `#/topics` |
-| 跨栏目检索 | 265 个条目：文章、专题、资源说明、资料入口、模板、课程、Agent 课；十个验收词 | `#/search` |
-| 统一学习中心 | 3 条任务路线、3 组动态示范、11 节站内演示、9 门公开课；不区分师生，不布置练习；专题含验收卡、官方印证资料与可选教学应用包 | `#/roadmap` |
-| 科研模板 | 27 套 Python / R 模板，稳定 ID `r1…r27`；带输入、产物、失败样例与验收卡 | `#/toolkit` |
-| 资源与接口 | 49 张资源卡、135 条资料入口、109 个数据库与接口；有版本/语言/访问/许可/核查字段 | `#/library`、`#/library/sources` |
+| 跨栏目检索 | 265 个条目：文章、专题、资源说明、资料入口、模板、公开课、站内课；十个验收词 | `#/search` |
+| 统一学习中心 | 3 条任务路线、3 组动态示范、11 节站内课程、9 门公开课；不区分师生，不布置练习；专题含验收卡、官方印证资料与可选教学应用包 | `#/roadmap`（`#/agents` 是同一页） |
+| 认识 Agent | 19 节科普正文，按形态、机制、派活、验收、路线五段推进 | `#/agent-guide` |
+| Agent 教程资料库 | 95 条去重入口：公开课 20、官方文档 27、框架与 SDK 23、产品与平台 14、设计与评估 8、先修 3 | `#/agent-guide/sources` |
+| 进阶文章 | 26 篇，按 Agent 配置与科研任务两个模块页分组，读完第 0–3 章再来 | `#/adv` |
+| 数据库、接口与科研工具 | 同一页三个工具箱：109 个医学数据库与 API、27 套 Python / R 模板（稳定 ID `r1…r27`，带输入、产物、失败样例与验收卡）、6 类报告规范速配；可同页全部展开 | `#/toolkit`，模板为 `#/toolkit?r=r21` |
+| 资源与接口 | 49 张资源卡、135 条资料入口；有版本/语言/访问/许可/核查字段 | `#/library`、`#/library/sources` |
 | 预生成正文 | SBAR、森林图、模板 21 的独立静态页，禁用 JavaScript 也能读 | `cases/sbar.html` 等 |
-| 参考标准 | ICMJE / CONSORT-AI / CLAIM / TRIPOD+AI 等 36 条 | `#/refs` |
-| 全部入口 | 站内地址总表 | `#/map` |
+| 官方参考 | ICMJE / CONSORT-AI / CLAIM / TRIPOD+AI 等 36 条，附 AI 披露声明生成器 | `#/refs` |
+| 全部推文 | 按发布时间放新写的文章，位置已留好 | `#/latest` |
+| 开源与许可 | 许可、怎么用、怎么贡献、仓库结构 | `#/open` |
+| 全部入口 | 92 条站内直连路径总表 | `#/map` |
 
 ## 文件结构
 
 ```text
 index.html          轻首页（首屏预算；不含完整应用与词典）
 app.html            完整应用（HTML + CSS + JS；英文词典外置）
+404.html            找不到页面时的兜底页：站内配色、五个栏目入口、noindex
 cases/              预生成静态正文：sbar.html、forest.html
 toolkit/r21.html    预生成模板 21
-assets/share-*.svg  分享图（1200×630）
-assets/share-*.png  分享图 PNG 导出
+brand/              标志板与标志总览（logo-board*.html、*.png）
+assets/share-*.png  分享图 1200×630（og:image 引用这一份）
+assets/share-*.svg  分享图源文件，由 npm run share 导出 PNG
 assets/en-dict.js   英文词典（英文模式按需加载）
+assets/en-dict.json 英文词典 JSON，只给测试与校验用，不进断网包
+assets/fonts/       站内字体子集与字符集清单
 search-index.json   265 条跨栏目索引
-sitemap.xml         规范链接与入口清单
-offline/            断网包（ZIP + manifest）
+sitemap.xml         5 条规范链接：首页、完整应用、三篇预生成页
+robots.txt          抓取说明
+offline/            断网包（ZIP + manifest + 说明）
 build/
   build.cjs         生成静态页、sitemap、检索索引
   validate.cjs      字段、引用、样本流转与检索覆盖校验
   check-learning-browser.cjs  学习中心、文章、专题、六主题 Agent 协作现场、资料库与工具页的浏览器矩阵、可读性与交互验收
   offline.ps1       生成断网 ZIP
+  share-png.cjs     把 assets/share-*.svg 导出为 1200×630 PNG
+  perf.cjs          本机 Fast 3G 仿真三次冷缓存，写入 build/perf.json
 tests/
   smoke.cjs         结构、路由、旧链接、课程与资源
   scan.cjs          52 条主路由与站内锚点
@@ -46,6 +58,7 @@ tests/
   regressions.cjs   搜索转义、稳定模板链接、未知路由、森林图等
   v2.cjs            专题、跨栏目检索、证据契约、登记字段、静态页与预算
 REVIEW.md           五项试读任务与记录表
+修改说明.md          改动记录与口径说明
 ```
 
 ## 本地检查与构建
@@ -69,7 +82,7 @@ npm run test:browser     # 需先启动本地 HTTP 服务与带 9223 调试端�
 - 每个主题的 Agent 现场都包含 `PROJECT BRIEF`、三类主题专属 `AI APPLICATIONS`、项目负责人/执行 Agent/独立复核 Agent 三角色、四步 `AGENT RUN TRACE`、可核验产物片段与停止条件；任务书可复制，运行关卡支持点击和键盘切换。
 - 六个主题都有独立 Agent 项目协作课（`#/{theme}/agent`）：项目负责人、执行 Agent、独立复核 Agent 三角色，任务书、证据盘点、可复核产物、独立验收四步关卡，以及可复制双语任务书、项目交付物、停止条件和相关课程。
 - 统一学习中心不按学生/教师拆分，也不布置练习、作业或打卡；原本需要操作理解的内容改为动态或完整静态示范。
-- 正文采用 Readability OS v3：17px / 1.85 行高、约 760px 阅读列、紧凑证据 Hero 与开放编辑式分节；桌面端只保留一条文内目录，手机端保留紧凑章节跳转，不在正文前重复展示首屏信息。
+- 正文采用 Readability OS v3：16.5px / 1.85 行高、约 820px 阅读列、紧凑证据 Hero 与开放编辑式分节；桌面端只保留一条文内目录，手机端保留紧凑章节跳转，不在正文前重复展示首屏信息。
 - 2026-12-09 起采用 Documentation System v4：首页改为无侧栏的文档入口，六个主题使用可扫描目录替代放射图，四步流程改为静态文档式步骤；正文标题使用技术文档层级，表格改为安静表头，代码块提供复制按钮，Agent 现场按“任务书 → 三角色 → 运行记录 → 产物 → 停止条件”的运行手册组织。
 - NHANES 专题的 12→10→9 与权重是演示值；肺结节评分与分组是合成数据，不构成模型性能或临床结论。
 - 三篇专题的官方资料只支持方法要点，不为站内合成数字、虚构患者或示例分组背书。
@@ -78,6 +91,14 @@ npm run test:browser     # 需先启动本地 HTTP 服务与带 9223 调试端�
 - AI 披露生成器不预填任何事实性声明。
 - 模板分享链接使用稳定 ID（`#/toolkit?r=r21`），筛选、分类和视图状态写进同一地址。
 - 资料入口总表支持按名称或用途检索（`#/library/sources?q=...`），分区跳转保留资料页地址。
+
+## 工程口径
+
+- 分享卡片统一引用 `assets/share-*.png`（1200×630）；SVG 只作源文件，改完图跑 `npm run share`。
+- `sitemap.xml` 只列 5 个真实页面地址，lastmod 取文件修改时间，不把 `#/...` 哈希路由写进去。
+- 英文词典 JSON（`assets/en-dict.json`）只给测试与校验用，断网包只带 `en-dict.js`。
+- 找不到的地址走 `404.html`，页面标 `noindex`。
+- 页面生成日期写进页脚；内容核查日期单独标，不跟生成日期混用。
 
 ## 贡献
 
