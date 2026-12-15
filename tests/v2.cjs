@@ -115,8 +115,25 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
 }
 
 /* 3. Cross-section search and ten acceptance terms. */
+const aiLinks = [...render('#/ai').document.querySelectorAll('.ai-group a')].map(a => a.getAttribute('href'));
+assert.equal(new Set(aiLinks).size, 39);
+assert.equal(render('#/search?type=ai').document.querySelectorAll('.search-result').length, 39);
+for (const href of aiLinks) {
+  const lesson = render(href);
+  const root = lesson.document.querySelector('.ai-class');
+  assert.equal(root.dataset.aiId, href.split('/').pop());
+  for (const target of ['.ai-prompt','.ai-error','.ai-check','.ai-example','.ai-follow']) assert.ok(root.querySelector(target).textContent.trim(), href + target);
+  const full = root.querySelector('.ai-prompt').textContent;
+  root.querySelector('[data-ai-mode="short"]').click();
+  assert.ok(root.querySelector('.ai-prompt').textContent.length < full.length);
+  root.querySelector('[data-ai-mode="template"]').click();
+  assert.match(root.querySelector('.ai-prompt').textContent,/自拟练习材料/);
+  root.querySelector('[data-ai-mode="full"]').click();
+  assert.equal(root.querySelector('.ai-prompt').textContent, full);
+}
+for (const id of ['nhanes-description','sbar','lung-nodule-check']) assert.equal(render('#/topics/'+id).document.querySelector('#sec-ai').dataset.aiId, id);
 app = render('#/search');
-assert.match(text(app), /265/);
+assert.match(text(app), /304/);
 assert.equal(app.document.querySelectorAll('.search-seed a').length, 10, 'ten seed terms');
 const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
 for (const term of terms) {
@@ -142,7 +159,8 @@ const literal = 'A < B & "quoted" > C';
 const summary = render('#/search?q=' + encodeURIComponent(literal)).document.querySelector('#search-count');
 assert.ok(summary.textContent.includes(literal));
 assert.equal(summary.children.length, 0);
-assert.equal(sbar.document.querySelector('.search-type.on span').textContent, '3');
+assert.equal(sbar.document.querySelector('.search-type.on span').textContent, '5');
+assert.equal(render('#/search?q=SBAR&type=ai').document.querySelectorAll('.search-result').length, 2);
 const courseLinks = [...render('#/search?type=course').document.querySelectorAll('.search-result')].map(a => a.getAttribute('href'));
 assert.equal(new Set(courseLinks).size, 9);
 for (const link of courseLinks) {
@@ -175,6 +193,7 @@ for (const id of ['r19','r21']) {
 const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({theme:a.theme,slug:a.slug}))', setup().context);
 for (const a of articles) {
   const r = render('#/' + a.theme + '/' + a.slug);
+  assert.equal(r.document.querySelector('#sec-ai').dataset.aiId, a.slug);
   assert.ok(r.document.querySelector('.edition-plate figcaption'), a.slug + ' contextual figure includes a caption');
   assert.ok(r.document.querySelector('#sec-problem h2').textContent.length > 5, a.slug + ' descriptive opening heading');
   assert.ok(r.document.querySelector('.reader-proof'), a.slug + ' evidence contract');
@@ -209,9 +228,9 @@ assert.equal(app.document.querySelectorAll('.src-reg').length, 135, '135 source 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) assert.ok(sitemap.includes(f), 'sitemap includes ' + f);
 const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'search-index.json'), 'utf8'));
-assert.equal(searchIndex.count, 265);
-assert.equal(searchIndex.items.length, 265);
+assert.equal(searchIndex.count, 304);
+assert.equal(searchIndex.items.length, 304);
 assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline manifest');
 assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
 
-console.log('V2 OK: topics 3, search 265, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
+console.log('V2 OK: topics 3, search 304, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');

@@ -8,8 +8,8 @@
     "image": "share-sbar.svg",
     "imagePng": "share-sbar.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html",
-    "bytes": 408900,
-    "gzip": 80451
+    "bytes": 411683,
+    "gzip": 81441
   },
   {
     "route": "#/evidence/systematic-review-forest",
@@ -20,8 +20,8 @@
     "image": "share-forest.svg",
     "imagePng": "share-forest.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html",
-    "bytes": 421704,
-    "gzip": 83994
+    "bytes": 423911,
+    "gzip": 84863
   },
   {
     "route": "#/toolkit?r=r21",
@@ -32,7 +32,7 @@
     "image": "share-r21.svg",
     "imagePng": "share-r21.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/toolkit/r21.html",
-    "bytes": 406994,
-    "gzip": 80231
+    "bytes": 407042,
+    "gzip": 80236
   }
 ]

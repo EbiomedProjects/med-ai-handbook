@@ -7,19 +7,19 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>医学 AI 分享站</title>
-<meta name="description" content="六个医学主题均含 Agent 项目协作课，31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。把问题、来源、抽取和验收放在同一张证据工作台上。">
+<meta name="description" content="医学生的 AI 实操手册。用模拟材料练习课堂复习、交班整理、论文阅读、文献检索和科研编程，逐步核对 AI 的回答。">
 <link rel="canonical" href="https://ebiomedprojects.github.io/med-ai-handbook/app.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="医学 AI 分享站">
-<meta property="og:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
-<meta property="og:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。先找真实问题，再走到能核对的结果。">
+<meta property="og:title" content="医学 AI 分享站 · 医学生的 AI 实操手册">
+<meta property="og:description" content="医学生的 AI 实操手册。用模拟材料练习课堂复习、交班整理、论文阅读、文献检索和科研编程，逐步核对 AI 的回答。">
 <meta property="og:url" content="https://ebiomedprojects.github.io/med-ai-handbook/app.html">
 <meta property="og:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
-<meta name="twitter:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。">
+<meta name="twitter:title" content="医学 AI 分享站 · 医学生的 AI 实操手册">
+<meta name="twitter:description" content="医学生的 AI 实操手册。用模拟材料练习课堂复习、交班整理、论文阅读、文献检索和科研编程，逐步核对 AI 的回答。">
 <meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -4753,6 +4753,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 </style>
 <link rel="stylesheet" href="assets/journal.css">
 <link rel="stylesheet" href="assets/reading.css">
+<link rel="stylesheet" href="assets/ai.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -4771,6 +4772,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
     <span class="bt">医学 AI 分享站</span>
   </a>
   <nav class="top-nav" aria-label="主导航">
+    <a href="#/ai" data-topnav="ai">AI 实操</a>
     <a href="#/map" data-topnav="themes">医学主题</a>
     <a href="#/roadmap" data-topnav="learn">学习中心</a>
     <a href="#/library" data-topnav="resources">资料与工具</a>
@@ -4796,6 +4798,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
       <a href="#/" data-nav="home">首页</a>
       <a href="#/latest" data-nav="latest">全部推文</a>
       <a href="#/agent-guide" data-nav="agent-guide">认识 Agent · 科普入门</a>
+      <a href="#/ai" data-nav="ai">AI 实操</a>
       <a href="#/roadmap" data-nav="learn">统一学习中心</a>
       <div class="sb-group-lbl">六个医学主题</div>
       <span id="sb-work"></span>
@@ -9072,6 +9075,7 @@ function renderTopic(slug) {
     <div class="reader-layout">
       ${readerRailShell()}
       <div class="reader-flow">
+        ${aiExercise(slug, true)}
         ${body}
         ${topicEvidenceSection(m)}
         <section class="blk"><h2><i>06</i>${t("继续查证", "Explore further")}</h2>
@@ -9084,6 +9088,270 @@ function renderTopic(slug) {
 }
 
 
+
+/* 教学示例。每种语言依次为标题、材料、任务、要求、反例、示范、核对办法、追问。 */
+const AI_LESSONS = {
+  "abstract": [
+    ["把论文摘要读成一张证据表","虚构摘要节选。研究者在一次横断面问卷中纳入 120 名学生。每周运动 ≥3 次组的平均睡眠评分为 78 分，<3 次组为 72 分。未报告各组人数、量表方向或调整结果。","帮我为组会整理这段摘要。","请用表格回答。依次写研究设计、研究对象、两组数值、能支持的结论。每项附原文短语。单列未报告的信息，不能把关联写成因果。","运动让睡眠改善了 6 分，两组各 60 人。",[["项目","原文依据","可以怎么说"],["设计","一次横断面问卷","比较同一时期的两组学生"],["对象","120 名学生","总计 120 人，各组人数未报告"],["均值","≥3 次组的平均睡眠评分为 78 分，<3 次组为 72 分","两组相差 78 − 72 = 6 分"],["局限","未报告各组人数、量表方向或调整结果","不能判断哪组睡得更好，也不能推断运动使睡眠改善"]],"手算 78 − 72。再找“各组人数”和“分数越高越好”的原句，两处都找不到。不同人的组间差不能写成同一人的前后变化。","把你写的每个数字分成“原文给出、计算得到、没有依据”三类。计算值附算式，删去没有依据的数字，再写一句组会发言稿。"],
+    ["Turn an abstract into an evidence table","Fictional excerpt. A cross-sectional survey included 120 students. Mean sleep scores were 78 for those exercising at least three times a week and 72 for those exercising less often. Group sizes, scale direction and adjusted estimates were not reported.","Prepare a journal club summary.","Use a table. List design, population, group values and a supported conclusion. Quote a short source phrase for each. List missing information separately. Avoid causal claims.","Exercise improved sleep by six points in two groups of 60.",[["Item","Source","Interpretation"],["Design","cross-sectional survey","Groups compared at one time"],["Sample","120 students","Total only, group sizes unknown"],["Means","78 for those exercising at least three times a week and 72 for those exercising less often","Difference of 78 − 72 = 6 points"],["Limits","Group sizes, scale direction and adjusted estimates were not reported","Neither better sleep nor an effect of exercise follows"]],"Calculate 78 − 72. Locate evidence for equal groups and scale direction. A group difference is not change over time.","Classify each number as quoted, calculated or unsupported. Show the calculations and remove unsupported numbers before writing one sentence for journal club."]
+  ],
+  "revision": [
+    ["从课堂笔记做一组复习卡","课堂笔记。研究中有 100 名学生，90 人交了问卷，80 人的问卷完整。提交率以所有学生为分母，完整率在已提交者中计算。","把这段笔记做成两张复习卡。","每张先写一个能独立回答的问题，换行写答案。列出分子、分母和算式，保留一位小数。最后点出最容易混淆的地方。","问卷完整率是 80%。",[["问题","参考答案"],["100 人中 90 人交回问卷，提交率是多少？","90 ÷ 100 = 90.0%"],["90 份已交问卷中 80 份完整，完整率是多少？","80 ÷ 90 ≈ 88.9%"],["易错点","先看分母是全班，还是已经交卷的人。"]],"遮住答案，自己先写两个分母。80 ÷ 100 回答的是全体学生中有多少人交了完整问卷。","把第二张卡改成一道辨析题。让读者解释 80.0% 和 88.9% 各自回答了什么问题，答案放在最后。"],
+    ["Make flashcards from lecture notes","Notes. Of 100 students, 90 submitted a survey and 80 submissions were complete. Submission uses all students as denominator. Completeness uses submitted surveys.","Make two revision cards.","Give a stand-alone question followed by an answer, numerator, denominator and calculation to one decimal place. Point out a likely mix-up.","Completeness was 80%.",[["Question","Answer"],["90 of 100 students responded. Response rate?","90 ÷ 100 = 90.0%"],["80 of 90 submissions were complete. Completion among respondents?","80 ÷ 90 ≈ 88.9%"],["Watch out","The denominator changes from everyone to respondents."]],"Cover the answers and name each denominator. 80/100 is the fraction of all students who submitted a complete form.","Ask what 80.0% and 88.9% each measure. Put the answers at the end."]
+  ],
+  "literature": [
+    ["为 PubMed 检索准备关键词","课程选题。想了解医学生在临床轮转中使用生成式 AI 的学习体验。我还没有检索或筛选任何文献。","把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。","按人群、工具、场景列同义词。组内用 OR，组间用 AND，加括号。给出一条放宽场景的版本。不要编文献、命中数或声称已检索。","已找到 28 篇随机试验，推荐先读这三篇。","人群 × 工具 × 场景\n(\"medical students\" OR \"medical student\") AND (\"generative AI\" OR \"large language models\") AND (\"clinical rotations\" OR clerkship)\n\n放宽场景后\n(\"medical students\" OR \"medical student\") AND (\"generative AI\" OR \"large language models\")","在 PubMed 分别运行两条候选式，记录日期和实际命中数。抽读题名，观察放宽后新增的记录里有多少真正相关。","先别给参考文献。指出哪组词最可能漏掉相关研究，给我两个待验证的同义词，并说明每次只改一组时怎么记录差别。"],
+    ["Draft keywords for PubMed","Course topic. Experiences of medical students using generative AI on clinical rotations. No search or screening has been run.","Suggest English keywords and a draft PubMed free-text query.","Group synonyms by population, tool and setting. Use OR within groups, AND between groups and parentheses. Suggest a broader version. Do not invent citations or hit counts.","I found 28 trials and recommend these three papers.","Population × tool × setting\n(\"medical students\" OR \"medical student\") AND (\"generative AI\" OR \"large language models\") AND (\"clinical rotations\" OR clerkship)\n\nWithout the setting restriction\n(\"medical students\" OR \"medical student\") AND (\"generative AI\" OR \"large language models\")","Run both queries yourself in PubMed. Record dates and counts and inspect newly retrieved titles.","Do not list papers. Identify a restrictive concept and two candidate synonyms. Explain how to change one group at a time."]
+  ],
+  "journal-club": [
+    ["把研究结果讲给同学听","虚构课程资料。随访班 46 人，前测平均 62、后测 76。常规班 46 人，前测 64、后测 72。两个班由不同教师带教，未随机分组。","给我一份 60 秒组会讲稿提纲。","按研究问题、一个核心数字、一个局限来组织。加一句同学可能会问的问题。所有数字都要能从材料复算，别加显著性。","新课程显著提高了 6 分。","两个班成绩的变化相同吗？随访班平均增加 14 分，常规班增加 8 分，相差 6 分。分班和教师都可能影响结果。同学可能会问，能分开教师和课程的影响吗？","先算两次后测减前测，再算变化差。材料没有提供检验结果，讲稿不应出现“显著”。","把第一版压缩为投影上的一句标题和口头补充的两句话。把限制条件放进第二句，不要藏在备注里。"],
+    ["Explain results at journal club","Fictional course data. Follow-up class, 46 students, mean 62 before and 76 after. Usual class, 46 students, 64 before and 72 after. Different teachers and no random allocation.","Outline a 60-second journal club talk.","Give a question, a key number, one limitation and a likely audience question. Use reproducible numbers only. Do not add significance claims.","The new course significantly improved marks by six points.","Did marks change equally? Gains were 14 and 8 points, a difference of six. Teacher and class may matter. Can we separate teaching and course effects?","Subtract baseline from follow-up twice. No test was reported.","Write a slide headline and two spoken sentences. Put a limitation in the second sentence."]
+  ],
+  "code": [
+    ["让 AI 写一段能核对的 Python","模拟 CSV，第一行是列名。\nstudent,score\nA,80\nB,\nC,100","写一个最小 Python 示例，计算非空分数的均值。","只用标准库，直接读入这三行字符串。输出总人数、有效人数、均值。不要访问外部文件，不要给空值补零。注明代码是否实际运行。","平均分为 60，三个人都计入分母。","import csv, io\nrows = list(csv.DictReader(io.StringIO(\"student,score\\nA,80\\nB,\\nC,100\")))\nv = [float(r[\"score\"]) for r in rows if r[\"score\"].strip()]\nprint(len(rows), len(v), sum(v)/len(v) if v else None)","先看代码有没有读写文件或联网，再用这三行模拟数据本地运行。预期输出是 3、2、90.0。","再给两个测试。全部为空时返回 None，有一个真实零分时零分必须计入。先写预期值，再给代码。"],
+    ["Ask AI for a checkable Python snippet","Synthetic CSV with header.\nstudent,score\nA,80\nB,\nC,100","Write a minimal Python example to average nonblank scores.","Use the standard library and embed the CSV. Print total rows, valid rows and mean. No file access or zero filling. State whether you ran the code.","Mean 60 across all three students.","import csv, io\nrows = list(csv.DictReader(io.StringIO(\"student,score\\nA,80\\nB,\\nC,100\")))\nv = [float(r[\"score\"]) for r in rows if r[\"score\"].strip()]\nprint(len(rows), len(v), sum(v)/len(v) if v else None)","Inspect for file or network access first. Expected local output on the example is 3, 2, 90.0.","Add tests for all blanks returning None and a real zero being included. Write expected values first."]
+  ],
+  "sbar": [
+    ["把口头交班里的不确定性留下来","虚构交班原话。“3 床说还有点疼。好像早上给过药。没有发热。夜里再看看吧。”","请按 SBAR 整理这段模拟交班。","每句保留一段原话，标出谁说的、肯定或不确定。把待核实事项写进请求。原文没提的时间、剂量和执行人留空，不作诊疗建议。","早班已给药，体温正常，夜间按计划观察。",[["交班","原话","转述与核对"],["S 现状","“3 床说还有点疼”","本人自述仍疼。"],["B 背景","“好像早上给过药”","交班者不确定，执行情况待核实。"],["A 评估","“没有发热”","原话是否定，未注明测量来源与数值。"],["R 请求","“夜里再看看吧”","请核实给药记录，并向带教老师明确夜间观察的负责人和反馈时间。"]],"圈出“好像”和“没有”。前者表示不确定，后者是明确的否定。没有发热不等于有体温测量值。","你写了哪些已完成的动作？逐项贴出原句。没有原句支持的，一律改为待核实，并列出交接时要问的问题。"],
+    ["Preserve uncertainty in a spoken handover","Fictional handover. “Bed 3 still reports pain. I think the morning dose was given. No fever. Check again tonight.”","Organise these lines as SBAR.","Quote each line and mark speaker and certainty. Move unknowns to the request. Do not invent times, doses or responsible staff or give treatment advice.","Morning dose given, normal measured temperature, night checks scheduled.",[["SBAR","Quote","Handover"],["S","Bed 3 still reports pain","Reported by the speaker in bed 3."],["B","I think the morning dose was given","Uncertain. Verify the administration record."],["A","No fever","Negative statement without a measurement source."],["R","tonight","Clarify responsibility and reporting time with the supervisor."]],"Contrast “I think” with “no”. Neither a completed action nor a temperature value is documented.","List each completed action you asserted. Quote evidence or change it to unconfirmed and add a handover question."]
+  ],
+  "nhanes-description": [
+    ["用 AI 检查描述表的分母","模拟调查。12 人访谈，其中 2 人没体检。其余人中有 1 人血压两次都缺失，其他人都有完整读数。没有提供血压值和权重。","整理 NHANES 教学示例中的筛选人数。","依次列访谈、体检、血压完整三行，给出人数和减法。再判断可否求平均血压。","共有 12 人，平均血压 120 mmHg。",[["环节","人数","核对"],["访谈","12","起始人数"],["体检","12 − 2 = 10","去掉未体检者"],["血压完整","10 − 1 = 9","只有人数，没有读数，无法求均值"]],"看下方互动表。用人数能核对分母，却无法得出血压值。","若有一人只有一次读数，分别按“两次完整”和“至少一次”写出筛选规则。缺少人数时不要自行假设。"],
+    ["Check denominators with AI","Simulated NHANES survey. Twelve interviewed, two not examined. One examined person lacks both readings. All others examined have complete readings. No values or weights provided.","Summarise counts by step.","Show interviews, exams and complete readings with subtraction. Can we calculate mean blood pressure?","Twelve people with a mean of 120 mmHg.",[["Step","Count","Check"],["Interview","12","Starting total"],["Examination","12 − 2 = 10","Exclude missed exams"],["Complete readings","10 − 1 = 9","No values to average"]],"Check the participant diagram in the study. Counts alone do not supply measurements.","Compare requiring two readings with allowing one. Do not assume missing counts."]
+  ],
+  "lung-nodule-check": [
+    ["让 AI 解释阈值变化","模拟评分共 20 条。阈值 0.50 时 TP=6、FP=4、FN=2、TN=8。阈值 0.70 时 TP=4、FP=1、FN=4、TN=11。","帮我写一段读图说明。","分别计算误报与漏报的变化，列出算式。不要选临床阈值，不把模拟数据当真实表现。","误报减少了，说明 0.70 一定更好。",[["错误","从 0.50 到 0.70","变化"],["误报","4 → 1","1 − 4 = −3"],["漏报","2 → 4","4 − 2 = +2"],["取舍","一种减少，另一种增加","缺少代价信息，无法判断哪个更好"]],"用互动图切换两次。每组 TP + FN 都是 8，FP + TN 都是 12。","将“更好”拆成两个可以分别核对的指标，列出每个指标的分母。"],
+    ["Explain a change in threshold","20 simulated scores. At 0.50 TP=6, FP=4, FN=2, TN=8. At 0.70 TP=4, FP=1, FN=4, TN=11.","Write a chart interpretation.","Compute changes in false positives and false negatives. Show subtraction. Do not recommend clinical cutoffs.","Fewer false alarms prove 0.70 is better.",[["Error","0.50 to 0.70","Change"],["False positives","4 → 1","1 − 4 = −3"],["False negatives","2 → 4","4 − 2 = +2"],["Tradeoff","Opposite changes","Costs unknown, no preference implied"]],"Switch thresholds. TP + FN remains 8 and FP + TN remains 12.","Replace “better” with two checkable measures and name each denominator."]
+  ],
+  "nhanes-bmi-sbp": [
+    ["让 AI 合并三组均值","三个 BMI 组依次有 300、250、150 人，平均收缩压分别为 118、124、130。没有调查权重。","求样本平均值。","先写各组总和再合并，区分样本与总体。","三个均值相加除以三，得到 124。","35400、31000、19500 合计 85900。除以 700 约为 122.7，仅描述样本。","手算各组人数乘均值，确认没有把三组当成等大。","如果删去各组人数，还能算什么？请列出限制。"],
+    ["Combine group means","Three BMI groups have 300, 250 and 150 people and mean systolic pressures 118, 124 and 130. No survey weights.","Find the sample mean.","Show group totals. Separate sample from population.","Average the three means to get 124.","35400 + 31000 + 19500 = 85900. Divide by 700 for 122.7 in this sample.","Weight each mean by its group size.","What remains calculable if group sizes disappear?"]
+  ],
+  "ehr-index-creatinine": [
+    ["请 AI 逐步解释分母","180 次住院，174 次有效。每人留首次后剩 118 人，其中 100 人有首日检验。","写一行检验覆盖率。","区分人次和人数，写明缺失人数。","覆盖率为 100/180。","按人算，100/118 ≈ 84.7%，18 人缺失。","在每个数字旁标人或次，检查分子分母单位。","将每步筛选写成一行，标明人数在哪一步才可用。"],
+    ["Trace the denominator","180 stays, 174 valid. First stays give 118 people, 100 with a day-one test.","Report test coverage.","Distinguish stays and people. Show missingness.","Coverage is 100/180.","100/118 ≈ 84.7% of people. 18 missing.","Label every number by unit.","Show the first step where people can be counted."]
+  ],
+  "five-patients-three-tables": [
+    ["让 AI 演示一次错误连表","P01 有两次住院 V01、V02。检验 L1 只属于 V02。","把检验接到住院表，保留全部住院。","分别演示仅按人和按人加住院号左连接的结果。","只按 P01 连接，两次住院都有 L1。","仅按人会错配。联合键得到 V01 空，V02 对应 L1。","在纸上画两行，数 L1 应出现几次。","写一个断言，能抓住同一条检验被分给两次住院的情况。"],
+    ["Demonstrate a faulty join","P01 has stays V01 and V02. Test L1 belongs only to V02.","Attach tests to all stays.","Compare left joins by person and by person plus stay.","Both stays get L1.","By person alone L1 repeats. With both keys V01 is empty and V02 has L1.","Draw both rows and count L1.","Write a check for a test assigned to multiple stays."]
+  ],
+  "new-user-hospitalization": [
+    ["把随访时间写进提示词","两组各 600 人。甲组 540 人年发生 60 次住院，乙组 525 人年发生 90 次。","比较住院发生率。","每百人年报告，附单位。只描述观察结果。","住院风险为 10% 和 15%。","60/540×100 ≈ 11.11，90/525×100 ≈ 17.14，单位均为次/百人年。","圈出“次”和“人年”，住院次数不能替代住院人数。","解释为什么不能由这两行推出个人风险或因果作用。"],
+    ["Specify follow-up time","600 people per group. A has 60 admissions in 540 person-years, B 90 in 525.","Compare rates.","Report per 100 person-years. Stay descriptive.","Risks are 10% and 15%.","60/540×100 ≈ 11.11 and 90/525×100 ≈ 17.14 admissions per 100 person-years.","Admissions may repeat for one person.","Explain why individual risks and causal effects are unavailable."]
+  ],
+  "rehab-trial-repeated-measures": [
+    ["阻止 AI 把组均值写成个人变化","基线两组各 60 人，均值 320、318 米。12 周各测得 54、51 人，均值 375、345 米。","起草结果段。","报告末次组间差和缺测，别把两次均值相减当成配对变化。","每位参加者都改善了。","12 周有测量者的均值相差 30 米，两组分别缺 6、9 人。个人变化未知。","核对 120 − 105 = 15，再检查是否有配对记录。","若要报告配对变化，请列出需要补充的字段。"],
+    ["Separate group means from personal change","60 per arm at baseline, means 320 and 318 m. Week 12 has 54 and 51 measured, means 375 and 345 m.","Draft results.","Report final contrast and missingness without inferring paired changes.","Everyone improved.","Observed means differ by 30 m at week 12. Six and nine missing. Individual changes unknown.","Check 120 − 105 and look for pairs.","Which fields would allow paired comparisons?"]
+  ],
+  "multicentre-baseline-creatinine": [
+    ["请 AI 对齐三家中心的数据字典","三中心字段都叫 baseline_cr。甲取入院首日，乙取入院前 30 天，丙取出院日。","生成字段核查表。","按中心列时间窗和能否合并，保留未知。","字段名一样，可以直接合并。",[["中心","取值时间","是否合并"],["甲","入院首日","暂不合并"],["乙","入院前 30 天","与甲时间窗不同"],["丙","出院日","与前两者均不一致"]],"画住院时间轴，逐个标出取值区间。","起草给各中心的询问，索取原始时间戳和单位定义。"],
+    ["Align site dictionaries","All sites use baseline_cr. A uses day one, B the preceding 30 days, C discharge.","Audit fields.","List time windows by site and assess pooling.","Names match so pool them.",[["Site","Window","Pooling"],["A","Day one","Defer"],["B","Previous 30 days","Differs from A"],["C","Discharge","Differs from A and B"]],"Place each window on a timeline.","Draft a request for timestamps and unit definitions."]
+  ],
+  "microscopy-qpcr": [
+    ["让 AI 分清样本和视野","两组各有 3 个独立样本，每个样本记录 15 个视野。","给统计图写图注。","分别报告独立样本数和观测数。","每组 n = 45 个独立样本。","每组 3 个独立样本、45 个视野，共 6 个样本、90 个视野。","按样本编号分组，核对每组不同编号数。","增加视野后，图注中哪些数字会变，哪些不变？"],
+    ["Count samples and fields","Two groups have three independent samples each, 15 fields per sample.","Write a caption.","Separate independent samples from observations.","45 independent samples per group.","Three samples and 45 fields per group, six samples and 90 fields total.","Count distinct sample IDs per group.","Which numbers change with more fields?"]
+  ],
+  "bulk-rnaseq-dex": [
+    ["让 AI 按编号配对再计算","教学数值。B01 前 100 后 200，B02 前 120 后 240。","按编号比较前后值。","逐对列出后值除以前值，禁止虚构检验结果。","显著升高，P < 0.05。","B01 为 200/100，B02 为 240/120，均为 2。未提供显著性检验。","遮住编号后打乱顺序，确认配对仍按编号恢复。","如果 B02 后值缺失，重新列出可计算和不可计算的项。"],
+    ["Match by ID first","Teaching values for B01 are 100 before and 200 after. B02 has 120 and 240.","Compare pairs.","Give after/before by ID. Avoid invented tests.","Significant increase, P < 0.05.","B01 is 200/100 and B02 is 240/120. Both ratios are 2. No test supplied.","Shuffle the rows and check ID matching.","Repeat with B02 missing its second value."]
+  ],
+  "scrna-donor-level": [
+    ["让 AI 算两种平均比例","三名供者的某类记录占比分别为 300/1000、900/1500、850/1700。","比较合并比例与供者平均比例。","逐个写算式，说清谁的权重相同。","两种算法都得到 48.8%。","合并记录为 2050/4200 ≈ 48.8%。按人平均为 (30% + 60% + 50%)/3 ≈ 46.7%。","先分别算三个百分比，再检查分母是否相等。","用一句话解释为什么记录更多的人对合并比例影响更大。"],
+    ["Compare two averages","Three donor fractions are 300/1000, 900/1500 and 850/1700.","Compare pooled and donor averages.","Show the equal-weight units.","Both give 48.8%.","Pooled 2050/4200 ≈ 48.8%. Donor average (30% + 60% + 50%)/3 ≈ 46.7%.","Check the three denominators.","Explain how larger donors affect pooling."]
+  ],
+  "clinvar-record-vs-patient": [
+    ["给数据库摘要划定边界","虚构条目 X。机构甲提交分类 A，机构乙标为待定。没有个人资料。","汇总提交记录。","保留提交者及分歧，仅谈记录本身。","该人的情况已经确认。","甲提交 A，乙待定，记录之间尚无一致结论，材料未涉及个人。","找出原文中每个判断的主语。","删去所有以个人为主语的推断，改成两行来源说明。"],
+    ["Keep database summaries in scope","Fictional entry X has label A from one submitter and unresolved from another. No person data.","Summarise records.","Preserve submitter disagreement. Discuss records only.","The person is confirmed.","One A and one unresolved. No consensus or individual data.","Check the subject of each claim.","Replace personal inferences with two source notes."]
+  ],
+  "prediction-target-and-timing": [
+    ["请 AI 排查未来信息","首次就诊结束时预测下月是否复诊。字段有首诊年龄、当日科室、下月复诊日期。","检查候选变量。","逐项说明在预测时刻是否已知。","复诊日期最有用，应加入模型。","年龄和当日科室可用。下月复诊日期在预测之后，会泄露结局。","把预测时点画成竖线，逐项放到线左或线右。","加一个时间未知的字段“费用合计”，说明要查哪项元数据。"],
+    ["Find future information","At the first visit predict next-month return. Fields are current age, department and next return date.","Audit features.","State availability at prediction time.","Include return date because it predicts best.","Age and department are known. Future return date leaks the outcome.","Place fields on a timeline.","Add total costs with unknown timing. What metadata is needed?"]
+  ],
+  "lung-nodule-validation": [
+    ["把模型评价问题问准确","40 条模拟记录中，专家评为高的有 16 条，模型判高 18 条，两者都高 12 条。","以专家分级为参照做交叉表。","列四格数、灵敏度和阳性预测值。说明参照含义。","灵敏度是 12/18。","两者均高 12，仅模型高 6，仅专家高 4，均低 18。灵敏度 12/16 = 75%，阳性预测值 12/18 ≈ 66.7%，只反映与专家分级的比较。","把四格相加回到 40，再核对行列合计。","交换行列方向，重新标明两个分母，结果应保持一致。"],
+    ["Specify the reference","Of 40 records, experts rate 16 high, the model 18 high and both 12 high.","Cross-tabulate against experts.","Show cells, sensitivity and positive predictive value with the reference stated.","Sensitivity is 12/18.","Both high 12, model only 6, expert only 4, neither 18. Sensitivity 12/16 = 75%, PPV 12/18 ≈ 66.7% against expert ratings only.","Check margins and total 40.","Transpose the table and identify both denominators again."]
+  ],
+  "systematic-review-forest": [
+    ["让 AI 读出森林图里的不确定性","模拟森林图 R02 行，RR 0.60，95% 置信区间 0.35 至 1.02。","为组会写一句解读。","同时报告点估计和区间，指出是否跨过 1。","风险确定下降 40%。","RR 为 0.60，区间 0.35 至 1.02 包含 1，不能断定有降低。","在数轴标 1，查看区间两端。","再解释“不能确定降低”和“确定无差异”的区别。"],
+    ["Read a forest plot cautiously","Row R02 has RR 0.60 with 95% interval 0.35 to 1.02.","Write one sentence.","Include estimate, interval and whether it crosses 1.","Risk definitely fell 40%.","RR 0.60 with interval 0.35 to 1.02 includes 1. A decrease is uncertain.","Mark 1 on the axis.","Distinguish an uncertain decrease from proof of no difference."]
+  ],
+  "paper-versus-registration": [
+    ["让 AI 对照论文和注册记录","注册摘录写主要结局在第 12 周测量。论文摘录写主要结局在第 6 周测量。没有修订历史。","做一行对照表。","逐字引用两个时间点，分开写差异和可能的解释。","作者故意更换了结局。","注册“第 12 周”，论文“第 6 周”。测量时间不同，变更原因未知。","核对文本版本和日期，不能从差异推测动机。","起草一句中性询问，索取带日期的修订记录。"],
+    ["Compare registration and paper","Registered primary outcome at week 12. Paper says week 6. No amendment history.","Make a comparison row.","Quote timings. Separate observations and interpretations.","The authors deliberately switched outcomes.","Week 12 versus week 6. Reason unknown.","Check dates and versions before inferring intent.","Request dated amendments neutrally."]
+  ],
+  "one-number-through-paper": [
+    ["请 AI 追踪一个数字的去向","摘要写分析了 412 人，表 1 写分析人数 408。没有排除清单。","做一致性检查。","定位差值，区分已知和待查，先不改数字。","4 人因失访被排除。","摘要与表 1 相差 4 人，原因未知，需核对分析集和排除记录。","标记两处原句，确认口径和版本。","生成给合作者的核查清单，列出需要回传的文件。"],
+    ["Trace a number across a paper","Abstract says 412 analysed. Table 1 says 408. No exclusion list.","Check consistency.","Locate the gap. Keep both numbers pending review.","Four were lost to follow-up.","Gap of four, cause unknown. Check analysis populations and exclusions.","Mark both passages and versions.","List files a coauthor could supply to resolve this."]
+  ],
+  "peer-review-confidentiality": [
+    ["用虚构问题练习写评审意见","课堂虚构问题。某示例没有解释缺失数据怎样处理。","写一条方法学询问。","只用这句话，分成观察、影响和请求。不要索取稿件。","请上传完整匿名审稿文件。","示例未说明缺失处理，读者难以判断分析范围。请补充缺失数量和处理规则。","检查是否暗示作者用了某个方法。真实保密稿件和评语留在审稿环境内。","删掉推测性的措辞，压缩为一句可操作的询问。"],
+    ["Practise review wording","Fictional exercise. A methods example omits missing-data handling.","Write one review question.","Use observation, impact and request. Do not request a manuscript.","Upload the anonymised paper.","Missing handling is unclear, obscuring analysis scope. Please report counts and handling rules.","Check assumptions. Keep confidential materials in the review environment.","Condense to one neutral question."]
+  ],
+  "course-evaluation": [
+    ["让 AI 拆分课程评价的分母","100 人同意参与，92 人有配对测验，84 人交回问卷，12 人接受访谈。可能重叠。","为三种材料列样本量。","每种材料单独一行，注明是否能相加。","共收集了 188 名学生的资料。",[["材料","人数","能否相加"],["配对测验","92","不能，三项可能重叠。"],["问卷","84","不能，可能有人也参加了测验。"],["访谈","12","不能，总参与人数按原文为 100。"]],"在纸上画三个相交的圆，检查是否有去重标识。","请说明还需要什么信息才能算出同时完成三项的人数。"],
+    ["Separate course evaluation counts","100 consented, 92 paired tests, 84 surveys and 12 interviews. Groups may overlap.","Report sample sizes.","Give one row per source. Discuss addition.","188 distinct students.",[["Source","Count","Additive?"],["Paired tests","92","No, potential overlap."],["Surveys","84","No, may include test takers."],["Interviews","12","No, 100 consented in total."]],"Sketch intersecting sets and check identifiers.","What would establish the count completing all three?"]
+  ],
+  "sbar-handover": [
+    ["请 AI 给交班稿逐句标出处","课堂交班。昨日疼痛评分 2，今日 4。夜间给药栏为空。","给带教老师整理一段 SBAR 草稿。","只引用记录，缺项写待核实。不得补治疗建议。","昨夜未给药，所以评分升高。",[["交班","原话","草稿"],["S 现状","“今日 4”","今日疼痛评分 4。"],["B 背景","“昨日疼痛评分 2”","昨日评分 2。"],["A 评估","“夜间给药栏为空”","两次评分相差 2，原因未知。"],["R 请求","“夜间给药栏为空”","请核实夜间给药记录。"]],"逐字找“未给药”的证据。空栏只说明没有记录。","把每句话拆成原文、转述、待核实三列，删除无依据的因果词。"],
+    ["Annotate a handover","Class exercise. Pain score 2 yesterday and 4 today. Overnight medication field blank.","Draft SBAR for a supervisor.","Quote only records and mark gaps. No treatment suggestions.","No medication caused the rise.",[["SBAR","Source","Draft"],["S","4 today","Today’s score is 4."],["B","2 yesterday","Yesterday’s score was 2."],["A","Overnight medication field blank","Scores differ by two. Reason unknown."],["R","Overnight medication field blank","Verify the record."]],"A blank field does not establish absence.","Map claims to sources and gaps. Remove causal terms."]
+  ],
+  "record-fact-plan-unknown": [
+    ["让 AI 区分计划和执行","4 月 2 日记录“拟复查”。4 月 9 日仅记录“咳嗽减轻”。","整理一条时间轴。","按日期区分事实、计划和未知，不推测检查结果。","4 月 9 日复查正常。","4 月 2 日计划复查。4 月 9 日记录咳嗽减轻。是否完成复查及结果均未知。","找能证明“已完成”的动词。","把时间轴改成交接用的一句话，保留待核实事项。"],
+    ["Separate plans from actions","April 2 says follow-up planned. April 9 says cough improved only.","Build a timeline.","Separate facts, plans and unknowns by date.","Normal follow-up on April 9.","April 2 plan. April 9 cough improved. Completion and results unknown.","Find a verb proving completion.","Write a one-line handover preserving uncertainty."]
+  ],
+  "ai-note-errors": [
+    ["抓住 AI 漏掉的否定词","原话“这几天没有胸痛”。草稿“近几天有胸痛”。","审核草稿是否忠实。","逐字对照，圈出改变原意的字，保留时间范围。","两句意思一致。","草稿漏掉了“没”，应保留“这几天没有胸痛”。","反向读一遍，确认没有扩展成“从未”。","把否定词、时间、症状分三列，再给最小修改版。"],
+    ["Catch a lost negative","Source says no chest pain these past few days. Draft says chest pain these past few days.","Audit fidelity.","Compare wording and preserve the time window.","Equivalent statements.","Missing no. Restore no chest pain these past few days.","Check that recent is not expanded to never.","Separate negation, timing and symptom. Give a minimal edit."]
+  ],
+  "patient-education-rewrite": [
+    ["把通知改成容易听懂的话","教学通知“请于周四上午至二楼服务台领取资料，具体时段另行通知”。","改写给第一次来的人。","用两句短话，保留日期地点和未确定的信息。","周四早上八点到二楼。","请周四上午到二楼服务台领资料。具体几点会再通知。","逐个对照时间和地点，删掉凭空增加的时刻。","加一个让对方复述时间和地点的问题，别暗示答案。"],
+    ["Simplify a notice","Collect materials at the second-floor desk Thursday morning. Exact hours to follow.","Rewrite for a first visit.","Use two short sentences and preserve unknowns.","Come at eight Thursday.","Come to the second-floor desk Thursday morning. We will confirm the exact time later.","Check date, location and added hours.","Ask for a restatement without suggesting the answer."]
+  ],
+  "medication-differences": [
+    ["让 AI 只列清单差异","模拟入院清单为甲、乙，出院清单为甲。没有变更说明。","比对两份清单。","只列共同项、单侧项和待核实信息，不作处置。","乙已停用。","甲在两份清单中。乙仅见于入院清单，原因和状态待核实。","找到写明变更的原句。只有清单差异时不能替代确认。","改成向带教老师核对的一句问话，不给用药建议。"],
+    ["Reconcile lists without assumptions","Entry list A and B. Exit list A. No change notes.","Compare lists.","Report shared entries, differences and unknowns only.","B was stopped.","A in both. B only on entry, status and reason unknown.","Find explicit evidence of change.","Draft a question for a supervisor without medication advice."]
+  ],
+  "older-adult-function": [
+    ["让 AI 保留不同人的声音","本人说“想自己回家”。家属说“外出时需要有人陪”。","整理课堂访谈摘录。","分开列愿望、家属陈述和未核实能力。","已可独立外出。","本人希望自己回家，家属称外出需陪伴。独立外出能力尚未核实。","给每句话写上说话人，核对意愿和能力是否混用。","分别写一个开放式问题，了解双方说的场景。"],
+    ["Preserve multiple voices","Speaker says I want to go home alone. Family says outings require company.","Summarise the interview.","Separate wishes, family report and unverified ability.","Independent outings confirmed.","Wants to go home alone. Family reports company needed. Ability unverified.","Identify each speaker and distinguish wish from ability.","Write one open question per speaker."]
+  ],
+  "rehab-goals-measures": [
+    ["让 AI 给目标和测量分栏","目标为独立行走。今天在协助下走了 10 米，没有基线记录。","整理一次课堂观察。","按目标、当次表现、能否判断变化分栏。","已独立走 10 米，较前改善。",[["目标","当次表现","变化"],["独立行走","协助下 10 米","基线缺失，未知"]],"在原句标出“协助下”，核对比较起点。","列出下次记录要保留的测量条件，避免不同条件混比。"],
+    ["Separate goals and observations","Goal is independent walking. Today 10 metres with assistance. Baseline missing.","Organise observations.","Separate goal, performance and change.","Improved to 10 metres independently.",[["Goal","Observation","Change"],["Independent walking","10 metres assisted","Unknown without baseline"]],"Check assistance and baseline.","List conditions needed for comparable observations."]
+  ],
+  "mental-health-communication": [
+    ["用 AI 排练一次倾听","角色扮演。学生说“最近课很多，晚上总想着没做完的事”。","扮演同学回应一句。","先复述，再提一个开放问题。不诊断，不贴标签。","你肯定有焦虑症。","你说最近课多，晚上还惦记着没完成的事。你最想先聊哪一件？","对照原话，找有没有对方没说过的情绪或判断。","停下来等我扮演学生回答。之后只点评我的复述有没有加入推测。"],
+    ["Rehearse listening","Role-play. A student says classes are busy and unfinished work is on my mind at night.","Respond as a peer.","Reflect then ask an open question without labelling.","You definitely have anxiety.","You mentioned a lot of classes and thinking about unfinished work at night. What would you like to talk about first?","Check for emotions added by the listener.","Wait for my reply and then assess assumptions in my reflection."]
+  ],
+  "prediction-project-postmortem": [
+    ["让 AI 解释模型分数为何变化","AUROC 记录切分 0.91，按人切分 0.78，折内填补 0.71，留出中心 0.63。","整理四次评估。","列相邻差值和变动条件。把可能原因写成待验证假设。","0.28 全部由数据泄漏导致。","依次下降 0.13、0.07、0.08。切分、预处理或人群有变化，不能将总差归给单一原因。","差值相加应为 0.28，再看每次是否只改一个条件。","设计一次只改变切分单位的对照，列出要固定的设置。"],
+    ["Explain score changes","AUROCs by record 0.91, by person 0.78, within-fold imputation 0.71, held-out site 0.63.","Organise four evaluations.","Show differences and treat causes as hypotheses.","All 0.28 is leakage.","Drops 0.13, 0.07 and 0.08. Splits, preprocessing or population changed. No single cause established.","Sum to 0.28 and check what changed.","Design a comparison varying only the split unit."]
+  ],
+  "audit-into-checklist": [
+    ["让 AI 把审计意见变成待办","共 12 条意见，8 条已复核关闭，3 条待处理，1 条接受风险但仅限内部演示。","生成状态摘要。","保留使用限制，分开统计修复和接受风险。","已解决 9 条，可以公开。","关闭 8，待处理 3，接受风险 1 且仅限内部演示。","重加 8 + 3 + 1，核对限制有没有丢。","给每条待处理项留负责人和核验证据两栏，缺项留空。"],
+    ["Convert an audit into actions","12 findings. Eight verified closed, three pending, one risk accepted for internal demos only.","Summarise status.","Separate closure and accepted risk. Preserve scope.","Nine resolved, ready for release.","Eight closed, three pending, one accepted for internal demos only.","Check 8 + 3 + 1 and the restriction.","Leave owner and evidence fields blank for unresolved items."]
+  ],
+  "environment-and-path": [
+    ["请 AI 先读报错再提建议","终端显示解释器在 envA，笔记本内核在 envB。笔记本报告缺少 pandas。","解释环境差异。","先列只读检查，别安装、删文件或改环境。","删除两个环境重装。","环境路径不同。分别运行 import sys 和 print(sys.executable) 比较解释器，再核对包所在环境。","确认命令只打印路径，在本地比较，不外发真实路径。","若两处解释器相同，请改列下一项只读检查。"],
+    ["Read the error before fixing","Terminal uses envA, notebook envB. Notebook reports missing pandas.","Explain the mismatch.","Start with read-only checks. No installs or deletions.","Delete and reinstall both.","Compare interpreters with import sys and print(sys.executable) in each, then check package location.","Compare locally without sharing real paths.","If interpreters match, suggest a read-only follow-up."]
+  ],
+  "long-task-recovery": [
+    ["给中断的 AI 任务写续接指令","步骤 1 至 5 已核验。第 6 步失败。第 7 步依赖第 6 步，目录里有上周的旧表。","写恢复任务的第一条指令。","标出可复用、应重做和暂时禁止使用的产物。","直接用旧表完成第 7 步。","保留前五步，检查第 6 步失败记录并重跑。新表通过核验前暂停第 7 步，隔离旧表。","用依赖图确认第 7 步的输入来源。","增加一条停止规则，要求新表版本和行数通过人工确认。"],
+    ["Resume an interrupted task","Steps 1–5 verified, 6 failed. Step 7 depends on 6. Last week’s table remains.","Write a restart instruction.","Identify reusable, failed and blocked items.","Use the old table for step 7.","Keep 1–5. Inspect and retry 6. Set the old table aside and hold 7 pending verification.","Trace the input of step 7.","Require human confirmation of version and row count before proceeding."]
+  ],
+  "figure-version-lock": [
+    ["让 AI 审查图表版本","旧图标注 401 人。误用旧脚本重跑得 312 人。已核验的本版分析表为 386 人。","核对成图依据。","区分三个版本，不能只改图注。","把旧图的 401 改成 386 即可。","401 属旧图，312 属误跑。用已核验的 386 人表重新作图并检查实际入图人数。","查作图输入文件版本和过滤日志，人数一致也要核文件。","列一条发布前核对记录，包含脚本版本、输入表和实际入图人数。"],
+    ["Audit figure versions","Old figure 401 people. Wrong script rerun 312. Verified current table 386.","Audit figure provenance.","Identify versions, avoiding caption-only edits.","Replace 401 with 386.","401 old, 312 wrong run. Replot from verified 386 and check actual plotted count.","Inspect input version and filter logs.","Create a release check for script, input and plotted count."]
+  ],
+  "project-handover-memory": [
+    ["让 AI 写一份能复跑的交接单","同学试跑 26 分钟后停下。缺少解释器版本，输入表列名也与脚本不符。","写交接摘要。","列出已尝试、阻塞点和下次验收条件，不能编造版本。","26 分钟已成功复现。","试跑 26 分钟未完成。补查解释器版本，对照列名和脚本后，由接手者独立复跑并记录结果。","找有无成功日志，核对两个阻塞点是否都保留。","把两个阻塞点改成可勾选事项，给证据位置留空。"],
+    ["Write a reproducible handover","A colleague stopped after 26 minutes. Interpreter version missing and input headers differ from script.","Write a handover.","Separate attempt, blockers and acceptance criteria. Do not invent versions.","Reproduced in 26 minutes.","Incomplete after 26 minutes. Verify interpreter and reconcile headers, then record an independent rerun.","Look for success logs and both blockers.","Write two checklist items with blank evidence fields."]
+  ]
+};
+const AI_START = ["abstract","revision","literature","journal-club","code"];
+function aiText(id) {
+  return Object.hasOwn(AI_LESSONS,id) ? AI_LESSONS[id][lang === "en" ? 1 : 0] : null;
+}
+function aiPrompt(id, mode) {
+  const [,source,task,rules] = aiText(id);
+  const example = mode === "template" ? t("【在这里填入自拟练习材料】","[Insert your own fictional example here]") : source;
+  const input = t("课堂模拟材料","Classroom simulation") + "\n" + example;
+  return [input,task,mode === "short" ? "" : rules].filter(Boolean).join("\n\n");
+}
+function aiSafety() {
+  return t("只用模拟材料。请勿粘贴真实病历、保密稿件或未获授权的数据。","Use simulations only. Keep real patient records, confidential manuscripts and unauthorised data out of the chat.");
+}
+function aiAnswer(example) {
+  if (!Array.isArray(example)) return esc(example);
+  const [head,...rows] = example;
+  return `<table class="ai-grid" aria-label="${t("参考答案","Sample answer")}"><thead><tr>${head.map(x=>`<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(([key,...cols])=>`<tr><th scope="row">${esc(key)}</th>${cols.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function aiTip(id) {
+  const tips = {
+    abstract:["另开一个对话，试试“只说任务”。少了“附原文短语”这条要求，你还能分清哪些数字是 AI 自己补出来的吗？","Try Task only in a separate chat. Without source quotes, can you tell which numbers were invented?"],
+    revision:["换一个对话，只给材料和任务。遮住答案，检查每道题是不是把分母交代清楚了。","Try Task only in a new chat. Cover the answers and check whether the questions identify their denominators."],
+    literature:["你可以先请 AI 给候选词，再自己到 PubMed 试跑。一次只换一组词，才能看清哪些改动影响了检索结果。","Use AI for candidate terms and test them yourself in PubMed. Change one concept at a time."],
+    "journal-club":["把两版回答都读出声。哪一版让听众记住了一个数字，也听到了研究局限？","Read both versions aloud. Which leaves listeners with a number and a limitation?"],
+    code:["先在纸上算一次，再看 AI 代码筛掉了谁。就算它声称运行成功，也请用这份模拟数据自己验证。","Calculate by hand, then check which rows the code drops. Verify the example yourself even if the model claims to have run it."]
+  };
+  return tips[id] ? t(...tips[id]) : t("另开一个对话，试试“只说任务”。对照两次回复，看 AI 有没有漏掉原文，或添上材料里没有的细节。","Try Task only in a new chat. Compare the replies for omissions and unsupported additions.");
+}
+function aiExercise(id, inline = false) {
+  const [title,,,,bad,example,check,again] = aiText(id);
+  const copy = (what,label) => `<div class="ai-actions"><button type="button" data-ai-copy="${what}">${label}</button><span role="status"></span></div>`;
+  return `<section id="sec-ai" class="ai-class${inline ? " blk" : ""}" data-ai-id="${id}">
+    ${inline ? `<h2><i>AI</i>${esc(title)}</h2>` : ""}
+    <div class="ai-note">${t("在学校允许使用的 AI 助手里开一个新对话，粘贴下面的提问。本站不调用模型，示例均为预写。","Open a new chat in an approved AI assistant and paste this prompt. This site uses prewritten examples and does not call a model.")} ${aiSafety()}</div>
+    <div class="ai-pad">
+      <div class="ai-modes" role="group" aria-label="${t("选择提问方式","Choose a prompt")}">
+        ${[["full",t("完整提问","Full prompt")],["short",t("只说任务","Task only")],["template",t("换材料复用","Reusable template")]].map(([key,label]) => `<button type="button" data-ai-mode="${key}" aria-pressed="${key === 'full'}">${label}</button>`).join("")}
+      </div>
+      <div class="ai-prompt" aria-live="polite">${esc(aiPrompt(id,"full"))}</div>
+      ${copy("prompt",t("复制提问","Copy prompt"))}
+    </div>
+    <div class="ai-explain">${aiTip(id)}</div>
+    <div class="ai-audit">
+      <div class="ai-caption">${t("先找错 · 这条回答哪里有问题？","Spot the error in this sample reply")}</div>
+      <div class="ai-error">${esc(bad)}</div>
+      <details class="ai-solution"><summary>${t("展开核对方法和参考答案","Show the check and a sample answer")}</summary>
+        <div class="ai-caption">${t("自己核对","Check independently")}</div>
+        <div class="ai-check">${esc(check)}</div>
+        <div class="ai-caption">${t("参考写法","Example")}</div>
+        <div class="ai-example${id === "code" ? " ai-code" : ""}">${aiAnswer(example)}</div>
+        ${id === "code" ? copy("example",t("复制示例代码","Copy example code")) : ""}
+        <div class="ai-caption">${t("回到原对话，继续追问","Follow up in the original chat")}</div>
+        <div class="ai-follow">${esc(again)}</div>
+        ${copy("follow",t("复制追问","Copy follow-up"))}
+        ${id==="abstract" ? `<div class="ai-caption">${t("追问后的组会发言示范","After the follow-up")}</div>
+          <div>${t("“在 120 名学生的横断面调查中，每周运动至少 3 次组的平均睡眠评分比另一组高 6 分。摘要没写这个量表高分代表什么，所以还不能说哪组睡得更好。”","“In a cross-sectional survey of 120 students, the group exercising at least three times weekly scored six points higher on average. The scale direction is missing, so we cannot say which group slept better.”")}</div>` : ""}
+      </details>
+    </div>
+    ${inline ? `<nav class="ai-next"><a href="#/ai/${id}">${t("单独打开这道练习","Open exercise separately")} ↗</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>` : ""}
+  </section>`;
+}
+function initAI() {
+  document.querySelectorAll("[data-ai-id]").forEach(root => {
+    const modes = root.querySelectorAll("[data-ai-mode]");
+    modes.forEach(btn => btn.onclick = () => {
+      modes.forEach(b => b.setAttribute("aria-pressed",String(b === btn)));
+      root.querySelector(".ai-prompt").textContent = aiPrompt(root.dataset.aiId,btn.dataset.aiMode);
+      root.querySelector(".ai-actions span").textContent = "";
+    });
+    root.querySelectorAll("[data-ai-copy]").forEach(btn => btn.onclick = async () => {
+      const el = root.querySelector(".ai-" + btn.dataset.aiCopy);
+      const ok = await copyText(el.textContent);
+      btn.nextElementSibling.textContent = ok ? t("已复制","Copied") : t("请手动选中上文复制","Select and copy the text above");
+    });
+  });
+}
+function renderAI(id) {
+  const hub = t("AI 实操","AI tutorials");
+  const intro = t("医学生的 AI 实操手册","A medical student's guide to AI");
+  if (!id) {
+    const groups = [
+      [t("上课与科研入门","Study and research basics"), AI_START],
+      [t("带着问题读专题","Interactive case studies"), TOPIC_META.map(m=>m.id)],
+      ...MED_THEMES.map(th=>[themeDisplayName(th),medThemeArticles(th).map(a=>a.slug)])
+    ];
+    return `<article class="ai-study">
+      <h1>${intro}</h1>
+      <p class="ai-intro">${t("先挑一份模拟材料，让 AI 试做一次。对照原文找出它多写、漏写或算错的地方，再追问一次。每道练习都附有预写示范，离线也能对照。","Pick an example and try it with an AI assistant. Check for unsupported claims, omissions and arithmetic errors, then ask a follow-up. Prewritten examples also work offline.")}</p>
+      <div class="ai-note">${aiSafety()}</div>
+      ${groups.map(([heading,keys])=>`<section class="ai-group"><h2>${heading}</h2><div>${keys.map(key=>`<a href="#/ai/${key}"><span>${esc(aiText(key)[0])}</span><span aria-hidden="true">→</span></a>`).join("")}</div></section>`).join("")}
+    </article>`;
+  }
+  const row = aiText(id);
+  if (!row) return renderNotFound("ai/"+id);
+  const article = MED_ARTICLES[id], topic = topicOf(id);
+  const next = AI_START[AI_START.indexOf(id)+1];
+  const more = article ? [medHref(article),t("回到完整文章","Read the full article")] :
+    topic ? [topicHref(id),t("进入互动专题","Open interactive study")] :
+    next ? ["#/ai/"+next,t("下一练","Next")+" · "+aiText(next)[0]] : ["#/toolkit",t("浏览代码模板","Explore code templates")];
+  return `<article class="ai-study ai-single"><a href="#/ai">← ${hub}</a>
+    <h1>${esc(row[0])}</h1>${aiExercise(id)}
+    <nav class="ai-next"><a href="#/ai">${t("全部练习","All exercises")}</a><a href="${more[0]}">${esc(more[1])} →</a></nav>
+  </article>`;
+}
 
 /* 跨栏目检索：文章、专题、资源说明、资料入口、模板、课程、Agent 课 */
 let CROSS_INDEX_CACHE = null;
@@ -9117,6 +9385,10 @@ function crossIndex() {
   TOOLKIT_RECIPES.forEach((x, i) => add("recipe", x.title, `#/toolkit?r=${x.id}`, x.desc, `${x.id} · ${x.lang} · ${x.cat}`, `${x.output} ${x.needs}`));
   Object.entries(PUBLIC_COURSES).forEach(([k, c]) => add("course", c[0], `#/roadmap?tab=open&course=${k}`, c[3], `${c[1]} · ${c[2]}`, k));
   AGENT_LESSONS.forEach(x => add("lesson", x.title, `#/agents/${x.slug}`, x.intro, `${x.level} · Agent 课`, `${x.slug} ${x.scene}`));
+  Object.entries(AI_LESSONS).forEach(([id,[zh,en]])=>{
+    const row = aiText(id);
+    add("ai",row[0],"#/ai/"+id,row[2],t("AI 实操","AI tutorials"),"AI 提示词 追问 prompt "+zh[0]+" "+en[0]+" "+zh[2]+" "+en[2]);
+  });
   const en = s => { try { return (window.ENI18N && ENI18N.get(s)) || ""; } catch (_) { return ""; } };
   CROSS_INDEX_CACHE = rows.map(r => {
     const alias = SEARCH_ALIASES[r.href] || "";
@@ -9124,7 +9396,7 @@ function crossIndex() {
   });
   return CROSS_INDEX_CACHE;
 }
-const SEARCH_TYPES = [["", "全部", "All"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
+const SEARCH_TYPES = [["", "全部", "All"], ["ai","AI 实操","AI tutorials"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
 const SEARCH_CHIPS = ["SBAR", "MIMIC-IV", "多重插补", "NHANES", "森林图", "Cronbach", "肺结节", "PRISMA", "数据泄漏", "问卷"];
 const SEARCH_CHIP_EN = {"多重插补":"Multiple imputation","森林图":"Forest plot","肺结节":"Lung nodule","数据泄漏":"Data leakage","问卷":"Questionnaire"};
 function chipLabel(w) { return lang === "en" ? (SEARCH_CHIP_EN[w] || w) : w; }
@@ -9744,6 +10016,7 @@ function renderThemeArticle(a) {
     <div class="reader-layout">
       ${readerRailShell()}
       <div class="reader-flow">
+        ${aiExercise(a.slug, true)}
         ${MED_SECTIONS.map((x, k) => `<section class="blk" id="sec-${x[0]}"><h2><i>${String(k + 1).padStart(2, "0")}</i>${sectionName(a,k,x[1])}</h2>${a.sections[x[0]]}${readingCounts(a.slug,x[0])}${x[0] === "quality" && cases.length ? cases.map(inlineCaseCard).join("") : ""}</section>`).join("")}
         ${(a.related || []).length ? `<section class="blk"><h2><i>08</i>${t("相关阅读", "Related reading")}</h2><div class="medv-rel">${a.related.map(r => `<a href="${r.href}"><b>${r.label} →</b><span>${r.note}</span></a>`).join("")}</div></section>` : ""}
         ${articleHandoff(a)}
@@ -12316,6 +12589,7 @@ const MED_HOME_THEME_DETAILS = {
   distill: ["科研协作复盘", "Research collaboration", "RESEARCH COLLABORATION", "泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。", "Leakage, failure modes, errors, and pre-delivery checks turned into reusable acceptance tests."]
 };
 const MED_HOME_COMMANDS = [
+  ["AI","AI 实操","AI tutorials","复习、读论文、交班、写代码","Study, read, hand over and code","#/ai","练习 提示词 prompt"],
   ["01", "临床与人群研究", "Clinical & population", "病例、队列与人群数据", "Cases, cohorts, population data", "#/clinical", "clinical 临床 病例 队列"],
   ["02", "基础实验与组学", "Lab & omics", "样本、计数与差异表达", "Samples, counts, differential expression", "#/omics", "omics 组学 单细胞 转录组"],
   ["03", "影像与预测模型", "Imaging & models", "阈值、AUC、校准与验收", "Thresholds, AUC, calibration, checks", "#/imaging", "imaging 影像 预测 model auc"],
@@ -12356,18 +12630,35 @@ function journalHome(lite = false) {
         <button type="submit">${tr("搜索","Search")} <span aria-hidden="true">↗</span></button>
       </form>
     </div>
-    <a class="topic-card j-cover" href="${path}#/topics/lung-nodule-check">
-      <div class="j-lead">
-        <span class="j-label">${tr("影像与预测模型","Imaging and prediction")}</span>
-        <h1>${tr("肺结节预测模型，","Lung nodule prediction")}<br>${tr("阈值该怎么选？","Where to set the cutoff?")}</h1>
-        <p>${tr("把阈值从 0.50 调到 0.70，误报从 4 例降到 1 例，漏报却从 2 例增加到 4 例。用 20 条模拟记录，看看哪些人的分类变了。","Raising the cutoff from 0.50 to 0.70 cuts false alarms from four to one, but doubles the missed cases from two to four. See who changes groups in 20 simulated records.")}</p>
-        <span class="j-go">${tr("阅读专题","Read the study")} <span aria-hidden="true">→</span></span>
+    <div class="ai-front">
+      <div>
+        <h1>${tr("医学生的 AI 实操手册","A medical student’s guide to AI")}</h1>
+        <p>${tr("从一段课堂笔记、一份交班记录或一篇论文开始。学着告诉 AI 你要做什么，再回到原文，看看它有没有说过头。","Start with lecture notes, a handover or a paper. Give AI a specific task, then go back to the source and check what it got wrong.")}</p>
+        <nav class="ai-start">
+          <a href="${path}#/ai/abstract">${tr("第一课，和 AI 一起读摘要","Read an abstract with AI")} →</a>
+          <a href="${path}#/ai">${tr("全部练习","All exercises")} ↗</a>
+        </nav>
       </div>
-      <img src="assets/cover-lung.webp" width="1200" height="800" fetchpriority="high" alt="">
-    </a>
+      <a class="ai-proof" href="${path}#/ai/abstract">
+        <div>${tr("组会前，改一句 AI 写的结论","Journal club · Edit an AI draft")} <span>↗</span></div>
+        <p>${tr("模拟摘要　一次问卷调查中，运动较多组的睡眠评分为 78 分，较少组为 72 分。","Mock survey · Sleep scores averaged 78 for the more active group and 72 for the less active group.")}</p>
+        <div class="ai-mark">${tr("运动","Exercise ")}<del>${tr("让睡眠改善了","improved sleep by ")}</del>${tr(" 6 分。","six points.")}</div>
+        <div class="ai-fix">↳ ${tr("两组平均评分相差 6 分。","The group means differed by six points.")}</div>
+        <small>${tr("两组人的差异，能说明同一个人前后有变化吗？","Can a group comparison show change within a person?")}</small>
+      </a>
+    </div>
+    <nav class="ai-tasks">
+      ${[["revision","用笔记出复习题","Make flashcards"],["sbar","整理模拟交班","Draft a handover"],["literature","写 PubMed 检索式","Search PubMed"],["journal-club","准备组会发言","Prepare a talk"],["code","检查 Python 代码","Check Python code"]].map(([id,zh,en])=>`<a href="${path}#/ai/${id}">${tr(zh,en)} <span aria-hidden="true">↗</span></a>`).join("")}
+    </nav>
     <div class="j-spread" id="topics">
       <section class="j-stories">
         <div class="j-heading"><h2>${tr("延伸阅读","Further reading")}</h2><a href="${path}#/topics">${tr("全部专题","All studies")} →</a></div>
+        <a class="topic-card j-story" href="${path}#/topics/lung-nodule-check">
+          <img src="assets/cover-lung.webp" width="1200" height="800" alt="">
+          <div><span class="j-label">${tr("影像与预测模型","Imaging and prediction")}</span>
+          <h3>${tr("肺结节预测模型，阈值该怎么选？","Lung nodule prediction · Where to set the cutoff?")}</h3>
+          <p>${tr("让 AI 比较两个阈值，再用 20 条模拟记录复算误报和漏报。","Ask AI to compare two thresholds, then recount errors using 20 simulated records.")}</p></div>
+        </a>
         <a class="topic-card j-story" href="${path}#/topics/nhanes-description">
           <img src="assets/sample.svg" width="144" height="144" alt="">
           <div><span class="j-label">${tr("人群研究","Population studies")} · NHANES</span>
@@ -12598,7 +12889,7 @@ function renderMedLibrary(key, query) {
       <h1>${group ? group[1] : t("医学资料库","Medical library")}</h1>
       <p>${group ? group[2] : t("查教材、临床指南、研究工具和公共数据库。选中书名或资源名，即可前往原站。","Browse textbooks, guidelines, research tools and public data. Select a title to open the source.")}</p>
       ${medSearchForm('med-library-search',query,t("搜索书名、机构或关键词","Title, organisation or keyword"))}
-      <div class="shelf-shortcuts"><a href="#/library/sources">${t("资料总表","Source index")} · ${MED_SOURCES.length}</a><a href="#/toolkit">${t("数据库接口","Data APIs")} · ${TOOLKIT_DATASETS.length}</a></div>
+      <div class="shelf-shortcuts"><a href="#/ai">${t("AI 实操","AI tutorials")}</a><a href="#/library/sources">${t("资料总表","Source index")} · ${MED_SOURCES.length}</a><a href="#/toolkit">${t("数据库接口","Data APIs")} · ${TOOLKIT_DATASETS.length}</a></div>
     </div>
     <figure class="gray-plate"><a href="assets/Gray490.png" target="_blank" rel="noopener"><img width="600" height="585" src="assets/Gray490.png" alt="${t("心脏与双肺解剖插图，打开原图","Heart and lungs, open full plate")}"></a>
       <figcaption><a href="https://commons.wikimedia.org/wiki/File:Gray490.png" target="_blank" rel="noopener">${t("《格雷氏解剖学》图 490","Gray’s Anatomy · fig. 490")}</a></figcaption>
@@ -12797,7 +13088,8 @@ function renderLearnHub(tab) {
   return `<div class="learning lh">
     <div class="learning-intro">
       <h1>${t("学习中心","Learning centre")}</h1>
-      <p>${t("第一次来，可以从一篇互动示范读起。想系统学习，可按任务选路线，或直接进入 Agent 课程和公开课。备课时可打开各专题附带的教学材料。","Try an interactive example, follow a task-based path or go straight to the Agent lessons and open courses. Teaching materials are available in individual studies.")}</p>
+      <p>${t("第一次用 AI？从一段模拟摘要开始，练习给出材料、限定回答和逐句核对。学会以后，再按任务选路线或进入 Agent 课程。","Start with a sample abstract. Practise giving context, setting constraints and checking claims. Then choose a learning path or explore the Agent lessons.")}</p>
+      <nav class="ai-next"><a href="#/ai/abstract">${t("跟着示例读摘要","Try an abstract")} →</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>
     </div>
     <nav class="lh-tabs" aria-label="学习内容分类">
       ${tabs.map(([id, label, note, n]) => `<a class="lh-tab${tab === id ? " on" : ""}" href="#/roadmap?tab=${id}"${tab === id ? ' aria-current="page"' : ""}><b>${String(n).padStart(2, "0")}</b><span>${lang === "en" ? label[1] : label[0]}</span><small>${lang === "en" ? note[1] : note[0]}</small></a>`).join("")}
@@ -14060,6 +14352,7 @@ function initLab() {
 
 const NAV_I18N = {
   top: {
+    ai: ["AI 实操","AI tutorials"],
     themes: ["医学主题", "Medical themes"], learn: ["学习中心", "Learn"], resources: ["资料与工具", "Resources & tools"], about: ["站点说明", "About"],
     home: ["首页", "Home"], "agent-guide": ["认识 Agent", "AI & Agents"], work: ["七个环节", "Workflows"],
     ops: ["操作手册", "Handbook"], practice: ["成品样本", "Samples"], tasks: ["完整任务", "Tasks"],
@@ -14070,6 +14363,7 @@ const NAV_I18N = {
     lab: ["数据审计", "Data Lab"], toolkit: ["数据库", "APIs"], library: ["资源总库", "Resources"], map: ["全部", "All"]
   },
   sb: {
+    ai: ["AI 实操","AI tutorials"],
     home: ["首页", "Home"], latest: ["全部推文", "All Posts"],
     "agent-guide": ["认识 Agent · 科普入门", "AI & Agents Intro"],
     learn: ["统一学习中心", "Learning Center"],
@@ -14128,6 +14422,7 @@ const navHistory = [];
 let isGoingBack = false;
 function routeTitle(raw) {
   const h = String(raw || "").replace(/^#\/?/, "").split("?")[0];
+  if (h === "ai" || h.startsWith("ai/")) return aiText(h.slice(3))?.[0] || t("AI 实操","AI tutorials");
   if (!h) return "首页";
   const mth = MED_THEMES.find(t => t.id === h);
   if (mth) return mth.name;
@@ -14295,10 +14590,11 @@ function initMedReader() {
     const heading = section.querySelector("h2");
     return { section, title: heading ? clean(heading) : String(index + 1).padStart(2, "0") };
   });
+  const sectionLabel = i => items[0].section.id === "sec-ai" ? (i === 0 ? "AI" : String(i).padStart(2,"0")) : String(i+1).padStart(2,"0");
   const nav = root.querySelector("[data-reader-nav]");
   const jump = root.querySelector("[data-reader-jump]");
-  if (nav) nav.innerHTML = items.map((item, index) => `<button type="button" data-reader-target="${item.section.id}"${index === 0 ? ' class="is-active"' : ""}><i>${String(index + 1).padStart(2, "0")}</i><span>${item.title}</span></button>`).join("");
-  if (jump) jump.innerHTML = items.map((item, index) => `<button type="button" data-reader-target="${item.section.id}"${index === 0 ? ' class="is-active"' : ""}>${String(index + 1).padStart(2, "0")} ${item.title}</button>`).join("");
+  if (nav) nav.innerHTML = items.map((item, index) => `<button type="button" data-reader-target="${item.section.id}"${index === 0 ? ' class="is-active"' : ""}><i>${sectionLabel(index)}</i><span>${item.title}</span></button>`).join("");
+  if (jump) jump.innerHTML = items.map((item, index) => `<button type="button" data-reader-target="${item.section.id}"${index === 0 ? ' class="is-active"' : ""}>${sectionLabel(index)} ${item.title}</button>`).join("");
   const reduced = !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cleanups = [];
   const on = (target, type, handler, options) => {
@@ -14690,6 +14986,7 @@ function render() {
   const mV2T = /^v2\/([\d.]+)$/.exec(h), mV2C = /^v2\/ch\/(\d+)$/.exec(h);
   const mAdv = /^adv\/(a\d+)$/.exec(h);
   const mLearn = /^roadmap(?:\?tab=(route|demo|course|open)(?:&course=([a-z0-9-]+))?)?$/i.exec(h);
+  const mAI = /^ai(?:\/([a-z0-9-]+))?$/.exec(h);
   const mTopic = /^topics(?:\/([a-z0-9-]+))?$/.exec(h);
   const mSearch = /^search(?:\?([^#]*))?$/.exec(h);
   const mMod = /^m([1-6])$/.exec(h), mWork = /^work\/([a-z-]+)$/.exec(h);
@@ -14706,7 +15003,11 @@ function render() {
   const practicePage = h === "practice" || h === "results" || h === "practice/resources" || Boolean(scenario);
   if (resultSlug) { const hit = resultStory && MED_ARTICLES[resultStory.target]; location.replace(hit ? "#/" + hit.theme + "/" + hit.slug : "#/latest"); return; }
   if (/^cases(?:\/|$)/.test(h)) { location.replace("#/latest"); return; }
-  if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : t("三篇可验收专题", "Three verifiable topics")) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
+  if (mAI) {
+    html = renderAI(mAI[1]);
+    document.title = (aiText(mAI[1])?.[0] || t("AI 实操","AI tutorials")) + " · " + t("医学 AI 分享站","Med AI Hub");
+  }
+  else if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : t("三篇可验收专题", "Three verifiable topics")) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (mSearch) { html = renderSearch(mSearch[1] || ""); document.title = t("全站检索", "Search") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (article) { html = renderThemeArticle(article); document.title = article.title + " · 医学 AI 分享站"; }
   else if (agentTheme) { html = renderThemeAgentPage(agentTheme); document.title = themeAgentText(THEME_AGENT_PLAYBOOKS[agentTheme.id].title) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
@@ -14748,10 +15049,10 @@ function render() {
   else if (/^refs(?:\/\d+)?$/.test(h)) { html = renderRefs(); document.title = "官方参考 · 医学 AI 分享站"; }
   else if (mLearn) { html = renderLearnHub(mLearn[1] || "route"); document.title = "统一学习中心 · 医学 AI 分享站"; }
   else if (mNum || mL) { const lid = mNum ? (FLAT[+mNum[1] - 1] || {}).id : h; location.replace(opHref(LMAP[lid] || 1)); return; }
-  else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 医学 AI 文档与项目协作手册", "Med AI Hub · medical AI documentation and project collaboration handbook"); }
+  else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 医学生的 AI 实操手册", "Med AI Hub · A medical student’s guide to AI"); }
   else { notFound = true; html = renderNotFound(h); document.title = t("页面未找到", "Page not found") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : (agentTheme ? agentTheme.id : null));
-  const medPage = showMedHome || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
+  const medPage = showMedHome || Boolean(mAI) || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
   document.body.classList.toggle("med-page", medPage);
   document.body.classList.toggle("home-page", showMedHome);
   const frontPage = medPage || Boolean(mLearn) || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || h === "agents/patterns" || h === "practice/resources" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
@@ -14819,14 +15120,14 @@ function render() {
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "home" && isHome) || (k === curMedTheme) || (k === "latest" && h === "latest") || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k === "ai" && Boolean(mAI)) || (k === "home" && isHome) || (k === curMedTheme) || (k === "latest" && h === "latest") || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.dataset.nav === curMedTheme || a.getAttribute("href") === "#/" + h);
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "themes" && (Boolean(curMedTheme) || h === "map")) || (k === "learn" && (h === "roadmap" || Boolean(mLearn))) || (k === "resources" && (Boolean(libraryPath) || /^toolkit/.test(h))) || (k === "about" && h === "open"));
+    a.classList.toggle("on", (k === "ai" && Boolean(mAI)) || (k === "themes" && (Boolean(curMedTheme) || h === "map")) || (k === "learn" && (h === "roadmap" || Boolean(mLearn))) || (k === "resources" && (Boolean(libraryPath) || /^toolkit/.test(h))) || (k === "about" && h === "open"));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
@@ -14857,6 +15158,7 @@ function render() {
       const disclosure = card.closest('.lab-disclosure'); if (disclosure) disclosure.open = true; card.querySelector("details").open = true; card.scrollIntoView({block:"center"}); } }
   initMedRedesign(showMedHome);
   initMedReader();
+  initAI();
   initDocSemantics();
 }
 
@@ -15014,7 +15316,7 @@ $("#langBtn").onclick = async () => {
   render();
   if (window.ENI18N && typeof window.ENI18N.run === "function") window.ENI18N.run();
 };
-function isMobileNav() { return !!document.querySelector(".med-reader, .shelf-library") || !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
+function isMobileNav() { return !!document.querySelector(".med-reader, .shelf-library, .ai-study") || !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
 function syncMenu() {
   const sidebar = $("#sidebar");
   if (!sidebar) return;

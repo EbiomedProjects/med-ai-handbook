@@ -64,7 +64,7 @@ const splitDup = q('(() => { const map={}; TOPIC_DATA.split.forEach(([p,s])=>{ (
 check('duplicate patient split is detected', splitDup.length === 1 && splitDup[0][0] === 'P001', JSON.stringify(splitDup));
 
 const index = q('crossIndex()');
-check('cross index has 265 rows', index.length === 265, String(index.length));
+check('cross index has 304 rows', index.length === 304, String(index.length));
 const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
 const termHits = terms.map(term => ({ term, hits: index.filter(x => x.hay.includes(term.toLowerCase())).length, types: [...new Set(index.filter(x => x.hay.includes(term.toLowerCase())).map(x => x.type))] }));
 check('ten acceptance terms all hit', termHits.every(x => x.hits > 0), JSON.stringify(termHits));

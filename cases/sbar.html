@@ -4759,6 +4759,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 </style>
 <link rel="stylesheet" href="../assets/journal.css">
 <link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/ai.css">
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← 医学 AI 分享站</span></a><span>教学与沟通 · SBAR</span><a href="../app.html#/search?q=SBAR">检索相关材料</a></header>
@@ -4778,23 +4779,56 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
       <figure class="edition-plate"><div class="plate-title">夜班交接 · 虚构片段</div>
     <div class="edition-drawing plate-proof"><div class="edition-line"><span>原说法</span><strong>夜间未再给药。</strong></div><div class="edition-line"><span>记录所能支持</span><strong>夜间给药情况待核实。</strong></div></div><figcaption>接班者需要知道，哪一项还要回查。</figcaption></figure>
     </header>
-    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><a href="#sec-problem">01 · 夜班记录里空着的一行</a><a href="#sec-materials">02 · 虚构记录里的五个片段</a><a href="#sec-workflow">03 · 把疑问交给下一班</a><a href="#sec-method">04 · 接班者听完后还缺什么？</a><a href="#sec-results">05 · 还有谁能确认</a><a href="#sec-quality">06 · 交班前最后一次回读</a><a href="#sec-sources">07 · 参考资料</a><a href="#reader-section-8">08 · 相关阅读</a></div></nav>
+    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><a href="#sec-ai">AI 请 AI 给交班稿逐句标出处</a><a href="#sec-problem">01 · 夜班记录里空着的一行</a><a href="#sec-materials">02 · 虚构记录里的五个片段</a><a href="#sec-workflow">03 · 把疑问交给下一班</a><a href="#sec-method">04 · 接班者听完后还缺什么？</a><a href="#sec-results">05 · 还有谁能确认</a><a href="#sec-quality">06 · 交班前最后一次回读</a><a href="#sec-sources">07 · 参考资料</a><a href="#reader-section-9">08 · 相关阅读</a></div></nav>
     <div class="reader-layout">
       <aside class="reader-rail" aria-label="本文阅读地图"><div class="reader-rail-inner">
 
-    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><a href="#sec-problem">01 · 夜班记录里空着的一行</a><a href="#sec-materials">02 · 虚构记录里的五个片段</a><a href="#sec-workflow">03 · 把疑问交给下一班</a><a href="#sec-method">04 · 接班者听完后还缺什么？</a><a href="#sec-results">05 · 还有谁能确认</a><a href="#sec-quality">06 · 交班前最后一次回读</a><a href="#sec-sources">07 · 参考资料</a><a href="#reader-section-8">08 · 相关阅读</a></nav>
+    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><a href="#sec-ai">AI请 AI 给交班稿逐句标出处</a><a href="#sec-problem">01 · 夜班记录里空着的一行</a><a href="#sec-materials">02 · 虚构记录里的五个片段</a><a href="#sec-workflow">03 · 把疑问交给下一班</a><a href="#sec-method">04 · 接班者听完后还缺什么？</a><a href="#sec-results">05 · 还有谁能确认</a><a href="#sec-quality">06 · 交班前最后一次回读</a><a href="#sec-sources">07 · 参考资料</a><a href="#reader-section-9">08 · 相关阅读</a></nav>
 
 
   </div></aside>
       <div class="reader-flow">
-        <section data-reader-index="1" class="blk reader-section in is-active" id="sec-problem"><h2 id="toc-0"><i>01</i>夜班记录里空着的一行</h2><p>昨天下午三点，交班记录写的是疼痛 2 分。今天早上，患者自己说是 4 分。两次评分中间隔着一个夜班，给药栏却没有记录。面对这样的空白，写下“夜间未给药”和写下“夜间给药情况待核实”，会让接班者带着完全不同的理解继续工作。</p></section><section data-reader-index="2" class="blk reader-section in" id="sec-materials"><h2 id="toc-1"><i>02</i>虚构记录里的五个片段</h2><p>输入是一份虚构记录，结构大致如下：</p>
+        <section data-reader-index="1" id="sec-ai" class="ai-class blk reader-section in is-active" data-ai-id="sbar-handover">
+    <h2 id="toc-0"><i>AI</i>请 AI 给交班稿逐句标出处</h2>
+    <div class="ai-note">在学校允许使用的 AI 助手里开一个新对话，粘贴下面的提问。本站不调用模型，示例均为预写。 只用模拟材料。请勿粘贴真实病历、保密稿件或未获授权的数据。</div>
+    <div class="ai-pad">
+      <div class="ai-modes" role="group" aria-label="选择提问方式">
+
+      </div>
+      <div class="ai-prompt" aria-live="polite">课堂模拟材料
+课堂交班。昨日疼痛评分 2，今日 4。夜间给药栏为空。
+
+给带教老师整理一段 SBAR 草稿。
+
+只引用记录，缺项写待核实。不得补治疗建议。</div>
+      <div class="ai-actions"><span role="status"></span></div>
+    </div>
+    <div class="ai-explain">另开一个对话，试试“只说任务”。对照两次回复，看 AI 有没有漏掉原文，或添上材料里没有的细节。</div>
+    <div class="ai-audit">
+      <div class="ai-caption">先找错 · 这条回答哪里有问题？</div>
+      <div class="ai-error">昨夜未给药，所以评分升高。</div>
+      <details class="ai-solution"><summary>展开核对方法和参考答案</summary>
+        <div class="ai-caption">自己核对</div>
+        <div class="ai-check">逐字找“未给药”的证据。空栏只说明没有记录。</div>
+        <div class="ai-caption">参考写法</div>
+        <div class="ai-example"><table class="ai-grid" aria-label="参考答案"><thead><tr><th scope="col">交班</th><th scope="col">原话</th><th scope="col">草稿</th></tr></thead><tbody><tr><th scope="row">S 现状</th><td>“今日 4”</td><td>今日疼痛评分 4。</td></tr><tr><th scope="row">B 背景</th><td>“昨日疼痛评分 2”</td><td>昨日评分 2。</td></tr><tr><th scope="row">A 评估</th><td>“夜间给药栏为空”</td><td>两次评分相差 2，原因未知。</td></tr><tr><th scope="row">R 请求</th><td>“夜间给药栏为空”</td><td>请核实夜间给药记录。</td></tr></tbody></table></div>
+
+        <div class="ai-caption">回到原对话，继续追问</div>
+        <div class="ai-follow">把每句话拆成原文、转述、待核实三列，删除无依据的因果词。</div>
+        <div class="ai-actions"><span role="status"></span></div>
+
+      </details>
+    </div>
+    <nav class="ai-next"><a href="../app.html#/ai/sbar-handover">单独打开这道练习 ↗</a><a href="../app.html#/ai">全部 AI 实操 →</a></nav>
+  </section>
+        <section data-reader-index="2" class="blk reader-section in" id="sec-problem"><h2 id="toc-1"><i>01</i>夜班记录里空着的一行</h2><p>昨天下午三点，交班记录写的是疼痛 2 分。今天早上，患者自己说是 4 分。两次评分中间隔着一个夜班，给药栏却没有记录。面对这样的空白，写下“夜间未给药”和写下“夜间给药情况待核实”，会让接班者带着完全不同的理解继续工作。</p></section><section data-reader-index="3" class="blk reader-section in" id="sec-materials"><h2 id="toc-2"><i>02</i>虚构记录里的五个片段</h2><p>输入是一份虚构记录，结构大致如下：</p>
 <div tabindex="0" class="res-table"><table aria-label="记录片段 / 性质 / 交班时怎么用" class="labelled-grid"><thead><tr><th>记录片段</th><th>性质</th><th>交班时怎么用</th></tr></thead><tbody>
 <tr><td><span aria-hidden="true" class="data-key">记录片段</span>“术后第 2 天，切口疼痛 NRS 4 分”</td><td><span aria-hidden="true" class="data-key">性质</span>当班观察</td><td><span aria-hidden="true" class="data-key">交班时怎么用</span>进 S 段</td></tr>
 <tr><td><span aria-hidden="true" class="data-key">记录片段</span>“昨日 15:00 白班交接，疼痛 NRS 2 分”</td><td><span aria-hidden="true" class="data-key">性质</span>历史信息</td><td><span aria-hidden="true" class="data-key">交班时怎么用</span>进 B 段，注明来源</td></tr>
 <tr><td><span aria-hidden="true" class="data-key">记录片段</span>“夜间未再给药”（夜班记录未写）</td><td><span aria-hidden="true" class="data-key">性质</span>未核实</td><td><span aria-hidden="true" class="data-key">交班时怎么用</span>标待确认，不写成事实</td></tr>
 <tr><td><span aria-hidden="true" class="data-key">记录片段</span>“体温 37.8 ℃”</td><td><span aria-hidden="true" class="data-key">性质</span>已测</td><td><span aria-hidden="true" class="data-key">交班时怎么用</span>进 A 段，判断留给医师</td></tr>
 <tr><td><span aria-hidden="true" class="data-key">记录片段</span>“计划一周后复查”</td><td><span aria-hidden="true" class="data-key">性质</span>计划</td><td><span aria-hidden="true" class="data-key">交班时怎么用</span>不等于已复查</td></tr>
-</tbody></table></div></section><section data-reader-index="3" class="blk reader-section in" id="sec-workflow"><h2 id="toc-2"><i>03</i>把疑问交给下一班</h2><ol>
+</tbody></table></div></section><section data-reader-index="4" class="blk reader-section in" id="sec-workflow"><h2 id="toc-3"><i>03</i>把疑问交给下一班</h2><ol>
 <li>把昨日交接、夜班记录与今晨观察按时间排开，分别写清是谁说的、何时记的。</li>
 <li>四段归位：现状（S）、背景（B）、评估（A）、请求（R）。</li>
 <li>把记录没提供的药物、过敏、关键生命体征列为缺口，不猜。</li>
@@ -4815,14 +4849,14 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 【R 建议】
 ① 请白班复核夜间镇痛执行情况；
 ② 若 NRS ≥4 持续，联系主管医师评估；
-③ 下一次评估时间：今日 14:00[我负责确认]。</pre></section><section data-reader-index="4" class="blk reader-section in" id="sec-method"><h2 id="toc-3"><i>04</i>接班者听完后还缺什么？</h2><p>SBAR 的价值在于把“说清楚”变成可检查的结构：S 只写当下，B 只写相关背景，A 只写观察与已做的判断，R 只写请求。四段混在一起，接收方就得自己拆。</p>
+③ 下一次评估时间：今日 14:00[我负责确认]。</pre></section><section data-reader-index="5" class="blk reader-section in" id="sec-method"><h2 id="toc-4"><i>04</i>接班者听完后还缺什么？</h2><p>SBAR 的价值在于把“说清楚”变成可检查的结构：S 只写当下，B 只写相关背景，A 只写观察与已做的判断，R 只写请求。四段混在一起，接收方就得自己拆。</p>
 <p>未知项必须留在稿子里。省略未知项，接收方会默认“已处理”，这是交班最常见的信息损失方式。</p>
-<div class="callout note"><b>判断交班是否合格</b><p>念完只需对方回答一个问题：“哪一项要我现在接手？”如果答不出来，说明 R 段写的是感想不是请求。</p></div></section><section data-reader-index="5" class="blk reader-section in" id="sec-results"><h2 id="toc-4"><i>05</i>还有谁能确认</h2><p>交付三样：四段交班稿、原文定位表（每条信息对应记录哪一句）、未确认事项清单。长度可以调整，但不能为了固定字数丢失重要信息。</p>
+<div class="callout note"><b>判断交班是否合格</b><p>念完只需对方回答一个问题：“哪一项要我现在接手？”如果答不出来，说明 R 段写的是感想不是请求。</p></div></section><section data-reader-index="6" class="blk reader-section in" id="sec-results"><h2 id="toc-5"><i>05</i>还有谁能确认</h2><p>交付三样：四段交班稿、原文定位表（每条信息对应记录哪一句）、未确认事项清单。长度可以调整，但不能为了固定字数丢失重要信息。</p>
 <div tabindex="0" class="res-table"><table aria-label="未确认事项 / 为什么重要 / 向谁确认" class="narrow-grid"><thead><tr><th>未确认事项</th><th>为什么重要</th><th>向谁确认</th></tr></thead><tbody>
 <tr><td>夜间是否给药</td><td>影响疼痛评估与后续医嘱</td><td>夜班护士/带教</td></tr>
 <tr><td>过敏史</td><td>记录未提供</td><td>病历与患者本人</td></tr>
 <tr><td>完整生命体征</td><td>只有体温一项</td><td>护理记录</td></tr>
-</tbody></table></div></section><section data-reader-index="6" class="blk reader-section in" id="sec-quality"><h2 id="toc-5"><i>06</i>交班前最后一次回读</h2><ul>
+</tbody></table></div></section><section data-reader-index="7" class="blk reader-section in" id="sec-quality"><h2 id="toc-6"><i>06</i>交班前最后一次回读</h2><ul>
 <li>案例为虚构，不含真实患者信息；真实交班须遵守机构资料与交接要求。</li>
 <li>“待确认”不是模糊表达，而是明确的信息边界。</li>
 <li>A 段不能替医师下诊断；计划不能写成已执行。</li>
@@ -4836,13 +4870,13 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
       <div><small>核验后</small><p>“A 床有一项待回报检查。请和带教老师确认由谁查、何时回报，并记录在交班表。”</p></div>
     </div>
     <p class="ic-take"><b>可迁移</b>交班不是复述病情，是交接下一步。一句话里带上“谁、做什么、何时”，比多说几句细节更有用。</p>
-  </div></section><section data-reader-index="7" class="blk reader-section in" id="sec-sources"><h2 id="toc-6"><i>07</i>参考资料</h2><ul class="src-list">
+  </div></section><section data-reader-index="8" class="blk reader-section in" id="sec-sources"><h2 id="toc-7"><i>07</i>参考资料</h2><ul class="src-list">
 <li><a href="https://www.ahrq.gov/patient-safety/settings/long-term-care/resource/facilities/ltc/mod2sess2.html" target="_blank" rel="noopener">AHRQ 长期照护 SBAR 教学</a></li>
 <li><a href="https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html" target="_blank" rel="noopener">AHRQ TeamSTEPPS · SBAR（团队沟通与 SBAR 工具）</a></li>
 <li><a href="https://www.who.int/publications/i/item/9789241501958" target="_blank" rel="noopener">WHO 患者安全多专业课程</a></li>
 </ul>
 <p class="src-note">核验层次：SBAR 结构按官方教学资源记录；案例与稿件为构造。</p></section>
-        <section data-reader-index="8" id="reader-section-8" class="blk reader-section in"><h2 id="toc-7"><i>08</i>相关阅读</h2><div class="medv-rel"><a href="../app.html#/communication/record-fact-plan-unknown"><b>病历中的事实、计划与未报告 →</b><span>同样的“计划≠已做”，换成门诊记录。</span></a><a href="../app.html#/communication/ai-note-errors"><b>AI 临床记录：定位遗漏、添加与否定词错误 →</b><span>当记录由系统生成，错误类型会更隐蔽。</span></a></div></section>
+        <section data-reader-index="9" id="reader-section-9" class="blk reader-section in"><h2 id="toc-8"><i>08</i>相关阅读</h2><div class="medv-rel"><a href="../app.html#/communication/record-fact-plan-unknown"><b>病历中的事实、计划与未报告 →</b><span>同样的“计划≠已做”，换成门诊记录。</span></a><a href="../app.html#/communication/ai-note-errors"><b>AI 临床记录：定位遗漏、添加与否定词错误 →</b><span>当记录由系统生成，错误类型会更隐蔽。</span></a></div></section>
         <section class="article-handoff"><span>继续查证</span>
     <a href="../app.html#/topics/sbar"><b>逐句核验交班稿</b><small>对照原句、否定词和待核实信息</small></a>
     <a href="../app.html#/library/sources?q=SBAR"><b>核对原始来源</b><small>SBAR</small></a>

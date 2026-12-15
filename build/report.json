@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T11:32:59.580Z",
+  "generatedAt": "2026-12-15T11:55:08.685Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2146525,
-    "gzip": 708649,
-    "kbGzip": 692
+    "raw": 2202405,
+    "gzip": 732701,
+    "kbGzip": 715.5
   },
   "counts": {
     "themes": 6,
@@ -14,17 +14,18 @@
     "courses": 9,
     "sources": 135,
     "library": 49,
-    "search": 265,
+    "search": 304,
     "projectScenes": 6
   },
   "termHits": [
     {
       "term": "SBAR",
-      "hits": 3,
+      "hits": 5,
       "types": [
         "article",
         "topic",
-        "source"
+        "source",
+        "ai"
       ]
     },
     {
@@ -44,19 +45,21 @@
     },
     {
       "term": "NHANES",
-      "hits": 8,
+      "hits": 9,
       "types": [
         "article",
         "topic",
         "resource",
-        "source"
+        "source",
+        "ai"
       ]
     },
     {
       "term": "森林图",
-      "hits": 1,
+      "hits": 2,
       "types": [
-        "article"
+        "article",
+        "ai"
       ]
     },
     {
@@ -199,19 +202,19 @@
       "detail": "[[\"P001\",[\"train\",\"validation\"]]]"
     },
     {
-      "name": "cross index has 265 rows",
+      "name": "cross index has 304 rows",
       "ok": true,
-      "detail": "265"
+      "detail": "304"
     },
     {
       "name": "ten acceptance terms all hit",
       "ok": true,
-      "detail": "[{\"term\":\"SBAR\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":8,\"types\":[\"article\",\"topic\",\"resource\",\"source\"]},{\"term\":\"森林图\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":9,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
     },
     {
       "name": "search spans more than one section",
       "ok": true,
-      "detail": "[{\"term\":\"SBAR\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":8,\"types\":[\"article\",\"topic\",\"resource\",\"source\"]},{\"term\":\"森林图\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":9,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
     }
   ]
 }

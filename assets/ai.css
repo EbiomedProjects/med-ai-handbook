@@ -1,0 +1,92 @@
+/* A marked-up sentence on the front page. */
+#main .journal .ai-front{display:grid;grid-template-columns:1fr .94fr;gap:7%;align-items:center;padding:44px 0 40px}
+#main .journal .ai-front h1{font:600 clamp(32px,3.55vw,52px)/1.28 var(--book);letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+#main .journal .ai-front p{font:400 17px/1.95 var(--plain);color:var(--body-ink);margin:20px 0;max-width:30em}
+#main .journal .ai-start{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:26px}
+#main .journal .ai-start a{font:600 16px/1.6 var(--plain);cursor:pointer;color:var(--rust)}
+#main .journal .ai-start a:first-child{padding:11px 19px;color:var(--paper);background:var(--ink);border-radius:2px}
+#main .journal .ai-start a:first-child:hover{background:var(--rust)}
+#main .journal a.ai-proof{padding:22px 30px 24px;border-top:2px solid var(--ink);background:var(--wash);color:var(--ink);cursor:pointer}
+#main .journal .ai-proof>div:first-child{display:flex;justify-content:space-between;gap:12px;color:var(--rust);font-weight:600;font-size:14px}
+#main .journal .ai-proof p{font-size:15px;line-height:1.75;margin:12px 0 15px;border-bottom:1px solid var(--rule);padding-bottom:15px}
+#main .journal .ai-mark,#main .journal .ai-fix{font:600 clamp(19px,1.7vw,25px)/1.65 var(--book)}
+#main .journal .ai-mark del{color:inherit;text-decoration:line-through var(--rust) 2px}
+#main .journal .ai-fix{color:var(--rust);padding-left:.65em}
+#main .journal .ai-proof small{display:block;font:400 14px/1.7 var(--plain);color:var(--faint);margin-top:12px}
+#main .journal .ai-proof:hover{border-color:var(--rust)}
+#main .journal .ai-tasks{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:18px 0;margin-bottom:40px;border-block:1px solid var(--rule)}
+#main .journal .ai-tasks a{display:inline-flex;gap:8px;font:500 16px/1.7 var(--plain);cursor:pointer;color:var(--ink)}
+#main .journal .ai-tasks a>span[aria-hidden],#main .journal .ai-tasks a:hover{color:var(--rust)}
+#main .journal .j-story img[src$="cover-lung.webp"]{aspect-ratio:1;object-fit:cover}
+#main .journal :is(.ai-start,.ai-tasks) a:hover{text-decoration:underline;text-underline-offset:4px}
+/* Task index and reading exercises */
+html body #main .ai-study{width:min(90%,960px);margin:auto;padding:48px 0 80px;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+html body #main .ai-single{max-width:760px}
+#main .ai-study h1{font:600 clamp(32px,3.8vw,48px)/1.35 var(--book);margin:12px 0 20px;color:var(--ink);letter-spacing:-.025em}
+#main .ai-study .ai-intro{max-width:42em;color:var(--body-ink);font:400 18px/1.9 var(--plain);margin:0 0 12px}
+#main .ai-study .ai-group{display:grid;grid-template-columns:32% 1fr;gap:5%;margin:38px 0 0;padding:12px 0 0;border-top:1px solid var(--ink)}
+#main .ai-study .ai-group h2{margin:0;padding:9px 0;font:600 23px/1.5 var(--book);color:var(--rust);border:0}
+#main .ai-group a{display:flex;justify-content:space-between;gap:16px;padding:12px 0;line-height:1.7;font-size:17px;color:var(--ink);border-bottom:1px solid var(--rule);text-decoration:none}
+#main .ai-group a:hover,#main .ai-group a span:last-child{color:var(--rust)}
+html body .ai-class{overflow-wrap:anywhere;line-height:1.85;font:400 16px/1.85 var(--plain);color:var(--body-ink)}
+html body .ai-note,html body .ai-explain{color:var(--faint);font:400 15px/1.85 var(--plain)}
+html body .ai-pad{background:var(--wash);padding:0 26px 18px;margin:20px 0 12px;border-top:2px solid var(--ink)}
+html body .ai-class .ai-modes{display:flex;gap:22px;border-bottom:1px solid var(--rule)}
+html body .ai-class button{appearance:none;margin:0;padding:12px 0;border:0;border-radius:0;background:none;color:var(--faint);font:500 15px/1.55 var(--plain);cursor:pointer;box-shadow:none}
+html body .ai-class button[aria-pressed=true]{color:var(--rust);box-shadow:0 2px var(--rust);font-weight:700}
+html body .ai-class button:hover,html body .ai-class summary:hover{text-decoration:underline;text-underline-offset:4px}
+html body .ai-class :is(button,summary):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+html body .ai-class .ai-prompt,html body .ai-class .ai-example{white-space:pre-wrap;color:var(--ink);font-size:17px;line-height:1.8;word-break:normal;user-select:text}
+html body .ai-class .ai-prompt{margin:18px 0 14px}
+html body .ai-class .ai-code{font:15px/1.75 Consolas,monospace;background:var(--wash);padding:16px}
+html body .ai-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--faint);font-size:14px;margin-top:12px}
+html body .ai-class .ai-actions button{background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:2px}
+html body .ai-class .ai-actions button:hover{background:var(--rust)}
+html body .ai-class .ai-caption{color:var(--rust);font:600 15px/1.7 var(--plain);margin:24px 0 5px}
+html body .ai-class .ai-error{font:600 22px/1.75 var(--book);margin:6px 0 16px;color:var(--ink)}
+html body .ai-class details.ai-solution{margin:0;padding:0;border:0;border-block:1px solid var(--rule);background:none;box-shadow:none;border-radius:0}
+html body .ai-class details.ai-solution summary{cursor:pointer;display:list-item;padding:12px 0;font:600 16px/1.7 var(--plain);color:var(--rust);background:none}
+html body .ai-class details.ai-solution summary::after{content:none}
+html body .ai-class details.ai-solution[open]{padding-bottom:24px}
+html body .ai-class details.ai-solution summary+.ai-caption{margin-top:6px}
+html body .ai-next{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;margin:20px 0 0}
+html body #main .ai-next a,html body #main .ai-single>a,html body.static-page .ai-next a{color:var(--rust);border:0;font:500 15px/1.7 var(--plain);text-decoration:underline;text-underline-offset:5px}
+html body.static-page .ai-class :is(.ai-actions,.ai-modes){display:none}
+@media(max-width:900px){
+ #main .journal .ai-front{grid-template-columns:1fr 1fr;gap:4%;padding:28px 0}
+ #main .journal a.ai-proof{padding:18px 20px}
+ #main .journal .ai-front p{font-size:15px}
+ #main .journal .ai-tasks{justify-content:flex-start;gap:10px 24px}
+}
+@media(max-width:720px){
+ #main .journal .ai-front{grid-template-columns:100%;gap:26px;padding:15px 0 24px}
+ #main .journal .ai-front h1{font-size:clamp(26px,7.4vw,36px)}
+ #main .journal .ai-front p{margin:12px 0}
+ #main .journal .ai-start{margin-top:16px;gap:12px 15px}
+ #main .journal .ai-start a,#main .journal .ai-tasks a{font-size:14px}
+ #main .journal .ai-start a:first-child{padding:10px 12px}
+ #main .journal .ai-tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+ #main .journal .ai-tasks a{gap:3px}
+ html body #main .ai-study{padding:22px 0 44px}
+ #main .ai-study h1{font-size:30px}
+ #main .ai-study .ai-group{display:block;margin-top:24px}
+ #main .ai-study .ai-group h2{font-size:20px}
+ #main .ai-group a,#main .ai-study .ai-intro{font-size:16px}
+ html body .ai-pad{padding:0 15px 15px;margin:14px 0}
+ html body .ai-class .ai-modes{gap:14px;justify-content:space-between}
+ html body .ai-class .ai-modes button{font-size:14px}
+ html body .ai-class .ai-prompt,html body .ai-class .ai-example{font-size:16px}
+ html body .ai-class .ai-error{font-size:20px}
+}
+@media print{
+ .ai-class :is(.ai-actions,.ai-modes){display:none}
+}
+
+html body .ai-class .ai-example .ai-grid{display:table;white-space:normal;width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 18px;color:var(--ink);font:400 15px/1.7 var(--plain)}
+html body .ai-class .ai-example .ai-grid :is(th,td){background:transparent;text-align:left;vertical-align:top;font:inherit;border:0;border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;overflow-wrap:anywhere;color:var(--body-ink)}
+html body .ai-class .ai-example .ai-grid th{color:var(--ink);font-weight:600}
+html body .ai-class .ai-example .ai-grid thead th{border-block:1px solid var(--ink);color:var(--rust)}
+html body .ai-class .ai-example .ai-grid th:first-child:nth-last-child(3){width:21%}
+@media(max-width:540px){
+ html body .ai-class .ai-example .ai-grid :is(th,td){font-size:14px;padding:8px 6px 8px 0}
+}

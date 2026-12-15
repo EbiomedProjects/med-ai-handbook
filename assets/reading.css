@@ -1,26 +1,26 @@
 /* Long-form articles and the reference collection */
-html body:is(.reader-page,:has(.shelf-library),.static-page) {
+html body:is(.reader-page,:has(.shelf-library,.ai-study),.static-page) {
   --paper:#fffefa;--ink:#202b33;--body-ink:#38444b;--rust:#8c412b;--faint:#56636a;--rule:#d7d9d6;
   --wash:#f5f4ef;--series0:#1d5961;--series1:#9c4327
 }
-html[data-theme=dark] body:is(.reader-page,:has(.shelf-library),.static-page) {
+html[data-theme=dark] body:is(.reader-page,:has(.shelf-library,.ai-study),.static-page) {
   --paper:#162027;--ink:#f6f0e8;--body-ink:#dde1e2;--rust:#ffb293;--faint:#b5c1c8;--rule:#495760;
   --wash:#202d36;--series0:#92d4d7;--series1:#ffb293
 }
-html body:is(.reader-page,:has(.shelf-library)) .topbar {padding-inline:max(4vw,(100% - 1160px)/2);gap:18px}
-html body:is(.reader-page,:has(.shelf-library)) .topbar .top-nav a.on {border:0;background:none;color:var(--rust);box-shadow:none}
-html body:is(.reader-page,:has(.shelf-library)) .return-bar {max-width:1150px;padding:9px 0;margin:0 auto;width:90%}
-html body:is(.reader-page,:has(.shelf-library)) .return-bar a {border:0;background:none;box-shadow:none;padding:0;font-size:13px;color:var(--faint)}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .topbar {padding-inline:max(4vw,(100% - 1160px)/2);gap:18px}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .topbar .top-nav a.on {border:0;background:none;color:var(--rust);box-shadow:none}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .return-bar {max-width:1150px;padding:9px 0;margin:0 auto;width:90%}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .return-bar a {border:0;background:none;box-shadow:none;padding:0;font-size:13px;color:var(--faint)}
 @media(min-width:901px){
-  body.med-page:is(.reader-page,:has(.shelf-library)) .shell{display:block}
-  body.med-page:is(.reader-page,:has(.shelf-library)) #menuBtn {display:grid;place-items:center}
-  body.med-page:is(.reader-page,:has(.shelf-library)) .sidebar {display:none}
-  body.med-page.nav:is(.reader-page,:has(.shelf-library)) .sidebar {
+  body.med-page:is(.reader-page,:has(.shelf-library,.ai-study)) .shell{display:block}
+  body.med-page:is(.reader-page,:has(.shelf-library,.ai-study)) #menuBtn {display:grid;place-items:center}
+  body.med-page:is(.reader-page,:has(.shelf-library,.ai-study)) .sidebar {display:none}
+  body.med-page.nav:is(.reader-page,:has(.shelf-library,.ai-study)) .sidebar {
     display:block;position:fixed;left:0;top:58px;width:310px;height:calc(100dvh - 58px);z-index:120;
     transform:none;background:var(--paper);overflow:auto;padding:20px 24px;border-right:1px solid var(--rule)
   }
-  body.med-page.nav:is(.reader-page,:has(.shelf-library))::after{content:"";position:fixed;inset:58px 0 0;background:#13262f40;z-index:110}
-  body.med-page.nav:is(.reader-page,:has(.shelf-library)) .topbar{z-index:125}
+  body.med-page.nav:is(.reader-page,:has(.shelf-library,.ai-study))::after{content:"";position:fixed;inset:58px 0 0;background:#13262f40;z-index:110}
+  body.med-page.nav:is(.reader-page,:has(.shelf-library,.ai-study)) .topbar{z-index:125}
 }
 html body :is(.shelf-library,.med-reader){--acc:var(--rust);--acc-ink:var(--paper);--med-dim:var(--faint)}
 html body #main .shelf-library,html body #main .med-reader,html body.static-page .med-reader {
@@ -190,7 +190,7 @@ html body .med-reader .reader-flow .article-handoff>span{font:600 21px var(--boo
   .shelf-list{min-width:0}
 }
 @media(max-width:780px){
-  html body:is(.reader-page,:has(.shelf-library)) .topbar{padding-inline:3%;gap:5px}
+  html body:is(.reader-page,:has(.shelf-library,.ai-study)) .topbar{padding-inline:3%;gap:5px}
   html body .med-reader .feature-opening{grid-template-columns:minmax(0,1fr);gap:20px}
   html body .med-reader .reader-hero {padding:22px 0}
   html body .med-reader .reader-hero h1{font-size:clamp(26px,7.1vw,34px);margin:10px 0 12px}
@@ -242,8 +242,8 @@ html body .med-reader .line-key .sr-only{position:absolute;width:1px;height:1px;
 html body .med-reader .edition-plate .plate-dot .data-line{grid-template-columns:30% 1fr 4ch}
 html body .med-reader .edition-plate .plate-bar .data-line{grid-template-columns:28% 1fr 5ch}
 html body .med-reader .edition-plate .plate-units .data-line{grid-template-columns:30% 1fr 3ch}
-html body:is(.reader-page,:has(.shelf-library)) .return-bar .return-btn{padding:4px 0;background:none;box-shadow:none;border:none;border-radius:0;font:400 13px/1.6 var(--plain);color:var(--faint)}
-html body:is(.reader-page,:has(.shelf-library)) .return-bar {width:min(90%,1120px);padding-bottom:0}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .return-bar .return-btn{padding:4px 0;background:none;box-shadow:none;border:none;border-radius:0;font:400 13px/1.6 var(--plain);color:var(--faint)}
+html body:is(.reader-page,:has(.shelf-library,.ai-study)) .return-bar {width:min(90%,1120px);padding-bottom:0}
 html body .med-reader.topic-page .reader-hero{max-width:100%}
 html body .med-reader.topic-page .feature-type>p{max-width:42em}
 html body .med-reader.topic-page .reader-hero h1{font-size:clamp(28px,3vw,40px)}
