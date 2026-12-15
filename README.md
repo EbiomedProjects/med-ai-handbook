@@ -7,6 +7,12 @@
 
 **本地**：打开 `index.html`（轻首页）；完整应用在 `app.html`，所有旧 `#/...` 深链接会自动转到 `app.html#/...`。
 
+## 正文与资料库排版
+
+正文图解在 `app.html` 的 `READING_PLATES` 和 `ARTICLE_COUNTS` 中按文章标识维护。修改算例时请同步核对正文表格、图注与两种语言的导读。页面和静态阅读版共用 `assets/reading.css`。
+
+资料库插图使用 Henry Gray 的 *Anatomy of the Human Body*（1918）图 490。Wikimedia Commons 将原图列为公有领域并署名 Henry Vandyke Carter。[原图与来源说明](https://commons.wikimedia.org/wiki/File:Gray490.png) · [本地副本](assets/Gray490.png)。
+
 ## 2026-12-15 首轮更新
 
 - 两个首页的主搜索和快速搜索都可提交到跨栏目检索。类型计数随关键词变化，公开课结果定位到具体课程，资源筛选链接保留分组和访问条件。

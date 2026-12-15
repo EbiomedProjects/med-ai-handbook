@@ -4752,6 +4752,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 }
 </style>
 <link rel="stylesheet" href="assets/journal.css">
+<link rel="stylesheet" href="assets/reading.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -5306,7 +5307,7 @@ const SCENARIO_GROUPS = [
     "披露与治理"
   ]
 ];
-const MED_SCENARIOS = [{"slug": "ai-basics", "group": "learn", "title": "三种 AI 能力的边界对照表", "deliver": "一张表 · 6 行", "lead": "这张表解决一句话的争论：“它能写出解释，是不是就会预测风险？”把任务拆成六类，每类给它“算什么会”的判据，争完就能落地。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>任务类型</th><th>它实际在做的事</th><th>算“会”的最低证据</th><th>一次就能做的检查</th><th>常见夸大说法</th></tr></thead><tbody><tr><td><b>生成</b>·把课件改写成两种难度</td><td>按语言概率重述已有知识</td><td>改写后事实点与原文逐句对应，无新增结论</td><td>抽 3 句回原文比对，看有没有多出数字或因果</td><td>“它读懂了机制”</td></tr><tr><td><b>改写</b>·把术语换成患者能懂的话</td><td>同义替换 + 句式简化</td><td>关键限定词（频次、时限、例外）不被删掉</td><td>数一遍原文的限定词还剩几个</td><td>“它保证了可读性”</td></tr><tr><td><b>检索</b>·找 5 篇相关文献</td><td>按关键词匹配并排序</td><td>每条都有可点开的标识（DOI/PMID），题名与内容相符</td><td>随机抽 2 条打开，核对作者与年份</td><td>“它读了全文”</td></tr><tr><td><b>预测</b>·估一个二分类风险</td><td>只有在有训练数据与验证集时才成立</td><td>报告了队列来源、切分单位、事件数、校准</td><td>问：切分是按病人还是按图片？有没有外部验证？</td><td>“给个百分比就是会预测”</td></tr><tr><td><b>自动化</b>·按规则重命名 20 个文件</td><td>确定性执行，可复现</td><td>先干跑出映射表，执行后留日志</td><td>看改名前后数量是否相等、失败是否为 0</td><td>“它不会出错”</td></tr><tr><td><b>编排</b>·从原始数据到一张表</td><td>多步调用，每步都可能断</td><td>每步有产物、有中间文件、能重跑</td><td>换一台机器重跑一次，看结果是否一致</td><td>“它一次就做完了”</td></tr></tbody></table></div><div class=\"res-cap\">判据一句话：<b>生成看对应、检索看标识、预测看验证、自动化看日志、编排看重跑。</b>六类里只有“预测”必须有数据和验证集，其余四类可以当场验。</div>", "notes": [["先看右两列", "左三列谁都能写，右边两列才是分水岭：有没有可执行的检查、有没有被夸大的说法。"], ["“预测”那行最容易被跳过", "医学生最常见的误判，是把语言流畅当成统计能力。这一行要求的三样（来源、切分、事件数）缺一项，结论就不成立。"], ["这张表可以直接当讨论稿", "组会里有人说“AI 能预测”，把第四列那句检查问出去，讨论就从立场变成证据。"]], "wrongs": [["把“它解释得很清楚”当成“它理解机制”", "解释由语言模型生成，机制是否成立要回到教材或原始研究，跟句子通顺无关。"], ["让 AI 直接给风险百分比，然后写进汇报", "没有训练数据、切分方式和事件数的百分比，只是文字，不是估计值。"], ["把“自动化成功一次”当成“流程可靠”", "一次成功可能是路径刚好没坑。要留日志、要能干跑、要能重跑。"]], "refs": ["helsinki", "datawhale", "aamc-competency"], "next": "#/agents/first-run"}, {"slug": "flashcards", "group": "learn", "title": "5 张心动周期自测卡（附教材定位）", "deliver": "5 张卡 · 可打印", "lead": "这五张卡只测一件事：你能不能不看教材，把“为什么会这样”讲出来。每张卡的背面不超过 25 字，方便遮住自测。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>#</th><th>正面（问题）</th><th>背面（答案 ≤25 字）</th><th>最容易混的点</th><th>教材定位</th></tr></thead><tbody><tr><td>1</td><td>心室开始收缩、室内压刚超过房内压时，哪组瓣膜关闭？</td><td>房室瓣关闭；此时半月瓣仍关闭</td><td>把“心室收缩”直接等同于“射血开始”</td><td>OpenStax A&amp;P 2e · 19.3 心动周期</td></tr><tr><td>2</td><td>等容收缩期为什么没有血液流出？</td><td>房室瓣与半月瓣同时关闭，容积不变</td><td>以为血液在“挤但挤不出去”</td><td>同上 · 19.3 图 19.28</td></tr><tr><td>3</td><td>第一心音由什么产生？</td><td>房室瓣关闭引起振动</td><td>与第二心音（半月瓣关闭）颠倒</td><td>同上 · 19.3 “Heart Sounds”</td></tr><tr><td>4</td><td>等容舒张期室内压下降，为什么瓣膜都还关着？</td><td>室内压仍高于房内压，低于主动脉压</td><td>只看“压力下降”不看压力差方向</td><td>同上 · 19.3 图 19.28</td></tr><tr><td>5</td><td>心率从 60 增到 120，舒张期还是收缩期缩短更明显？</td><td>舒张期缩短更明显，充盈时间变少</td><td>以为两期等比缩短</td><td>同上 · 19.3 “Cardiac Cycle Timing”</td></tr></tbody></table></div><div class=\"res-cap\">用法：遮住右三列，先自己讲一遍；讲完只允许翻教材核对，<b>不允许翻 AI 的答案</b>。第 5 张讲不出来，说明你记的是名词不是时序。</div>", "notes": [["背面越短越好", "超过 25 字就变成“背诵段”。卡片测的是抓关键，不是复述。"], ["每张卡必须能定位", "定位不到页码/小节的卡片一律删掉，它多半来自模型编造，考试会坑你。"], ["混点列比答案更值钱", "复习时真正卡住的是“房室瓣 vs 半月瓣”这类混淆，把混点写成卡的一部分。"]], "wrongs": [["一次生成 40 张卡", "数量不带来自测效果。5 张能讲清，比 40 张眼熟有用。"], ["卡片里写“如图所示”", "图号是模型最容易编的地方。要么给准确定位，要么这栏留空。"], ["用卡片替代做题", "卡片测回忆，题目测应用。两者不能互相代替。"]], "refs": ["openstax", "ms-genai"], "next": "#/practice/question-audit"}, {"slug": "question-audit", "group": "learn", "title": "一道坏选择题的诊断单（改前 / 改后）", "deliver": "诊断 5 条 · 1 道改后题", "lead": "AI 出的题最容易“看着像题、做起来没区分度”。这张单子把一道典型坏题拆成五个毛病，再给出改后版本。", "artifact": "<pre class=\"res-pre\">【改前】下列关于心动周期，哪个说法正确？A. 房室瓣可开闭   B. 心室存在收缩期C. 都可能正确     D. 以上都不是【诊断】1. 考点混杂：A 考瓣膜，B 考时相，两个知识点不能互斥比较。2. 选项不互斥：A 与 B 可以同时为真，单选题失去唯一性。3. 答案可被“常识”绕过：不学心动周期也知道心室会收缩。4. 无干扰项设计：C/D 是逻辑补位，不是学生真实错误。5. 无可定位证据：答错也无法指出该回哪一节。</pre><pre class=\"res-pre\">【改后】患者 68 岁，超声示左室射血分数 35%。其心室收缩期，下列哪一时相最先出现？A. 等容收缩期，房室瓣与半月瓣均关闭B. 快速射血期，半月瓣开放C. 减慢射血期，室内压开始下降D. 等容舒张期，房室瓣开放答案：A。干扰项取自真实混淆（把“收缩”直接连到“射血”），每个选项都能定位到 19.3 的时相图。</pre><div class=\"res-cap\">判断一道题能不能用，只看两条：<b>选项之间是否互斥</b>、<b>答错能不能指出该回哪一节</b>。两条都满足才有复习价值。</div>", "notes": [["先查互斥，再查难度", "不互斥的题，难度数字没有意义，学生可能因为“都能成立”而选错。"], ["干扰项必须来自真实错误", "把学生常犯的“收缩=射血”写进选项，题才有诊断力；C/D 式补位项只是凑数。"], ["改后题要能定位", "每个选项都对应同一张小节图，讲评时一句话能回到教材。"]], "wrongs": [["用“以上都对/都不对”凑四个选项", "这类选项不携带信息，还会让题目变成逻辑题。"], ["一次让 AI 出 20 道", "没审过的题越多，错误越难发现。先审 1 道，把标准定下来。"], ["只看答案对不对", "答案对但选项不互斥，这题依然是坏题。"]], "refs": ["nbme", "openstax", "aamc"], "next": "#/practice/pubmed-query"}, {"slug": "pubmed-query", "group": "evidence", "title": "一个可复查的 PubMed 检索式（含命中与筛选）", "deliver": "1 张概念表 · 1 条检索式", "lead": "“帮我找几篇文献”不可复查。这张表把临床疑问拆成概念，给出可原样粘贴的检索式，以及每一步的命中数。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>概念</th><th>MeSH</th><th>自由词（题名/摘要）</th><th>布尔关系</th></tr></thead><tbody><tr><td>人群</td><td>\"Inpatients\"[Mesh]</td><td>hospitalized[tiab]</td><td rowspan=\"3\">AND</td></tr><tr><td>干预</td><td>\"Teaching\"[Mesh] 或 teach-back[tiab]</td><td>teach-back[tiab] OR teachback[tiab]</td></tr><tr><td>结局</td><td>\"Health Literacy\"[Mesh]</td><td>comprehension[tiab] OR recall[tiab]</td></tr></tbody></table></div><pre class=\"res-pre\">(\"Inpatients\"[Mesh] OR hospitalized[tiab])AND (teach-back[tiab] OR teachback[tiab] OR \"Teaching\"[Mesh])AND (\"Health Literacy\"[Mesh] OR comprehension[tiab] OR recall[tiab])Filters: Humans, English, 2015-2025命中 187 → 加 Filters 后 96 → 题名筛 14 → 全文评估 9 → 纳入 6</pre><div class=\"res-cap\">复查只看三样：<b>概念表能不能被别人重建</b>、<b>检索式能不能原样跑出同样的数字</b>、<b>每个排除有没有一句理由</b>。三样齐了，方法学部分可以直接抄进去。</div>", "notes": [["命中数要写进记录", "187/96/14/9/6 这串数字是 PRISMA 流程的原料，事后补不出来。"], ["MeSH 与自由词不能只留一个", "只写 MeSH 会漏新词（teach-back 2018 年后才常见），只写自由词会漏同义表达。"], ["筛选理由要短到能贴进表", "“不符合”不算理由，“非住院成人”才算。"]], "wrongs": [["让 AI 直接“总结这 6 篇”", "未读全文的总结会混入相邻文献的结论。先读摘要，再决定谁值得读全文。"], ["检索式只在对话里存在", "对话一关就没了。检索式、日期、命中数必须落到自己的文件里。"], ["把 AI 给的 PMID 当已核实", "PMID 必须逐个打开。编造或错配是这类任务里最常见的错。"]], "refs": ["pubmed", "mesh", "cochrane-search"], "next": "#/practice/journal-club"}, {"slug": "journal-club", "group": "evidence", "title": "Journal Club 证据表：8 个字段读完一篇摘要", "deliver": "8 行证据表", "lead": "把摘要读成一张表，比读成一段感想有用。这张表按报告规范拆字段，缺什么就空着，空着本身就是结论。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>字段</th><th>这篇摘要里写了什么</th><th>是否足够判断</th></tr></thead><tbody><tr><td>研究设计</td><td>非随机比较，两组各 100 人</td><td>够：能判断不能做因果推断</td></tr><tr><td>人群与场景</td><td>成人住院患者，单中心</td><td>部分：缺入排标准与病例来源</td></tr><tr><td>干预 / 暴露</td><td>回述法宣教 vs 常规宣教</td><td>够：但未说明实施者与时长</td></tr><tr><td>主要结局</td><td>30 天事件：8/100 vs 12/100</td><td>够：绝对差 4 个百分点</td></tr><tr><td>效应量与区间</td><td>未报告 RR 或 OR，无 95% CI</td><td>不足：无法判断精度</td></tr><tr><td>混杂控制</td><td>未报告调整结果</td><td>不足：组间基线未知</td></tr><tr><td>偏倚风险</td><td>未随机、未盲法、失访未报告</td><td>高</td></tr><tr><td>可外推性</td><td>单中心、成人住院</td><td>仅限相似场景</td></tr></tbody></table></div><div class=\"res-cap\">一句话结论（可直接放幻灯片标题）：<b>“非随机、单中心、未报告区间与调整，4 个百分点的差异不能作为因果证据。”</b></div>", "notes": [["空字段比填满更重要", "“未报告”三字必须写出来，否则读者会默认它做过。"], ["先看设计再看数字", "非随机研究里，8 vs 12 的差异很可能来自基线，不是干预。"], ["把结论压成一句带限定的句子", "带上“非随机、单中心、未调整”，这句话就站得住。"]], "wrongs": [["用 P 值代替效应量", "没有区间和绝对差，P 值说明不了临床意义。"], ["把“无统计学差异”读成“无效”", "样本 200 人，检出小效应的功效本来就不够。"], ["直接抄 AI 写的点评", "点评里的“提示”“可能”会被读者当成结论。每句都要能落回表格某一行。"]], "refs": ["cochrane-interpret", "aamc-competency"], "next": "#/practice/screening-records"}, {"slug": "screening-records", "group": "evidence", "title": "双人筛选与 PRISMA 数字闭合表", "deliver": "1 张闭合表 · 5 条排除理由", "lead": "系统评价最容易被审稿人抓住的不是结论，是数字对不上。这张表让每个阶段的数字都能闭合。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>阶段</th><th>进入</th><th>排除</th><th>留下</th><th>闭合检查</th></tr></thead><tbody><tr><td>数据库检索</td><td>312</td><td>—</td><td>312</td><td>两家库分别 198 + 114</td></tr><tr><td>去重</td><td>312</td><td>44</td><td>268</td><td>312 − 44 = 268 ✓</td></tr><tr><td>题名/摘要筛</td><td>268</td><td>227</td><td>41</td><td>268 − 227 = 41 ✓</td></tr><tr><td>全文评估</td><td>41</td><td>29</td><td>12</td><td>41 − 29 = 12 ✓</td></tr><tr><td>纳入定性合成</td><td>12</td><td>0</td><td>12</td><td>与上一阶段一致 ✓</td></tr></tbody></table></div><div class=\"res-table\"><table><thead><tr><th>全文排除理由（可多选，合计须等于 29）</th><th>篇数</th></tr></thead><tbody><tr><td>非成人人群</td><td>9</td></tr><tr><td>无对照组</td><td>8</td></tr><tr><td>结局未预先指定</td><td>7</td></tr><tr><td>重复发表 / 同一队列</td><td>3</td></tr><tr><td>全文不可获得</td><td>2</td></tr><tr><td><b>合计</b></td><td><b>29</b></td></tr></tbody></table></div><div class=\"res-cap\">双人筛选的分歧不要求“统一”，要求<b>留痕</b>：谁判的、分歧几条、怎么裁决。评审时被问的永远是这三个。</div>", "notes": [["每一行都要能验算", "进入 − 排除 = 留下。任何一行不闭合，整张流程图不可信。"], ["排除理由要能加总", "多选理由容易重复计数，所以单独给一张表并核对合计。"], ["分歧数要报", "双人筛的价值在于一致性；不报分歧，等于没做双人。"]], "wrongs": [["先写流程图再补数字", "流程图的数字必须从筛选表里长出来，反过来必然对不上。"], ["排除理由写“不符合纳入标准”", "这是同义反复，评审会要求逐条给具体理由。"], ["把 AI 的初筛结果直接当最终结果", "AI 初筛只能做“疑似排除”，纳入判定必须人工。"]], "refs": ["cochrane-search", "prisma"], "next": "#/practice/sbar-demo"}, {"slug": "sbar-demo", "group": "simulation", "title": "60 秒 SBAR 交班稿（带缺口标注）", "deliver": "1 份可念的稿子", "lead": "交班稿的难点不是写全，是分清“已知、未知、请求”。这份稿子把未知项直接标在句子里，念出来对方就知道该补什么。", "artifact": "<pre class=\"res-pre\">【S 现状】3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。（虚构教学情境，无真实身份信息）【B 背景】昨日 15:00 由白班交接，当时疼痛 NRS 2 分，已按医嘱镇痛；            夜间未再给药[待确认：夜班记录未写]。【A 评估】疼痛较昨日上升 2 分，切口敷料干燥、无渗液[已看]；           体温 37.8 ℃[已测]，是否与疼痛相关[未判断]。【R 建议】① 请白班复核夜间镇痛执行情况；           ② 若 NRS ≥4 持续，联系主管医师评估；           ③ 下一次评估时间：今日 14:00[我负责确认]。</pre><div class=\"res-cap\">念完只需对方回答一个问题：<b>“哪一项要我现在接手？”</b>如果答不出来，说明 R 段写的是感想不是请求。</div>", "notes": [["已知与未知必须分开写", "[待确认] 标注让接收方知道信息边界，比含糊带过安全。"], ["A 段只写观察，不写推断", "“可能是感染”属于判断，要么给依据，要么留给医师。"], ["R 段每条都要有主语和时间", "谁做、什么时候做、谁确认，三者缺一，交班就落空。"]], "wrongs": [["把 SBAR 写成病历摘要", "交班要的是“接下来做什么”，不是完整病史。"], ["用“密切观察”当请求", "没有具体指标和时间点，等于没交代。"], ["省略未知项", "未知项被省略，接收方会默认“已处理”。"]], "refs": ["sbar", "aamc-competency"], "next": "#/practice/teachback-demo"}, {"slug": "teachback-demo", "group": "simulation", "title": "患者版说明改写：原文 / 改写 / 回述问题", "deliver": "3 行对照表 · 2 个回述问题", "lead": "把“请于周四上午带纸质转诊单，在门诊大厅服务台核对预约”改成患者能复述的话。判定标准不是通顺，是复述后信息不丢。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>信息点</th><th>原文</th><th>改写（患者版）</th><th>丢了什么 / 保住什么</th></tr></thead><tbody><tr><td>时间</td><td>周四上午</td><td>本周四上午 8 点到 11 点之间到即可</td><td>补了区间；未改日期</td></tr><tr><td>携带物</td><td>纸质转诊单</td><td>请带上医生开的那张纸质转诊单（不是手机照片）</td><td>补了“不是照片”这个常见误解</td></tr><tr><td>地点与动作</td><td>门诊大厅服务台核对预约</td><td>进门后找一楼大厅的“服务台”，把单子给护士核对</td><td>补了“一楼”“给护士”，动作更具体</td></tr></tbody></table></div><pre class=\"res-pre\">回述问题（问完不要替患者回答）：1. “您打算什么时候来？带什么？”2. “到了以后先找谁、做什么？”判定：两问都能答对，说明信息送达；只答对一半，重复缺的那一半即可，不要整段重讲，重讲会让患者以为全都错了。</pre><div class=\"res-cap\">改写的红线：<b>不能增加原文没有的承诺</b>（比如“不用排队”“可以晚到”）。加一句便利，就是加一个纠纷。</div>", "notes": [["改写要逐点对齐", "一个信息点一行，才能看出哪一点被删了。"], ["补的是“常见误解”，不是新信息", "“不是手机照片”来自真实场景，不是编的承诺。"], ["回述问题要开放式", "“您听明白了吗”只能得到“明白了”。"]], "wrongs": [["把专业词换成更长的解释", "解释越长，患者记住的越少。先删，再换。"], ["加上“很快就好”“不用等”", "这是承诺，不是说明。"], ["让 AI 一次生成十个版本", "选版本比写版本更花时间，3 个足够。"]], "refs": ["teachback", "aamc-competency"], "next": "#/practice/structured-extraction"}, {"slug": "structured-extraction", "group": "research", "title": "自由文本 → 结构化字段表（标注证据来源）", "deliver": "1 张 6 行字段表", "lead": "从一段随访记录里提取字段，难点是分清“正式记录、拟定计划、明确否定、未填写”。这四类混在一起，数据集就废了。", "artifact": "<pre class=\"res-pre\">虚构原文：“随访计划：4 周后评估。实际随访日期未记录。 志愿者自述本周无头痛。是否完成量表：待核对。”</pre><div class=\"res-table\"><table><thead><tr><th>字段</th><th>取值</th><th>来源类型</th><th>证据片段</th><th>能否直接用</th></tr></thead><tbody><tr><td>随访计划日期</td><td>4 周后</td><td>计划</td><td>“随访计划：4 周后评估”</td><td>否，是计划不是事实</td></tr><tr><td>实际随访日期</td><td>缺失</td><td>明确否定</td><td>“实际随访日期未记录”</td><td>否，记为 missing</td></tr><tr><td>头痛（本周）</td><td>无</td><td>自述</td><td>“志愿者自述本周无头痛”</td><td>可用，须标 self-report</td></tr><tr><td>量表完成</td><td>待核对</td><td>未确定</td><td>“是否完成量表：待核对”</td><td>否，记为 pending</td></tr><tr><td>数据来源</td><td>随访记录</td><td>正式记录</td><td>记录抬头</td><td>可用</td></tr><tr><td>提取时间</td><td>2026-12-02</td><td>元数据</td><td>本次提取</td><td>可用</td></tr></tbody></table></div><div class=\"res-cap\">三类值必须分开存：<b>missing（没记）、pending（待核对）、negative（明确没有）</b>。合成一列，后面所有统计都会错。</div>", "notes": [["“未记录”是信息，不是空白", "标成 missing 才能算缺失率；留空会被当成 0。"], ["自述与实测要分列", "self-report 与 measured 混用，结论强度会被高估。"], ["每格都要有证据片段", "没有出处的字段，等于模型替你做了判断。"]], "wrongs": [["把“计划 4 周后”写成“4 周后随访”", "计划变事实，是最常见的提取错误。"], ["把“待核对”当“已完成”", "未确定项会被后续分析当成真实值。"], ["一口气提取 30 个字段", "字段越多，核验成本越高。先做 6 个能核的。"]], "refs": ["hf", "aamc-competency"], "next": "#/practice/reproducibility"}, {"slug": "reproducibility", "group": "research", "title": "缺失值盘点表 + 一份能重跑的运行日志", "deliver": "1 张盘点表 · 1 段日志", "lead": "“表做出来了”不等于“能重跑”。这张盘点表把每个变量的缺失、处理规则、处理后样本量写清，配上运行日志，别人才能复现。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>变量</th><th>缺失 n</th><th>缺失率</th><th>处理规则</th><th>处理后 n</th></tr></thead><tbody><tr><td>age</td><td>0</td><td>0.0%</td><td>不处理</td><td>120</td></tr><tr><td>mmse_0</td><td>6</td><td>5.0%</td><td>不插补，敏感性分析中整例剔除</td><td>120（分析 114）</td></tr><tr><td>mmse_6m</td><td>14</td><td>11.7%</td><td>不插补；报告失访原因</td><td>120（分析 106）</td></tr><tr><td>hypertension</td><td>2</td><td>1.7%</td><td>按病历补录，补录来源另存</td><td>120</td></tr><tr><td>duplicate_id</td><td>—</td><td>—</td><td>同 ID 同值去重 1 例</td><td>119（去重后）</td></tr></tbody></table></div><pre class=\"res-pre\">$ python audit_missing.py --input synth.csv --out miss_report.csvrows=120  cols=7  duplicate_id=1  dropped=1  final=119mmse_6m missing=14 (11.7%)  → 见 miss_report.csvenv: python 3.11.9 / pandas 2.2.2 / seed 20261202elapsed 0.42s  exit 0</pre><div class=\"res-cap\">可重跑的最低标准：<b>一条命令、一个输入、一份日志、一个数字对得上</b>。缺任何一项，三个月后你自己也复现不了。</div>", "notes": [["缺失率比缺失数更重要", "14/120 与 14/1200 是完全不同的证据强度。"], ["规则要写“不做什么”", "“不插补”是决策，必须写出来，否则读者会假设你做了。"], ["日志里必须有环境与种子", "换机器结果不同，八成是版本或随机种子。"]], "wrongs": [["用均值插补后不再提", "插补会缩小方差，必须做敏感性分析并报告。"], ["只在对话里跑，不留脚本", "对话关掉，方法就丢了。"], ["把“跑通了”当“可复现”", "跑通是一次，可复现是换环境仍一致。"]], "refs": ["carpentries", "ms-agents"], "next": "#/practice/thresholds"}, {"slug": "thresholds", "group": "research", "title": "阈值切换表：敏感度、特异度与误报数", "deliver": "1 张 5 行阈值表", "lead": "同一套 24 条合成记录，只改判定阈值，敏感度和误报就一起动。这张表让“调阈值”从感觉变成算术。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>阈值</th><th>真阳性 TP</th><th>假阳性 FP</th><th>假阴性 FN</th><th>真阴性 TN</th><th>敏感度</th><th>特异度</th><th>每 16 例阴性中的误报</th></tr></thead><tbody><tr><td>0.30</td><td>7</td><td>10</td><td>1</td><td>6</td><td>87.5%</td><td>37.5%</td><td>10</td></tr><tr><td>0.40</td><td>6</td><td>8</td><td>2</td><td>8</td><td>75.0%</td><td>50.0%</td><td>8</td></tr><tr><td>0.50</td><td>5</td><td>5</td><td>3</td><td>11</td><td>62.5%</td><td>68.8%</td><td>5</td></tr><tr><td>0.60</td><td>4</td><td>3</td><td>4</td><td>13</td><td>50.0%</td><td>81.3%</td><td>3</td></tr><tr><td>0.70</td><td>3</td><td>1</td><td>5</td><td>15</td><td>37.5%</td><td>93.8%</td><td>1</td></tr></tbody></table></div><div class=\"res-cap\">24 条合成记录（8 阳性 / 16 阴性），分数 ≥ 阈值判为阳性。表读法：<b>阈值从 0.5 降到 0.3，多抓回 2 个阳性，代价是多 5 个误报。</b>要不要换，取决于漏诊与误报哪个更贵。</div>", "notes": [["先看代价，再看百分比", "87.5% 听着好，但代价是 16 个阴性里错 10 个。"], ["TP+FP+FN+TN 必须等于 24", "任何一行加不上 24，说明表算错了。"], ["阈值不是模型性能", "换阈值不改变模型，只改变你愿意承担的错。"]], "wrongs": [["只报敏感度", "不看特异度，等于只报一半的代价。"], ["拿单一阈值当“最佳”", "最佳取决于场景：筛查要敏感，确诊要特异。"], ["在验证集上调阈值再报同一验证集", "这叫信息泄漏，指标会虚高。"]], "refs": ["google-ml", "tripod"], "next": "#/practice/prediction-paper"}, {"slug": "prediction-paper", "group": "research", "title": "一篇预测模型摘要的审读清单（逐项判定）", "deliver": "6 项判定 · 1 句结论", "lead": "看到 AUC 0.91 先别惊讶，先问在哪测、按什么切、对谁适用。这张清单把摘要里能查的六项一次查完。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>检查项</th><th>摘要写了什么</th><th>判定</th><th>必须追问</th></tr></thead><tbody><tr><td>数据来源</td><td>900 张图像，单中心</td><td>不足</td><td>病例来源与采集年份？</td></tr><tr><td>切分单位</td><td>按图片随机切分</td><td><b>有问题</b></td><td>同一病人多张图是否跨训练/测试？</td></tr><tr><td>外部验证</td><td>未描述</td><td>缺失</td><td>有无第二家医院或不同设备的数据？</td></tr><tr><td>事件数</td><td>未报告阳性例数</td><td>缺失</td><td>每个变量对应多少阳性事件？</td></tr><tr><td>校准与阈值</td><td>只报 AUC</td><td>不足</td><td>校准曲线？临床阈值下的敏感度/特异度？</td></tr><tr><td>适用人群</td><td>未限定</td><td>缺失</td><td>年龄、病情严重度、排除标准？</td></tr></tbody></table></div><div class=\"res-cap\">结论句式（可直接用）：<b>“单中心、按图片切分、无外部验证、只报 AUC，0.91 不能作为临床可用的证据；同一病人多图跨集会高估性能。”</b></div>", "notes": [["按图片切分是硬伤", "同一病人的多张图相似度高，跨集就等于提前看过答案。"], ["AUC 不是临床效用", "AUC 高但校准差，阈值一换就没法用。"], ["六项里三项缺失，就停在“待验证”", "不要用“初步显示”这类词替作者圆场。"]], "wrongs": [["用 AUC 高低排先后", "不同数据集的 AUC 不可直接比较。"], ["把“未描述”当成“没做”写进批评", "应写“未报告”，这是可核查的表述。"], ["忽略样本量只看性能", "900 张图可能只有 90 个病人，事件数远少于直觉。"]], "refs": ["tripod", "sklearn", "fastai"], "next": "#/practice/data-boundaries"}, {"slug": "data-boundaries", "group": "governance", "title": "三类资料能不能交给 AI：判定表", "deliver": "3 行判定 · 1 条替代路径", "lead": "开工前先判这三类，能省掉后面所有的返工。判定不看“我删了什么”，看“还能不能反推到人”。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>资料</th><th>关键特征</th><th>判定</th><th>条件 / 替代做法</th></tr></thead><tbody><tr><td>A · 自己编的练习表</td><td>无真实个体，字段虚构</td><td><b>可以</b></td><td>标注“合成数据”，避免被当成真实结果引用</td></tr><tr><td>B · 医院导出、仅删姓名与住院号</td><td>仍有日期、科室、年龄、罕见诊断组合</td><td><b>不可以</b></td><td>视为可识别；改用院内合规环境或完全合成数据</td></tr><tr><td>C · 公开论文里的图，要放进公开课件</td><td>图片可能有版权，图内可能含机构标识</td><td><b>看许可</b></td><td>查期刊/出版社条款（CC BY 可用，需署名）；裁掉机构标识</td></tr></tbody></table></div><div class=\"res-cap\">判断口诀：<b>能不能把这条记录还原到某一个人</b>。能，就不是“脱敏”，是“假脱敏”。</div>", "notes": [["删姓名不等于脱敏", "日期 + 科室 + 罕见诊断，三者组合常能唯一锁定。"], ["公开 ≠ 可转载", "公开可读的图，版权仍在作者/出版社。"], ["合成数据要声明", "不声明会被后来的读者当成真实病例。"]], "wrongs": [["把病历粘进对话框再让它“忘掉”", "传输已经发生，删除不撤销。"], ["用“已脱敏”三个字当依据", "要写明脱敏了哪些字段、还剩哪些准标识符。"], ["直接下载论文图做课件", "未查许可就使用，风险在发布那一刻产生。"]], "refs": ["aamc", "aamc-competency"], "next": "#/practice/ai-disclosure"}, {"slug": "ai-disclosure", "group": "governance", "title": "可直接贴进附录的 AI 使用声明", "deliver": "1 段声明 · 4 个必填项", "lead": "声明不是表忠心，是让别人能判断“哪些结论是人负责的”。这段模板把范围、工具、日期、核查四件事写死。", "artifact": "<pre class=\"res-pre\">【AI 使用声明 · 模板】本研究的以下环节使用了生成式 AI 辅助：（1）用途：□ 提纲梳理 □ 语言润色 □ 代码调试 □ 文献初筛 □ 其他____（2）工具与版本：________（填写模型名与版本号）（3）未使用的环节：数据提取、统计分析、结果解释、结论撰写（4）人工核查：全部事实性表述、数字与引用由作者逐条核对；      AI 输出未直接作为研究结果。（5）使用日期：2026-11-__ 至 2026-12-__【填写示例】用途：提纲梳理、两段文字润色；工具：____（版本 ____）；未使用：数据提取与统计；核查：作者逐句核对事实与引用，并复核全部 P 值与样本量；日期：2026-11-20 至 2026-12-02。</pre><div class=\"res-cap\">四个必填项一个都不能省：<b>用途、工具与版本、未使用的环节、谁核对</b>。只写“使用 AI 辅助写作”，评审无法判断责任边界。</div>", "notes": [["“未使用的环节”比“使用了什么”更重要", "它划出人负责的范围。"], ["版本号要写", "同名模型不同版本，行为差异可能很大。"], ["核对要具体", "“已核对”不如“逐句核对事实与引用，复核 P 值与样本量”。"]], "wrongs": [["写“AI 仅用于润色”但实际让它列了提纲", "范围写窄了，一旦被追问就是诚信问题。"], ["把 AI 生成的段落当自己原创", "语言改写不改变来源，声明要覆盖。"], ["不同期刊用同一段声明", "各刊要求不同（有的要放方法、有的放致谢），要按投稿指南改位置。"]], "refs": ["icmje", "aamc"], "next": "#/practice/ai-basics"}];
+const MED_SCENARIOS = [{"slug": "ai-basics", "group": "learn", "title": "三种 AI 能力的边界对照表", "deliver": "一张表 · 6 行", "lead": "这张表解决一句话的争论：“它能写出解释，是不是就会预测风险？”把任务拆成六类，每类给它“算什么会”的判据，争完就能落地。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>任务类型</th><th>它实际在做的事</th><th>算“会”的最低证据</th><th>一次就能做的检查</th><th>常见夸大说法</th></tr></thead><tbody><tr><td><b>生成</b>·把课件改写成两种难度</td><td>按语言概率重述已有知识</td><td>改写后事实点与原文逐句对应，无新增结论</td><td>抽 3 句回原文比对，看有没有多出数字或因果</td><td>“它读懂了机制”</td></tr><tr><td><b>改写</b>·把术语换成患者能懂的话</td><td>同义替换 + 句式简化</td><td>关键限定词（频次、时限、例外）不被删掉</td><td>数一遍原文的限定词还剩几个</td><td>“它保证了可读性”</td></tr><tr><td><b>检索</b>·找 5 篇相关文献</td><td>按关键词匹配并排序</td><td>每条都有可点开的标识（DOI/PMID），题名与内容相符</td><td>随机抽 2 条打开，核对作者与年份</td><td>“它读了全文”</td></tr><tr><td><b>预测</b>·估一个二分类风险</td><td>只有在有训练数据与验证集时才成立</td><td>报告了队列来源、切分单位、事件数、校准</td><td>问：切分是按病人还是按图片？有没有外部验证？</td><td>“给个百分比就是会预测”</td></tr><tr><td><b>自动化</b>·按规则重命名 20 个文件</td><td>确定性执行，可复现</td><td>先干跑出映射表，执行后留日志</td><td>看改名前后数量是否相等、失败是否为 0</td><td>“它不会出错”</td></tr><tr><td><b>编排</b>·从原始数据到一张表</td><td>多步调用，每步都可能断</td><td>每步有产物、有中间文件、能重跑</td><td>换一台机器重跑一次，看结果是否一致</td><td>“它一次就做完了”</td></tr></tbody></table></div><div class=\"res-cap\">判据一句话：<b>生成看对应、检索看标识、预测看验证、自动化看日志、编排看重跑。</b>六类里只有“预测”必须有数据和验证集，其余四类可以当场验。</div>", "notes": [["先看右两列", "左三列谁都能写，右边两列才是分水岭：有没有可执行的检查、有没有被夸大的说法。"], ["“预测”那行最容易被跳过", "医学生最常见的误判，是把语言流畅当成统计能力。这一行要求的三样（来源、切分、事件数）缺一项，结论就不成立。"], ["这张表可以直接当讨论稿", "组会里有人说“AI 能预测”，把第四列那句检查问出去，讨论就从立场变成证据。"]], "wrongs": [["把“它解释得很清楚”当成“它理解机制”", "解释由语言模型生成，机制是否成立要回到教材或原始研究，跟句子通顺无关。"], ["让 AI 直接给风险百分比，然后写进汇报", "没有训练数据、切分方式和事件数的百分比，只是文字，不是估计值。"], ["把“自动化成功一次”当成“流程可靠”", "一次成功可能是路径刚好没坑。要留日志、要能干跑、要能重跑。"]], "refs": ["helsinki", "datawhale", "aamc-competency"], "next": "#/agents/first-run"}, {"slug": "flashcards", "group": "learn", "title": "5 张心动周期自测卡（附教材定位）", "deliver": "5 张卡 · 可打印", "lead": "这五张卡只测一件事：你能不能不看教材，把“为什么会这样”讲出来。每张卡的背面不超过 25 字，方便遮住自测。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>#</th><th>正面（问题）</th><th>背面（答案 ≤25 字）</th><th>最容易混的点</th><th>教材定位</th></tr></thead><tbody><tr><td>1</td><td>心室开始收缩、室内压刚超过房内压时，哪组瓣膜关闭？</td><td>房室瓣关闭；此时半月瓣仍关闭</td><td>把“心室收缩”直接等同于“射血开始”</td><td>OpenStax A&amp;P 2e · 19.3 心动周期</td></tr><tr><td>2</td><td>等容收缩期为什么没有血液流出？</td><td>房室瓣与半月瓣同时关闭，容积不变</td><td>以为血液在“挤但挤不出去”</td><td>同上 · 19.3 图 19.28</td></tr><tr><td>3</td><td>第一心音由什么产生？</td><td>房室瓣关闭引起振动</td><td>与第二心音（半月瓣关闭）颠倒</td><td>同上 · 19.3 “Heart Sounds”</td></tr><tr><td>4</td><td>等容舒张期室内压下降，为什么瓣膜都还关着？</td><td>室内压仍高于房内压，低于主动脉压</td><td>只看“压力下降”不看压力差方向</td><td>同上 · 19.3 图 19.28</td></tr><tr><td>5</td><td>心率从 60 增到 120，舒张期还是收缩期缩短更明显？</td><td>舒张期缩短更明显，充盈时间变少</td><td>以为两期等比缩短</td><td>同上 · 19.3 “Cardiac Cycle Timing”</td></tr></tbody></table></div><div class=\"res-cap\">用法：遮住右三列，先自己讲一遍；讲完只允许翻教材核对，<b>不允许翻 AI 的答案</b>。第 5 张讲不出来，说明你记的是名词不是时序。</div>", "notes": [["背面越短越好", "超过 25 字就变成“背诵段”。卡片测的是抓关键，不是复述。"], ["每张卡必须能定位", "定位不到页码/小节的卡片一律删掉，它多半来自模型编造，考试会坑你。"], ["混点列比答案更值钱", "复习时真正卡住的是“房室瓣 vs 半月瓣”这类混淆，把混点写成卡的一部分。"]], "wrongs": [["一次生成 40 张卡", "数量不带来自测效果。5 张能讲清，比 40 张眼熟有用。"], ["卡片里写“如图所示”", "图号是模型最容易编的地方。要么给准确定位，要么这栏留空。"], ["用卡片替代做题", "卡片测回忆，题目测应用。两者不能互相代替。"]], "refs": ["openstax", "ms-genai"], "next": "#/practice/question-audit"}, {"slug": "question-audit", "group": "learn", "title": "一道坏选择题的诊断单（改前 / 改后）", "deliver": "诊断 5 条 · 1 道改后题", "lead": "AI 出的题最容易“看着像题、做起来没区分度”。这张单子把一道典型坏题拆成五个毛病，再给出改后版本。", "artifact": "<pre class=\"res-pre\">【改前】下列关于心动周期，哪个说法正确？A. 房室瓣可开闭   B. 心室存在收缩期C. 都可能正确     D. 以上都不是【诊断】1. 考点混杂：A 考瓣膜，B 考时相，两个知识点不能互斥比较。2. 选项不互斥：A 与 B 可以同时为真，单选题失去唯一性。3. 答案可被“常识”绕过：不学心动周期也知道心室会收缩。4. 无干扰项设计：C/D 是逻辑补位，不是学生真实错误。5. 无可定位证据：答错也无法指出该回哪一节。</pre><pre class=\"res-pre\">【改后】患者 68 岁，超声示左室射血分数 35%。其心室收缩期，下列哪一时相最先出现？A. 等容收缩期，房室瓣与半月瓣均关闭B. 快速射血期，半月瓣开放C. 减慢射血期，室内压开始下降D. 等容舒张期，房室瓣开放答案：A。干扰项取自真实混淆（把“收缩”直接连到“射血”），每个选项都能定位到 19.3 的时相图。</pre><div class=\"res-cap\">判断一道题能不能用，只看两条：<b>选项之间是否互斥</b>、<b>答错能不能指出该回哪一节</b>。两条都满足才有复习价值。</div>", "notes": [["先查互斥，再查难度", "不互斥的题，难度数字没有意义，学生可能因为“都能成立”而选错。"], ["干扰项必须来自真实错误", "把学生常犯的“收缩=射血”写进选项，题才有诊断力；C/D 式补位项只是凑数。"], ["改后题要能定位", "每个选项都对应同一张小节图，讲评时一句话能回到教材。"]], "wrongs": [["用“以上都对/都不对”凑四个选项", "这类选项不携带信息，还会让题目变成逻辑题。"], ["一次让 AI 出 20 道", "没审过的题越多，错误越难发现。先审 1 道，把标准定下来。"], ["只看答案对不对", "答案对但选项不互斥，这题依然是坏题。"]], "refs": ["nbme", "openstax", "aamc"], "next": "#/practice/pubmed-query"}, {"slug": "pubmed-query", "group": "evidence", "title": "一个可复查的 PubMed 检索式（含命中与筛选）", "deliver": "1 张概念表 · 1 条检索式", "lead": "“帮我找几篇文献”不可复查。这张表把临床疑问拆成概念，给出可原样粘贴的检索式，以及每一步的命中数。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>概念</th><th>MeSH</th><th>自由词（题名/摘要）</th><th>布尔关系</th></tr></thead><tbody><tr><td>人群</td><td>\"Inpatients\"[Mesh]</td><td>hospitalized[tiab]</td><td rowspan=\"3\">AND</td></tr><tr><td>干预</td><td>\"Teaching\"[Mesh] 或 teach-back[tiab]</td><td>teach-back[tiab] OR teachback[tiab]</td></tr><tr><td>结局</td><td>\"Health Literacy\"[Mesh]</td><td>comprehension[tiab] OR recall[tiab]</td></tr></tbody></table></div><pre class=\"res-pre\">(\"Inpatients\"[Mesh] OR hospitalized[tiab])AND (teach-back[tiab] OR teachback[tiab] OR \"Teaching\"[Mesh])AND (\"Health Literacy\"[Mesh] OR comprehension[tiab] OR recall[tiab])Filters: Humans, English, 2015-2025命中 187 → 加 Filters 后 96 → 题名筛 14 → 全文评估 9 → 纳入 6</pre><div class=\"res-cap\">复查只看三样：<b>概念表能不能被别人重建</b>、<b>检索式能不能原样跑出同样的数字</b>、<b>每个排除有没有一句理由</b>。三样齐了，方法学部分可以直接抄进去。</div>", "notes": [["命中数要写进记录", "187/96/14/9/6 这串数字是 PRISMA 流程的原料，事后补不出来。"], ["MeSH 与自由词不能只留一个", "只写 MeSH 会漏新词（teach-back 2018 年后才常见），只写自由词会漏同义表达。"], ["筛选理由要短到能贴进表", "“不符合”不算理由，“非住院成人”才算。"]], "wrongs": [["让 AI 直接“总结这 6 篇”", "未读全文的总结会混入相邻文献的结论。先读摘要，再决定谁值得读全文。"], ["检索式只在对话里存在", "对话一关就没了。检索式、日期、命中数必须落到自己的文件里。"], ["把 AI 给的 PMID 当已核实", "PMID 必须逐个打开。编造或错配是这类任务里最常见的错。"]], "refs": ["pubmed", "mesh", "cochrane-search"], "next": "#/practice/journal-club"}, {"slug": "journal-club", "group": "evidence", "title": "Journal Club 证据表：8 个字段读完一篇摘要", "deliver": "8 行证据表", "lead": "把摘要读成一张表，比读成一段感想有用。这张表按报告规范拆字段，缺什么就空着，空着本身就是结论。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>字段</th><th>这篇摘要里写了什么</th><th>是否足够判断</th></tr></thead><tbody><tr><td>研究设计</td><td>非随机比较，两组各 100 人</td><td>够：能判断不能做因果推断</td></tr><tr><td>人群与场景</td><td>成人住院患者，单中心</td><td>部分：缺入排标准与病例来源</td></tr><tr><td>干预 / 暴露</td><td>回述法宣教 vs 常规宣教</td><td>够：但未说明实施者与时长</td></tr><tr><td>主要结局</td><td>30 天事件：8/100 vs 12/100</td><td>够：绝对差 4 个百分点</td></tr><tr><td>效应量与区间</td><td>未报告 RR 或 OR，无 95% CI</td><td>不足：无法判断精度</td></tr><tr><td>混杂控制</td><td>未报告调整结果</td><td>不足：组间基线未知</td></tr><tr><td>偏倚风险</td><td>未随机、未盲法、失访未报告</td><td>高</td></tr><tr><td>可外推性</td><td>单中心、成人住院</td><td>仅限相似场景</td></tr></tbody></table></div><div class=\"res-cap\">一句话结论（可直接放幻灯片标题）：<b>“非随机、单中心、未报告区间与调整，4 个百分点的差异不能作为因果证据。”</b></div>", "notes": [["空字段比填满更重要", "“未报告”三字必须写出来，否则读者会默认它做过。"], ["先看设计再看数字", "非随机研究里，8 vs 12 的差异很可能来自基线，不是干预。"], ["把结论压成一句带限定的句子", "带上“非随机、单中心、未调整”，这句话就站得住。"]], "wrongs": [["用 P 值代替效应量", "没有区间和绝对差，P 值说明不了临床意义。"], ["把“无统计学差异”读成“无效”", "样本 200 人，检出小效应的功效本来就不够。"], ["直接抄 AI 写的点评", "点评里的“提示”“可能”会被读者当成结论。每句都要能落回表格某一行。"]], "refs": ["cochrane-interpret", "aamc-competency"], "next": "#/practice/screening-records"}, {"slug": "screening-records", "group": "evidence", "title": "双人筛选与 PRISMA 数字闭合表", "deliver": "1 张闭合表 · 5 条排除理由", "lead": "系统评价最容易被审稿人抓住的不是结论，是数字对不上。这张表让每个阶段的数字都能闭合。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>阶段</th><th>进入</th><th>排除</th><th>留下</th><th>闭合检查</th></tr></thead><tbody><tr><td>数据库检索</td><td>312</td><td>—</td><td>312</td><td>两家库分别 198 + 114</td></tr><tr><td>去重</td><td>312</td><td>44</td><td>268</td><td>312 − 44 = 268 ✓</td></tr><tr><td>题名/摘要筛</td><td>268</td><td>227</td><td>41</td><td>268 − 227 = 41 ✓</td></tr><tr><td>全文评估</td><td>41</td><td>29</td><td>12</td><td>41 − 29 = 12 ✓</td></tr><tr><td>纳入定性合成</td><td>12</td><td>0</td><td>12</td><td>与上一阶段一致 ✓</td></tr></tbody></table></div><div class=\"res-table\"><table><thead><tr><th>全文排除理由（可多选，合计须等于 29）</th><th>篇数</th></tr></thead><tbody><tr><td>非成人人群</td><td>9</td></tr><tr><td>无对照组</td><td>8</td></tr><tr><td>结局未预先指定</td><td>7</td></tr><tr><td>重复发表 / 同一队列</td><td>3</td></tr><tr><td>全文不可获得</td><td>2</td></tr><tr><td><b>合计</b></td><td><b>29</b></td></tr></tbody></table></div><div class=\"res-cap\">双人筛选的分歧不要求“统一”，要求<b>留痕</b>：谁判的、分歧几条、怎么裁决。评审时被问的永远是这三个。</div>", "notes": [["每一行都要能验算", "进入 − 排除 = 留下。任何一行不闭合，整张流程图不可信。"], ["排除理由要能加总", "多选理由容易重复计数，所以单独给一张表并核对合计。"], ["分歧数要报", "双人筛的价值在于一致性；不报分歧，等于没做双人。"]], "wrongs": [["先写流程图再补数字", "流程图的数字必须从筛选表里长出来，反过来必然对不上。"], ["排除理由写“不符合纳入标准”", "这是同义反复，评审会要求逐条给具体理由。"], ["把 AI 的初筛结果直接当最终结果", "AI 初筛只能做“疑似排除”，纳入判定必须人工。"]], "refs": ["cochrane-search", "prisma"], "next": "#/practice/sbar-demo"}, {"slug": "sbar-demo", "group": "simulation", "title": "60 秒 SBAR 交班稿（带缺口标注）", "deliver": "1 份可念的稿子", "lead": "交班稿的难点不是写全，是分清“已知、未知、请求”。这份稿子把未知项直接标在句子里，念出来对方就知道该补什么。", "artifact": "<pre class=\"res-pre\">【S 现状】3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。（虚构教学情境，无真实身份信息）【B 背景】昨日 15:00 由白班交接，当时疼痛 NRS 2 分，已按医嘱镇痛；            夜间给药情况待核实，夜班记录未写。【A 评估】疼痛较昨日上升 2 分，切口敷料干燥、无渗液[已看]；           体温 37.8 ℃[已测]，是否与疼痛相关[未判断]。【R 建议】① 请白班复核夜间镇痛执行情况；           ② 若 NRS ≥4 持续，联系主管医师评估；           ③ 下一次评估时间：今日 14:00[我负责确认]。</pre><div class=\"res-cap\">念完只需对方回答一个问题：<b>“哪一项要我现在接手？”</b>如果答不出来，说明 R 段写的是感想不是请求。</div>", "notes": [["已知与未知必须分开写", "[待确认] 标注让接收方知道信息边界，比含糊带过安全。"], ["A 段只写观察，不写推断", "“可能是感染”属于判断，要么给依据，要么留给医师。"], ["R 段每条都要有主语和时间", "谁做、什么时候做、谁确认，三者缺一，交班就落空。"]], "wrongs": [["把 SBAR 写成病历摘要", "交班要的是“接下来做什么”，不是完整病史。"], ["用“密切观察”当请求", "没有具体指标和时间点，等于没交代。"], ["省略未知项", "未知项被省略，接收方会默认“已处理”。"]], "refs": ["sbar", "aamc-competency"], "next": "#/practice/teachback-demo"}, {"slug": "teachback-demo", "group": "simulation", "title": "患者版说明改写：原文 / 改写 / 回述问题", "deliver": "3 行对照表 · 2 个回述问题", "lead": "把“请于周四上午带纸质转诊单，在门诊大厅服务台核对预约”改成患者能复述的话。判定标准不是通顺，是复述后信息不丢。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>信息点</th><th>原文</th><th>改写（患者版）</th><th>丢了什么 / 保住什么</th></tr></thead><tbody><tr><td>时间</td><td>周四上午</td><td>请在周四上午来。</td><td>未写具体钟点，先保留原来的范围</td></tr><tr><td>携带物</td><td>纸质转诊单</td><td>请带上医生开的那张纸质转诊单（不是手机照片）</td><td>补了“不是照片”这个常见误解</td></tr><tr><td>地点与动作</td><td>门诊大厅服务台核对预约</td><td>请到门诊大厅的服务台核对预约。</td><td>楼层和接待人员均未注明</td></tr></tbody></table></div><pre class=\"res-pre\">回述问题（问完不要替患者回答）：1. “您打算什么时候来？带什么？”2. “到了以后先找谁、做什么？”判定：两问都能答对，说明信息送达；只答对一半，重复缺的那一半即可，不要整段重讲，重讲会让患者以为全都错了。</pre><div class=\"res-cap\">改写的红线：<b>不能增加原文没有的承诺</b>（比如“不用排队”“可以晚到”）。加一句便利，就是加一个纠纷。</div>", "notes": [["改写要逐点对齐", "一个信息点一行，才能看出哪一点被删了。"], ["补的是“常见误解”，不是新信息", "“不是手机照片”来自真实场景，不是编的承诺。"], ["回述问题要开放式", "“您听明白了吗”只能得到“明白了”。"]], "wrongs": [["把专业词换成更长的解释", "解释越长，患者记住的越少。先删，再换。"], ["加上“很快就好”“不用等”", "这是承诺，不是说明。"], ["让 AI 一次生成十个版本", "选版本比写版本更花时间，3 个足够。"]], "refs": ["teachback", "aamc-competency"], "next": "#/practice/structured-extraction"}, {"slug": "structured-extraction", "group": "research", "title": "自由文本 → 结构化字段表（标注证据来源）", "deliver": "1 张 6 行字段表", "lead": "从一段随访记录里提取字段，难点是分清“正式记录、拟定计划、明确否定、未填写”。这四类混在一起，数据集就废了。", "artifact": "<pre class=\"res-pre\">虚构原文：“随访计划：4 周后评估。实际随访日期未记录。 志愿者自述本周无头痛。是否完成量表：待核对。”</pre><div class=\"res-table\"><table><thead><tr><th>字段</th><th>取值</th><th>来源类型</th><th>证据片段</th><th>能否直接用</th></tr></thead><tbody><tr><td>随访计划日期</td><td>4 周后</td><td>计划</td><td>“随访计划：4 周后评估”</td><td>否，是计划不是事实</td></tr><tr><td>实际随访日期</td><td>缺失</td><td>明确否定</td><td>“实际随访日期未记录”</td><td>否，记为 missing</td></tr><tr><td>头痛（本周）</td><td>无</td><td>自述</td><td>“志愿者自述本周无头痛”</td><td>可用，须标 self-report</td></tr><tr><td>量表完成</td><td>待核对</td><td>未确定</td><td>“是否完成量表：待核对”</td><td>否，记为 pending</td></tr><tr><td>数据来源</td><td>随访记录</td><td>正式记录</td><td>记录抬头</td><td>可用</td></tr><tr><td>提取时间</td><td>2026-12-02</td><td>元数据</td><td>本次提取</td><td>可用</td></tr></tbody></table></div><div class=\"res-cap\">三类值必须分开存：<b>missing（没记）、pending（待核对）、negative（明确没有）</b>。合成一列，后面所有统计都会错。</div>", "notes": [["“未记录”是信息，不是空白", "标成 missing 才能算缺失率；留空会被当成 0。"], ["自述与实测要分列", "self-report 与 measured 混用，结论强度会被高估。"], ["每格都要有证据片段", "没有出处的字段，等于模型替你做了判断。"]], "wrongs": [["把“计划 4 周后”写成“4 周后随访”", "计划变事实，是最常见的提取错误。"], ["把“待核对”当“已完成”", "未确定项会被后续分析当成真实值。"], ["一口气提取 30 个字段", "字段越多，核验成本越高。先做 6 个能核的。"]], "refs": ["hf", "aamc-competency"], "next": "#/practice/reproducibility"}, {"slug": "reproducibility", "group": "research", "title": "缺失值盘点表 + 一份能重跑的运行日志", "deliver": "1 张盘点表 · 1 段日志", "lead": "“表做出来了”不等于“能重跑”。这张盘点表把每个变量的缺失、处理规则、处理后样本量写清，配上运行日志，别人才能复现。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>变量</th><th>缺失 n</th><th>缺失率</th><th>处理规则</th><th>处理后 n</th></tr></thead><tbody><tr><td>age</td><td>0</td><td>0.0%</td><td>不处理</td><td>120</td></tr><tr><td>mmse_0</td><td>6</td><td>5.0%</td><td>不插补，敏感性分析中整例剔除</td><td>120（分析 114）</td></tr><tr><td>mmse_6m</td><td>14</td><td>11.7%</td><td>不插补；报告失访原因</td><td>120（分析 106）</td></tr><tr><td>hypertension</td><td>2</td><td>1.7%</td><td>按病历补录，补录来源另存</td><td>120</td></tr><tr><td>duplicate_id</td><td>—</td><td>—</td><td>同 ID 同值去重 1 例</td><td>119（去重后）</td></tr></tbody></table></div><pre class=\"res-pre\">$ python audit_missing.py --input synth.csv --out miss_report.csvrows=120  cols=7  duplicate_id=1  dropped=1  final=119mmse_6m missing=14 (11.7%)  → 见 miss_report.csvenv: python 3.11.9 / pandas 2.2.2 / seed 20261202elapsed 0.42s  exit 0</pre><div class=\"res-cap\">可重跑的最低标准：<b>一条命令、一个输入、一份日志、一个数字对得上</b>。缺任何一项，三个月后你自己也复现不了。</div>", "notes": [["缺失率比缺失数更重要", "14/120 与 14/1200 是完全不同的证据强度。"], ["规则要写“不做什么”", "“不插补”是决策，必须写出来，否则读者会假设你做了。"], ["日志里必须有环境与种子", "换机器结果不同，八成是版本或随机种子。"]], "wrongs": [["用均值插补后不再提", "插补会缩小方差，必须做敏感性分析并报告。"], ["只在对话里跑，不留脚本", "对话关掉，方法就丢了。"], ["把“跑通了”当“可复现”", "跑通是一次，可复现是换环境仍一致。"]], "refs": ["carpentries", "ms-agents"], "next": "#/practice/thresholds"}, {"slug": "thresholds", "group": "research", "title": "阈值切换表：敏感度、特异度与误报数", "deliver": "1 张 5 行阈值表", "lead": "同一套 24 条合成记录，只改判定阈值，敏感度和误报就一起动。这张表让“调阈值”从感觉变成算术。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>阈值</th><th>真阳性 TP</th><th>假阳性 FP</th><th>假阴性 FN</th><th>真阴性 TN</th><th>敏感度</th><th>特异度</th><th>每 16 例阴性中的误报</th></tr></thead><tbody><tr><td>0.30</td><td>7</td><td>10</td><td>1</td><td>6</td><td>87.5%</td><td>37.5%</td><td>10</td></tr><tr><td>0.40</td><td>6</td><td>8</td><td>2</td><td>8</td><td>75.0%</td><td>50.0%</td><td>8</td></tr><tr><td>0.50</td><td>5</td><td>5</td><td>3</td><td>11</td><td>62.5%</td><td>68.8%</td><td>5</td></tr><tr><td>0.60</td><td>4</td><td>3</td><td>4</td><td>13</td><td>50.0%</td><td>81.3%</td><td>3</td></tr><tr><td>0.70</td><td>3</td><td>1</td><td>5</td><td>15</td><td>37.5%</td><td>93.8%</td><td>1</td></tr></tbody></table></div><div class=\"res-cap\">24 条合成记录（8 阳性 / 16 阴性），分数 ≥ 阈值判为阳性。表读法：<b>阈值从 0.5 降到 0.3，多抓回 2 个阳性，代价是多 5 个误报。</b>要不要换，取决于漏诊与误报哪个更贵。</div>", "notes": [["先看代价，再看百分比", "87.5% 听着好，但代价是 16 个阴性里错 10 个。"], ["TP+FP+FN+TN 必须等于 24", "任何一行加不上 24，说明表算错了。"], ["阈值不是模型性能", "换阈值不改变模型，只改变你愿意承担的错。"]], "wrongs": [["只报敏感度", "不看特异度，等于只报一半的代价。"], ["拿单一阈值当“最佳”", "最佳取决于场景：筛查要敏感，确诊要特异。"], ["在验证集上调阈值再报同一验证集", "这叫信息泄漏，指标会虚高。"]], "refs": ["google-ml", "tripod"], "next": "#/practice/prediction-paper"}, {"slug": "prediction-paper", "group": "research", "title": "一篇预测模型摘要的审读清单（逐项判定）", "deliver": "6 项判定 · 1 句结论", "lead": "看到 AUC 0.91 先别惊讶，先问在哪测、按什么切、对谁适用。这张清单把摘要里能查的六项一次查完。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>检查项</th><th>摘要写了什么</th><th>判定</th><th>必须追问</th></tr></thead><tbody><tr><td>数据来源</td><td>900 张图像，单中心</td><td>不足</td><td>病例来源与采集年份？</td></tr><tr><td>切分单位</td><td>按图片随机切分</td><td><b>有问题</b></td><td>同一病人多张图是否跨训练/测试？</td></tr><tr><td>外部验证</td><td>未描述</td><td>缺失</td><td>有无第二家医院或不同设备的数据？</td></tr><tr><td>事件数</td><td>未报告阳性例数</td><td>缺失</td><td>每个变量对应多少阳性事件？</td></tr><tr><td>校准与阈值</td><td>只报 AUC</td><td>不足</td><td>校准曲线？临床阈值下的敏感度/特异度？</td></tr><tr><td>适用人群</td><td>未限定</td><td>缺失</td><td>年龄、病情严重度、排除标准？</td></tr></tbody></table></div><div class=\"res-cap\">结论句式（可直接用）：<b>“单中心、按图片切分、无外部验证、只报 AUC，0.91 不能作为临床可用的证据；同一病人多图跨集会高估性能。”</b></div>", "notes": [["按图片切分是硬伤", "同一病人的多张图相似度高，跨集就等于提前看过答案。"], ["AUC 不是临床效用", "AUC 高但校准差，阈值一换就没法用。"], ["六项里三项缺失，就停在“待验证”", "不要用“初步显示”这类词替作者圆场。"]], "wrongs": [["用 AUC 高低排先后", "不同数据集的 AUC 不可直接比较。"], ["把“未描述”当成“没做”写进批评", "应写“未报告”，这是可核查的表述。"], ["忽略样本量只看性能", "900 张图可能只有 90 个病人，事件数远少于直觉。"]], "refs": ["tripod", "sklearn", "fastai"], "next": "#/practice/data-boundaries"}, {"slug": "data-boundaries", "group": "governance", "title": "三类资料能不能交给 AI：判定表", "deliver": "3 行判定 · 1 条替代路径", "lead": "开工前先判这三类，能省掉后面所有的返工。判定不看“我删了什么”，看“还能不能反推到人”。", "artifact": "<div class=\"res-table\"><table><thead><tr><th>资料</th><th>关键特征</th><th>判定</th><th>条件 / 替代做法</th></tr></thead><tbody><tr><td>A · 自己编的练习表</td><td>无真实个体，字段虚构</td><td><b>可以</b></td><td>标注“合成数据”，避免被当成真实结果引用</td></tr><tr><td>B · 医院导出、仅删姓名与住院号</td><td>仍有日期、科室、年龄、罕见诊断组合</td><td><b>不可以</b></td><td>视为可识别；改用院内合规环境或完全合成数据</td></tr><tr><td>C · 公开论文里的图，要放进公开课件</td><td>图片可能有版权，图内可能含机构标识</td><td><b>看许可</b></td><td>查期刊/出版社条款（CC BY 可用，需署名）；裁掉机构标识</td></tr></tbody></table></div><div class=\"res-cap\">判断口诀：<b>能不能把这条记录还原到某一个人</b>。能，就不是“脱敏”，是“假脱敏”。</div>", "notes": [["删姓名不等于脱敏", "日期 + 科室 + 罕见诊断，三者组合常能唯一锁定。"], ["公开 ≠ 可转载", "公开可读的图，版权仍在作者/出版社。"], ["合成数据要声明", "不声明会被后来的读者当成真实病例。"]], "wrongs": [["把病历粘进对话框再让它“忘掉”", "传输已经发生，删除不撤销。"], ["用“已脱敏”三个字当依据", "要写明脱敏了哪些字段、还剩哪些准标识符。"], ["直接下载论文图做课件", "未查许可就使用，风险在发布那一刻产生。"]], "refs": ["aamc", "aamc-competency"], "next": "#/practice/ai-disclosure"}, {"slug": "ai-disclosure", "group": "governance", "title": "可直接贴进附录的 AI 使用声明", "deliver": "1 段声明 · 4 个必填项", "lead": "声明不是表忠心，是让别人能判断“哪些结论是人负责的”。这段模板把范围、工具、日期、核查四件事写死。", "artifact": "<pre class=\"res-pre\">【AI 使用声明 · 模板】本研究的以下环节使用了生成式 AI 辅助：（1）用途：□ 提纲梳理 □ 语言润色 □ 代码调试 □ 文献初筛 □ 其他____（2）工具与版本：________（填写模型名与版本号）（3）未使用的环节：数据提取、统计分析、结果解释、结论撰写（4）人工核查：全部事实性表述、数字与引用由作者逐条核对；      AI 输出未直接作为研究结果。（5）使用日期：2026-11-__ 至 2026-12-__【填写示例】用途：提纲梳理、两段文字润色；工具：____（版本 ____）；未使用：数据提取与统计；核查：作者逐句核对事实与引用，并复核全部 P 值与样本量；日期：2026-11-20 至 2026-12-02。</pre><div class=\"res-cap\">四个必填项一个都不能省：<b>用途、工具与版本、未使用的环节、谁核对</b>。只写“使用 AI 辅助写作”，评审无法判断责任边界。</div>", "notes": [["“未使用的环节”比“使用了什么”更重要", "它划出人负责的范围。"], ["版本号要写", "同名模型不同版本，行为差异可能很大。"], ["核对要具体", "“已核对”不如“逐句核对事实与引用，复核 P 值与样本量”。"]], "wrongs": [["写“AI 仅用于润色”但实际让它列了提纲", "范围写窄了，一旦被追问就是诚信问题。"], ["把 AI 生成的段落当自己原创", "语言改写不改变来源，声明要覆盖。"], ["不同期刊用同一段声明", "各刊要求不同（有的要放方法、有的放致谢），要按投稿指南改位置。"]], "refs": ["icmje", "aamc"], "next": "#/practice/ai-basics"}];
 
 
 function scenarioRoute(slug) { return '#/results/' + slug; }
@@ -6389,9 +6390,9 @@ Object.assign(MED_ARTICLES, {
   nature: "模拟场景。NHANES 数据文件与文档入口是真实资源；下文 1,000 人的流转、700 人的分组均值和所有结论文字都是构造算例，没有对 NHANES 做过实际分析。",
   meta: ["横断面", "复杂抽样", "构造算例", "约 12 分钟"],
   sections: {
-    problem: `<p>心血管方向的研究生注意到，体重较高的就诊者往往也有较高的血压。他把问题收窄为：“在一个公开人群调查中，成年人的 BMI 与体检收缩压如何共同变化？”目标是描述横断面关联，不是估计减重治疗效果，也不把一次体检血压等同临床高血压诊断。</p>
+    problem: `<p>假设甲量了三次血压，乙只量了一次。直接平均四个读数，甲占四分之三。先按约定给每人算一个值，两个人在未加权均值里就各占一半。下面这份模拟分析从第二种算法出发。</p>
 <p>研究单位是一名调查参与者。主要暴露是连续 BMI，结局是按预设测量规则得到的收缩压均值。年龄等变量是否纳入模型取决于研究问题和因果考虑，不能因为单因素检验显著就自动纳入。</p>
-<p>这一步决定了后面所有口径：如果研究单位写成“一次血压测量”，一个人会被拆成多行，权重和分母都会跟着变。</p>`,
+<p>这里要描述的是成年人 BMI 与体检收缩压的横断面关联。一次体检读数不能代替临床诊断，这个例子也回答不了减重会让血压改变多少。</p>`,
     materials: `<p>案例采用 NHANES 2017–2018 周期，只用单一周期，避免一开始就混合多个周期。可下载的是数据文件与配套文档：</p>
 <div class="res-table"><table><thead><tr><th>文件</th><th>内容与字段示例</th><th>进入分析的作用</th></tr></thead><tbody>
 <tr><td><code>DEMO_J.xpt</code></td><td><code>SEQN</code>、<code>RIDAGEYR</code>、<code>RIAGENDR</code>、<code>WTMEC2YR</code>、<code>SDMVSTRA</code>、<code>SDMVPSU</code></td><td>参与者身份、基本人口信息、体检权重与抽样设计</td></tr>
@@ -6443,10 +6444,10 @@ fit &lt;- survey::svyglm(sbp_mean ~ splines::ns(bmi, df = 3) + age + sex,
 <tr><td>合计</td><td>700</td><td>122.7</td></tr>
 </tbody></table></div>
 <p>合计均值来自 <code>(300×118 + 250×124 + 150×130)/700</code>。这不是加权人群估计，也不是已调整的组间差异。</p>
-<p>页面计划放三幅图：</p>
+<p>手里只有分组汇总表，还能画哪些图？</p>
 <ol>
-<li><b>参与者流转图</b>：按上面的排除顺序列出人数，并标注均为模拟数。</li>
-<li><b>BMI—收缩压散点与平滑趋势</b>：横轴 BMI、纵轴 mmHg，个体适当透明显示；横轴不暗示时间变化。</li>
+<li><b>参与者流转图</b>：有了各步排除人数，就能画出上面的模拟流程图。</li>
+<li><b>BMI—收缩压散点与平滑趋势</b>：散点图需要每个人的 BMI 和血压读数。把 300 个点都放在 118 上，会凭空抹去第一组的个体差异。</li>
 <li><b>调整后关联曲线</b>：实际拟合后再绘制预测值与区间，图注写明模型、参考条件、抽样设计和样本数。当前不填造该曲线及区间。</li>
 </ol>
 <p>示范性文字：“在本构造样本中，较高 BMI 展示组的平均收缩压较高。该描述没有调整年龄等差异，不能据此推断减重将带来相同幅度的血压变化。”</p>`,
@@ -7297,7 +7298,22 @@ function forestSVG() {
   }).join("");
   const p = d.pooled;
   const diamond = `${x(p.lo).toFixed(1)},272 ${x(p.rr).toFixed(1)},260 ${x(p.hi).toFixed(1)},272 ${x(p.rr).toFixed(1)},284`;
-  return `<div class="forest-scroll" tabindex="0"><p class="forest-scroll-note">左右滑动查看完整森林图；数值见下方表。</p><svg viewBox="0 0 860 332" role="img" aria-labelledby="forest-title forest-desc">
+  const sx = v=>52 + (x(v)-x0)/(x1-x0)*216;
+  const mobile = `<svg class="forest-compact" viewBox="0 0 336 252" role="img" aria-labelledby="forest-title forest-desc">
+    <g fill="var(--body-ink)" font-family="var(--plain)" font-size="12">
+      ${[.5,.75,1,1.5].map(n=>`<text x="${sx(n)}" y="17" text-anchor="middle">${n}</text><path d="M${sx(n)} 25V225" stroke="${n===1?'var(--rust)':'var(--rule)'}" stroke-dasharray="${n===1?'4 3':'1 3'}"/>`).join("")}
+      <text x="330" y="17" text-anchor="end">RR</text>
+      ${d.rows.map((r,i)=>{
+        const cy=44+i*38, side=13*Math.sqrt(r.weight/maxW);
+        return `<text x="3" y="${cy+4}">${r.id}</text><line x1="${sx(r.lo)}" x2="${sx(r.hi)}" y1="${cy}" y2="${cy}" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="${sx(r.rr)-side/2}" y="${cy-side/2}" width="${side}" height="${side}" fill="var(--series0)"/><text x="330" y="${cy+4}" text-anchor="end">${r.rr.toFixed(2)}</text>`;
+      }).join("")}
+      <path d="M0 177H336" stroke="var(--rule)"/>
+      <text x="3" y="207">合并</text><text x="330" y="207" text-anchor="end">${p.rr.toFixed(3)}</text>
+      <polygon points="${sx(p.lo)},203 ${sx(p.rr)},194 ${sx(p.hi)},203 ${sx(p.rr)},212" fill="var(--series1)"/>
+      <text x="${sx(1)}" y="242" text-anchor="middle">RR = 1</text>
+    </g></svg>`;
+  return `<div class="forest-scroll" tabindex="0"><svg viewBox="0 0 860 332" role="img" aria-labelledby="forest-title forest-desc">
   <title id="forest-title">四项虚构研究的再入院风险比森林图</title>
   <desc id="forest-desc">R01 到 R04 四项构造研究的 RR 与近似 95% 区间，合并 RR ${p.rr.toFixed(3)}，区间 ${p.lo.toFixed(3)} 到 ${p.hi.toFixed(3)}，无效线为 1。</desc>
   <g font-family="var(--sans)" font-size="12" fill="var(--med-dim)">
@@ -7312,7 +7328,7 @@ function forestSVG() {
     <text x="706" y="276" fill="var(--med-txt)" font-weight="700">${p.rr.toFixed(2)} (${p.lo.toFixed(2)}–${p.hi.toFixed(2)})</text>
     <text x="16" y="318" font-size="11">方块面积按权重；区间为对数 RR 逆方差法的近似 95% 区间。</text>
   </g>
-</svg></div>`;
+</svg>${mobile}</div>`;
 }
 function forestTableHTML() {
   const d = forestCalc(), p = d.pooled;
@@ -7366,7 +7382,7 @@ Object.assign(MED_ARTICLES, {
 合并权重 = 1 / 方差</pre>
 <p>${forestPooledText()}这里没有零事件，故未涉及连续性校正。</p>
 <p>该区间仅属于这四项虚构研究的计算结果，不是实际文献证据。它也不等同“相对风险下降 35% 的方案已经有效”。</p>`,
-    results: `<p>森林图的读法：横轴为对数尺度的 RR，无效线为 1；左侧显示研究及事件数，右侧显示单项估计与区间，底部标明共同效应合并。方块面积对应所用权重，图注写明“构造数据算例”。另一幅 PRISMA 图单独展示记录、报告和研究流转。</p>
+    results: `<p>先看第二行。R02 的方块在 0.60，横线却越过了 1。下表给出的区间是 0.35 到 1.02。沿着这样的读法，方块的位置告诉你风险比，面积表示权重，横线表示近似 95% 区间。横轴采用对数刻度，最下面的菱形表示这四项虚构研究的共同效应合并结果。</p>
 <figure class="med-figure forest-figure">
 ${forestSVG()}
 <figcaption><b>图 1 · 构造数据算例，不是真实证据。</b>四项虚构研究的再入院风险比与近似 95% 区间；合并 RR ${forestCalc().pooled.rr.toFixed(3)}（${forestCalc().pooled.lo.toFixed(3)}–${forestCalc().pooled.hi.toFixed(3)}），采用共同效应与对数 RR 逆方差法。事件数与分母见图左，单项区间由同一套近似方差公式计算。</figcaption>
@@ -7656,7 +7672,7 @@ Object.assign(MED_ARTICLES, {
   nature: "教学用虚构住院记录，无真实患者与人员信息；交班稿为构造示例，不构成任何真实临床交接。",
   meta: ["交班", "SBAR", "虚构案例", "约 7 分钟"],
   sections: {
-    problem: `<p>护理学生要在交班案例中说明一名虚构术后患者的当前情况，但记录同时包含既往病史、正常指标、变更医嘱和未核实信息。难点不是写全，而是分清“已知、未知、请求”。</p>`,
+    problem: `<p>昨天下午三点，交班记录写的是疼痛 2 分。今天早上，患者自己说是 4 分。两次评分中间隔着一个夜班，给药栏却没有记录。面对这样的空白，写下“夜间未给药”和写下“夜间给药情况待核实”，会让接班者带着完全不同的理解继续工作。</p>`,
     materials: `<p>输入是一份虚构记录，结构大致如下：</p>
 <div class="res-table"><table><thead><tr><th>记录片段</th><th>性质</th><th>交班时怎么用</th></tr></thead><tbody>
 <tr><td>“术后第 2 天，切口疼痛 NRS 4 分”</td><td>当班观察</td><td>进 S 段</td></tr>
@@ -7666,20 +7682,27 @@ Object.assign(MED_ARTICLES, {
 <tr><td>“计划一周后复查”</td><td>计划</td><td>不等于已复查</td></tr>
 </tbody></table></div>`,
     workflow: `<ol>
-<li>按时间把来源排开，标出每条信息是谁在什么时候记录的。</li>
+<li>把昨日交接、夜班记录与今晨观察按时间排开，分别写清是谁说的、何时记的。</li>
 <li>四段归位：现状（S）、背景（B）、评估（A）、请求（R）。</li>
 <li>把记录没提供的药物、过敏、关键生命体征列为缺口，不猜。</li>
 <li>R 段每条写清谁做、何时做、谁确认。</li>
 </ol>
-<pre class="res-pre">【S 现状】3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。
+<pre class="res-pre sbar-draft">【S 现状】
+3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。
 （虚构教学情境，无真实身份信息）
-【B 背景】昨日 15:00 由白班交接，当时疼痛 NRS 2 分，已按医嘱镇痛；
-          夜间未再给药[待确认：夜班记录未写]。
-【A 评估】疼痛较昨日上升 2 分，切口敷料干燥、无渗液[已看]；
-          体温 37.8 ℃[已测]，是否与疼痛相关[未判断]。
-【R 建议】① 请白班复核夜间镇痛执行情况；
-          ② 若 NRS ≥4 持续，联系主管医师评估；
-          ③ 下一次评估时间：今日 14:00[我负责确认]。</pre>`,
+
+【B 背景】
+昨日 15:00 由白班交接，当时疼痛 NRS 2 分，已按医嘱镇痛；
+夜间给药情况待核实，夜班记录未写。
+
+【A 评估】
+疼痛较昨日上升 2 分，切口敷料干燥、无渗液[已看]；
+体温 37.8 ℃[已测]，是否与疼痛相关[未判断]。
+
+【R 建议】
+① 请白班复核夜间镇痛执行情况；
+② 若 NRS ≥4 持续，联系主管医师评估；
+③ 下一次评估时间：今日 14:00[我负责确认]。</pre>`,
     method: `<p>SBAR 的价值在于把“说清楚”变成可检查的结构：S 只写当下，B 只写相关背景，A 只写观察与已做的判断，R 只写请求。四段混在一起，接收方就得自己拆。</p>
 <p>未知项必须留在稿子里。省略未知项，接收方会默认“已处理”，这是交班最常见的信息损失方式。</p>
 <div class="callout note"><b>判断交班是否合格</b><p>念完只需对方回答一个问题：“哪一项要我现在接手？”如果答不出来，说明 R 段写的是感想不是请求。</p></div>`,
@@ -7832,7 +7855,7 @@ Object.assign(MED_ARTICLES, {
 <tr><td>时间</td><td>“检查前 6 小时”</td><td>具体小时数，不是“前一天晚上”</td></tr>
 <tr><td>允许项</td><td>“可饮少量清水”</td><td>“少量”“清水”两个限定</td></tr>
 <tr><td>携带物</td><td>“纸质转诊单”</td><td>纸质，不是照片</td></tr>
-<tr><td>地点与动作</td><td>“门诊大厅服务台核对预约”</td><td>一楼、服务台、找谁</td></tr>
+<tr><td>地点与动作</td><td>“门诊大厅服务台核对预约”</td><td>大厅、服务台、核对预约</td></tr>
 <tr><td>危险信号</td><td>“出现胸闷、呕血立即就诊”</td><td>症状与行动都要保留</td></tr>
 </tbody></table></div>`,
     workflow: `<ol>
@@ -7843,11 +7866,11 @@ Object.assign(MED_ARTICLES, {
 <li>请专业人员和目标读者各复核一次，记录版本。</li>
 </ol>
 <div class="res-table"><table><thead><tr><th>信息点</th><th>原文</th><th>改写</th><th>丢了什么 / 保住什么</th></tr></thead><tbody>
-<tr><td>时间</td><td>周四上午</td><td>本周四上午 8 点到 11 点之间到即可</td><td>补了区间；未改日期</td></tr>
+<tr><td>时间</td><td>周四上午</td><td>请在周四上午来。</td><td>未写具体钟点，先保留原来的范围</td></tr>
 <tr><td>携带物</td><td>纸质转诊单</td><td>请带上医生开的那张纸质转诊单（不是手机照片）</td><td>补了常见误解，未加新要求</td></tr>
-<tr><td>地点与动作</td><td>门诊大厅服务台核对预约</td><td>进门后找一楼大厅的“服务台”，把单子给护士核对</td><td>补了“一楼”“给护士”，动作更具体</td></tr>
+<tr><td>地点与动作</td><td>门诊大厅服务台核对预约</td><td>请到门诊大厅的服务台核对预约。</td><td>楼层和接待人员均未注明</td></tr>
 </tbody></table></div>`,
-    method: `<p>改写允许做的是：换词、拆句、加具体位置、把隐含条件说明白。不允许做的是：加承诺（“不用排队”“可以晚到”）、减条件（“少量清水”变“可以喝水”）、改数字。</p>
+    method: `<p>把两份文字中的时间、地点和数字分别圈出来。比如“周四上午”被写成“八点到十一点”，原文里找不到这个时段的依据。核实前保留“周四上午”。同样，原文没提楼层，就先不写“一楼”。</p>
 <p>“更简单”不等于“能理解”，更不等于“临床内容正确”。可读性指标只是初筛，最终要看目标读者能否复述关键步骤。</p>
 <div class="callout note"><b>回述问题怎么写</b><p>“您打算什么时候来？带什么？”“到了以后先找谁、做什么？”两问都能答对，说明信息送达；只答对一半，重复缺的那一半，不要整段重讲。</p></div>`,
     results: `<p>交付三栏对照表、回述问题、审校意见与版本记录。参考 <a href="https://www.ahrq.gov/health-literacy/improve/precautions/index.html" target="_blank" rel="noopener">AHRQ 健康素养工具包</a> 与 <a href="https://pubmed.ncbi.nlm.nih.gov/37603843/" target="_blank" rel="noopener">患教材料可读性研究</a>：简化可读性与信息完整性可能冲突，冲突时以完整性优先。</p>`,
@@ -8792,10 +8815,11 @@ function nhanesModel() {
 function topicNhanesDemo() {
   const model = nhanesModel();
   return `<div class="topic-demo" data-topic-demo="nhanes">
-    <div class="topic-demo-head"><span>LIVE WALKTHROUGH · 01</span><b>${t("点一步，看分母与行如何变化", "Select a step to see the denominator and rows change")}</b></div>
+    <div class="topic-demo-head"><span>LIVE WALKTHROUGH · 01</span><b>${t("选择一个阶段，看看还剩哪些人", "Select a step to see the denominator and rows change")}</b></div>
     <div class="topic-demo-controls" role="group" aria-label="${t("NHANES 样本流转步骤", "NHANES sample flow steps")}">
       ${[[0, t("全部记录", "All records")], [1, t("进入检查", "Examined")], [2, t("有效血压", "Valid BP")], [3, t("加权均值", "Weighted mean")]].map(([n, label]) => `<button type="button" data-nhanes-stage="${n}" aria-pressed="${n === 2}">${label}</button>`).join("")}
     </div>
+    <div class="nhanes-sample" aria-hidden="true">${model.rows.map(r=>`<span data-person-stage="${r.exam?(r.sbp1!=null&&r.sbp2!=null?2:1):0}">${String(r.id).padStart(2,"0")}</span>`).join("")}</div>
     <p class="topic-demo-status" data-nhanes-status role="status">${t("当前：有效血压样本 9 条；未进入检查 2 条，血压缺失 1 条。", "Current: 9 valid BP records; 2 not examined and 1 missing BP.")}</p>
     <div class="topic-demo-table" role="region" aria-label="${t("可横向滚动的示范表", "Scrollable demonstration table")}" tabindex="0"><table><thead><tr><th scope="col">ID</th><th scope="col">${t("进入检查", "Examined")}</th><th scope="col">SBP1</th><th scope="col">SBP2</th><th scope="col">${t("均值", "Mean")}</th><th scope="col">${t("权重", "Weight")}</th><th scope="col">${t("当前步骤", "At this step")}</th></tr></thead><tbody>
     ${model.rows.map(r => { const valid = r.exam && r.sbp1 != null && r.sbp2 != null; return `<tr data-row-stage="${valid ? 2 : r.exam ? 1 : 0}"><th scope="row">${String(r.id).padStart(2, "0")}</th><td>${r.exam ? t("是", "Yes") : t("否", "No")}</td><td>${r.sbp1 ?? "—"}</td><td>${r.sbp2 ?? "—"}</td><td>${valid ? ((r.sbp1 + r.sbp2) / 2).toFixed(0) : "—"}</td><td>${r.w.toFixed(1)}</td><td data-row-state>${valid ? t("纳入", "Included") : r.exam ? t("缺失排除", "Excluded: missing") : t("未检查", "Not examined")}</td></tr>`; }).join("")}
@@ -8806,7 +8830,7 @@ function topicNhanesDemo() {
 
 function topicSbarDemo() {
   return `<div class="topic-demo" data-topic-demo="sbar">
-    <div class="topic-demo-head"><span>LIVE WALKTHROUGH · 02</span><b>${t("点原句，看它属于哪一段、怎么处理", "Select a sentence to see its SBAR section and handling")}</b></div>
+    <div class="topic-demo-head"><span>LIVE WALKTHROUGH · 02</span><b>${t("选一句交班原话，查看它在记录里的位置", "Select a sentence to see its SBAR section and handling")}</b></div>
     <div class="topic-sentence-panel"><div class="topic-sentence-tabs" role="group" aria-label="${t("交班原句", "Handover sentences")}">
       ${SBAR_DEMO_ROWS.map((r, i) => `<button type="button" data-sbar-index="${i}" aria-pressed="${i === 0}"><b>${String(i + 1).padStart(2, "0")} · ${r.part}</b><br>${lang === "en" ? r.en : r.zh}</button>`).join("")}
     </div><div class="topic-sentence-detail" data-sbar-detail aria-live="polite"><dl><dt>${t("原句", "Original")}</dt><dd data-sbar-original>${SBAR_DEMO_ROWS[0].zh}</dd><dt>${t("类型", "Type")}</dt><dd data-sbar-type>${t("事实", "Fact")}</dd><dt>${t("归入", "SBAR")}</dt><dd data-sbar-part>S</dd><dt>${t("处理", "Handling")}</dt><dd data-sbar-action>${t("保留原句；补 NRS 4 分与评估时间。", "Keep the quote; add NRS 4 and the assessment time.")}</dd></dl></div></div>
@@ -8855,12 +8879,12 @@ function topicTeachingPack(m) {
 }
 
 function topicAcceptance(rows, stop) {
-  return `<section class="blk" id="sec-acceptance"><h2><i>04</i>${t("验收卡：看懂什么才算完成", "Acceptance card: what it means to understand")}</h2><ul class="steps">${rows.map((r, i) => `<li><b>${String(i + 1).padStart(2, "0")} · ${r[0]}</b>${r[1]}</li>`).join("")}</ul><div class="callout warn"><b>${t("停止条件", "Stop condition")}</b><p>${stop}</p></div></section>`;
+  return `<section class="blk" id="sec-acceptance"><h2><i>04</i>${t("回到原始材料核对", "Acceptance card: what it means to understand")}</h2><ul class="steps">${rows.map((r, i) => `<li><b>${String(i + 1).padStart(2, "0")} · ${r[0]}</b>${r[1]}</li>`).join("")}</ul><div class="callout warn"><b>${t("停止条件", "Stop condition")}</b><p>${stop}</p></div></section>`;
 }
 
 function topicNhanesBody() {
   const model = nhanesModel();
-  return `<section class="blk"><h2><i>01</i>${t("动态示范：12 → 10 → 9", "Live walkthrough: 12 → 10 → 9")}</h2>
+  return `<section class="blk"><h2><i>01</i>${t("12 份访谈，9 份完整读数", "Live walkthrough: 12 → 10 → 9")}</h2>
     ${topicNhanesDemo()}
     <p>${t("这份合成表先保留 12 条访谈记录，其中 2 条没有进入检查；进入检查的 10 条里又有 1 条两次血压都缺失。分母如果写成 12，会把没测血压的人也平均进去。", "The synthetic table starts with 12 interviewed records; 2 did not attend the examination, and 1 of the 10 examined records has both readings missing. Using 12 as the denominator averages people who were never measured.")}</p>
     <div class="topic-formula">${t("加权均值", "Weighted mean")} = Σ(wᵢ × x̄ᵢ) / Σwᵢ = <b>${model.weighted.toFixed(1)}</b> mmHg · ${t("未加权", "unweighted")} ${model.plain.toFixed(1)} mmHg</div>
@@ -8872,7 +8896,7 @@ function topicNhanesBody() {
     </tbody></table></div>
     <p>${t("复算顺序：先数访谈行 → 再筛进入检查 → 再删两次读数不完整 → 最后按权重求均值。每一步都要在表里留下人数，否则读者无法判断分母。", "Recompute in order: count interview rows, keep examined rows, drop incomplete pairs, then apply weights. Record the count at each step; otherwise the denominator cannot be checked.")}</p>
   </section>
-  <section class="blk"><h2><i>03</i>${t("静态对照：结果与边界", "Static reference: result and limits")}</h2>
+  <section class="blk"><h2><i>03</i>${t("两个均值为什么不同？", "Static reference: result and limits")}</h2>
     <div class="topic-pair"><div><span>${t("可以说", "Can say")}</span><b>${t("演示表内可复算", "Recomputable within this table")}</b><p>${t("12→10→9 与两个均值都能回到同一批行；加权均值由 Σ(wᵢ×x̄ᵢ)/Σwᵢ 得到。", "The 12→10→9 flow and both means trace to the same rows; the weighted mean is Σ(wᵢ×x̄ᵢ)/Σwᵢ.")}</p></div><div><span>${t("不能说", "Cannot say")}</span><b>${t("不是人群估计", "Not a population estimate")}</b><p>${t("没有真实抽样设计、周期权重与方差估计，不能据此推断任何人群的血压水平。", "Without the real survey design, cycle weights, and variance estimation, this cannot estimate blood pressure in any population.")}</p></div></div>
     ${topicTeachingPack(topicOf("nhanes-description"))}
   </section>
@@ -8880,15 +8904,15 @@ function topicNhanesBody() {
 }
 
 function topicSbarBody() {
-  return `<section class="blk"><h2><i>01</i>${t("动态示范：逐句判断，不补事实", "Live walkthrough: classify sentences without inventing facts")}</h2>
+  return `<section class="blk"><h2><i>01</i>${t("哪些话还要再核实？", "Live walkthrough: classify sentences without inventing facts")}</h2>
     ${topicSbarDemo()}
-    <p>${t("“没有发热”和“好像早上给过药”，两句话都能直接写进交班记录吗？对照原话，分清阴性发现和待核实的信息。", "Turning a spoken handover into four sections is not reordering the original words. Each sentence must be marked as fact, plan, negative finding, or unknown; missing information belongs in the request, not in an invented fact.")}</p>
+    <p>${t("读到“好像”时，回头找一找给药记录。等别人来核对的事项，在交班稿里要有明确的接手人。", "Turning a spoken handover into four sections is not reordering the original words. Each sentence must be marked as fact, plan, negative finding, or unknown; missing information belongs in the request, not in an invented fact.")}</p>
   </section>
-  <section class="blk"><h2><i>02</i>${t("静态对照：否定句与缺失信息", "Static reference: negation and missing information")}</h2>
+  <section class="blk"><h2><i>02</i>${t("“没有”和“没写”", "Static reference: negation and missing information")}</h2>
     <div class="topic-pair"><div><span>${t("否定句", "Negation")}</span><b>${t("“没有发热”", "“No fever”")}</b><p>${t("它不是“没有信息”，而是一条阴性发现。应进入 Assessment，并标明是本次观察还是患者自述。", "It is not “no information”; it is a negative finding. Put it in Assessment and say whether it was observed or self-reported.")}</p></div>
     <div><span>${t("缺失信息", "Missing information")}</span><b>${t("“好像早上给过药”", "“I think the morning dose was given”")}</b><p>${t("“好像”不能升级为事实。放到 Background 的待核实项，并在 Request 里明确请谁核对、何时回报。", "“I think” cannot become a fact. Put it under Background as unconfirmed, and ask who will check it and when in Request.")}</p></div></div>
   </section>
-  <section class="blk"><h2><i>03</i>${t("静态成品：四段交班稿", "Static output: the four-part handover")}</h2>
+  <section class="blk"><h2><i>03</i>${t("把四段交班稿连起来读", "Static output: the four-part handover")}</h2>
     <div class="topic-sbar"><div><b>S</b><p>${t("3 床，男，72 岁，术后第 2 天；主诉切口疼痛，NRS 4 分。", "Bed 3, man, 72, day 2 after surgery; reports incision pain, NRS 4.")}</p></div><div><b>B</b><p>${t("昨日 15:00 交接；夜间镇痛记录待核实，不能确认是否给药。", "Handed over at 15:00 yesterday; overnight analgesia record is unconfirmed, and administration cannot be confirmed.")}</p></div><div><b>A</b><p>${t("疼痛较昨日上升 2 分；敷料干燥；无发热。", "Pain is 2 points above yesterday; dressing dry; no fever.")}</p></div><div><b>R</b><p>${t("请夜班医生 22:00 前核对镇痛医嘱与给药记录，并在交班表回报；若疼痛继续上升，按病房流程处理。", "Ask the night doctor to check the analgesia order and administration record before 22:00 and report in the handover sheet; if pain continues to rise, follow the ward protocol.")}</p></div></div>
     ${topicTeachingPack(topicOf("sbar"))}
   </section>
@@ -8904,21 +8928,21 @@ function topicLungBody() {
     return {tp, fp, fn, tn, sens: pct(tp, tp + fn), spec: pct(tn, tn + fp), ppv: pct(tp, tp + fp)};
   };
   const counts = thresholds.map(th => [th, matrix(th)]);
-  return `<section class="blk"><h2><i>01</i>${t("动态示范：同一批评分，三个阈值", "Live walkthrough: one set of scores, three thresholds")}</h2>
+  return `<section class="blk"><h2><i>01</i>${t("改变阈值，谁的分类变了？", "Live walkthrough: one set of scores, three thresholds")}</h2>
     ${topicLungDemo()}
     <p>${t("分母分别是真实阳性 8 条、真实阴性 12 条。阈值提高后，敏感度下降、特异度上升，但 PPV 还取决于患病率；不能用一组 PPV 直接推到另一个场景。", "Denominators are 8 true positives and 12 true negatives. Raising the threshold lowers sensitivity and raises specificity, but PPV also depends on prevalence; do not transfer one PPV to another setting.")}</p>
     <details class="lh-pack"><summary>${t("展开静态核对表 · 不依赖交互", "Open the static check table · no interaction needed")}</summary><div class="res-table"><table><thead><tr><th>${t("阈值", "Threshold")}</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>${t("敏感度", "Sensitivity")}</th><th>${t("特异度", "Specificity")}</th><th>PPV</th></tr></thead><tbody>
     ${counts.map(([th, x]) => `<tr><td>${th.toFixed(2)}</td><td>${x.tp}</td><td>${x.fp}</td><td>${x.fn}</td><td>${x.tn}</td><td>${x.sens}</td><td>${x.spec}</td><td>${x.ppv}</td></tr>`).join("")}
     </tbody></table></div></details>
   </section>
-  <section class="blk"><h2><i>02</i>${t("动态核查：先看分组，再看 AUC", "Live audit: check the split before AUC")}</h2>
+  <section class="blk"><h2><i>02</i>${t("同一个人进了两组", "Live audit: check the split before AUC")}</h2>
     <div class="res-table"><table><thead><tr><th>patient_id</th><th>split</th><th>${t("问题", "Issue")}</th></tr></thead><tbody>
     ${TOPIC_DATA.split.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[0] === "P001" ? t("同一患者跨 train/validation，必须停止", "Same patient in train/validation: must stop") : t("本行不重复，继续查其他患者", "No duplicate on this row; continue checking other patients")}</td></tr>`).join("")}
     </tbody></table></div>
     <div class="callout warn"><b>${t("会触发停止的输入", "Input that should stop the run")}</b><p>${t("上表不是“提醒”，而是停止条件。脚本应在划分后立即求交集；交集非空就退出，不进入模型比较。", "The table is not a warning; it is a stop condition. Compute the intersection immediately after splitting; if non-empty, exit before model comparison.")}</p></div>
   </section>
-  <section class="blk"><h2><i>03</i>${t("静态对照：现在能说与不能说的话", "Static reference: what can and cannot be said now")}</h2>
-    <div class="topic-pair"><div><span>${t("现在能说", "Can say now")}</span><b>${t("口径与验收", "Definitions and checks")}</b><p>${t("参考标签、患者级划分、阈值和分母都能在合成表上复算；这是方法核对，不是模型性能结论。", "Reference label, patient-level split, threshold, and denominator can be recomputed on the synthetic table; this is a methods check, not a performance claim.")}</p></div><div><span>${t("还不能说", "Cannot say yet")}</span><b>${t("泛化与临床效用", "Generalisation and clinical utility")}</b><p>${t("没有外部验证、校准和预期用途，就不能说模型可用于筛查或决策。AUC 高不等于校准好，也不等于净获益。", "Without external validation, calibration, and intended use, the model cannot be claimed ready for screening or decisions. High AUC is not good calibration or net benefit.")}</p></div></div>
+  <section class="blk"><h2><i>03</i>${t("模拟评分能告诉我们什么？", "Static reference: what can and cannot be said now")}</h2>
+    <div class="topic-pair"><div><span>${t("现在能说", "Can say now")}</span><b>${t("核对算法", "Definitions and checks")}</b><p>${t("参考标签、患者级划分、阈值和分母都能在合成表上复算；这是方法核对，不是模型性能结论。", "Reference label, patient-level split, threshold, and denominator can be recomputed on the synthetic table; this is a methods check, not a performance claim.")}</p></div><div><span>${t("还不能说", "Cannot say yet")}</span><b>${t("泛化与临床效用", "Generalisation and clinical utility")}</b><p>${t("没有外部验证、校准和预期用途，就不能说模型可用于筛查或决策。AUC 高不等于校准好，也不等于净获益。", "Without external validation, calibration, and intended use, the model cannot be claimed ready for screening or decisions. High AUC is not good calibration or net benefit.")}</p></div></div>
     ${topicTeachingPack(topicOf("lung-nodule-check"))}
   </section>
   ${topicAcceptance([[t("四格能复算", "Recompute the four cells"), t("能从 8 条阳性、12 条阴性评分和所选阈值得到 TP/FP/FN/TN。", "Derive TP/FP/FN/TN from 8 positive scores, 12 negative scores, and the selected threshold.")], [t("分母与指标对应", "Match metrics to denominators"), t("敏感度以真实阳性为分母，特异度以真实阴性为分母，PPV 以预测阳性为分母。", "Sensitivity uses actual positives, specificity actual negatives, and PPV predicted positives.")], [t("分组先于性能", "Audit splits before performance"), t("发现同一患者跨组就停止；修正后仍需独立外部验证，不能只改表。", "Stop when a patient crosses groups; correction alone does not replace independent external validation.")]], t("如果患者级交集非空、参考标签不明、阈值未预先说明，或没有校准与外部验证，不把结果表述为可用于临床。", "If patient-level intersections are non-empty, the reference standard is unclear, the threshold is not prespecified, or calibration and external validation are absent, do not describe the result as clinically usable."))}`;
@@ -8944,6 +8968,9 @@ function initTopicDemos() {
         row.querySelector("[data-row-state]").textContent = row.classList.contains("is-muted")
           ? t("当前排除", "Excluded at this step")
           : rowStage === 2 ? t("纳入", "Included") : rowStage === 1 ? t("进入检查，待查血压", "Examined; BP pending") : t("保留为访谈记录", "Kept as interview record");
+      });
+      demo.querySelectorAll("[data-person-stage]").forEach(node=>{
+        node.classList.toggle("excluded", Number(node.dataset.personStage)<Math.min(2,stage));
       });
       count.textContent = labels[stage][0];
       status.textContent = labels[stage][1];
@@ -9009,19 +9036,17 @@ function initTopicDemos() {
   });
 }
 
-function readerProof(rows, code) {
-  return `<aside class="reader-proof" aria-label="${t("证据阅读约定", "Evidence reading contract")}">
-    <div class="reader-proof-head"><span>EVIDENCE CONTRACT</span><b>${code}</b></div>
-    ${rows.map((r, i) => `<div class="reader-proof-row"><i>${String(i + 1).padStart(2, "0")}</i><div><small>${r[0]}</small><p>${r[1]}</p></div><em>${r[2] || "CHECK"}</em></div>`).join("")}
-    <div class="reader-proof-foot"><span aria-hidden="true"></span>${t("问题、来源与产物在同一条路径上", "Question, source, and output stay on one traceable path")}</div>
+function readerProof(rows) {
+  return `<aside class="reader-proof" aria-label="${t("案例说明","About this example")}">
+    ${rows.map(([label,detail])=>`<div class="reader-proof-row"><div><small>${label}</small><p>${detail}</p></div></div>`).join("")}
   </aside>`;
 }
 function readerRailShell() {
   return `<aside class="reader-rail" aria-label="${t("本文阅读地图", "Reading map")}"><div class="reader-rail-inner">
-    <div class="reader-rail-label"><span>READING MAP</span><b data-reader-position>01 / 01</b></div>
+    <div class="reader-rail-label"><span>${t("本文目录","Contents")}</span><b data-reader-position>01 / 01</b></div>
     <nav class="reader-rail-nav" data-reader-nav aria-label="${t("章节导航", "Section navigation")}"></nav>
     <div class="reader-progress"><div><span>${t("阅读进度", "Reading progress")}</span><b data-reader-percent>0%</b></div><i aria-hidden="true"><em></em></i></div>
-    <p>${t("每个结论，都要能回到材料、字段或验收条件。", "Every conclusion should trace back to a source, a field, or an acceptance check.")}</p>
+
   </div></aside>`;
 }
 function readerJumpShell() {
@@ -9034,15 +9059,13 @@ function renderTopic(slug) {
   const body = m.id === "nhanes-description" ? topicNhanesBody() : m.id === "sbar" ? topicSbarBody() : topicLungBody();
   return `<article class="doc topic-page med-reader">
     <header class="reader-hero">
-      <div class="reader-hero-grid">
-        <div class="reader-hero-copy">
-          <div class="reader-kicker"><span>${topicText(m.kicker)}</span><span class="reader-status"><i aria-hidden="true"></i>${t("可验收专题", "VERIFIABLE TOPIC")}</span></div>
-          <div class="reader-crumb"><a href="#/">${t("首页", "Home")}</a><span>/</span><a href="#/topics">${t("互动专题", "Topics")}</a><span>/</span><b>${m.source}</b></div>
-          <h1>${topicText(m.title)}</h1>
-          <p>${topicText(m.lead)}</p>
-          <div class="reader-meta"><span>${m.source}</span><span>${m.id === "sbar" ? t("逐句核验","Sentence review") : m.template.toUpperCase()}</span><span>${t("输入 → 产物 → 复算", "INPUT → OUTPUT → CHECK")}</span></div>
-        </div>
-        ${readerProof([[t("适合谁读", "Audience"), topicText(m.audience), "READER"], [t("数据性质", "Data"), topicText(m.nature), "SCOPE"], [t("核对内容", "Checks"), topicText(m.output), "OUTPUT"]], "04 CHECKS")}
+      <div class="feature-type">
+        <div class="reader-crumb"><a href="#/">${t("首页","Home")}</a><span>/</span><a href="#/topics">${t("互动专题","Topics")}</a><span>/</span><b>${m.source}</b></div>
+        <h1>${topicText(m.title)}</h1>
+        <p>${topicText(m.lead)}</p>
+        <details class="edition-notes"><summary>${t("关于这份模拟材料","About this simulation")}</summary>
+          ${readerProof([[t("适合谁读","Audience"),topicText(m.audience)],[t("数据性质","Data"),topicText(m.nature)],[t("核对内容","Checks"),topicText(m.output)]])}
+        </details>
       </div>
     </header>
     ${readerJumpShell()}
@@ -9052,7 +9075,7 @@ function renderTopic(slug) {
         ${body}
         ${topicEvidenceSection(m)}
         <section class="blk"><h2><i>06</i>${t("继续查证", "Explore further")}</h2>
-          <div class="topic-links"><a href="${medHref(MED_ARTICLES[m.article])}"><b><span>${MED_ARTICLES[m.article].title}</span> →</b><span>${t("完整长文与七段方法", "Full article and seven sections")}</span></a><a href="#/toolkit?r=${m.template}"><b>${m.template.toUpperCase()} · <span>${TOOLKIT_RECIPES[recipeIndex(m.template)].title}</span> →</b><span>${m.id === "sbar" ? t("教学延伸 · 仅用于课后问卷分析", "Teaching extension · course questionnaires only") : t("复制代码与验收卡", "Code and acceptance card")}</span></a><a href="${topicSourceHref(m.source)}"><b>${t("资料总表里核对来源", "Check sources in the directory")} →</b><span>${m.source}</span></a></div>
+          <div class="topic-links"><a href="${medHref(MED_ARTICLES[m.article])}"><b><span>${MED_ARTICLES[m.article].title}</span> →</b><span>${t("阅读相关文章", "Full article and seven sections")}</span></a><a href="#/toolkit?r=${m.template}"><b>${m.template.toUpperCase()} · <span>${TOOLKIT_RECIPES[recipeIndex(m.template)].title}</span> →</b><span>${m.id === "sbar" ? t("教学延伸 · 仅用于课后问卷分析", "Teaching extension · course questionnaires only") : t("复制代码与验收卡", "Code and acceptance card")}</span></a><a href="${topicSourceHref(m.source)}"><b>${t("资料总表里核对来源", "Check sources in the directory")} →</b><span>${m.source}</span></a></div>
         </section>
         <nav class="page-foot"><div class="pf-ctx"><span>${t("当前", "Now")}</span> ${topicText(m.title)}</div><div class="pf-links"><a class="pf-a" href="#/topics">${t("三篇专题", "All topics")}</a><a class="pf-a" href="#/search?q=${encodeURIComponent(m.source)}">${t("检索相关材料", "Search related material")}</a><a class="pf-a" href="#/map">${t("全部入口", "All entries")}</a></div></nav>
       </div>
@@ -9554,35 +9577,174 @@ function articleHandoff(a) {
   const rid = ARTICLE_TPLS[a.slug] || "r26";
   const recipe = TOOLKIT_RECIPES[recipeIndex(rid)];
   const needle = ARTICLE_SRC_HINTS[a.slug] || a.kicker;
-  return `<section class="article-handoff"><span>${t("读完接着做", "NEXT ACTION")}</span>
-    <a href="#/toolkit?r=${rid}"><b>${rid.toUpperCase()} · <span>${recipe ? recipe.title : t("配套模板", "Template")}</span></b><small>${t("复制代码，按验收卡核对", "Copy the code and check the acceptance card")}</small></a>
+  return `<section class="article-handoff"><span>${t("配套资料", "Resources")}</span>
+    <a href="#/toolkit?r=${rid}"><b>${rid.toUpperCase()} · <span>${recipe ? recipe.title : t("配套模板", "Template")}</span></b><small>${t("查看代码与用法", "Code and instructions")}</small></a>
     <a href="#/library/sources?q=${encodeURIComponent(needle)}"><b>${t("核对原始来源", "Check the original source")}</b><small><span>${needleLabel(needle)}</span> · ${t("资料总表", "Source directory")}</small></a>
   </section>`;
 }
 
+// The short opening and the illustration for each article share its permanent slug.
+// All quantities below are teaching examples from the article, never patient-level files.
+const READING_COPY = {
+  "nhanes-bmi-sbp": ["一人量了三次血压，算几人？","How many people do three readings represent?","把 700 人分成三组，平均收缩压相差最多 12 mmHg。同一个人量了三次血压，如果三次都直接算进组均值，这个人就占了三份。","In this example the group means differ by up to 12 mmHg. Whose contribution grows if each blood pressure reading gets its own row?","三张表里的同一个人","从一千人到七百人","分组均值与总体均值","抽样权重改变了什么","解读这张表的限制"],
+  "ehr-index-creatinine": ["一条住院记录和一名患者","An admission and a patient","180 条住院记录可以对应 120 名患者。每人只留一次住院后，仍得问一句，入院头一天有没有合用的检验结果？","The example starts with 180 stays for 120 people. Even after selecting one stay per person, some lack a result in the first day.","住院号和患者编号","首次住院的取舍","两个年龄组的分布","同一次住院的多条检验","有测量的 100 人"],
+  "five-patients-three-tables": ["六行里有几次真正的配对？","Which of six pairs belong together?","五个人的表格很短，正好可以逐行追踪。只用患者编号连接，一次住院就可能借来另一次住院的检验。","Five people are few enough to trace by hand. Joining on patient ID alone can attach a test from a different stay.","三张原始表","沿着住院号找检验","配对后的行数","哪些异常需要回查原表","八条异常的含义"],
+  "new-user-hospitalization": ["分母里的时间","Time in the denominator","两组各有 600 人，为什么一组贡献了 540 人年，另一组只有 525 人年？把每个人的随访终点标出来，差别就有了解释。","Each group starts with 600 people. Marking the end of each follow-up explains why the totals differ by 15 person-years.","从首次处方开始","随访在哪一天结束","人年与粗发生率","两组人的起点是否相同","发生率和因果效应"],
+  "rehab-trial-repeated-measures": ["最后一次测量，谁回来了？","Who returned at week twelve?","第 12 周，两组的平均步行距离相隔 30 米。回头查名册，最初的 120 人里只有 105 人留下了这一次的成绩。","At week twelve the group means differ by 30 metres. Only 105 of the 120 participants contributed to those means.","随访名册","缺席的 23 次测量","三个时点的步行距离","如何处理没有回来的患者","访视次数和人数"],
+  "multicentre-baseline-creatinine": ["同一列，三个时间窗","One field, three time windows","三家医院都交来一列 baseline_creatinine。把采样日期排在入院日两侧，才看得出这三列分别记了什么。","All three sites sent a column called baseline_creatinine. Plotting the sample dates relative to admission reveals what each one measures.","向各中心要哪些说明","三家医院的取值规则","仍然无法合并的记录","换了单位，时间窗还在","不可比的中心怎么办"],
+  "microscopy-qpcr": ["一张图里有几个独立样本？","How many independent samples are there?","一份样本可以拍很多个视野，也可以分到多个孔里。图上的点该画多少个，取决于哪一层接受了独立处理。","One sample can yield many fields and wells. Which units received treatment independently?","样本、视野与孔","沿编号回到样本","六个生物重复","从 ΔCq 到相对表达量","视野、孔和独立重复"],
+  "bulk-rnaseq-dex": ["四对样本，一样的倍数","Four pairs, one ratio","四个样本的起点各不相同，处理后却恰好都翻了一倍。这个刻意简化的例子能算出倍数变化，能说明的也到此为止。","The four examples start at different counts and all double. That arithmetic alone cannot establish differential expression.","计数矩阵与样本表","配对顺序","四行计数的算术","把配对写进模型","四个细胞系的限制"],
+  "scrna-donor-level": ["把细胞合起来，谁的权重最大？","Whose cells carry the most weight?","疾病组三人的 T 细胞比例分别是 30%、60% 和 50%。先求各人的比例再平均，和直接把细胞放在一起算，会得到两个答案。","The three proportions are 30%, 60% and 50%. Pooling the cells and averaging the three proportions give different answers.","从细胞到供者","质控后留下的细胞","两种平均方法","细胞多的供者影响更大吗？","两种权重回答不同问题"],
+  "clinvar-record-vs-patient": ["同一个变异的两份意见","Two assessments of one variant","检索结果里出现两种分类。把提交人、疾病背景与日期并排放好，分歧才有机会说清楚。","Two classifications appear in the search. The submitters, conditions and dates give the disagreement context.","提交记录的来历","并排看两份意见","哪些问题仍然悬着","分歧来自哪里","能写进个案的内容"],
+  "prediction-target-and-timing": ["如果时钟停在初诊当天","Freeze the clock at the first visit","把病历按时间展开，在计划作出预测的那一刻画一条线。每个候选变量都要回答同一个问题，当时能看到它吗？","Draw a line at the time of prediction. Which candidate variables were already available?","目标与标签","逐项标记可得时间","四处容易漏看的地方","同一个人出现在两边","测试集能说明什么"],
+  "lung-nodule-validation": ["一次预测里的两种分母","Two denominators for the same predictions","40 个测试结节中，专家给了 16 个高怀疑评级，模型选出 18 个。两份名单重合的 12 个，分别除以哪个数？","Experts rated 16 of 40 test nodules highly suspicious. The model flagged 18. Twelve appear on both lists. Which denominator goes with each question?","影像和标注如何对应","从候选人到测试集","四格表里的 40 个结节","一名患者只能进入一组","四十人的结果能说多远"],
+  "systematic-review-forest": ["六篇报告为什么只算四项研究？","Why do six reports count as four studies?","同一项研究可能先发主要结果，随后再发补充分析。画森林图前，先弄清每一行背后是哪一批人。","One study can publish primary and secondary analyses. Before drawing the forest plot, identify the people behind each row.","检索式与提取表","从检索记录到研究","森林图怎么读","从事件数到风险比","合并结果依赖哪些假设"],
+  "paper-versus-registration": ["回到登记记录的那一天","Return to the dated registration","论文和登记页上都有一个主要结局。若登记页后来改过，今天打开的版本能回答最初的问题吗？","A paper and its registration both list a primary outcome. Does the current registration reflect the original plan?","论文与注册号","对照版本日期","逐栏保留差异","新版登记页会漏掉什么","记录差异时如何措辞"],
+  "one-number-through-paper": ["少了四个人","Four people missing","正文写 412 人，流程图写 408 人。先别改图。翻到原始输出，看看这四个人是在哪一步离开分析集的。","The text says 412 and the diagram says 408. Before editing either, find where the four records diverged.","从结果表往回查","核对同一个数","差异及其原因","相近的数字也要追溯","无法复算时怎么写"],
+  "peer-review-confidentiality": ["外审材料留在哪里？","Where does a review manuscript belong?","准备审稿提纲时，公开的方法学资料和编辑部发来的手稿往往同时开在屏幕上。两份材料的使用权限却可能完全不同。","Published methods and an unpublished manuscript can sit side by side on a screen under quite different permissions.","审稿邀请与政策","按材料区分权限","可以独立准备的内容","摘要里的保密信息","哪份政策适用"],
+  "course-evaluation": ["同一门课，三组回答","One course, three sets of responses","92 人有前后测，84 人交了问卷，12 人接受过访谈。同一个学生可以出现三次，不能把这三个数相加当作班级人数。","There are 92 pairs of test scores, 84 questionnaires and 12 interviews. The same student may contribute to all three.","名册、考卷和访谈","从邀请到配对","两班的前后测","班级和课程能分开吗？","三份名单有重叠"],
+  "sbar-handover": ["夜班记录里空着的一行","A blank in the overnight record","交班时有人说“夜间未再给药”。可翻开夜班记录，相应的位置空着。下一班需要知道这两件事之间的区别。","Someone reports no further overnight dose. The record is blank. The next shift needs to know the difference.","虚构记录里的五个片段","把疑问交给下一班","还有谁能确认","接班者听完后还缺什么？","交班前最后一次回读"],
+  "record-fact-plan-unknown": ["两次门诊之间","Between two visits","4 月 2 日的记录写着“一周后复查”。4 月 9 日确实有一条新记录，但它只提到了咳嗽。","The 2 April note plans a check in a week. The 9 April entry only mentions the cough.","门诊原句","按日期拆开记录","哪些格子要留空","未记录、待查与明确否认","日期能精确到哪一天"],
+  "ai-note-errors": ["被删掉的一个“没”","The missing negative","一句“这几天没有胸痛”，到了草稿里变成“胸痛，有”。只读草稿很难察觉，逐句对回原话才看得见。","The speaker denied chest pain. A draft records it as present. The discrepancy is visible only beside the source.","原始对话与草稿","逐句定位差异","修订稿留下哪些痕迹","草稿中的证据在哪里","哪些错误优先复核"],
+  "patient-education-rewrite": ["多出来的三个小时","Where did the three hours come from?","原文只写“周四上午”，改写稿却给出了八点到十一点。读起来更清楚了，可这个时段从哪里来？","The source says Thursday morning. A revision says eight to eleven. Where did the more precise hours come from?","先圈出原文条件","原句和改写并排看","逐条核对新增信息","用回述检查读者理解","新增细节要有出处"],
+  "medication-differences": ["三份清单里少了一项","One entry disappears","入院前的清单上有药物 B，另外两份上找不到它。纸面上的消失能说明流程中发生了什么？","Drug B appears on the admission history alone. What does its absence from two later lists establish?","用药记录的三个时点","按药名逐项对照","差异与待核事项","一处变化的几种可能","还缺哪一份记录"],
+  "older-adult-function": ["“想回家”和“可以回家”","A wish to go home","本人说想回家，照护者补充说出门需要有人陪。这两句应该同时保留，各自回答了不同的问题。","The person wants to go home. A caregiver reports that someone must accompany them outside. Keep both accounts.","本人和照护者的叙述","按日期排列功能变化","交接还缺什么","从疾病名称看不到的生活","谁提供了这条信息"],
+  "rehab-goals-measures": ["十米究竟说了什么？","What does ten metres tell us?","记录上有一个目标，也有一次辅助步行的距离。只留下“10 米”，就丢掉了谁陪同、怎样完成这些关键细节。","A goal and one assisted walking distance appear together. Ten metres alone tells us little about the support needed.","目标与观察记录","给每句话找位置","未记录的随访","目标不能充当随访结果","怎样描述没有基线的测量"],
+  "mental-health-communication": ["给对方留一句话的空间","Leave room for a reply","模拟谈话里，一句很快给出的保证，可能让对话就此结束。把它换成邀请，观察对方还能如何继续说。","A quick reassurance can close a simulated conversation. Compare it with an invitation to keep talking.","虚构角色与脚本","对照两种回应","把反馈落到原句","回应怎样影响谈话","模拟角色的限度"],
+  "prediction-project-postmortem": ["四个版本的同一个分数","Four versions of a score","第一次跑出 0.91，留出一家中心后只剩 0.63。沿着版本记录往回查，中间还换了划分单位和填补缺失值的时机。","The first run scored 0.91 and the held-out site scored 0.63. The split unit and imputation timing also changed.","版本记录","沿着脚本查改动","四次验证的差别","验证过程如何复现","分数下降能解释多少"],
+  "audit-into-checklist": ["十二项里还有四项","Four items remain","八项已核对，三项缺材料，最后一项有签字。签字写明了使用限制，这一项仍需在下次复核时重看。","Eight checks are closed, three lack evidence and one carries a signed restriction for a later review.","抽查记录","谁查，谁复核","未关闭的四项","哪些数字值得全查","谁签署最终结论"],
+  "environment-and-path": ["两个 Python","Two Python installations","终端说包已经安装，脚本却说找不到。把安装时和运行时的解释器路径各打印一次，就能看到它们指向了哪里。","The installer finds the package and the script cannot. Compare the two interpreter paths.","复现报错","找出实际运行的路径","修复后再试一次","在最小环境里复现","换一台机器还能用吗？"],
+  "long-task-recovery": ["第六步停了","A failure at step six","凌晨的任务停在第六步。前五步的文件都还在，但在决定从哪里重跑之前，得先看它们是不是这一轮的产物。","An overnight run stops at step six. Are the first five files actually from this run?","运行记录和中间文件","从哪一步恢复","恢复后的记录","重试时如何避免重复写入","恢复之前的最后检查"],
+  "figure-version-lock": ["同一张图里，三个样本量","Three sample sizes for one figure","图里写 401，主文写 386。重新出图却只剩 312。原来一次列名变更和一张旧图叠在了一起。","An old figure says 401, the paper says 386 and a rerun gives 312. Both a stale figure and a renamed column are involved.","定位图与结果表","逐次回看绘图输入","三次出图的区别","图注和结果表共用一份数字","归档时要留下什么"],
+  "project-handover-memory": ["把电脑交给另一个人","When somebody else takes over","接手人用了 26 分钟跑完示例。最有用的记录，是他中途停下来问的两个问题。","The next researcher finished in 26 minutes. Two pauses revealed what was missing from the notes.","别人能找到哪些文件","一次交接演练","两处需要补写的说明","一页交接说明怎么写","交接完成的标志"]
+};
+const READING_PLATES = {
+  "nhanes-bmi-sbp": ["dot","收缩压均值 · mmHg~Mean systolic BP · mmHg",[["BMI < 25","118"],["25 ≤ BMI < 30","124"],["BMI ≥ 30","130"]],"三组各有 300、250、150 人。仅展示未加权的模拟均值。~Groups of 300, 250 and 150. Simulated unweighted means."],
+  "ehr-index-creatinine": ["range","肌酐 · μmol/L~Creatinine · μmol/L",[["< 65 岁~Under 65","65,78,94"],["≥ 65 岁~65 and over","74,92,120"]],"圆点为中位数，横线为四分位区间。模拟数据。~Median and interquartile range. Simulated data."],
+  "five-patients-three-tables": ["units","连接后得到的行数~Rows after matching",[["按患者~By patient","6"],["按住院~By admission","3"]],"同一位患者的两次住院有各自的检验记录。模拟数据。~Separate stays have separate tests. Simulated data."],
+  "new-user-hospitalization": ["bar","粗住院发生率 · 每 100 人年~Admissions per 100 person-years",[["A","11.11"],["B","17.14"]],"模拟数据。随访总量分别为 540 和 525 人年。~Simulated values from 540 and 525 person-years."],
+  "rehab-trial-repeated-measures": ["lines","步行距离均值 · 米~Mean distance · metres",[["结构化随访~Structured","320,350,375"],["常规随访~Usual","318,335,345"]],"模拟数据。各时点使用当次有记录的人，人数会变化。~Simulated means. The available sample varies by visit."],
+  "multicentre-baseline-creatinine": ["time","采样时间与入院日~Collection relative to admission",[["B · 入院前~B · Before","近 30 天内最近一次~Most recent in 30 days"],["A · 入院后~A · After","24 小时内首次~First within 24 h"],["C · 出院时~C · Discharge","住院末次~At discharge"]],"示例中只有中心 A 的取值符合统一时间窗。~Only site A matches the example time window."],
+  "microscopy-qpcr": ["dots","六个生物重复 · ΔCq~Six biological replicates · ΔCq",[["对照~Control","3.8,4,4.2"],["处理~Treated","2.5,3,3.5"]],"每个点对应一个生物重复。示例已先汇总技术孔。~Each dot is one simulated biological replicate after aggregation."],
+  "bulk-rnaseq-dex": ["pairs","配对计数 · 未处理与处理后~Paired counts · untreated and treated",[["B01","100,200"],["B02","120,240"],["B03","80,160"],["B04","110,220"]],"空心点为未处理，实心点为处理后。模拟计数。~Open circles show untreated samples, filled circles treated samples. Simulated."],
+  "scrna-donor-level": ["dots","各供者的 T 细胞比例 · %~T cells by donor · %",[["对照~Control","50,50,50"],["疾病~Disease","30,50,60"]],"三个对照点取值相同，沿纵向排开。模拟数据。~Three identical control values are stacked. Simulated."],
+  "clinvar-record-vs-patient": ["pair","同一变异的两份提交~Two submissions for one variant",[["实验室 A~Lab A","致病~Pathogenic"],["实验室 B~Lab B","意义未明~Uncertain significance"]],"虚构记录。两个提交方的意见分开保存。~Fictional submissions. Keep the assessments separate."],
+  "prediction-target-and-timing": ["time","变量何时可见~When variables become available",[["初诊~First visit","年龄与既往信息~Age and history"],["影像完成~After imaging","结节位置与直径~Location and diameter"],["后续随访~Follow-up","此后的变化~Later changes"]],"示意时间线。预测时点决定哪些资料已经可用。~Illustration. Availability depends on prediction time."],
+  "lung-nodule-validation": ["matrix","专家评级与模型预测~Expert ratings and predictions",[["专家评为高~Rated high","12,4"],["专家评为低~Rated low","6,18"]],"模拟测试集共 40 个结节。参考标签来自专家评级。~40 simulated nodules. Reference labels are expert ratings."],
+  "systematic-review-forest": ["steps","筛选文献~Selection of studies",[["检索记录~Records","240"],["去重后~Unique","200"],["获取全文~Sought","40"],["读到全文~Assessed","35"],["纳入报告~Reports","6"],["独立研究~Studies","4"]],"最后一步合并同一研究的多份报告。模拟流程。~The last step links reports of the same study. Simulated flow."],
+  "paper-versus-registration": ["pair","对读同一个结局~Comparing an outcome",[["注册历史~Registration","原定的测量时间~Planned assessment time"],["发表论文~Paper","实际报告的时间~Reported assessment time"]],"对照时一并保存版本日期和原文位置。~Save version dates and source locations together."],
+  "one-number-through-paper": ["compare","相差 4 人~A difference of four",[["正文~Text","412"],["流程图~Diagram","408"]],"虚构例子。差异要回到纳入记录中查。~Fictional example. Trace the difference to inclusion records."],
+  "peer-review-confidentiality": ["pair","两份材料的用途~Two kinds of material",[["公开论文~Published paper","背景与方法核对~Check background and methods"],["未发表手稿~Unpublished draft","先查审稿约定~Read the review agreement"]],"审稿示例。手稿的使用范围取决于实际授权。~Review example. Use depends on permission."],
+  "course-evaluation": ["pairs","前测与后测均分 · 满分 100~Mean scores out of 100",[["新增课程班~New course","62,76"],["常规班~Usual","64,72"]],"每班 46 人。空心为前测，实心为后测。模拟数据。~46 per class. Open circles mark the pre-test. Simulated."],
+  "sbar-handover": ["proof","夜班交接 · 虚构片段~Night handover · fictional",[["原说法~Spoken","夜间未再给药。~No further dose overnight."],["记录所能支持~Supported","夜间给药情况待核实。~Overnight dose unconfirmed."]],"接班者需要知道，哪一项还要回查。~The receiving team can now see what remains unresolved."],
+  "record-fact-plan-unknown": ["time","门诊时间线 · 虚构记录~Fictional clinic record",[["4 月 2 日~2 April","当日否认胸痛~Denied chest pain that day"],["同日计划~Plan","一周后复查~Recheck in a week"],["4 月 9 日~9 April","自述咳嗽减轻~Reports less coughing"]],"后一次记录没有说明检查是否完成。~The later note does not establish that the test took place."],
+  "ai-note-errors": ["proof","原话里有一个否定词~A negative in the transcript",[["草稿~Draft","有胸痛。~Chest pain present."],["原话~Source","这几天没有胸痛。~No chest pain in recent days."]],"虚构对话。两个字改变了记录的含义。~Fictional dialogue. The missing negative reverses the meaning."],
+  "patient-education-rewrite": ["proof","预约单上的时间~Time on the appointment slip",[["未核对的改写~Unverified edit","周四上午 8 点至 11 点~Thursday, 8 to 11 a.m."],["原始通知~Source","周四上午~Thursday morning"]],"教学示例。更具体的时段需要单独确认。~Teaching example. The more precise time requires confirmation."],
+  "medication-differences": ["time","药物 B 在三份记录中~Drug B across three records",[["入院前~Before admission","列在清单上~Listed"],["住院中~In hospital","未见记载~Not listed"],["出院时~At discharge","未见记载~Not listed"]],"虚构记录。单凭这三张表无法判断变更原因。~Fictional records. The reason for the difference is unknown."],
+  "older-adult-function": ["pair","两个不同的叙述者~Two accounts",[["本人~Person","想回家。~Wants to go home."],["照护者~Caregiver","室外行走需要陪同。~Needs company outdoors."]],"虚构情境。分别记录意愿和实际支持需求。~Fictional scenario. Keep preference and support needs separate."],
+  "rehab-goals-measures": ["pair","目标和测量各占一栏~Goal and measurement",[["目标~Goal","自己走到卫生间~Walk to the bathroom unaided"],["观察~Observation","辅助行走 10 米~10 metres with assistance"]],"虚构记录。缺少可比较的前次测量。~Fictional record. No comparable earlier measurement is given."],
+  "mental-health-communication": ["proof","课堂模拟谈话~Simulated conversation",[["过早的保证~Premature assurance","一定会好起来。~Everything will be fine."],["邀请对方继续~Invitation","我们可以一起看看有哪些支持。~We can explore what support is available."]],"课堂讨论可以从对方下一句可能说什么开始。~Consider how the other person might reply."],
+  "prediction-project-postmortem": ["dot","四次验证 · AUROC~AUROC across four runs",[["按检查~By exam","0.91"],["按患者~By patient","0.78"],["折内填补~Within folds","0.71"],["留出中心~Held-out site","0.63"]],"构造示例。各版的验证条件不同，分差不能直接归因。~Conditions vary across simulated runs. Differences do not isolate causes."],
+  "audit-into-checklist": ["units","十二项核查的去向~Twelve checks",[["已关闭~Closed","8"],["待补材料~Pending","3"],["接受风险~Risk accepted","1"]],"模拟审计。最后一项仍有使用限制。~Simulated audit. The last item retains a use restriction."],
+  "environment-and-path": ["pair","两次调用指向哪里~Which interpreter ran?",[["安装时~Install","项目环境~Project environment"],["运行时~Run","System Python 3.12"]],"构造示例。两条路径不同，能找到的包也可能不同。~Example. Different interpreters may see different packages."],
+  "long-task-recovery": ["time","一次中断后的运行记录~A resumed run",[["1–5","核对后复用~Checked and reused"],["6","重试后得到 401 行~401 rows after retry"],["7","读入新表，输出 386 行~386 rows from the new table"]],"模拟运行。恢复后的两步合计用时 18 分钟。~A simulated recovery taking 18 minutes."],
+  "figure-version-lock": ["bar","图中显示的人数~Sample size in the figure",[["旧图~Old plot","401"],["旧列名重跑~Old field","312"],["修正列名~Correct field","386"]],"模拟复核。主文与结果表都写着 386 人。~Simulated check. The paper and table both report 386."],
+  "project-handover-memory": ["pair","26 分钟里的两次停顿~Two pauses in 26 minutes",[["第一处~First","新列名在哪里？~Where is the new field name?"],["第二处~Second","任务用哪个解释器？~Which interpreter runs the task?"]],"模拟交接。两处答案都应写进运行说明。~Simulated handover. Document both answers in the run notes."]
+};
+function plateText(value) {
+  const [zh,en] = value.split("~");
+  return esc(lang === "en" && en ? en : zh);
+}
+const ARTICLE_COUNTS = {
+  "nhanes-bmi-sbp": ["workflow","流转中的每一步还剩多少人~How many remain after each exclusion?",[["起始~Start","1000"],["年龄符合~Age eligible","800"],["有 BMI~BMI recorded","750"],["有血压~BP available","720"],["协变量齐全~Complete fields","700"]],"这里的人数按排除顺序递减。把原始文件中每列的缺失数直接相加，会重复扣掉同时缺几项的人。~These counts follow the exclusion order. Summing missing values across columns would count some people twice."],
+  "ehr-index-creatinine": ["workflow","先按住院计数，再按人计数~From admissions to people",[["住院记录~Admissions","180"],["去重后~Unique","178"],["关联到患者~Linked","175"],["日期有效~Valid dates","174"],["首次住院~First stays","118"],["有早期检验~With tests","100"]],"从 174 到 118，计数单位换了。余下 18 人缺测，仍属于候选队列。~The counting unit changes at 118. The 18 people without a result still belong to that cohort."],
+  "new-user-hospitalization": ["workflow","两组从同一个起点筛选~One starting population",[["候选者~Candidates","2000"],["基线足够~Baseline","1600"],["排除既往用药~No prior use","1300"],["符合条件~Eligible","1200"]],"最后两组各 600 人。这里画的是模拟筛选人数。~The final simulated groups contain 600 people each."],
+  "rehab-trial-repeated-measures": ["workflow","三次访视的有效记录~Available measurements",[["基线~Start","120"],["第 6 周~Week 6","112"],["第 12 周~Week 12","105"]],"三次合计 337 条。缺的 23 条里可能有同一人的两次访视。~337 measurements in total. The 23 missing visits may include repeated absences by one person."],
+  "lung-nodule-validation": ["method","二百名患者的去向~Allocation of 200 patients",[["训练~Training","120"],["验证~Validation","40"],["锁定测试~Test","40"]],"每行表示一组患者所占的比例。图像再多，同一患者也只进入其中一组。~Each row shows a share of people. All scans from one patient stay together."],
+  "course-evaluation": ["workflow","一百名同意参与的学生~100 consenting students",[["前后测~Both tests","92"],["问卷~Survey","84"],["访谈~Interview","12"]],"每行都从同一批 100 人起算，三行之间允许重叠。~Each line refers to the same 100 students. The sets may overlap."]
+};
+function readingCounts(slug,key){
+  const data=ARTICLE_COUNTS[slug];
+  if(!data || key!==data[0])return "";
+  const [,title,rows,caption]=data;
+  const total=slug==="lung-nodule-validation"?200:slug==="course-evaluation"?100:+rows[0][1];
+  return `<figure class="count-strip"><strong>${plateText(title)}</strong>
+    ${rows.map(([label,value])=>`<div><span>${plateText(label)}</span><i aria-hidden="true"><b style="width:${100*value/total}%"></b></i><em>${value}</em></div>`).join("")}
+    <figcaption>${plateText(caption)}</figcaption></figure>`;
+}
+function articlePlate(a) {
+  const spec = READING_PLATES[a.slug];
+  if (!spec) return "";
+  const [kind,title,rows,note] = spec;
+  const labels = rows.map(([key])=>plateText(key));
+  const series = rows.map(([,v])=>v.split(",").map(Number));
+  let body;
+  if (kind === "lines") {
+    const px = i=>24+i*136, py = n=>137-(n-300)*1.32;
+    body = `<svg viewBox="0 0 320 168" aria-hidden="true">
+      ${[0,1,2].map(i=>`<path d="M${px(i)} 20V140" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${px(i)}" y="159">${[t("基线","Start"),t("6 周","W6"),t("12 周","W12")][i]}</text>`).join("")}
+      ${series.map((xs,j)=>`<g style="color:var(--series${j})"><polyline points="${xs.map((n,i)=>px(i)+","+py(n)).join(' ')}" stroke="currentColor" stroke-width="2" fill="none" ${j?'stroke-dasharray="5 3"':''}/>
+      ${xs.map((n,i)=>`<circle cx="${px(i)}" cy="${py(n)}" r="4" fill="currentColor"/><text x="${px(i)}" y="${py(n)+(j?17:-9)}">${n}</text>`).join("")}</g>`).join("")}</svg>
+      <div class="line-key">${labels.map((l,i)=>`<span>${i?"┄":"━"} ${l}<span class="sr-only"> ${series[i].join(", ")}</span></span>`).join("")}</div>`;
+  } else if (kind === "matrix") {
+    body = `<div class="matrix-read"><span></span><span>${t("预测高","High")}</span><span>${t("预测低","Low")}</span>${series.map((row,i)=>`<span>${labels[i]}</span>${row.map((v,j)=>`<b class="${i===j?'match':'miss'}">${v}</b>`).join("")}`).join("")}</div>`;
+  } else if (["time","proof","pair"].includes(kind)) {
+    body = rows.map(([,v],i)=>`<div class="edition-line"><span>${labels[i]}</span><strong>${plateText(v)}</strong></div>`).join("");
+  } else if (kind === "steps") {
+    body = rows.map(([,v],i)=>`<div><strong>${v}</strong><span>${labels[i]}</span></div>`).join("");
+  } else {
+    const all = series.flat(), min = Math.min(...all), max = Math.max(...all);
+    const bar = kind==="bar", pair=kind==="pairs";
+    const lower = bar?0:min-(max-min)*.12, range = bar?max:(max-min)*1.24;
+    const pos = n=>((n-lower)/range)*100;
+    body = series.map((xs,i)=>{
+      const equal = xs.length===3 && xs[0]===xs[2];
+      const rule = kind==="range"||pair;
+      const value = kind==="range"?`${xs[1]} (${xs[0]}–${xs[2]})`:xs.join(pair?" → ":" / ");
+      return `<div class="data-line">
+        <span>${labels[i]}</span><div class="data-track" aria-hidden="true">
+        ${kind==="units"?'<i></i>'.repeat(xs[0]):bar?`<i style="width:${pos(xs[0])}%"></i>`:
+          `${rule?`<em style="left:${pos(xs[0])}%;width:${pos(xs.at(-1))-pos(xs[0])}%"></em>`:""}
+          ${(kind==="range"?[xs[1]]:xs).map((v,k)=>`<i style="left:${pos(v)}%;top:calc(50% + ${equal?(k-1)*10:0}px)"></i>`).join("")}`}
+        </div><strong>${value}</strong></div>`;
+    }).join("");
+  }
+  return `<figure class="edition-plate"><div class="plate-title">${plateText(title)}</div>
+    <div class="edition-drawing plate-${kind}">${body}</div><figcaption>${plateText(note)}</figcaption></figure>`;
+}
+function sectionName(a,k,defaultName) {
+  const copy=READING_COPY[a.slug];
+  if(!copy) return defaultName;
+  return [t(copy[0],copy[1]),t(copy[4],"Source material"),t(copy[5],"Working through the example"),
+    t(copy[7],"Interpretation"),t(copy[6],"Reading the results"),t(copy[8],"Limitations"),t("参考资料","References")][k];
+}
+function readingOpening(a) {
+  const copy=READING_COPY[a.slug];
+  return copy?t(copy[2],copy[3]):a.question;
+}
 function renderThemeArticle(a) {
   const th = medThemeOf(a.theme), g = medGroupOf(th, a) || { name: "" };
   const list = medThemeArticles(th), i = list.indexOf(a);
   const prev = list[i - 1], next = list[i + 1];
   const cases = casesForArticle(a);
   return `<article class="doc medv-art med-reader">
-    <header class="reader-hero">
-      <div class="reader-hero-grid">
-        <div class="reader-hero-copy">
-          <div class="reader-kicker"><span>${th.no} / ${th.en}</span><span class="reader-status"><i aria-hidden="true"></i>${t("可追溯正文", "TRACEABLE ARTICLE")}</span></div>
-          <div class="reader-crumb"><a href="#/">${t("首页", "Home")}</a><span>/</span><a href="#/${th.id}">${th.name}</a><span>/</span><b>${g.name}</b></div>
-          <h1>${a.title}</h1>
-          <p>${a.question}</p>
-          <div class="reader-meta"><span>${a.kicker}</span>${a.meta.map(x => `<span>${x}</span>`).join("")}</div>
-        </div>
-        ${readerProof([[t("数据性质", "Data"), a.nature, "SCOPE"], [t("完整过程", "PROCESS"), a.process, "METHOD"], [t("核对内容", "Checks"), a.outcome, "OUTPUT"]], String(MED_SECTIONS.length).padStart(2, "0") + " CHECKS")}
+    <header class="reader-hero feature-opening">
+      <div class="feature-type">
+        <div class="reader-crumb"><a href="#/">${t("首页","Home")}</a><span>/</span><a href="#/${th.id}">${th.name}</a><span>/</span><b>${g.name}</b></div>
+        <h1>${a.title}</h1>
+        <p>${readingOpening(a)}</p>
+        <details class="edition-notes"><summary>${t("案例说明与方法","Case and methods")}</summary>
+          ${readerProof([[t("材料说明","Materials"),a.nature],[t("过程","Method"),a.process],[t("核对内容","Checks"),a.outcome]])}
+          <div class="reader-meta"><span>${a.kicker}</span>${a.meta.map(x=>`<span>${x}</span>`).join("")}</div>
+        </details>
       </div>
+      ${articlePlate(a)}
     </header>
     ${readerJumpShell()}
     <div class="reader-layout">
       ${readerRailShell()}
       <div class="reader-flow">
-        ${MED_SECTIONS.map((x, k) => `<section class="blk" id="sec-${x[0]}"><h2><i>${String(k + 1).padStart(2, "0")}</i>${x[1]}</h2>${a.sections[x[0]]}${x[0] === "quality" && cases.length ? cases.map(inlineCaseCard).join("") : ""}</section>`).join("")}
+        ${MED_SECTIONS.map((x, k) => `<section class="blk" id="sec-${x[0]}"><h2><i>${String(k + 1).padStart(2, "0")}</i>${sectionName(a,k,x[1])}</h2>${a.sections[x[0]]}${readingCounts(a.slug,x[0])}${x[0] === "quality" && cases.length ? cases.map(inlineCaseCard).join("") : ""}</section>`).join("")}
         ${(a.related || []).length ? `<section class="blk"><h2><i>08</i>${t("相关阅读", "Related reading")}</h2><div class="medv-rel">${a.related.map(r => `<a href="${r.href}"><b>${r.label} →</b><span>${r.note}</span></a>`).join("")}</div></section>` : ""}
         ${articleHandoff(a)}
         <nav class="page-foot" aria-label="${t("接着看", "Read next")}"><div class="pf-ctx"><span>${t("当前", "Now")}</span> ${th.name} · ${g.name} · ${t("第", "No.")} ${i + 1} / ${list.length}</div>
@@ -12412,7 +12574,7 @@ function resourceRegistry(item) {
   const versionText = version || t("以原站当前版本为准", "Current version on the original site");
   const licenceText = licence || t("按原站许可", "Original site licence");
   const depth = /许可|版权|CC|license/i.test(text) ? t("入口与许可说明已读", "Entry and licence note read") : t("入口级；未逐条复核", "Entry level; not item-by-item checked");
-  return `<details class="resource-registry"><summary>${t("登记字段", "Registry fields")}</summary><dl>
+  return `<details class="resource-registry"><summary>${t("使用说明", "Details")}</summary><p>${esc(item.note)}</p><dl>
     <div><dt>${t("稳定 ID", "Stable ID")}</dt><dd>${esc(item.id)}</dd></div>
     <div><dt>${t("版本", "Version")}</dt><dd>${esc(versionText)}</dd></div>
     <div><dt>${t("语言", "Language")}</dt><dd><span>${esc(item.lang)}</span></dd></div>
@@ -12430,39 +12592,49 @@ function sourceRegistry(s) {
 function renderMedLibrary(key, query) {
   const group = medGroup(key);
   const entries = group ? MED_LIBRARY.filter(item => item.group === key) : MED_LIBRARY;
-  return `<div class="med-wrap med-directory"><header class="med-library-intro">
-    <a class="med-breadcrumb" href="#/">← 医学 AI 分享站</a>
-    <h1>${group ? group[1] : t("医学资料库","Medical library")}</h1><p>${group ? group[2] : '站内各板块的入口都在这里，另外收了 49 项公开的医学教材、指南和证据库。要找能直接调用的接口，去“数据库与接口”那一页。'}</p>
-    <div class="directory-metrics" aria-label="${t("资源规模", "Resource scale")}"><div><b>6</b><span>${t("医学主题", "themes")}</span></div><div><b>31</b><span>${t("完整正文", "articles")}</span></div><div><b>${MED_SOURCES.length}</b><span>${t("资料入口", "sources")}</span></div><div><b>${TOOLKIT_DATASETS.length}</b><span>${t("数据库接口", "APIs")}</span></div></div>
-    <p style="margin:10px 0 0;color:var(--med-dim);font-size:13px;line-height:1.7">${t("口径：6 个主题和 31 篇正文是站内原创内容；135 条资料入口和 109 个数据库接口是对外部资源的登记，按用途分组，不含站内正文。", "Scope: 6 themes and 31 articles are original site content; 135 source entries and 109 database APIs are registered external resources, grouped by use, and do not include site articles.")}</p>
-    ${medSearchForm('med-library-search', query, t("搜解剖、指南、统计或 PubMed…", "Search anatomy, guidelines, stats, or PubMed…"))}
-    <nav class="med-filter" aria-label="按领域切换">${[['','全部资源'], ...MED_LIBRARY_GROUPS].map(([id,label]) =>
-      `<a href="${medLibraryRoute(id)}"${id === (group?.[0] || '') ? ' aria-current="page"' : ''}>${label}</a>`).join('')}<a href="#/library/sources">资料入口总表 · ${MED_SOURCES.length}</a></nav>
-  </header>
-  ${!group ? `<section class="med-section library-directory" style="margin-top:24px;margin-bottom:28px">
-    <div class="med-section-heading"><h2>站内全部资源板块整合</h2><a href="#/map">全部直连入口 →</a></div>
-    <div class="med-topics">
-      <a href="#/agent-guide"><span>01 · 科普前置</span><strong>认识 AI 模型与 Agent</strong><p>先分清底层模型与 Agent 工具，再看四层能力、三个医学示例与 95 条教程</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
-      ${MED_THEMES.map(th => `<a href="#/${th.id}"><span>${th.no} · 医学主题</span><strong>${th.name}</strong><p>${medThemeArticles(th).length} 篇正文，按问题类型分层展开</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>`).join("")}
-      <a href="#/toolkit"><span>07 · 编程接口</span><strong>${TOOLKIT_DATASETS.length} 个数据库接口与 ${TOOLKIT_RECIPES.length} 套代码</strong><p>开放 API、Python/R 实战模板与报告规范速配</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
-      <a href="#/latest"><span>08 · 新文推送</span><strong>全部推文</strong><p>按发布时间整理的新文章，先从首页最新推送进入</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
-      <a href="#/distill"><span>09 · 实战复盘</span><strong>数据泄漏排查与协作复盘</strong><p>防泄漏演练、报错字典与 9 门公开课</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
-      <a href="#/library/sources"><span>10 · 入口总表</span><strong>${MED_SOURCES.length} 条医学资料入口</strong><p>指南、数据库、接口与论文入口，按用途分组，英文原名配中文</p><span class="med-topic-arrow" aria-hidden="true">→</span></a>
+  return `<div class="med-wrap med-directory shelf-library">
+  <header class="med-library-intro">
+    <div class="shelf-start">
+      <h1>${group ? group[1] : t("医学资料库","Medical library")}</h1>
+      <p>${group ? group[2] : t("查教材、临床指南、研究工具和公共数据库。选中书名或资源名，即可前往原站。","Browse textbooks, guidelines, research tools and public data. Select a title to open the source.")}</p>
+      ${medSearchForm('med-library-search',query,t("搜索书名、机构或关键词","Title, organisation or keyword"))}
+      <div class="shelf-shortcuts"><a href="#/library/sources">${t("资料总表","Source index")} · ${MED_SOURCES.length}</a><a href="#/toolkit">${t("数据库接口","Data APIs")} · ${TOOLKIT_DATASETS.length}</a></div>
     </div>
-  </section>` : ''}
+    <figure class="gray-plate"><a href="assets/Gray490.png" target="_blank" rel="noopener"><img width="600" height="585" src="assets/Gray490.png" alt="${t("心脏与双肺解剖插图，打开原图","Heart and lungs, open full plate")}"></a>
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:Gray490.png" target="_blank" rel="noopener">${t("《格雷氏解剖学》图 490","Gray’s Anatomy · fig. 490")}</a></figcaption>
+    </figure>
+  </header>
+  <div class="shelf-layout">
+    <aside class="shelf-categories">
+      <nav class="med-filter" aria-label="${t("按领域查找","Browse by subject")}">
+        ${[['',t("全部资源","All resources")],...MED_LIBRARY_GROUPS].map(([id,label,,en]) =>
+        `<a href="${medLibraryRoute(id)}"${id===(group?.[0]||'')?' aria-current="page"':''}><span>${lang==="en"&&en?en:label}</span><small>${id?MED_LIBRARY.filter(r=>r.group===id).length:MED_LIBRARY.length}</small></a>`).join("")}
+      </nav>
+      <details class="shelf-more">
+        <summary>${t("站内文章与课程","Articles and courses")}</summary>
+        <a href="#/map">${t("全部主题","All themes")}</a>
+        ${MED_THEMES.map(th=>`<a href="#/${th.id}">${th.name}</a>`).join("")}
+        <a href="#/agent-guide">${t("认识 Agent","About agents")}</a>
+        <a href="#/roadmap">${t("学习中心","Learning centre")}</a>
+        <a href="#/toolkit?r=r1">${t("代码模板","Code templates")}</a>
+        <a href="#/latest">${t("全部推文","Articles")}</a>
+      </details>
+    </aside>
+    <div class="shelf-list">
   <div class="med-toolbar"><p id="med-count" role="status"></p><a id="lib-global" hidden href="#/search">${t("改搜全站","Search all sections")} →</a>
     <label>访问条件 <select id="med-access"><option value="">不限</option><option value="开放许可">开放许可</option><option value="开源软件">开源软件</option><option value="公开可读">公开可读</option><option value="需申请">需申请</option><option value="本站专题">本站专题</option></select></label>
   </div>
   <div id="med-empty" hidden>没有找到匹配项。试试缩短关键词或取消访问条件筛选。</div>
   <div class="med-collection">
     ${entries.map(item => `<article id="med-${item.id}" data-med-resource="${item.id}">
-      <div class="med-record-text"><span class="med-owner">${esc(item.org)}</span>
-      <h2>${medLink(item)}</h2><p>${esc(item.summary)}</p>
-      <details><summary>${t("使用条件与范围", "Conditions and scope")}</summary><p>${esc(item.note)}</p></details>
-      ${resourceRegistry(item)}</div>
-      <div class="med-record-meta"><span class="med-tag">${esc(item.access)}</span><span>${esc(item.lang)}</span>${medLink(item,'打开资源','med-open')}</div>
+      <div class="med-record-text">
+        <h2>${medLink(item)}</h2>
+        <div class="record-source"><span>${esc(item.org)}</span><span>${esc(item.lang)}</span><span>${esc(item.access)}</span></div>
+        <p>${esc(item.summary)}</p>
+      </div>
+      ${resourceRegistry(item)}
     </article>`).join('')}
-  </div>${key === 'data' || !group ? `<div class="med-supplement med-section"><h2>需要接口细节？</h2><p>查看 ${TOOLKIT_DATASETS.length} 个数据库与接口的分类、访问条件、接口地址和科研代码示例。</p><a href="#/toolkit">打开数据库与接口 →</a></div>` : ''}
+  </div></div></div>${key === 'data' || !group ? `<div class="med-supplement med-section"><h2>需要接口细节？</h2><p>查看 ${TOOLKIT_DATASETS.length} 个数据库与接口的分类、访问条件、接口地址和科研代码示例。</p><a href="#/toolkit">打开数据库与接口 →</a></div>` : ''}
   <div class="callout note"><b>${t("统一登记字段", "Unified registry")}</b><p>${t("每个条目登记稳定 ID、版本、语言、访问、许可和核查日期。这里的“入口级”表示只核对了入口和说明，不等于逐页审过全文；版本与许可仍以原站当前页面为准。", "Each entry records a stable ID, version, language, access, licence, and check date. “Entry level” means the entry and its note were checked, not every page of the full text; version and licence still follow the current original page.")}</p></div>
   <p class="med-rights">${t("分类用于导航。外部材料能否下载、转载或改编，按具体资源的许可和使用条件核对。", "Categories are for navigation. Whether external material may be downloaded, reused, or adapted depends on its specific licence and terms.")}</p>
   </div>`;
@@ -12580,7 +12752,7 @@ function initMedLibrary(target, group, initialAccess) {
     const found = new Set(medSearchItems(field.value).filter(item => !access.value || access.value === item.access).map(item => item.id));
     items.forEach(item => item.hidden = !found.has(item.dataset.medResource));
     const visible = items.filter(item => !item.hidden).length;
-    document.getElementById('med-count').textContent = visible + ' 项资源';
+    document.getElementById('med-count').textContent = visible + t(' 项资源',visible===1?' resource':' resources');
     document.getElementById('med-empty').hidden = visible > 0;
   }
   function syncLibraryUrl() {
@@ -14069,6 +14241,21 @@ function initDocSemantics() {
   });
   main.querySelectorAll("table").forEach(table => {
     const heads = [...table.querySelectorAll("thead th")].map(cell => cell.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+    if (table.closest(".reader-flow .res-table") && !table.querySelector("[colspan],[rowspan],[data-label]")) {
+      const rows = [...table.querySelectorAll("tbody tr")];
+      const data = rows.flatMap(row=>[...row.children]);
+      if (heads.length && rows.length && rows.every(row=>row.children.length===heads.length)) {
+        const compact = heads.length<=3 && data.every(cell=>cell.textContent.length<=18);
+        table.classList.add(compact?"narrow-grid":"labelled-grid");
+        if(!compact) rows.forEach(row=>[...row.children].forEach((cell,index)=>{
+          const key=document.createElement("span");
+          key.className="data-key";
+          key.setAttribute("aria-hidden","true");
+          key.textContent=heads[index];
+          cell.prepend(key);
+        }));
+      }
+    }
     if (heads.length && !table.getAttribute("aria-label")) table.setAttribute("aria-label", lang === "en" ? "Data table" : heads.join(" / "));
   });
   const schedule = window.requestAnimationFrame || (callback => setTimeout(callback, 0));
@@ -14139,23 +14326,7 @@ function initMedReader() {
   root.querySelectorAll("[data-reader-target]").forEach(button => {
     button.addEventListener("click", () => goTo(button.dataset.readerTarget));
   });
-  let revealObserver = null;
-  if (reduced || !("IntersectionObserver" in window)) {
-    sections.forEach(section => section.classList.add("in"));
-  } else {
-    document.body.classList.add("reader-ready");
-    revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: .06, rootMargin: "0px 0px -7% 0px" });
-    sections.forEach(section => revealObserver.observe(section));
-    cleanups.push(() => revealObserver.disconnect());
-    const revealTimer = setTimeout(() => sections.forEach(section => section.classList.add("in")), 2200);
-    cleanups.push(() => clearTimeout(revealTimer));
-  }
+  sections.forEach(section => section.classList.add("in"));
   let activeObserver = null;
   if ("IntersectionObserver" in window) {
     activeObserver = new IntersectionObserver(entries => {
@@ -14593,7 +14764,7 @@ function render() {
   else if (navHistory[navHistory.length - 1] !== curHash) { navHistory.push(curHash); if (navHistory.length > 50) navHistory.shift(); }
   const prevHash = navHistory.length > 1 ? navHistory[navHistory.length - 2] : null;
   const returnBar = (!showMedHome && prevHash)
-    ? `<div class="return-bar"><button type="button" class="return-btn" id="nav-back-btn">${t("← 返回上一页", "← Back")}<span> · ${esc(routeTitle(prevHash))}</span></button></div>`
+    ? `<div class="return-bar"><button type="button" class="return-btn" id="nav-back-btn">${t("← 返回上一页", "← Back")}${routeTitle(prevHash)===t("上一页","Previous page")?"":`<span> · ${esc(routeTitle(prevHash))}</span>`}</button></div>`
     : "";
   const enBanner = "";
   $("#main").innerHTML = returnBar + enBanner + html;
@@ -14843,7 +15014,7 @@ $("#langBtn").onclick = async () => {
   render();
   if (window.ENI18N && typeof window.ENI18N.run === "function") window.ENI18N.run();
 };
-function isMobileNav() { return !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
+function isMobileNav() { return !!document.querySelector(".med-reader, .shelf-library") || !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
 function syncMenu() {
   const sidebar = $("#sidebar");
   if (!sidebar) return;
@@ -14857,13 +15028,14 @@ function syncMenu() {
   }
 }
 function setMenu(open, restoreFocus = true) {
+  const wasOpen = document.body.classList.contains("nav");
   document.body.classList.toggle("nav", open);
   $("#menuBtn").setAttribute("aria-expanded", String(open));
   syncMenu();
   if (open && isMobileNav()) {
     const first = $("#pageNav button") || $("#sidebar .sb-top a");
     if (first) first.focus({ preventScroll: true });
-  } else if (!open && restoreFocus && isMobileNav()) {
+  } else if (!open && wasOpen && restoreFocus && isMobileNav()) {
     $("#menuBtn").focus({ preventScroll: true });
   }
 }
@@ -15065,7 +15237,7 @@ render();
 
 <!-- EN-DICT-START -->
 <script id="en-dict" type="application/json">{}</script>
-<script id="en-dict-extra" type="application/json">{"time、event 与协变量列；建议同时保留 patient_id 仅用于对账":"time, event, and covariate columns; keep patient_id for reconciliation only","HR、95% CI、PH 检验、5 折 CV C-index，以及实际进入模型的列清单":"HR, 95% CI, PH test, 5-fold CV C-index, and the exact columns entering the model","避坑：主模型、PH 检验和交叉验证必须共用同一个列清单；先把 patient_id 等额外列排除，再用带编号列的合成 CSV 验收。":"Pitfall: the main model, PH test, and cross-validation must share one column list. Exclude patient_id and other extra columns, then validate with a synthetic CSV that contains an ID column.","每条 DOI 的元数据状态、被引数、Unpaywall 状态码，以及 has_pdf / ok_no_pdf / query_failed 三态":"Per-DOI metadata state, citation count, Unpaywall status code, and has_pdf / ok_no_pdf / query_failed states","DOI 列表；Unpaywall 要求联系邮箱；可选 OPENALEX_API_KEY（免费 key 与 mailto 是两件事）":"A DOI list; an email required by Unpaywall; optional OPENALEX_API_KEY (the free key and mailto are different mechanisms)","避坑：OpenAlex 免费 key 与 mailto 是两种机制；Unpaywall 非 2xx、404、成功但无 PDF 必须分开记录。元数据能取到，不代表论文内容支持你的论点。":"Pitfall: OpenAlex has two different mechanisms, a free key and mailto; Unpaywall non-2xx, 404, and success-without-PDF must be recorded separately. Metadata availability does not mean the paper supports your claim.","横断面":"Cross-sectional","复杂抽样":"Complex survey","构造算例":"Constructed example","电子病历":"Electronic health records","三表关联":"Three-table join","小样例":"Small sample","可逐行验算":"Row-by-row verifiable","构造数据":"Synthetic data","药物流行病学":"Pharmacoepidemiology","竞争风险":"Competing risks","随机试验":"Randomized trial","重复测量":"Repeated measures","多中心":"Multicentre","字段映射":"Field mapping","方法专题":"Methods topic","湿实验":"Wet lab","图像分割":"Image segmentation","配对设计":"Paired design","供者层级":"Donor level","变异解读":"Variant interpretation","数据库记录":"Database record","标签泄漏":"Label leakage","患者划分":"Patient-level split","医学影像":"Medical imaging","合并算例":"Pooled example","构造研究":"Constructed study","试验注册":"Trial registration","数字闭合":"Numerical reconciliation","审稿":"Peer review","保密":"Confidentiality","医学教育":"Medical education","问卷与访谈":"Surveys and interviews","交班":"Handover","虚构案例":"Fictional case","结构化":"Structured","临床记录":"Clinical documentation","错误分类":"Error taxonomy","患教":"Patient education","健康素养":"Health literacy","用药核对":"Medication reconciliation","构造案例":"Constructed case","老年照护":"Older-adult care","功能评估":"Functional assessment","康复":"Rehabilitation","记录类型":"Record types","沟通教学":"Communication teaching","虚构脚本":"Fictional script","预测模型":"Prediction model","构造复盘":"Constructed retrospective","审计":"Audit","构造示例":"Constructed example","环境":"Environment","解释器":"Interpreter","构造排错":"Constructed debugging","长任务":"Long-running task","日志":"Logs","交接":"Handover"}</script>
+<script id="en-dict-extra" type="application/json">{"先看第二行。R02 的方块在 0.60，横线却越过了 1。下表给出的区间是 0.35 到 1.02。沿着这样的读法，方块的位置告诉你风险比，面积表示权重，横线表示近似 95% 区间。横轴采用对数刻度，最下面的菱形表示这四项虚构研究的共同效应合并结果。":"Start with R02. Its square sits at 0.60, but the interval from 0.35 to 1.02 crosses 1. Square position indicates the risk ratio, area indicates weight, and the line gives an approximate 95% interval. The axis is logarithmic. The diamond pools the four fictional studies under a common effect.","合并":"Pooled","手里只有分组汇总表，还能画哪些图？":"Which charts can we make from group summaries alone?","：有了各步排除人数，就能画出上面的模拟流程图。":"The exclusion counts are enough to draw the simulated flow above.","：散点图需要每个人的 BMI 和血压读数。把 300 个点都放在 118 上，会凭空抹去第一组的个体差异。":"A scatter plot requires individual BMI and blood pressure readings. Putting all 300 dots at 118 would erase variation in the first group.","假设甲量了三次血压，乙只量了一次。直接平均四个读数，甲占四分之三。先按约定给每人算一个值，两个人在未加权均值里就各占一半。下面这份模拟分析从第二种算法出发。":"Imagine three readings for A and one for B. Averaging four readings gives A three quarters of the weight. Reducing each person to one value first gives the two equal weight in an unweighted mean. This simulation uses the latter approach.","这里要描述的是成年人 BMI 与体检收缩压的横断面关联。一次体检读数不能代替临床诊断，这个例子也回答不了减重会让血压改变多少。":"This example describes a cross-sectional association between BMI and blood pressure. One examination does not establish a diagnosis or estimate the effect of weight loss.","大厅、服务台、核对预约":"Lobby, desk and appointment verification","请在周四上午来。":"Please come on Thursday morning.","未写具体钟点，先保留原来的范围":"No exact hours are given. Keep the original time window.","请到门诊大厅的服务台核对预约。":"Please check your appointment at the outpatient lobby desk.","楼层和接待人员均未注明":"Neither floor nor staff role was specified.","把两份文字中的时间、地点和数字分别圈出来。比如\"周四上午\"被写成\"八点到十一点\"，原文里找不到这个时段的依据。核实前保留\"周四上午\"。同样，原文没提楼层，就先不写\"一楼\"。":"Circle the times, places and numbers in both texts. The source says Thursday morning, with no support for the added hours of eight to eleven. Keep the original range until verified. Do not invent a floor either.","昨天下午三点，交班记录写的是疼痛 2 分。今天早上，患者自己说是 4 分。两次评分中间隔着一个夜班，给药栏却没有记录。面对这样的空白，写下\"夜间未给药\"和写下\"夜间给药情况待核实\"，会让接班者带着完全不同的理解继续工作。":"The handover recorded pain at 2 yesterday afternoon. This morning the patient reports 4. Between the two lies a night shift with a blank medication entry. No dose overnight and overnight administration unconfirmed give the receiving team very different accounts.","夜间给药情况待核实，夜班记录未写。":"Overnight administration remains unconfirmed. There is no entry in the night record.","把昨日交接、夜班记录与今晨观察按时间排开，分别写清是谁说的、何时记的。":"Order the earlier handover, overnight record and morning observations. Retain who reported each detail and when.","time、event 与协变量列；建议同时保留 patient_id 仅用于对账":"time, event, and covariate columns; keep patient_id for reconciliation only","HR、95% CI、PH 检验、5 折 CV C-index，以及实际进入模型的列清单":"HR, 95% CI, PH test, 5-fold CV C-index, and the exact columns entering the model","避坑：主模型、PH 检验和交叉验证必须共用同一个列清单；先把 patient_id 等额外列排除，再用带编号列的合成 CSV 验收。":"Pitfall: the main model, PH test, and cross-validation must share one column list. Exclude patient_id and other extra columns, then validate with a synthetic CSV that contains an ID column.","每条 DOI 的元数据状态、被引数、Unpaywall 状态码，以及 has_pdf / ok_no_pdf / query_failed 三态":"Per-DOI metadata state, citation count, Unpaywall status code, and has_pdf / ok_no_pdf / query_failed states","DOI 列表；Unpaywall 要求联系邮箱；可选 OPENALEX_API_KEY（免费 key 与 mailto 是两件事）":"A DOI list; an email required by Unpaywall; optional OPENALEX_API_KEY (the free key and mailto are different mechanisms)","避坑：OpenAlex 免费 key 与 mailto 是两种机制；Unpaywall 非 2xx、404、成功但无 PDF 必须分开记录。元数据能取到，不代表论文内容支持你的论点。":"Pitfall: OpenAlex has two different mechanisms, a free key and mailto; Unpaywall non-2xx, 404, and success-without-PDF must be recorded separately. Metadata availability does not mean the paper supports your claim.","横断面":"Cross-sectional","复杂抽样":"Complex survey","构造算例":"Constructed example","电子病历":"Electronic health records","三表关联":"Three-table join","小样例":"Small sample","可逐行验算":"Row-by-row verifiable","构造数据":"Synthetic data","药物流行病学":"Pharmacoepidemiology","竞争风险":"Competing risks","随机试验":"Randomized trial","重复测量":"Repeated measures","多中心":"Multicentre","字段映射":"Field mapping","方法专题":"Methods topic","湿实验":"Wet lab","图像分割":"Image segmentation","配对设计":"Paired design","供者层级":"Donor level","变异解读":"Variant interpretation","数据库记录":"Database record","标签泄漏":"Label leakage","患者划分":"Patient-level split","医学影像":"Medical imaging","合并算例":"Pooled example","构造研究":"Constructed study","试验注册":"Trial registration","数字闭合":"Numerical reconciliation","审稿":"Peer review","保密":"Confidentiality","医学教育":"Medical education","问卷与访谈":"Surveys and interviews","交班":"Handover","虚构案例":"Fictional case","结构化":"Structured","临床记录":"Clinical documentation","错误分类":"Error taxonomy","患教":"Patient education","健康素养":"Health literacy","用药核对":"Medication reconciliation","构造案例":"Constructed case","老年照护":"Older-adult care","功能评估":"Functional assessment","康复":"Rehabilitation","记录类型":"Record types","沟通教学":"Communication teaching","虚构脚本":"Fictional script","预测模型":"Prediction model","构造复盘":"Constructed retrospective","审计":"Audit","构造示例":"Constructed example","环境":"Environment","解释器":"Interpreter","构造排错":"Constructed debugging","长任务":"Long-running task","日志":"Logs","交接":"Handover"}</script>
 <script>if((function(){try{return localStorage.getItem("medai.lang")==="en"}catch(e){return false}})())document.write('<script src="assets/en-dict.js"><\/script>');</script>
 <script id="en-engine">
 (function () {

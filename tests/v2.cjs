@@ -175,11 +175,25 @@ for (const id of ['r19','r21']) {
 const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({theme:a.theme,slug:a.slug}))', setup().context);
 for (const a of articles) {
   const r = render('#/' + a.theme + '/' + a.slug);
+  assert.ok(r.document.querySelector('.edition-plate figcaption'), a.slug + ' contextual figure includes a caption');
+  assert.ok(r.document.querySelector('#sec-problem h2').textContent.length > 5, a.slug + ' descriptive opening heading');
   assert.ok(r.document.querySelector('.reader-proof'), a.slug + ' evidence contract');
   assert.equal(r.document.querySelectorAll('.reader-proof-row').length, 3, a.slug + ' three contract fields');
   assert.ok(!r.document.querySelector('.article-preview, .medv-brief, .medv-nature'), a.slug + ' body starts without duplicated preview cards');
   assert.ok(r.document.querySelector('.article-handoff'), a.slug + ' handoff');
 }
+
+const story = slug => {
+  const art = articles.find(a => a.slug === slug);
+  return render('#/' + art.theme + '/' + slug).document;
+};
+const sb = story('sbar-handover').querySelector('.sbar-draft').textContent;
+assert.match(sb, /夜间给药情况待核实/);
+assert.doesNotMatch(sb, /夜间未再给药/);
+assert.doesNotMatch(story('patient-education-rewrite').querySelector('#sec-workflow').textContent, /8 点到 11 点|一楼大厅/);
+assert.equal(story('systematic-review-forest').querySelectorAll('.forest-compact rect').length,4);
+assert.equal(story('nhanes-bmi-sbp').querySelector('.count-strip div:last-of-type em').textContent,'700');
+assert.equal(nhanes.document.querySelectorAll('.nhanes-sample span:not(.excluded)').length,9);
 
 /* 5. Course and resource registry fields. */
 app = render('#/roadmap?tab=open');

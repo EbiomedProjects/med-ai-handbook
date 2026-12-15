@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T05:57:07.242Z",
+  "generatedAt": "2026-12-15T11:32:59.580Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2111345,
-    "gzip": 691146,
-    "kbGzip": 674.9
+    "raw": 2146525,
+    "gzip": 708649,
+    "kbGzip": 692
   },
   "counts": {
     "themes": 6,
