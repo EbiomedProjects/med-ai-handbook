@@ -1,0 +1,102 @@
+/* Project directory shared by the landing page, AI lessons and learning centre. */
+html body #main .pr-menu{display:block;border-block:1px solid var(--rule);margin:26px 0 40px;padding:21px 0 26px;font-family:var(--plain)}
+html body #main .journal .ai-tasks{margin-bottom:0;border-bottom:0}
+html body #main .journal .pr-menu{margin-top:0}
+html body #main .pr-menu h2,html body #main .pr-short{display:block;font:600 25px/1.45 var(--book);letter-spacing:0;color:var(--ink);border:0;margin:0 0 18px;padding:0}
+html body #main .pr-menu>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+html body #main .pr-menu a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:6px 10px;padding:0 20px;border:0;border-right:1px solid var(--rule);background:none;box-shadow:none;border-radius:0;text-decoration:none;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+html body #main .pr-menu a:first-child{padding-left:0}
+html body #main .pr-menu a:last-child{padding-right:0;border:0}
+html body #main .pr-menu a strong{font:600 19px/1.5 var(--book);color:inherit;text-wrap:balance}
+html body #main .pr-menu a small{grid-row:2;grid-column:2/-1;font:400 14px/1.75 var(--plain);color:var(--faint)}
+html body #main .pr-menu a :is(em,i){color:var(--rust);font:italic 17px Georgia,serif}
+html body #main .pr-menu a:hover strong{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+html body #main .pr-menu a:focus-visible{outline:2px solid var(--rust);outline-offset:4px}
+html body #main .ai-study.pr{width:min(91%,1120px);padding:36px 0 64px}
+#main .pr{--pr-teal:#185960;font:400 17px/1.9 var(--plain);color:var(--body-ink)}
+[data-theme=dark] #main .pr{--pr-teal:#97d8d7}
+#main .pr :is(header,section,aside,nav,details){background:none;border:none;border-radius:0;box-shadow:none;padding:0;margin:0}
+#main .pr .pr-head{padding-bottom:26px;border-bottom:2px solid var(--ink)}
+#main .pr :is(.pr-head,.pr-links) a{font:500 15px/1.7 var(--plain);color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+#main .pr button{border:0;border-radius:0;padding:0;background:none;color:var(--rust);box-shadow:none;font:500 15px/1.65 var(--plain);cursor:pointer;text-align:left}
+#main .pr button:hover,#main .pr summary:hover{text-decoration:underline;text-underline-offset:4px}
+#main .pr :is(button,input,summary,a):focus-visible{outline:2px solid var(--pr-teal);outline-offset:2px}
+#main .pr .pr-result{color:var(--pr-teal);font-size:16px;line-height:1.8}
+#main .pr .pr-files,#main .pr .pr-foot,#main .pr .pr-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 22px;margin-top:18px}
+#main .pr .pr-files button{padding:6px 0;border-bottom:1px solid var(--rust)}
+#main .pr .pr-files button:first-child{background:var(--ink);color:var(--paper);padding:9px 16px;border:0;border-radius:2px}
+#main .pr .pr-layout{display:grid;grid-template-columns:minmax(195px,250px) minmax(0,730px);gap:7%;align-items:start;margin-top:34px}
+#main .pr aside{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;scrollbar-width:thin;padding:4px 5px}
+#main .pr aside button{display:flex;width:100%;gap:12px;font-size:14px;padding:8px 0;color:var(--ink)}
+#main .pr aside b{color:var(--rust);font:italic 16px/1.5 Georgia,serif;min-width:20px}
+#main .pr .pr-tracker{display:flex;align-items:center;justify-content:space-between;color:var(--pr-teal);border-bottom:1px solid var(--rule);font-size:15px;padding-bottom:10px;margin-bottom:8px}
+#main .pr small,#main .pr [role=status]{color:var(--faint);font:400 14px/1.7 var(--plain)}
+#main .pr .pr-start small{display:block;margin-top:14px}
+#main .pr .pr-body section{scroll-margin-top:85px;padding-bottom:34px}
+#main .pr .pr-body section+section{padding-top:32px;border-top:1px solid var(--rule)}
+#main .pr .pr-body section:focus{outline:none}
+#main .pr .pr-body section:focus-visible h2{text-decoration:underline;text-decoration-color:var(--rust);text-underline-offset:6px}
+#main .pr .pr-body h2{display:flex;align-items:baseline;gap:16px;font:600 clamp(24px,2.3vw,30px)/1.5 var(--book);text-wrap:pretty;color:var(--ink);padding:0;margin:0 0 16px;border:0}
+#main .pr .pr-body h2 i{font:italic 26px Georgia,serif;color:var(--rust)}
+#main .pr .pr-body h3{font:600 17px/1.65 var(--plain);color:var(--pr-teal);margin:24px 0 5px;padding:0}
+#main .pr .pr-body p{font:400 17px/1.95 var(--plain);color:var(--body-ink);white-space:pre-line;margin:0 0 14px;padding:0}
+#main .pr .pr-paste{background:var(--wash);padding:14px 22px 20px;margin:18px 0;border-top:2px solid var(--pr-teal)}
+#main .pr .pr-paste>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;color:var(--pr-teal)}
+#main .pr .pr-paste button{font-weight:600;padding:5px 0}
+#main .pr .pr-prompt{white-space:pre-wrap;user-select:text;font:400 16px/1.9 var(--plain);padding-top:10px;color:var(--ink)}
+#main .pr .pr-body details summary{display:list-item;cursor:pointer;color:var(--rust);padding:8px 0;font:500 16px/1.75 var(--plain)}
+#main .pr .pr-foot{justify-content:space-between}
+#main .pr .pr-foot label{display:inline-flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+#main .pr .pr-foot input{width:18px;height:18px;accent-color:var(--pr-teal)}
+#main .pr .pr-table{overflow-x:auto;margin:24px 0 10px}
+#main .pr table{width:100%;border-collapse:collapse;font:400 15px/1.75 var(--plain);font-variant-numeric:tabular-nums}
+#main .pr :is(th,td){text-align:left;vertical-align:top;background:transparent;padding:10px 10px 10px 0;color:var(--body-ink);border:0;border-bottom:1px solid var(--rule)}
+#main .pr th{border-block:1px solid var(--ink);color:var(--ink)}
+#main .pr .pr-plot{font:500 15px/1.65 var(--plain);margin:18px 0}
+#main .pr .pr-plot>div{display:flex;justify-content:space-between}
+#main .pr .pr-axis{background:var(--wash);margin:3px 0 12px}
+#main .pr .pr-axis b{display:block;height:10px;background:var(--pr-teal)}
+@media(max-width:1100px){
+ html body #main .pr-menu>div{grid-template-columns:repeat(2,1fr);row-gap:22px}
+ html body #main .pr-menu a:nth-child(odd){padding-left:0}
+ html body #main .pr-menu a:nth-child(even){padding-right:0;border:0}
+ #main .pr .pr-layout{gap:4%;grid-template-columns:210px minmax(0,1fr)}
+}
+@media(max-width:800px){
+ #main .pr .pr-layout{display:block;margin-top:20px}
+ #main .pr aside{position:static;max-height:none;padding:0;margin-bottom:22px}
+ #main .pr aside nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+ #main .pr aside button{font-size:14px;gap:6px;padding:6px 0;line-height:1.55}
+ #main .pr .pr-body p,#main .pr .pr-prompt{font-size:16px;line-height:1.85}
+ #main .pr .pr-paste{padding:10px 16px 16px}
+ #main .pr .pr-links,#main .pr .pr-files{gap:9px 14px}
+ #main .pr .pr-body h2{gap:10px}
+ #main .pr .pr-table table{font-size:14px}
+ #main .pr :is(th,td){padding-right:5px;overflow-wrap:normal}
+ html body #main .ai-study.pr{padding:22px 0 44px}
+}
+@media(max-width:580px){
+ html body #main .pr-menu>div{display:block}
+ html body #main .pr-menu a:nth-child(n){border:0;border-top:1px solid var(--rule);padding:14px 0;row-gap:4px}
+ html body #main .pr-menu{border-bottom:0;margin:16px 0 10px;padding:14px 0}
+ html body #main .pr-menu h2{margin:0 0 10px;font-size:22px}
+ html body #main .pr-menu a strong{font-size:18px}
+ html body #main .pr-menu a small{font-size:13px}
+}
+@media print{
+ #main .pr aside,#main .pr :is(.pr-files,.pr-foot,.ai-next,button){display:none}
+ #main .pr .pr-layout{display:block}
+ #main .pr .pr-body section{break-before:page}
+}
+
+html body #main .ai-study.pr .pr-head h1{text-wrap:balance}
+html body #main .pr-menu a strong{font-size:21px}
+html body #main .pr-menu a small{text-wrap:pretty}
+#main .pr aside [data-pr-to=draft]{border-top:1px solid var(--rule);margin-top:8px;color:var(--rust)}
+#main .pr aside [data-pr-to=end]{color:var(--rust)}
+#main .pr #pr-draft h3{color:var(--rust)}
+@media(max-width:800px){
+ #main .pr aside [data-pr-to=draft]{margin:0;border:0}
+ #main .pr aside button{text-wrap:balance}
+ html body #main .pr-menu a strong{font-size:18px}
+}

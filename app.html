@@ -4754,6 +4754,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 <link rel="stylesheet" href="assets/journal.css">
 <link rel="stylesheet" href="assets/reading.css">
 <link rel="stylesheet" href="assets/ai.css">
+<link rel="stylesheet" href="assets/projects.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -9248,6 +9249,415 @@ const AI_LESSONS = {
     ["Write a reproducible handover","A colleague stopped after 26 minutes. Interpreter version missing and input headers differ from script.","Write a handover.","Separate attempt, blockers and acceptance criteria. Do not invent versions.","Reproduced in 26 minutes.","Incomplete after 26 minutes. Verify interpreter and reconcile headers, then record an independent rerun.","Look for success logs and both blockers.","Write two checklist items with blank evidence fields."]
   ]
 };
+
+/* Long workshops. Each step pairs Chinese and English versions of
+   title, hands-on instructions, prompt, worked example, check and troubleshooting. */
+const PROJECTS = {
+  review: {
+    head: [["写一篇有出处的文献小综述","AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。","检索日志、证据表、带来源的短综述","浏览器、电子表格、文档编辑器"],["Write a short literature review","Does model accuracy tell us whether students learn more? Use two traceable papers to practise searching, screening, extraction, synthesis and revision.","Search log, evidence table and referenced review","Browser, spreadsheet and word processor"]],
+    steps: [
+      [
+        ["把兴趣缩成能回答的问题","在电脑建文件夹 review，在里面建一份笔记和一个工作簿。把“AI 对医学教育有用吗”写在笔记顶端。打开一个新对话，先让 AI 拆题，暂时不要它写正文。","我第一次写医学教育课程综述。把“ChatGPT 对医学生有用吗”拆成两个问题，一个只看模型答题，一个必须测量学生学习。分别列研究对象、任务、结局、能支持的结论。只设计问题，不推荐文献。","问题 A 的分析单位是考题，结局是答对题数/纳入题数。问题 B 的单位是学生，结局可以是延迟测试成绩。今天只写 A，结尾说明 A 回答不了 B。","在笔记写下“ChatGPT 在 USMLE 相关文字选择题上表现如何，结果能否跨题库比较？”再写一条排除规则。只测满意度的文章不进入这张正确率表。","如果它把模型和学生混在一起，追问“逐行写出分子、分母和被评价的是谁。没有学生成绩时，删掉有关学习改善的结论。”"],
+        ["Narrow the question","Create review, a note and a workbook. Write your broad question and start a chat. Do not ask for a draft yet.","Split “Does ChatGPT help medical students?” into model performance and student learning. Give unit, task, outcome and supported inference for each. No references.","Items yield correct/eligible questions. Students yield outcomes such as delayed test scores. Focus on items.","Record a question on USMLE text questions and cross-bank comparability. Exclude satisfaction-only studies from the accuracy table.","Ask for numerator, denominator and subject of each claim. Remove unsupported learning claims."]
+      ],
+      [
+        ["搭一条可以试跑的检索式","工作簿第一张表命名 search。表头写日期、数据库、完整检索式、筛选条件、命中数、修改原因。先把模型和考试列成两组英文词，不急着加“教育效果”。","我要在 PubMed 找研究 ChatGPT 回答 USMLE 相关题目的原始研究。请按模型、考试两组列英文词，组内 OR，组间 AND，用 [tiab] 限定标题和摘要。输出一条可粘贴的式子和一条缩小范围的式子，不报告命中数。","@QUERY@\n缩窄时在末尾加 AND (accuracy[tiab] OR performance[tiab])。这样可能漏掉用其他词报告表现的研究。","点本课的 PubMed 链接，将第一行贴到搜索框，清除旧筛选再搜索。把页面实际命中数与当天日期记入第一行，另起一行试缩窄版。这里只给候选式，未替你运行检索。","若结果为零，先独立运行两个括号内的词，去掉缩窄条件，查看 PubMed 的检索转换与提示。让 AI 一次只改一个词并说明可能漏掉什么。"],
+        ["Build a search","Name sheet one search. Record date, database, exact string, filters, count and rationale. Start with model and exam terms.","Design a PubMed search for original work on ChatGPT and USMLE questions. Use [tiab], OR within concepts and AND across them. Give broad and narrow versions without counts.","@QUERY@\nNarrow with AND (accuracy[tiab] OR performance[tiab]). This may miss other wording.","Run line one in PubMed with old filters cleared. Record actual date and count, then try the narrower version. No live counts are assumed.","If empty, test each concept alone and inspect search translation. Change one term at a time."]
+      ],
+      [
+        ["找到两篇种子文献，核实版本","在 PubMed 搜索框分别输入 36753318 和 37839017。打开各自记录，把英文标题、作者、年份、期刊、PMID、DOI 复制到第二张表 records。点 A 的期刊全文及更正声明。B 在本教程只用摘要。","这里有两条研究记录和一条更正。A，PMID 36753318，DOI 10.2196/45312。A 的更正，DOI 10.2196/57594。B，PMID 37839017，DOI 10.1080/0142159X.2023.2249588。做一张记录关系表，只依据输入判断哪些应单独计为研究，哪些元数据要回原站补。","A 和 B 各留一行。把更正挂在 A 的版本栏，改动涉及题名和摘要目的中的考试简称。B 标“仅查摘要”。更正不能算第三项研究。","用 PMID 回查 DOI，再用 DOI 打开期刊记录核对标题。不要把最初在线年份和卷期年份混填。两篇是指定教学样本，检索日志里的命中数应另记。","如果模型自动补齐卷页或作者，叫它把没有输入来源的单元格全部置空。自己在记录页导出引用，保留检索日期。"],
+        ["Verify two seed papers","Look up 36753318 and 37839017 separately. Save title, authors, year, journal, PMID and DOI in records. Open A and its correction. Use only B’s abstract here.","A PMID 36753318 DOI 10.2196/45312. Correction to A DOI 10.2196/57594. B PMID 37839017 DOI 10.1080/0142159X.2023.2249588. Map records to studies and flag missing metadata.","Two studies. Attach the correction on the abbreviation in the title and objective to A. Label B abstract only.","Check DOI against PMID and title. Distinguish online and issue dates. These are teaching seeds, not a search yield.","Delete invented metadata. Export citations from the original record and date your search."]
+      ],
+      [
+        ["先试筛三条，再处理整批","新建 screen 表，每条一行，保留原编号、初筛意见、证据短语、复核意见、排除原因。先拿下面三条练习。之后只把有权使用的题录和自己的摘要笔记分小批交给 AI。","纳入有 USMLE 相关题目且分开报告 ChatGPT 答题结果的原始评估。给每项写“候选、排除、待查”和一条理由。A 比较两个题库中 ChatGPT 的正确率。B 报告 ChatGPT-4 回答三个阶段练习题的结果。C 是 A 的更正通知。信息不足的记录不要猜。","A、B 为候选，后续分开标模型版本。C 与 A 关联保存，不单独提取效果。题名看不出分母的条目先进待查区。","自己再筛一遍。给每个排除项写唯一主因，检查去重前后行数，保留有争议的记录交给同学复核。只有读过全文才能登记全文核查。","若 AI 因不同模型版本排除了 B，把规则改成“可纳入同一主题，按版本分列，不直接合并”，对所有记录按同一版规则重筛。"],
+        ["Pilot screening","Create screen with ID, initial decision, evidence, review and reason. Pilot these three, then use only permitted records or your own notes.","Include original ChatGPT evaluations with separate USMLE results. Label candidate, exclude or uncertain with reason. A tests two banks. B tests ChatGPT-4 across three steps. C corrects A.","A and B are candidates with separate version labels. Link C to A. Keep unclear denominators pending.","Review independently, reconcile counts and record one primary reason per exclusion. Only mark full text if read.","If version drives inconsistent exclusions, explicitly allow separate versions without pooling and apply the rule consistently."]
+      ],
+      [
+        ["逐行提取，保留分子分母","新建 evidence 表。先看 A 的摘要 Results，读出四组数，再看 B 的 Results。关闭网页，自己按记忆复述两项研究的区别，然后打开原文纠正。用下列已核对的笔记试一次。","@PAPERS@\n请输出制表符分隔的表，每个题集一行，列为来源、模型、题库、阶段、答对数、纳入数、百分比、原文位置。保留一位小数，百分比注明是复算。不要跨题集合并，不虚构模型版本。","A 的四行依次为 44.0%、42.0%、64.4%、57.8%。B 的三行为 88.2%、85.8%、90.0%。B 的摘要按整数报告，表中保留一位是我们重算的结果。","把输出粘进表格。若答对数在 E、纳入数在 F，在 G2 输入 =E2/F2，格式设为百分比一位小数，向下填充。逐行对 DOI 和 Results。应有 7 行，B 的三个分母加起来为 319。","若只有一个总正确率，追问“还原七个题集，保留计数和来源。没有总分母的地方不要用百分比平均。”"],
+        ["Extract counts","Create evidence. Read the Results sections of both abstracts, restate differences, then check the sources again.","@PAPERS@\nProduce tab-separated source, model, bank, step, correct, included, recomputed percent to one decimal and location. One row per set. No pooling or invented versions.","A gives 44.0%, 42.0%, 64.4%, 57.8%. B gives 88.2%, 85.8%, 90.0% after recalculation from counts.","Paste into a sheet. In G2 enter =E2/F2, format as percent to one decimal and fill down. Check seven rows against Results. B denominators sum to 319.","Request seven separate sets with counts and sources. Never average percentages into a total."]
+      ],
+      [
+        ["从表格写出比较段","先在文档写一句判断，然后挑能支持它的两行数据。比如同一篇文章、同一阶段，换了题库结果仍不同。再让 AI 检查你能否把两篇结果连起来。","@PAPERS@\n只用这些笔记写一段短综述。先写 A 内部 Step 1 两个题库，再举 B 一项结果。每个数字后标 A 或 B。末句写不能回答的教育问题。把事实和解释分开，绝不把两项研究差异全归给模型版本。","同为 Step 1，A 的两个题库分别答对 44/100 和 56/87。B 在其 Step 1 文字练习题中答对 82/93。题集与测试条件并未固定，不能把比例差直接解释为版本升级带来的收益。","逐句在旁边加批注，分别标“原文报告、本人复算、解释”。对找不到证据的句子，删掉或改成待验证的问题。","若 AI 写“明显提升”，要求它指出同一批考题、相同提示、相同评分规则的证据。缺任一项，改写为并列描述。"],
+        ["Compare without pooling","Write a claim first and select two supporting rows. Compare the same step within A before adding B.","@PAPERS@\nWrite a short synthesis comparing Step 1 banks in A and one result in B. Label all numbers A or B. Separate facts from interpretation and finish with a learning question these studies cannot answer.","A reports 44/100 and 56/87 on Step 1. B reports 82/93. Test conditions are not fixed across studies.","Label each sentence as reported, recalculated or interpreted. Remove unsupported claims.","If the model claims improvement, demand evidence for identical questions, prompts and scoring. Otherwise use parallel descriptions."]
+      ],
+      [
+        ["交稿前反查每一个结论","另开一个空白对话，不带上次讨论，让它找错。对照下方成稿示例把你自己的综述分成范围、证据、限制、下一步四部分。引用用记录页导出的格式，核对原文后再提交。","@PAPERS@\n审核这段故意写错的草稿：“系统综述证明升级使正确率提高约 44 个百分点，医学生的通过率也会提高。”逐个拆出无依据的词，说明还缺什么研究设计，最后只写可保留的一句话。","两篇指定研究不能代表系统检索。跨研究差不能解释成升级效果。测量的是答题表现，没有学生前后成绩或对照组。可保留“不同题集的模型答题正确率有差异”。","提交短文、检索日志和证据表。把两个来源的阅读范围、未读全文之处和 AI 参与环节写清，按课程要求披露。更大范围的综述需重新定义范围、检索与复核。","请同学只看表格重写结论。若对方得出不同结论，先查分母、模型名称和题库，再讨论措辞。"],
+        ["Audit before submission","Open a fresh chat and challenge the draft. Structure it as scope, evidence, limitations and next question. Use verified citation exports.","@PAPERS@\nAudit this deliberately faulty claim. “A systematic review proves an upgrade raised accuracy by 44 points and will help students pass.” Identify unsupported wording, missing designs and one defensible sentence.","A teaching pair is not a systematic search. Cross-study contrasts do not isolate upgrades or measure student outcomes.","Submit the review, search log and evidence sheet. Disclose reading scope and AI use under course rules.","Have a peer rewrite the conclusion from the table. Resolve differences in denominators, model and question bank first."]
+      ]
+    ],
+    product: [
+      ["ChatGPT 回答医学考试练习题的表现","范围与方法　这是一篇课堂叙述性综述，指定两项模型评估作比较。A 核对了期刊正文、摘要及更正，B 仅据公开摘要。本文按题集摘录答对数与纳入数，未对整个研究领域进行系统检索。","主要观察　在 Gilson 等的研究中，ChatGPT 在 AMBOSS 的 Step 1、Step 2 题集分别答对 44/100、42/100，在 NBME 免费题集则为 56/87、59/102 [A]。即使限于 Step 1，两个题集的正确率也相差约 20.4 个百分点。另一项评估报告，ChatGPT-4 在其 Step 1、Step 2 CK、Step 3 文字练习题中分别答对 82/93、91/106、108/120 [B]。","解释与局限　题集、纳入规则和模型条件需要一并核对。只看两篇研究的百分比无法单独估计更换模型的作用，故保留各自分母，不合并为一个通过率。两篇指定文献不足以代表全部证据，摘要也无法解决所有方法细节。","下一步　模型能回答多少道题，与使用这些回答的学生能否独立查证，是两个不同问题。后者需要测量学生在相同测试条件下的表现，可以从一周后的独立测验开始设计。"],
+      ["ChatGPT on medical practice questions","Scope. A teaching narrative comparing two selected evaluations. A was checked against the journal article, abstract and correction. B is abstract only. We extracted correct and included counts by set without a systematic search.","Observations. Gilson et al. reported 44/100 and 42/100 on AMBOSS Steps 1 and 2, versus 56/87 and 59/102 on free NBME items [A]. Step 1 alone differed by about 20.4 percentage points. ChatGPT-4 answered 82/93, 91/106 and 108/120 correctly on another study’s textual Step 1, 2 CK and 3 sets [B].","Interpretation. Banks, eligibility and testing conditions require joint scrutiny. The studies cannot isolate an upgrade effect or support a pooled pass rate. Coverage and access to methods are limited.","Next question. Assessing students’ independent verification would require measuring their performance, for example on a common delayed test."]
+    ]
+  },
+  proposal: {
+    head: [["从文献缺口写到开题报告","模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。","一页开题草案、变量字典、答辩问题","空白文档、电子表格、两篇研究的阅读笔记"],["Draft a research proposal","Can students independently detect evidence errors a week later? Turn an unanswered question into a teaching study to discuss with a supervisor.","One-page proposal, data dictionary and defence questions","Document, spreadsheet and two reading notes"]],
+    steps: [
+      [
+        ["先写下已知和未知","建 proposal 文档，保留四行小标题“已有证据、还不知道、为什么重要、下一步查什么”。读本课来源 A 和 B 的测量对象。不要把一个文献小样本的空白写成整个领域的空白。","@PAPERS@\n我想研究“AI 能否帮助医学生查证”。请分两栏写这两篇研究能回答和不能回答的内容。再给一条专门检索学生延迟测验或证据评价能力的 PubMed 候选式。不要断言从未有人研究。","两篇都评价模型答题。学生是否学会核对原文仍需另查。可试 (medical students[tiab] OR medical education[tiab]) AND (ChatGPT[tiab] OR generative AI[tiab]) AND (retention[tiab] OR critical appraisal[tiab])。","本人运行检索并记录日期，找最接近的教学研究，把对象、对照、测量时间抄进笔记。练习稿允许写“检索待补”，正式开题前须补上。","若查到类似研究，问“哪些设置已经做过？我们能否复核不同时间点或不同年级？请按证据列差异，不要为了新颖编理由。”"],
+        ["Separate evidence from uncertainty","Create headings for evidence, unknowns, rationale and further searches. Check who was measured in A and B.","@PAPERS@\nSeparate what these studies show from what they cannot show. Draft a PubMed search for retention or appraisal in medical students. Never claim an empty field.","Both assess models. Try (medical students[tiab] OR medical education[tiab]) AND (ChatGPT[tiab] OR generative AI[tiab]) AND (retention[tiab] OR critical appraisal[tiab]).","Run and date the search. Record population, comparator and timing from related teaching studies. Mark any gap pending until checked.","If similar work exists, compare settings or follow-up times without inventing novelty."]
+      ],
+      [
+        ["把问题定到人、任务和时间","写下你真正能组织的课堂活动。这里统一使用虚构的摘要和错误总结，不收集病历。研究对象设为自愿参加的同一年级医学生，先写唯一的主要问题。","课堂设计草案。两组都有相同讲义和 20 分钟练习。甲组另有使用固定提示词预先生成、经教师核对的 AI 追问单，乙组使用同长度的常规阅读单。两组第 7 天独立完成 10 道新题，不能用 AI。把它写成 PICO 加时间，指出和实时聊天研究的区别。","P 为同一年级学生。I 为经教师复核的 AI 追问单，C 为常规阅读单。O 为答对题数，0–10 分。时间为第 7 天。比较的是两套材料，不能分离 AI 来源和内容设计的作用。","把五项连成一句话，读给同学听。若他以为甲组可以现场聊天，改标题和方法，突出“预先生成”。","想研究实时 AI 时，先另开版本，列设备、模型更新、对话差异和数据处理问题。不要中途把干预换掉。"],
+        ["Fix population and timing","Choose a feasible classroom task with fictional texts and voluntary students from one year. Write one primary question.","Both arms use the same handout for 20 minutes. A receives teacher-reviewed pre-generated AI questions, B a conventional sheet of equal length. On day seven both answer ten new items independently without AI. Write PICO plus time. Contrast live chat.","Same-year students, reviewed AI prompts versus standard worksheet, 0–10 correct at day seven. This compares packages, not AI authorship alone.","Read the question to a peer. If they imagine live chat, specify pre-generation in the title and methods.","Treat live AI as a separate design with its own device, version and privacy issues."]
+      ],
+      [
+        ["做一份别人能照着教的材料","先用一段完全虚构的短文做样张。两组题目、时长、目标和资料长度尽量一致。把 AI 的原版、教师修改版、模型名称、日期和提示词一起存档。","虚构摘要“100 名同学收到邀请，80 人提交，60 份完整”。任务是判断“提交者中 60% 完整”是否正确。请给甲组写三句递进追问，给乙组写三句普通阅读提示。两组都不能直接给答案。另列教师用答案和评分理由。","甲组可问“这句话描述哪群人？分母是哪一句给的？换分母后结论怎么写？”乙组可写“读摘要，圈出数量，再判断陈述。”教师版为错误，60/80 = 75%，60% 用了所有受邀者作分母。","本人拿掉答案试做。检查两张单有无泄露正确数字，确认反馈方式及时间相同。样题不再进入第 7 天正式试卷。","如果 AI 直接给甲组答案，要求“只提问题，不出现算式或正确率”。若两组难度差异太大，先交给教师独立评阅。"],
+        ["Prototype both worksheets","Use fictional material. Match length, task, time and feedback. Save prompt, model label, date and teacher edits.","100 invited, 80 responded, 60 complete. Evaluate “60% of respondents completed it.” Draft three graduated questions for A and three neutral reading instructions for B. Hide the answer. Provide a separate teacher key.","A asks who, which denominator and what changes. B asks to read, mark counts and judge. The key is false, 60/80 = 75%.","Remove the key and pilot both sheets. Keep the sample out of the day-seven test.","Remove leaked calculations and ask a teacher to assess difficulty independently."]
+      ],
+      [
+        ["写清分组、测量和评分","先画一条时间轴。获准后招募、基线测验、分组、练习、延迟测验、评分。把每个动作分配给一个角色。开题示例只做纸面模拟，不在这里招募同学或录入真实成绩。","拟比较两套阅读材料。请按基线、第 0 天、第 7 天、评分四段写执行表，列执行人和保留文件。拟由独立人员 1 比 1 随机分配，分组前不让招募者看到顺序。学生能看见材料，评分者只见编码。标出无法盲法的部分。","先完成不重复的基线题，再由独立人员分配材料。当天练习 20 分钟。第 7 天统一独立答新题，评分者按预定标准判分。参与者可见材料，不能声称双盲。","在执行表加“缺席、跨组分享、意外使用 AI”三列，先规定如何记录偏离。研究前请导师和所在机构确认审批、招募、同意和成绩隔离安排。","让 AI 扮演执行教师，逐项问“谁发卷？谁持有分组表？谁能看到姓名？”没有负责人的环节先标待定。"],
+        ["Plan delivery and marking","Draw a timeline and assign roles. Keep this a paper exercise with no recruitment or real grades.","Draft a baseline, day-zero, day-seven and marking schedule. Independent 1:1 random allocation concealed until assignment. Learners see materials, graders see codes. List records and limits of blinding.","Baseline first, independent assignment, 20 minutes of practice, new day-seven items and prespecified scoring. Do not claim double blinding.","Plan for absences, sharing and AI use. Obtain institutional guidance on review, recruitment, consent and separation from grades before any study.","Ask who hands out sheets, holds allocation and sees names. Flag missing owners."]
+      ],
+      [
+        ["把主要结局写成数据字典","新建字典表，每一行是一个字段。先规定答错、留白和整场缺席如何区分。不要让 AI 直接生成看似真的研究结果。","拟记录 sid、arm、baseline、attend7、score7、deviation。给出字段类型、允许值、缺失规则和三条自动检查。基线和末次均为 10 题，每题 1 分。到场者留白计 0 分，缺席者整场分数记缺失。只造两行带 DEMO 标识的测试数据。","DEMO01，A，6，1，8，无。DEMO02，B，7，0，NA，缺席。sid 唯一，arm 为 A/B，baseline 为 0–10 整数，attend7 为 0/1。到场者 score7 为 0–10 整数，缺席者为 NA。deviation 记录约定的偏离类别。","故意输入“到场且 11 分”“缺席且 0 分”和重复编号。检查规则必须能抓住三种错误。身份对照信息不应出现在练习表或 AI 对话里。","问 AI“如果有人缺席被误记成 0 分，哪条规则会报警？”把规则写成可读的条件句，请同学照着核查。"],
+        ["Write the data dictionary","Define a wrong answer, a blank item and an entirely missed session separately.","Specify sid, arm, baseline, attend7, score7 and deviation with types, ranges and checks. Ten one-point items at each test. Blank items score zero for attendees. Absence is missing. Give two DEMO rows only.","DEMO01,A,6,1,8,none and DEMO02,B,7,0,NA,absent. Unique ID, arm A/B, integer scores 0–10 and binary attendance. Record deviation categories.","Try a score of 11, absence scored zero and duplicate ID. Catch all three without any identifying information.","Ask which rule detects an absent person assigned zero. Write it for a peer to test."]
+      ],
+      [
+        ["预先说清要比较什么","在分析段第一行写“目标是两组第 7 天平均得分之差，方向为甲减乙”。另开一行说明缺失和不确定性。练习使用虚构汇总数，不能放进预期结果冒充发现。","假设课堂演算中甲组 12 人有 10 人到场，均分 7.2，乙组 12 人有 11 人到场，均分 6.5。写出演算、目标估计和观察者样本的差别。列样本量规划所缺的参数，不给出 P 值或确定人数。","到场者均分差 7.2 − 6.5 = 0.7 分。两组分别缺 2 人和 1 人。只有均分和人数，算不出可靠的组内变异。这个差值不能替代全部分配者的效果。","写明拟按原分组比较，报告各组人数、均分、标准差、差值与 95% 置信区间。和统计老师预定基线调整、缺失处理及敏感性分析。讨论最小有意义差值、标准差依据、双侧显著性水平、把握度及失访预留。","若 AI 直接给出“每组 30 人”，让它逐项给参数和出处。没有依据时把样本量标为待论证，资源有限可先研究可行性并重写主要目的。"],
+        ["Prespecify the contrast","Write the target as day-seven mean score in A minus B. Keep the following arithmetic separate from expected findings.","Fictional A has 10/12 attendees, mean 7.2. B has 11/12, mean 6.5. Show the observed contrast, target difference and missing sample-size inputs. No P values or fixed targets.","Observed gap 0.7. Two and one missing. Counts and means do not supply within-group variation or identify the all-assigned effect.","Plan original-group reporting with counts, means, SDs, difference and 95% interval. Discuss baseline adjustment, missing outcomes and sensitivity checks. Justify target difference, variability, alpha, power and attrition.","Reject unexplained “30 per group”. Discuss feasibility aims if needed."]
+      ],
+      [
+        ["写成一页，模拟导师答辩","把前面定稿的段落按题目、背景、目的、设计、结局、分析、风险、进度排列。每项只放一个主张。保留待解决问题，让导师能判断下一步要补哪份材料。","帮我审这份教学草案。自愿同年级医学生，1 比 1 随机，20 分钟教师复核的 AI 追问单与常规阅读单，第 7 天无 AI 新题 0–10 分。样本量、审批和近年教学证据待补。分别以导师和统计老师身份提出三个具体追问，给答题依据与不能承诺的内容。","导师可能问“为什么是第 7 天”“教师加工是不是混杂”“题目等难吗”。统计老师可能问“主要比较是什么”“缺席怎么办”“样本量凭什么”。将问题分别写回时间依据、干预边界、测量验证、估计目标、缺失计划和样本量段。","核对全文是否只有一个主要结局，示例数字是否已移出，是否误写获批或已招募。交给导师时同时附两张阅读单、字典、未解决清单和进度安排。","如果模拟答辩只收到鼓励，追问“找出最可能使方案无法实施的三个细节，逐条说明需要哪个人做什么决定。”"],
+        ["Defend the page","Arrange title, rationale, aim, design, outcome, analysis, risks and schedule. Keep unresolved decisions visible.","Review a voluntary same-year 1:1 trial of 20-minute teacher-checked AI versus standard worksheets, 0–10 new items without AI on day seven. Size, approvals and recent evidence pending. Give three supervisor and three statistics questions with evidence required.","Expect questions on timing, teacher edits, difficulty, primary contrast, absences and sample size.","Check one primary outcome, no invented results or approvals. Attach worksheets, dictionary, open issues and timeline.","Ask for three implementation blockers and the decision owner for each."]
+      ]
+    ],
+    product: [
+      ["教师复核的 AI 追问单与医学生证据辨析成绩","研究背景　现有两篇示例评估的是模型在练习题上的表现 [A、B]。本课拟将评价对象转向学生。拟补查医学教育干预、延迟考核与证据评价研究，核实选题价值。","目的与设计　比较同一年级自愿参加的医学生使用两套阅读单后第 7 天独立辨错得分的均值。完成机构要求的审核与同意流程后，拟先测基线，再由独立人员按 1 比 1 随机分配。研究成绩不计入课程考核。","材料与测量　共同讲义、练习时间 20 分钟。甲用教师审阅过的预生成 AI 追问单，乙用等长常规阅读单。锁定材料版本。第 7 天不使用 AI，统一完成 10 道新题。每题 1 分，答错或到场留白为 0 分，整场缺席记缺失。仅向评分者提供编码答卷。","分析计划　关注原分配两组的第 7 天平均分差，方向甲减乙。报告人数、缺失、均值、标准差及差值的 95% 置信区间。拟与统计老师确认按基线调整的线性模型、缺失假设和敏感性分析，分析前锁定。样本量待确定最小有意义差值、变异、把握度与失访预留后论证。","实施与限制　学生能看到材料，须记录跨组分享与额外 AI 使用。观察到的差异只能解释为两套材料的比较。编码表由指定人员分开保管，退出办法、权限与保存时限需事先确定。","进度草案　第 1–2 周补查证据、评阅材料，之后提交机构所需文件。获准后再排招募和授课日期，7 天后测验，随后核对、分析与报告。尚未招募或取得结果。","请导师决策　延迟时点是否合适？新题难度如何验证？谁负责独立分配与评分？能否支持拟定样本量？"],
+      ["Teacher-reviewed AI worksheets and evidence appraisal","Background. A and B measured models on practice items. Further work on education, retention and appraisal must be checked before claiming a gap.","Aim. Compare independent day-seven appraisal scores among same-year volunteers. After institutional review and consent arrangements, measure baseline and use independent 1:1 allocation. Keep research separate from course grades.","Materials. Both groups get the same reading and 20 minutes. Compare reviewed pre-generated AI prompts to a matched standard worksheet. Freeze both. On day seven give ten new one-point items without AI. Blank or incorrect items score zero for attendees. Absence is missing. Graders see coded scripts only.","Analysis. Report numbers, missingness, means, SDs, A minus B by original assignment and 95% interval. Agree baseline adjustment, missing-data assumptions and sensitivity checks before analysis. Justify size from target difference, variation, power and attrition.","Limitations. Learners see the materials. Document sharing and other AI use. Interpret package differences only. Store the linking key separately with authorised staff and agree withdrawal and retention rules.","Timing. Weeks 1–2 for literature and material review, then institutional submissions. Recruit only after required permissions, test seven days later and audit before reporting. No recruitment or results yet.","Discuss timing, validation, allocation, marking and feasibility with the supervisor."]
+    ]
+  },
+  talk: {
+    head: [["准备一次五分钟组会汇报","导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。","五页演示稿、逐页讲稿、答疑备忘","论文 A、计时器、浏览器或幻灯片软件"],["Present a five-minute journal club","Does roughly 60% accuracy justify teaching use? Build a five-slide presentation from one paper and four question sets. Practise responding to criticism.","Five slides, speaker notes and Q&A","Paper A, timer and browser or slide editor"]],
+    steps: [
+      [
+        ["用自己的话讲清论文","先打开来源 A，读摘要目的、方法、结果，另看全文方法和更正。关掉页面，用 30 秒对着手机说“作者问什么、拿什么测、发现什么”。把卡住的地方记成问题，再打开论文找答案。","@A@\n听众是第一次读 AI 论文的医学生。请把研究问题改写成一句口语，解释 USMLE 和题库，列出这段材料不能回答的两个问题。不增加数据。","作者让模型做美国医师执照考试相关的练习题，比较它在不同题集里答对多少。这里考的是模型，没测学生跟它学完的成绩，也没评价真实临床表现。","写下完整引用和 DOI。把“参加正式考试”改为“回答练习题”。如果对模型的具体版本没有原文依据，只保留文章的叫法。","若它给了通用背景，追问“把介绍压缩到两句话，第二句必须交代被测试的对象和评分单位。”"],
+        ["Explain the paper","Read A, its methods and correction. Close the page and explain question, material and finding in 30 seconds. Look up gaps.","@A@\nExplain the research question, USMLE and question banks to a beginner. Name two unanswered questions. No new data.","The model answered practice questions related to US medical licensing. Neither learning nor clinical performance was measured.","Record DOI. Say practice items, not a formal exam. Use the published model label.","Request two sentences naming the subject and scoring unit."]
+      ],
+      [
+        ["做一张数字底稿","在表格建四列“题库、阶段、答对、纳入”。每行对应一个题集，旁边记 Abstract → Results。再加一列用公式复算比例。先锁定这些数字，后面 AI 只能引用这里。","@A@\n按题库和阶段输出四行，逐行给除法和一位小数百分比。检查哪两行同属 Step 1，回答为什么 56/87 不能写成 56/100。不要生成其他研究的数据。","AMBOSS 两行是 44/100 和 42/100。NBME 免费题两行是 56/87 和 59/102。第一次听时，提醒同学认“纳入题数”这一列。","手算 56 ÷ 87 ≈ 64.4%，59 ÷ 102 ≈ 57.8%。检查题库与阶段没有错位。题集名称中的数字不能替代实际纳入数。","若 AI 补写了剔除原因，要求它指向已读的方法段。找不到就把“为什么未纳入”留到答疑备忘。"],
+        ["Prepare a number sheet","Create bank, step, correct, included and a formula column. Record Abstract → Results. Lock these inputs.","@A@\nGive four divisions and percentages to one decimal. Identify both Step 1 rows and explain why 56/87 is not 56/100.","AMBOSS 44/100 and 42/100. NBME free sets 56/87 and 59/102. Point out the included column.","Check 64.4% and 57.8% by hand. A set name is not a denominator.","Require a methods location for any explanation of exclusions or leave it open."]
+      ],
+      [
+        ["把 300 秒分给五页","在空白纸上画五个矩形，先填每一页的中心句。第一张引出疑问，第二张交代怎么测，第三张放图，第四张拆解误读，第五张邀请讨论。不要先做封面动画。","@A@\n总长 300 秒。严格按 35、50、90、70、55 秒分成五页。每页给一个结论式标题、一句屏幕字、一句过渡。重点讲 Step 1 同阶段不同题库，不能把四组比例合成一个总通过率。","第一页提问，第二页讲题集，第三页对比 44.0% 与 64.4%，第四页提出可比性问题，第五页问“怎样直接测出学生是否学会？”","用计时器把时间写成累计节点 0:35、1:25、2:55、4:05、5:00。删去与中心句无关的模型发展史。","若超过五页，让 AI 把名词解释并入方法页，方法细节转入讲者备注，保留来源和局限。"],
+        ["Budget 300 seconds","Draw five rectangles labelled question, method, plot, misreading and discussion. Give each one claim.","@A@\nAllocate exactly 35, 50, 90, 70 and 55 seconds. Write a claim title, one screen line and transition per slide. Focus on Step 1 by bank. No overall pass rate.","Open with a question, explain item sets, contrast 44.0% and 64.4%, discuss comparability and ask about student learning.","Mark cumulative times 0:35, 1:25, 2:55, 4:05 and 5:00. Cut generic history.","Merge definitions into methods. Keep limitations and sources."]
+      ],
+      [
+        ["自己画结果页，再请 AI 查图","下载本课演示稿，翻到第三页。若用演示软件重做，插入横向条形图，四行类别依次写题库和阶段。数值列输入 44.0%、42.0%、64.4%、57.8%，横轴设为 0 至 100%。条旁加分数。","@A@\n审核图注“NBME 比 AMBOSS 更能提升 AI 能力，差 20.4%”。找出因果措辞、单位和比较范围的问题。给一条简短图注和一条适合口述的补充。","图注可写“不同练习题集上的模型答题正确率，括号内为答对数/纳入数”。口述时说明 Step 1 两题集相差约 20.4 个百分点，不能将差异归因于题库本身。","用精确分数 100 × (56/87 − 44/100) 复算差值。检查条长、标签、阶段和标题一一对应，页脚注明论文及结果位置。","如果 AI 生成的图中数字变形，回到表格生成图表。把文字作为可编辑标签，逐行读给同学核对。"],
+        ["Build the result slide","Open slide three. To rebuild, make four horizontal bars labelled by bank and step. Use 44.0%, 42.0%, 64.4% and 57.8%, axis 0–100% and counts beside bars.","@A@\nAudit “NBME improves AI ability by 20.4% over AMBOSS”. Correct causality, unit and scope. Write a caption and spoken note.","Caption the fraction correct per set. The Step 1 contrast is about 20.4 percentage points and does not establish a bank effect.","Compute 100 × (56/87 − 44/100). Check bar lengths, labels, order and source.","Rebuild distorted generated charts in a spreadsheet. Keep labels editable."]
+      ],
+      [
+        ["把论文腔改成能讲的话","打开演示稿下方的逐页讲稿。第一遍只读标题和过渡。第二遍面对听众，指着图解释两根条形。最后加一句自己的局限判断。讲稿是提词用的，屏幕只保留关键数字。","@A@\n替我写第三页口述稿。先说怎么看图，再带听众读出两行 Step 1 的分母，停一下让大家比较，最后过渡到可比性。每句只讲一个意思，别把论文结论外推到学生。","“先看条末尾的分数。第一组做对了 44 道，分母是 100。换到另一套题，是 87 道里答对 56 道。两行都是 Step 1，比例却不一样。换题以后，还有什么也可能变了？”","用自己的语速试讲。短了就现场演算一次，长了就去掉重复读图。每页结束时看时间，记录实际秒数和超时原因。","把超时的那段贴给 AI，要求只删重复句，保留分母、来源与限制。改完再计时，别采信它估计的朗读时长。"],
+        ["Write for speech","Read just titles and transitions. Rehearse while pointing at bars, then add a limitation. Keep notes off screen.","@A@\nWrite a spoken introduction to slide three. Explain the chart, name both Step 1 denominators, pause and transition to comparability. One idea per sentence.","“Read the fractions. One bank has 44 correct in 100. The other has 56 in 87. Both are Step 1. What else may have changed?”","Time your own delivery. Demonstrate one calculation if short. Cut repeated readings if long.","Ask AI to remove only repetition while retaining denominators, source and limitations. Time it again."]
+      ],
+      [
+        ["排练导师最可能追问的地方","另开对话模拟答辩，每次只接一个问题。先自己答，再让 AI 按原文检查。把备忘分成“可以直接回答、需要回原文、这项研究没有测”三栏。","@A@\n扮演组会提问者，轮流质疑分母、跨题库比较、能否提高学生成绩。每次只问一题，等我回答。再依据给定数据给一句反馈，指出我有没有把猜测说成事实。","问“能说 64.4% 就通过考试吗？”答“这里只测一个练习题集上的表现，没有正式考试成绩，不能据此判定通过。”若问具体剔除原因，回到原文核实后再答。","至少把三个问题各答一遍。每次先直接回答，再给证据，最后说边界。把无法当场证实的内容写成会后待查项。","如果它一口气把所有答案说完，重新发“只提出一道问题，等我答完后再评价，不要代答。”"],
+        ["Rehearse questions","Start a fresh chat. Categorise questions as answerable, needs checking or unmeasured.","@A@\nChallenge denominators, cross-bank comparison and learning, one question at a time. Wait for me. Check my answer against the supplied facts.","“Does 64.4% mean a pass?” Only a practice set was tested, not a formal exam. Check exclusion details before answering.","Practise three replies, each with direct answer, evidence and boundary.","If the assistant answers for you, ask for one question only and wait."]
+      ],
+      [
+        ["导出、投屏和最后一次核对","下载五页 HTML，双击后在浏览器全屏查看，按 Page Down 或滚动换页。打印时选择另存为 PDF、横向、关闭页眉页脚，先预览页数。讲稿保留在单独的工作手册中。","我有五页组会稿。四个数字为 44/100、42/100、56/87、59/102，来源为 Gilson 等，DOI 10.2196/45312。请只列投屏前需要人工检查的项目，分成数字、讲述、文件三栏。不要声称看过我未上传的文件。","数字逐条对表。讲述留出停顿和讨论。文件在另一台设备离线打开，确认中文字体、图边界、来源与页码。","从头计时一次。第 3 页讲完应约 2 分 55 秒。用文件名注明日期与版本，保留 HTML、PDF、数字底稿和备忘。未读或待查的内容不要写进结论。","若换电脑后出现换行或裁切，用已核对的横向 PDF 作为备份，重新看第三页标签是否齐全。"],
+        ["Export and project","Download the HTML, open locally in a full-screen browser and scroll or press Page Down. Print to landscape PDF without headers. Preview the page count. Keep notes in the workbook.","Five slides cite Gilson et al., DOI 10.2196/45312, with 44/100, 42/100, 56/87 and 59/102. Create a manual numbers, delivery and file checklist. Do not claim to see my slides.","Check rows against source, leave pauses and open offline on another device. Check fonts, labels and source.","Time the full talk, reaching slide three’s end around 2:55. Keep dated HTML, PDF, counts and notes.","If the layout shifts, switch to a checked landscape PDF and confirm all labels."]
+      ]
+    ],
+    product: [
+      ["模型答对六成，学生就学会了吗？","第 1 页 · 35 秒　假如我告诉你，模型在一套练习题里答对了大概六成，你会愿意用它来复习吗？先别投票。我们看清这个比例的分母，再决定这个数字能回答什么。","第 2 页 · 50 秒　Gilson 等把两类题集交给模型，一类来自 AMBOSS，另一类是 NBME 免费题。每类又分两个阶段。请留意，下面的四行各代表一套题。分母是纳入的题数，和学生人数没有关系。","第 3 页 · 90 秒　先看两行 Step 1。一套题一百道，答对四十四道。另一套八十七道，答对五十六道。请大家算一下后一个比例。停顿后指出 64.4%。两行相差约 20.4 个百分点。换到 Step 2，也可以分别看到 42/100 和 59/102。如果只留一个数字，题库和阶段的信息就都消失了。","第 4 页 · 70 秒　同一阶段的题目也未必同样难。仅凭这张图，我们无法把差异归因于题库本身。再看另一个容易忽略的地方，四行里都没有测学生。我们没有依据说学生跟着这些回答复习就能提高成绩。","第 5 页 · 55 秒　现在回到开头的问题。若要知道学生有没有学会，我们需要给不同阅读材料，再让学生离开 AI 独自判断新材料。大家会选当堂测验，还是一周后再测？两种做法测到的能力可能有何不同？","备忘　题集来源与分母见 A 的摘要和正文。具体纳入原因回查方法。更正见 C。第二项研究 B 仅作延伸，不进入本次图表。"],
+      ["Does model accuracy mean students learned?","Slide 1 · 35 s. Would you study with a model that gets roughly six in ten right on a practice set? Hold your vote until we know the denominator.","Slide 2 · 50 s. Gilson et al. used two sources, AMBOSS and free NBME items, with two steps each. Denominators count questions, not learners.","Slide 3 · 90 s. Read the Step 1 rows. One is 44 of 100. The other is 56 of 87. Pause for a calculation. That is 64.4%, or a difference of 20.4 percentage points. Step 2 gives 42/100 and 59/102. A single value would hide the bank and step.","Slide 4 · 70 s. Even same-step questions can differ in difficulty. This plot cannot isolate a bank effect. It does not measure students or show that using these answers improves performance.","Slide 5 · 55 s. What if students received different worksheets and then appraised new material without AI? Would you test immediately or a week later? How might the two outcomes differ?","Notes. Verify counts and inclusion against A. C is its correction. B is optional background only."]
+    ]
+  },
+  nhanes: {
+    head: [["用 R 完成第一次公开数据分析","从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。","带检查的 R 脚本、人数流程表、分组表、结果图","电脑、R 与 RStudio、两个公开 XPT 文件"],["Analyse public data in R","Start from two CDC files. How many adults have BMI recorded and what are their age-group means? Practise on six fictional records before using the public sample.","Checked R script, flow counts, group table and figure","Computer, R and RStudio, two public XPT files"]],
+    steps: [
+      [
+        ["确定问题，先别让 AI 写代码","从本课链接安装适合系统的 R，再安装 RStudio Desktop。新建空文件夹 bmi-lab。下载本课 R 脚本放进去，用 RStudio 的 File → Open File 打开。脚本默认读取真实文件，下一步会教你切换练习模式。","我是第一次用 R。只做 NHANES 2017–2018 样本描述。对象为筛查时满 20 岁者，分 20–39、40–59、60 岁及以上，变量 BMI。请先写分析计划，分别定义年龄合格人数、BMI 非缺失人数和均值的分母。不要写代码或推断美国总体。","先保留全部符合年龄者。分组人数用所有符合年龄者，均值只用本组有 BMI 的人。记录缺失，均值不加权。","把方案保存为 plan.txt。能口头解释为什么两列人数可能不同，再继续。代码由自己在本地执行，不把逐人记录上传到聊天窗口。","如果 AI 提议预测疾病，重申“只要样本描述表。不建模、不解释病因、不把样本均值当作全国水平。”"],
+        ["Plan before coding","Install R, then RStudio Desktop. Create bmi-lab, put the downloaded script inside and open via File → Open File. The default uses public files.","Plan an unweighted NHANES 2017–2018 sample description for age 20 and above, grouped 20–39, 40–59 and 60+. Define eligible, observed and mean denominators. No code or national estimates.","Keep all eligible adults. Count everyone in each group, and calculate means among observed BMI only.","Save plan.txt. Explain the two denominators. Work locally without uploading records.","Limit to a sample table. No modelling, causality or national inference."]
+      ],
+      [
+        ["先用六个人检查环境","选 Session → Set Working Directory → To Source File Location。在 Console 输入 getwd() 回车，再输入 list.files()。确认看到 nhanes-bmi.R。在脚本开头把 practice <- FALSE 改成 practice <- TRUE，保存后点 Source 从头运行。","模拟人口表 ID 1 到 6，年龄依次 19、20、39、40、60、80。体测表只有 ID 1、2、4、5、6，BMI 依次 20、24、27、缺失、30。请先手推每个年龄组的人数、有效人数和均值，解释两种缺失，别假装执行了 R。","19 岁不入组。20–39 岁 2 人有 1 个值，均值 24。40–59 岁 1 人有 1 个值，均值 27。60 岁及以上 2 人有 1 个值，均值 30。3 号没有体测行，5 号有行但 BMI 空。","打开 practice-output/bmi.csv 对照。模拟结果应是 5 名合格者、3 个有效值。改回 practice <- FALSE 并保存。脚本重跑会覆盖同名输出，改动前另存备份。","若提示找不到对象，重启 R 会话后完整 Source，别只运行最后几行。把第一条错误和相关代码交给 AI，删除真实路径、账号和原始记录。"],
+        ["Run the six-person test","Session → Set Working Directory → To Source File Location. Check getwd() and list.files() in Console. Set practice <- TRUE, save and click Source.","IDs 1–6 have ages 19,20,39,40,60,80. Exam IDs 1,2,4,5,6 have BMI 20,24,27,missing,30. Derive group totals, observed counts and means by hand. Explain both gaps.","Exclude age 19. The three groups have totals 2,1,2, observed 1,1,1 and means 24,27,30. ID 3 lacks an exam row. ID 5 lacks BMI.","Check practice-output/bmi.csv. Five adults and three observations. Restore practice <- FALSE. Back up derived outputs before reruns.","Restart R and source the whole file. Send only a sanitised error and code to the assistant."]
+      ],
+      [
+        ["下载文件，对照变量字典","打开本课 DEMO_J 与 BMX_J 文档，搜索 SEQN、RIDAGEYR、BMXBMI。再点两个 XPT 链接，保存到同一文件夹。文件名应为 DEMO_J.XPT 和 BMX_J.XPT。不要用 Excel 打开后另存。","根据变量笔记生成字典。DEMO_J 的 SEQN 是参与者编号，RIDAGEYR 是筛查年龄，80 代表 80 岁及以上。BMX_J 的 SEQN 是参与者编号，BMXBMI 单位为 kg/m²。列出来源、用途、同名键、年龄上限和缺失检查。不要补其他变量。","两表通过 SEQN 关联，年龄来自人口表，BMI 来自体测表。80 是合并后的最高年龄编码，本例只分到 60 岁及以上，无需还原确切年龄。","在 Console 输入 file.exists(c(\"DEMO_J.XPT\",\"BMX_J.XPT\"))，应返回两个 TRUE。检查周期和扩展名，留存官方下载地址、下载日期和文件大小。","若得到 FALSE，核对工作目录、自动添加的 (1)、双扩展名和大小写。若下载成网页，重新从 CDC 文件入口获取，不能靠改扩展名修复。"],
+        ["Download files and read metadata","Open both CDC codebooks. Find SEQN, RIDAGEYR and BMXBMI. Save DEMO_J.XPT and BMX_J.XPT beside the script without spreadsheet conversions.","Create a dictionary from DEMO_J participant SEQN, screening age RIDAGEYR top-coded at 80, and BMX_J SEQN plus BMXBMI in kg/m². List roles, keys, top code and missing checks.","Join on SEQN. Demographics supply age. Body measures supply BMI. The 80+ top code stays in the 60+ category.","Run file.exists(c(\"DEMO_J.XPT\",\"BMX_J.XPT\")). Expect two TRUE values. Log cycle, date, URLs and sizes.","Check duplicates in names, case and extensions. Redownload HTML errors from CDC instead of renaming."]
+      ],
+      [
+        ["用 AI 检查连接方向","按脚本注释第 1、2 段阅读。先在 Console 输入 requireNamespace(\"foreign\", quietly=TRUE)。若为 FALSE，运行 install.packages(\"foreign\") 后再查。选中开头至 print(flow) 的所有代码，按 Ctrl+Enter，Mac 用 Command+Enter。","人口表 d 一人一行。体测表 b 每人至多一行。我要保留全体人口，审查 merge(d,b,by=\"SEQN\") 会漏谁。请改成左连接，检查键空值、重复、体测表多出的编号和合并前后人数。解释为什么不能按当前行顺序拼接。","默认内连接会去掉没有体测行的人。用 merge(d,b,by=\"SEQN\",all.x=TRUE)。先验证两边键都唯一且非空，再验证体测编号属于人口表，合并后行数不变。","本课文件有 9,254 行人口记录和 8,704 行体测记录。核对 nrow(d)、nrow(b)、nrow(m)，合并后仍应为 9,254 行。这里的 550 人是所有年龄中的差，不能当成人缺失数。","若合并后人数增加，先执行 anyDuplicated(d$SEQN) 与 anyDuplicated(b$SEQN)。返回非零时检查表的观测单位和周期，禁止直接保留第一行来消除报警。"],
+        ["Audit the join","Review script sections 1–2. Check requireNamespace(\"foreign\", quietly=TRUE). If FALSE run install.packages(\"foreign\"). Select from the top through print(flow) and run with Ctrl+Enter or Command+Enter.","Demographics d has one row per person. Exam b has at most one. Audit merge(d,b,by=\"SEQN\") and preserve all d. Check missing, duplicate and extra keys and row counts. Why not paste rows side by side?","Default inner join loses nonmatches. Use merge(d,b,by=\"SEQN\",all.x=TRUE) after key and subset checks.","Verify nrow(d), nrow(b), nrow(m) are 9254, 8704, 9254. The 550 difference includes all ages.","If rows multiply, inspect anyDuplicated(d$SEQN) and anyDuplicated(b$SEQN). Confirm units and cycle before resolving repeats."]
+      ],
+      [
+        ["追踪少掉的每一批人","在脚本里找 b$has_row <- TRUE。想一想，如果直接把 BMI 缺失行删掉，还能否区分根本没有体测记录与有记录但缺 BMI？把 Console 的 flow 一行抄进工作簿。","公开汇总。全体 9254，符合年龄 5569。符合年龄者中没有体测表行 304 人，另有体测表行但 BMI 缺失 90 人。列一条人数守恒等式，写出保留比例，不能把缺行解释成拒绝体检。","5,569 − 304 − 90 = 5,175。有效比例 5,175/5,569 ≈ 92.9%。394 人没有可用值。表中缺行的具体原因需另查，不能从连接结果推出。","用计算器独立算一遍。确认筛年龄在算成人缺失之前，空值未替换成 0。对照 flow 的 no_exam_row 和 exam_row_bmi_missing 两列。","若模型直接用 9,254 作分母，请它分别写出“全体受访者中”和“符合年龄条件者中”回答的问题，再选与研究问题一致的那行。"],
+        ["Reconcile losses","Find b$has_row <- TRUE. Decide whether dropping missing BMI first would hide two distinct gaps. Save flow.","Public aggregates are 9254 total, 5569 eligible, 304 eligible without an exam row, 90 more missing BMI in an existing row. Reconcile and calculate retention. Do not infer refusal.","5569 − 304 − 90 = 5175 or 92.9% observed. The reason for no row is unknown.","Check on a calculator. Apply age before counting losses. Compare no_exam_row and exam_row_bmi_missing.","If using 9254, ask which population each denominator describes."]
+      ],
+      [
+        ["生成分组表和第一张图","确认练习开关为 FALSE，点 Source 运行完整脚本。打开 nhanes-output 目录，依次看 flow.csv、bmi.csv 和 means.png。用算式检查人数，用图检查顺序。文件名相同的旧结果会被覆盖。","下列每行依次是年龄、总人数、有效人数、平均 BMI。20–39 岁 1687、1574、29.38。40–59 岁 1732、1638、30.63。60 岁及以上 2150、1963、29.58。请算各组缺失、核对列合计、给图写一条标明单位和未加权的图注。","三组分别缺 113、94、187，合计 394。三组有效人数合计 5,175。图注可写“NHANES 2017–2018 样本中各年龄组有测量值者的平均 BMI（kg/m²），未加权”。","查看分组代码 right = FALSE，20、40、60 岁应分别进入第一、二、三组。再手算 sum(a$BMXBMI,na.rm=TRUE)/sum(!is.na(a$BMXBMI))，总体样本均值约 29.85。不要直接平均三个组均值。","若 stopifnot 报错，记录第一条失败条件。对照文件周期、输入校验值和筛选顺序，保留失败日志，不删断言来获取一张图。"],
+        ["Produce a table and plot","With practice FALSE, Source the entire script. Open nhanes-output/flow.csv, bmi.csv and means.png. Reruns replace outputs.","Age, total, observed and mean BMI are 20–39 1687/1574/29.38, 40–59 1732/1638/30.63, 60+ 2150/1963/29.58. Calculate missing, verify totals and caption the unweighted plot with units.","Missing 113, 94 and 187 sum to 394. Observed 5175. Caption unweighted BMI in kg/m² by age among measured participants.","Check right = FALSE with 20, 40 and 60. Compute sum(a$BMXBMI,na.rm=TRUE)/sum(!is.na(a$BMXBMI)) for 29.85 overall. Avoid averaging group means.","Keep failed stopifnot checks. Inspect cycle, checksums and filter order first."]
+      ],
+      [
+        ["只给 AI 汇总表，写结果段","将上一步汇总表抄入新对话。给段落留四句话，依次交代周期和年龄、缺失和分母、三组均值、解释边界。不要发 XPT 文件、个体编号或原始行。","NHANES 2017–2018 课堂描述，满 20 岁 5569 人，有 BMI 的 5175 人。三组 20–39、40–59、60+ 的均值为 29.38、30.63、29.58 kg/m²。请写四句未加权结果，注明缺失和适用范围。不要推断全国、显著性、年龄效应或个人风险。","可写“本样本中，40–59 岁组的平均值在三组中最高”。不能写“随年龄增加持续升高”。这些人来自一次横断面调查，并非同一批人连续随访。","把句中的每个数字用笔连回 flow.csv 或 bmi.csv。本例未纳入复杂抽样设计。需要总体估计时先学 CDC 权重教程，另行确定权重、分层、聚类和方差估计方案。","让 AI 圈出“导致、显著、美国成年人普遍”等越界词。删除缺乏设计或分析支持的说法，保留测量事实。"],
+        ["Write only from aggregates","Use only the summary table. Cover cycle, denominator, group means and scope. Never upload XPT files or personal rows.","NHANES 2017–2018 classroom sample, 5569 aged 20+, 5175 with BMI. Means 29.38, 30.63 and 29.58 kg/m² for 20–39, 40–59 and 60+. Write four unweighted sentences with missingness. No population, significance, causal or risk claims.","The middle group has the highest observed mean. There is no monotonic increase. Different people were compared cross-sectionally.","Trace numbers to CSVs. For population work study CDC weights, strata, clusters and variance estimation separately.","Flag causal, significant or nationwide claims lacking supporting design or analysis."]
+      ],
+      [
+        ["让同学从空环境复现","把脚本、plan.txt、两个官方链接、下载日期、输出目录和说明放进交接目录，保留 inputs.csv 与 session.txt。关闭 R 会话，不恢复旧工作区。在新的空目录放回脚本和两份原始文件，从头跑。","我准备交接一次本地 R 分析。已知输入 DEMO_J 和 BMX_J，预期全体 9254、成人 5569、有效 5175、三组均值 29.38/30.63/29.58。请写 README 验收条目，列环境、输入、执行顺序、输出文件、失败处理。不要声称替我运行过。","先对 inputs.csv 的文件校验值，再看 session.txt 的环境。完整执行 Source，逐项核对 flow.csv、bmi.csv 和 means.png。结果不同时记录第一个不同的中间人数。","只有在新环境真的复现后才写“复跑通过”。保留原始文件在本地，分享脚本和官方获取方法即可。检查附带的是 nhanes-output 而非 practice-output。","如果均值相同而人数不同，也算未通过。逐行对比两次人数表，再检查边界年龄和连接键。先找第一处不同，不要只改文字结论。"],
+        ["Reproduce from scratch","Keep the script, plan.txt, links, download date, inputs.csv and session.txt. Restart R with no saved workspace and repeat in a fresh directory.","Write README checks for local R, DEMO_J and BMX_J, 9254 people, 5569 eligible, 5175 observed and means 29.38/30.63/29.58. Specify environment, inputs, execution, outputs and failure handling. Do not claim a rerun.","Check inputs.csv and session.txt. Run Source and compare flow.csv, bmi.csv and means.png. Record the first difference.","Claim reproduction only after a clean run. Share code and official links. Distinguish nhanes-output from practice-output.","Even if means match, differing counts fail the check. Inspect age boundaries and joins."]
+      ]
+    ],
+    product: [
+      ["NHANES 2017–2018 课堂分析记录","方法　用 SEQN 将人口表与体测表左连接。以 RIDAGEYR ≥ 20 为年龄条件，按 20–39、40–59、60 岁及以上分组。均值只纳入各组 BMXBMI 有值者，未做抽样加权。","结果　9,254 名受访者中，5,569 人符合年龄条件。其中 304 人在体测表无匹配行，90 人有行但 BMI 缺失，余下 5,175 人有可用值。三组有效人数分别为 1,574、1,638、1,963，平均 BMI 分别为 29.38、30.63、29.58 kg/m²。","解释　中间年龄组的样本均值最高。这里只描述本次调查有测量值的人，未估计总体或检验组间差异。缺失原因不明，不能据此描述一个人随年龄增长的轨迹。","输入校验　DEMO_J.XPT 的 MD5 为 3d5e48e4255b2ec80578a0eb45480d4c，BMX_J.XPT 为 4c51e08c3b105005a326da3a4fc6b223。若发布方更新文件，先核实变动再比较结果。"],
+      ["NHANES 2017–2018 classroom analysis","Methods. Left-join body measures to demographics by SEQN. Retain RIDAGEYR ≥ 20 in groups 20–39, 40–59 and 60+. Average available BMXBMI without survey weights.","Results. Among 9254 participants, 5569 were eligible. An exam row was absent for 304, and 90 more lacked BMI, leaving 5175. Group counts 1574, 1638 and 1963 gave means 29.38, 30.63 and 29.58 kg/m².","Interpretation. The middle group has the highest observed mean. These are measured participants only. No population estimates or group tests. Missingness reasons and individual age trajectories remain unknown.","Input MD5 checks. DEMO_J.XPT 3d5e48e4255b2ec80578a0eb45480d4c and BMX_J.XPT 4c51e08c3b105005a326da3a4fc6b223. Verify revisions before comparing changed files."]
+    ]
+  }
+};
+const PROJECT_PAPERS = [
+  ["A · Gilson et al. (2023) · JMIR Medical Education · 10.2196/45312", "https://mededu.jmir.org/2023/1/e45312"],
+  ["B · ChatGPT-4 · Medical Teacher · PMID 37839017", "https://pubmed.ncbi.nlm.nih.gov/37839017/"],
+  ["C · JMIR · 10.2196/57594", "https://mededu.jmir.org/2024/1/e57594"],
+  ["PubMed", "https://pubmed.ncbi.nlm.nih.gov/"], ["PubMed Help · [tiab]", "https://pubmed.ncbi.nlm.nih.gov/help/"]
+];
+const PROJECT_CDC = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/";
+const PROJECT_DATA_LINKS = [
+  ["R · CRAN","https://cran.r-project.org/"],["RStudio Desktop","https://posit.co/download/rstudio-desktop/"],
+  ...["DEMO_J","BMX_J"].flatMap(id=>["htm","XPT"].map(ext=>[id+"."+ext,PROJECT_CDC+id+"."+ext])),
+  ["CDC · Weighting","https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx"]
+];
+const PROJECT_A = ["A，Gilson 等，PMID 36753318，摘要 Results。ChatGPT 在 AMBOSS Step 1 和 Step 2 分别答对 44/100、42/100，在 NBME 免费 Step 1 和 Step 2 题集分别答对 56/87、59/102。","A, Gilson et al., PMID 36753318, abstract Results. ChatGPT scored 44/100 and 42/100 on AMBOSS Steps 1 and 2, and 56/87 and 59/102 on NBME free Steps 1 and 2."];
+const PROJECT_B = ["B，PMID 37839017，摘要 Results。ChatGPT-4 在 USMLE Step 1、Step 2 CK、Step 3 文字练习题上分别答对 82/93、91/106、108/120。","B, PMID 37839017, abstract Results. ChatGPT-4 scored 82/93, 91/106 and 108/120 on textual USMLE practice items for Steps 1, 2 CK and 3."];
+const PROJECT_QUERY = '(ChatGPT[tiab] OR "GPT-4"[tiab]) AND (USMLE[tiab] OR "United States Medical Licensing Examination"[tiab])';
+const PROJECT_SCORES = [
+  ["A","AMBOSS","Step 1",44,100],["A","AMBOSS","Step 2",42,100],
+  ["A","NBME Free","Step 1",56,87],["A","NBME Free","Step 2",59,102],
+  ["B","USMLE","Step 1",82,93],["B","USMLE","Step 2 CK",91,106],["B","USMLE","Step 3",108,120]
+];
+const PROJECT_R = "# NHANES 2017-2018. Descriptive classroom exercise, no population inference.\n# In RStudio open this file. Use Session > Set Working Directory > To Source File Location.\n# Set practice to TRUE for a six-person test, FALSE for CDC public files.\npractice <- FALSE\nfolder <- if (practice) \"practice-output\" else \"nhanes-output\"\n\n# 1. Local files only. Never send individual records to an assistant.\nif (practice) {\n  d <- data.frame(SEQN = 1:6, RIDAGEYR = c(19, 20, 39, 40, 60, 80))\n  b <- data.frame(SEQN = c(1, 2, 4, 5, 6), BMXBMI = c(20, 24, 27, NA, 30))\n} else {\n  paths <- c(\"DEMO_J.XPT\", \"BMX_J.XPT\")\n  if (!all(file.exists(paths))) stop(\"Check getwd() and both .XPT file names.\")\n  if (!requireNamespace(\"foreign\", quietly = TRUE)) stop(\"Install the R package foreign first.\")\n  d <- foreign::read.xport(paths[1])[, c(\"SEQN\", \"RIDAGEYR\")]\n  b <- foreign::read.xport(paths[2])[, c(\"SEQN\", \"BMXBMI\")]\n  print(tools::md5sum(paths))\n  stopifnot(nrow(d) == 9254L, nrow(b) == 8704L)\n}\nstopifnot(!anyNA(d$SEQN), !anyNA(b$SEQN), !anyDuplicated(d$SEQN),\n          !anyDuplicated(b$SEQN), all(b$SEQN %in% d$SEQN))\n\n# 2. Keep the demographic denominator, including people without an exam row.\nb$has_row <- TRUE\nm <- merge(d, b, by = \"SEQN\", all.x = TRUE)\nstopifnot(nrow(m) == nrow(d))\na <- m[!is.na(m$RIDAGEYR) & m$RIDAGEYR >= 20, ]\na$age_group <- cut(a$RIDAGEYR, c(20, 40, 60, Inf), right = FALSE,\n                   labels = c(\"20-39\", \"40-59\", \"60+\"))\nflow <- data.frame(all_people = nrow(d), adults = nrow(a),\n                   no_exam_row = sum(is.na(a$has_row)),\n                   exam_row_bmi_missing = sum(!is.na(a$has_row) & is.na(a$BMXBMI)),\n                   observed = sum(!is.na(a$BMXBMI)))\nprint(flow)\nstopifnot(flow$adults == flow$no_exam_row + flow$exam_row_bmi_missing + flow$observed)\n\n# 3. Summarise each group. Fail visibly on an empty group.\nsummarise_group <- function(x) {\n  v <- x$BMXBMI[!is.na(x$BMXBMI)]\n  if (!length(v)) stop(\"No valid BMI in a group. Check the inputs.\")\n  data.frame(total = nrow(x), observed = length(v), missing = nrow(x) - length(v),\n             mean_bmi = round(mean(v), 2), median_bmi = median(v))\n}\ntab <- do.call(rbind, lapply(split(a, a$age_group), summarise_group))\ntab <- data.frame(age_group = rownames(tab), tab, row.names = NULL)\nprint(tab)\nstopifnot(sum(tab$total) == nrow(a), sum(tab$observed) == flow$observed,\n          all(tab$total == tab$observed + tab$missing))\nif (practice) {\n  stopifnot(flow$adults == 5, flow$observed == 3, all(tab$mean_bmi == c(24,27,30)))\n} else {\n  stopifnot(flow$adults == 5569, flow$observed == 5175,\n            all(tab$observed == c(1574,1638,1963)),\n            all(tab$mean_bmi == c(29.38,30.63,29.58)))\n}\n\n# 4. Only aggregates leave the workspace. Reruns replace these derived outputs.\ndir.create(folder, showWarnings = FALSE)\nout <- function(name) file.path(folder, name)\nwrite.csv(flow, out(\"flow.csv\"), row.names = FALSE)\nwrite.csv(tab, out(\"bmi.csv\"), row.names = FALSE)\npng(out(\"means.png\"), width = 1350, height = 870, res = 150)\npar(mar = c(5, 5, 4, 1))\ncentres <- barplot(tab$mean_bmi, names.arg = paste0(tab$age_group, \"\\nn = \", tab$observed),\n                   ylim = c(0, 36), col = \"#215761\", border = NA, las = 1,\n                   ylab = \"Mean BMI (kg/m^2)\", xlab = \"Age (years)\",\n                   main = if (practice) \"Practice only\" else \"NHANES 2017-2018 | Unweighted sample\")\ntext(centres, tab$mean_bmi + 1.3, sprintf(\"%.2f\", tab$mean_bmi))\ndev.off()\ncapture.output(sessionInfo(), file = out(\"session.txt\"))\nif (!practice) write.csv(data.frame(file = paths, md5 = unname(tools::md5sum(paths))),\n                         out(\"inputs.csv\"), row.names = FALSE)\nmessage(\"Saved aggregates in \", normalizePath(folder))\n";
+function projectContent(id) {
+  if (!Object.hasOwn(PROJECTS,id)) return null;
+  const data = PROJECTS[id], locale = lang==="en"?1:0;
+  const [title,lead,deliverable,tools] = data.head[locale];
+  const steps = data.steps.map(pair=>pair[locale].map(v=>v.replaceAll("@PAPERS@",PROJECT_A[locale]+"\n"+PROJECT_B[locale]).replaceAll("@A@",PROJECT_A[locale]).replaceAll("@QUERY@",PROJECT_QUERY)));
+  return {id,title,lead,deliverable,tools,steps,product:data.product[locale],links:id==="nhanes"?PROJECT_DATA_LINKS:PROJECT_PAPERS};
+}
+function projectMenu(lite=false) {
+  const short = [["写文献综述","Literature review"],["写开题报告","Research proposal"],["做组会汇报","Journal club"],["分析公开数据","Public data"]];
+  const label = (z,e)=>lite?`<span data-zh="${escAttr(z)}" data-en="${escAttr(e)}">${esc(z)}</span>`:esc(t(z,e));
+  return `<section class="pr-menu"><h2>${label("跟着做完一个项目","Complete a project")}</h2>
+    <div>${Object.entries(PROJECTS).map(([id,c],i)=>`<a href="${lite?'app.html':''}#/ai/${id}">
+      <em>0${i+1}</em><strong>${label(...short[i])}</strong>
+      <small>${label(c.steps.length+" 步 · "+c.head[0][2],c.steps.length+" steps · "+c.head[1][2])}</small><i aria-hidden="true">→</i>
+    </a>`).join("")}</div></section>`;
+}
+function projectRelated(id) {
+  const path = {
+    review:["abstract","literature","systematic-review-forest","paper-versus-registration","peer-review-confidentiality"],
+    proposal:["course-evaluation","rehab-trial-repeated-measures","revision","prediction-target-and-timing"],
+    talk:["journal-club","one-number-through-paper","figure-version-lock","lung-nodule-check"],
+    nhanes:["nhanes-description","nhanes-bmi-sbp","five-patients-three-tables","environment-and-path","code"]
+  };
+  const key = Object.keys(path).find(k=>path[k].includes(id));
+  return key ? `<a href="#/ai/${key}">${t("完整项目","Full project")} · ${esc(projectContent(key).title)} →</a>` : "";
+}
+function projectStart(c) {
+  return [
+    t("准备好","Prepare")+" · "+c.tools,
+    t("在学校允许的 AI 助手里新建对话。每一步先自己动手，再复制提问、粘贴并发送。示例提问自带必要材料，可从任一步试起。换题时先把演示数据替换成自己的合规笔记。","Start a new chat in an approved assistant. Try the task first, then copy, paste and send the prompt. Each prompt includes its example inputs. Replace them with permitted notes for another project."),
+    t("第一次操作时，把教程和 AI 对话并排打开。点“复制提问”，点入聊天输入框，粘贴后检查材料是否完整，再点发送。等它答完，先找原文或算式核实。要它改同一份稿子，就在原对话底部继续说清要改哪句、保留什么。下载的 .md 工作手册可以用记事本打开，另存一份填写。","Open the tutorial and chat side by side. Click Copy prompt, paste in the message field, check the input and send. Wait, then check sources or arithmetic. Edit in the same chat by naming what to change and keep. Open the .md workbook in a text editor and save your own copy."),
+    t("把回复当草稿，对照来源或自己运行的结果，改完再保存。保留日期、工具与模型名称、原始提示、人工修改和待查项。遇到错误可以把本步最后的核查要求发回原对话。","Treat replies as drafts. Check against sources or your own output. Save date, tool and model, prompt, edits and open questions. Use the troubleshooting note to guide the next turn."),
+    t("本站给出预写示例，不连接模型。别上传真实病历、同学信息、保密稿件或未经许可的资料。","Examples are prewritten. This site does not call a model. Keep patient records, student details, confidential papers and unauthorised material out of chats.")
+  ];
+}
+function projectTable(c) {
+  const en = lang==="en";
+  if (c.id==="nhanes") return [
+    en?["Age","Total","Observed","Missing","Mean BMI"]:["年龄","人数","有效","缺失","平均 BMI"],
+    ["20–39",1687,1574,113,29.38],["40–59",1732,1638,94,30.63],["60+",2150,1963,187,29.58]];
+  if (c.id==="proposal") return [
+    en?["Field","Example","Rule"]:["字段","示例","复核规则"],
+    ["sid","DEMO01",t("唯一编码，脱离姓名","Unique code, no names")],["arm","A","A / B"],
+    ["baseline","6",t("0–10 整数","Integer 0–10")],["attend7","1","0 / 1"],["score7","8",t("到场 0–10，缺席 NA","0–10 present, NA absent")],["deviation",t("无","None"),t("预设分类，另有缺席、跨组分享、额外 AI 使用","Codes for absence, sharing or other AI use")]];
+  return [en?["Study","Set","Correct / n","Accuracy"]:["来源","题集","答对 / 纳入","复算比例"],
+    ...PROJECT_SCORES.slice(0,c.id==="talk"?4:7).map(([s,b,step,x,n])=>[s,b+" "+step,x+" / "+n,(100*x/n).toFixed(1)+"%"])];
+}
+function projectCSV(c) {
+  const rows=c.id==="review"?[["PMID","model","bank","step","correct","included","percent","source"],
+    ...PROJECT_SCORES.map(([s,b,k,x,n])=>[s==="A"?36753318:37839017,s==="A"?"ChatGPT":"ChatGPT-4",b,k,x,n,(100*x/n).toFixed(1),"Abstract Results"])]:projectTable(c);
+  return rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n");
+}
+function projectFinish(id) {
+  const sets = {
+    review: [
+      ["把笔记合成一篇短综述","Assemble the review"],
+      ["@PAPERS@\n我的笔记只覆盖指定的 A 和 B。A 另有一条更正，B 只读到摘要。请据此写一篇课堂叙述性小综述，分范围、主要观察、解释与局限、下一步四段。逐项保留答对数和分母，标注来源 A 或 B。先在文后列出所有需要我核对的数字与位置。不得添加研究、命中数或未经报告的学生成绩。","@PAPERS@\nA has a correction and B is abstract only. Write a teaching narrative with scope, observations, limitations and next question. Keep all numerators and denominators labelled A or B. Append a checklist of numbers and locations. Do not add studies, search counts or student outcomes."],
+      ["本系统综述纳入三项研究，证明医学生成绩提高。","This systematic review of three studies proves students improved."],
+      ["把更正并回 A，恢复两项指定研究的范围。删除“系统综述”和“证明”。用两句分别写模型做题的发现和学生学习仍需收集的证据。","Attach the correction to A. Restore two selected studies, remove systematic-review and proof claims, and separate model results from learning evidence."],
+      ["回到 evidence 表，每个分数划掉一次。若有剩下的行，决定补入正文还是在文后保留。把引用替换为核过的正式题录。","Match fractions against evidence rows. Reconcile unused rows and insert verified bibliographic records."]
+    ],
+    proposal: [
+      ["把导师需要决定的事留在开题稿里","Draft for supervisor review"],
+      ["根据下列已定事项写一页教学开题讨论稿。研究问题是两套阅读单能否带来不同的第 7 天独立辨错得分。自愿参加的同年级学生，独立人员 1 比 1 随机分配，练习 20 分钟，教师核对过的 AI 预生成追问单对比常规阅读单。末次 10 道新题，评分者只见编码，缺席记缺失。按原分组报告甲减乙的均分差及 95% 置信区间。按背景、目的、方法、分析、风险、进度、待决定事项组织。证据检索、样本量参数和审批尚待完成，不得填入已获批或已观察的结果。","Draft a one-page teaching proposal. Same-year volunteers, independent 1:1 assignment to teacher-reviewed pre-generated AI or standard worksheets for 20 minutes. Day-seven unaided score on ten new items. Coded grading. Absence missing. Original-arm mean difference A minus B and 95% interval. Include rationale, aim, methods, analysis, risks, timing and decisions. Evidence search, size and review are pending. No results or approval claims."],
+      ["本双盲研究已纳入 60 人，预计一定能提高成绩。","This double-blind trial already enrolled 60 and will improve scores."],
+      ["指出哪些人能看到材料，改成仅评分者不见分组。移除人数和效果承诺，列出论证样本量要向导师确认的参数。所有未执行步骤使用拟议语气。","Specify who sees materials. Only graders are masked. Remove enrolment and guaranteed effects. List size inputs and use prospective language."],
+      ["把 AI 合稿逐项与字典、两张阅读单和时间轴对齐。用批注标出还没有人负责的决定。导师讨论前保留这些空白。","Align the draft with the dictionary, both worksheets and timeline. Flag unresolved owners for the supervisor."]
+    ],
+    talk: [
+      ["从数字底稿合成五页讲稿","Assemble a five-slide script"],
+      ["@A@\n请把这个组会排成 5 页，总时长 300 秒。依次讲疑问、方法、结果、局限和讨论，分配 35、50、90、70、55 秒。每页分别写屏幕文字、口头讲稿、过渡句和来源。结果页按四组原始计数列图表数据，标明比较范围。讲稿里加入听众现场计算的停顿，最后留一个关于学生独立学习的问题。","@A@\nCreate five slides: question, methods, results, limitations, discussion. Budget 35, 50, 90, 70 and 55 seconds. Separate screen text, script, transitions and sources. Keep four count pairs, pause for arithmetic and close with a question about independent learning."],
+      ["第 3 页，NBME 的通过率比 AMBOSS 提高了 20.4%。","Slide 3. NBME raised the pass rate by 20.4%."],
+      ["请只重写第三页。限定 Step 1，把“通过率提高”改为“两个题集的答题正确率相差”，给出两个分数和百分点。保留其他页。","Revise slide three only. Limit to Step 1, use differences in item accuracy rather than pass rates, and show both fractions and percentage points."],
+      ["下载本页示范对照。把自己稿子的屏幕字放进幻灯片，把讲稿放在备注。再请同学根据图复述一次，检查他能否说对分母。","Compare with the sample deck. Separate slide text from notes, then ask a peer to reconstruct denominators from the plot."]
+    ],
+    nhanes: [
+      ["把汇总结果写成分析记录","Assemble the analysis note"],
+      ["仅根据已复核汇总写方法、结果、限制和复现说明。NHANES 2017–2018，按 SEQN 左连接 DEMO_J 和 BMX_J，年龄 ≥20。9254 人中符合年龄 5569，无体测行 304，有行但 BMI 缺失 90。20–39、40–59、60+ 三组有效数 1574、1638、1963，均值 29.38、30.63、29.58 kg/m²。请先校验人数，再写未加权样本结果。输出文件 flow.csv、bmi.csv、means.png、session.txt、inputs.csv。不作全国推断。","Report methods, results, limits and reproduction using checked aggregates only. NHANES 2017–2018 DEMO_J left joined to BMX_J by SEQN. Of 9254, 5569 aged 20+, 304 no exam row, 90 more missing BMI. Ages 20–39, 40–59 and 60+ have 1574, 1638 and 1963 observed with means 29.38, 30.63, 29.58 kg/m². Reconcile first. Unweighted sample. Files flow.csv, bmi.csv, means.png, session.txt, inputs.csv. No nationwide inference."],
+      ["美国成年人的 BMI 随年龄持续升高。","US adults’ BMI increases continuously with age."],
+      ["请逐对比较三组均值的方向。把人群限定为本样本中有 BMI 的人，将横断面组间差异与个人随时间变化分开。删除未经检验的趋势和总体推断。","Compare each adjacent mean. Limit scope to observed participants. Separate cross-sectional groups from within-person change and remove population or trend claims."],
+      ["把每句话标回脚本段落或 CSV 单元格，先核人数再核均值。把重跑日期写进自己的记录，不能用本页的演示代替实际运行。","Trace statements to code or CSV cells. Verify counts before means and record your own actual rerun date."]
+    ]
+  };
+  return sets[id].map(pair=>t(...pair).replace("@A@",t(...PROJECT_A)).replace("@PAPERS@",t(...PROJECT_A)+"\n"+t(...PROJECT_B)));
+}
+function projectPrompt(text,follow=false){
+  return `<div class="pr-paste"><div><b>${follow?t("留在原对话追问","Follow up in the same chat"):t("发给 AI","Prompt")}</b><span role="status"></span><button type="button" data-pr-copy>${follow?t("复制追问","Copy follow-up"):t("复制提问","Copy prompt")}</button></div><div class="pr-prompt">${esc(text)}</div></div>`;
+}
+function projectWrap(id){
+  const [title,prompt,error,follow,check]=projectFinish(id);
+  return `<section id="pr-draft" tabindex="-1"><h2>${esc(title)}</h2>
+  <p>${t("另开对话，用下面这条完整提问试一次。做自己的作业时，先把示例事实换成经过核对的笔记，再发送。","Start a new chat with the complete example. For your own assignment, substitute checked notes before sending.")}</p>
+  ${projectPrompt(prompt)}
+  <h3>${t("假如草稿里出现这句错话","If the draft contains this error")}</h3>
+  <p>${esc(error)}</p>${projectPrompt(follow,true)}<p>${esc(check)}</p>
+  <div class="pr-foot"><button type="button" data-pr-to="end">${t("对照成品","See worked outcome")} ↓</button></div></section>`;
+}
+
+function projectBook(c) {
+  const [name,draft,wrong,follow,verify]=projectFinish(c.id);
+  const labels=lang==="en"?["Action","Prompt","Worked example","Check","If stuck"]:["动手做","发给 AI","对照示例","自己核对","卡住时"];
+  return ["# "+c.title,c.lead,c.deliverable,...projectStart(c),...c.links.map(([name,url])=>"- ["+name+"]("+url+")"),
+    ...c.steps.map(([title,...fields],i)=>["## "+(i+1)+". "+title,...fields.map((v,j)=>"**"+labels[j]+"**\n\n"+v),t("- [ ] 我的输出和待核对项","- [ ] My output and open questions")+"\n\n___"].join("\n\n")),
+    "## "+name,draft,t("故意写错的示例","Deliberate error")+" · "+wrong,t("纠错追问","Follow-up")+" · "+follow,verify,
+    "## "+c.product[0],...c.product.slice(1),...projectTable(c).map(row=>row.join(" / ")),
+    ...projectTemplates(c).map(([title,head])=>"## "+title+"\n\n"+head+"\n\n___")].join("\n\n");
+}
+function projectTemplates(c) {
+  const templates = {
+    review:[["检索日志","日期 / 数据库 / 检索式 / 条件 / 命中数 / 修改原因"],["筛选记录","记录号 / 初筛 / 依据 / 复核 / 排除主因 / 全文状态"]],
+    proposal:[["待导师确认","问题 / 证据 / 负责人 / 决定 / 确认日期"],["阅读单归档","组别 / 时长 / 内容 / 教师修改 / 冻结版本"]],
+    talk:[["试讲记录","页码 / 目标秒数 / 实际秒数 / 可删句子 / 必留数字"],["答疑卡","问题 / 一句回答 / 证据位置 / 待查"]],
+    nhanes:[["数据来源","周期 / 文件名 / 链接 / 下载日期 / 文件校验值"],["复跑记录","环境 / 输入 / 第一个不一致的位置 / 修订 / 复核人"]]
+  };
+  const english = {
+    review:[["Search log","Date / database / query / filters / hits / changes"],["Screening","ID / decision / evidence / review / reason / full text"]],
+    proposal:[["Supervisor decisions","Issue / evidence / owner / decision / date"],["Worksheet","Arm / duration / content / edits / version"]],
+    talk:[["Rehearsal","Slide / target / actual / cuts / essential number"],["Questions","Question / answer / source / open issue"]],
+    nhanes:[["Sources","Cycle / file / link / date / checksum"],["Rerun","Environment / inputs / first difference / change / reviewer"]]
+  };
+  return [...(lang==="en"?english:templates)[c.id],[t("AI 使用记录","AI use log"),t("日期 / 工具与版本 / 提问 / 采用与舍弃 / 本人怎样核对","Date / tool and version / prompt / kept and rejected / checks")]];
+}
+
+
+function projectPlot() {
+  return `<div class="pr-plot">${PROJECT_SCORES.slice(0,4).map(([,bank,k,x,n])=>{
+    const val=(100*x/n).toFixed(1);
+    return `<div><span>${bank} · ${k}</span><span>${x}/${n} · ${val}%</span></div><div class="pr-axis"><b style="width:${val}%"></b></div>`;
+  }).join("")}<div><small>0%</small><small>100%</small></div></div>`;
+}
+function projectDeck() {
+  const slides=[
+    [t("模型答对六成，学生就学会了吗？","Does model accuracy mean students learned?"), t("从一篇医学考试答题研究，讨论一个教学问题。","A journal club on medical practice questions and student learning.")],
+    [t("分母里是考题","The denominator counts questions"),t("AMBOSS 与 NBME 免费题各分两个阶段。每一组都看答对多少题、共纳入多少题。","Two sources, AMBOSS and free NBME items. Two steps each. Count correct and included questions in each set.")],
+    [t("同是 Step 1，两套题相差约 20.4 个百分点","Step 1 sets differ by 20.4 percentage points"),projectPlot()],
+    [t("题集换了，解释也要有边界","Different sets limit the comparison"),t("难度和纳入题目可能不同。单凭这张图，不能把差异归给题库，也推不出学生成绩。","Difficulty and included items can differ. The plot cannot isolate a bank effect or estimate student performance.")],
+    [t("学生离开 AI 后还能独立判断吗？","Can students appraise evidence without AI?"),t("如果要比较两套阅读材料，你会当堂测试，还是一周后再测？","Would you compare worksheets immediately or test with new items a week later?")]
+  ];
+  return `<!doctype html><html lang="${lang==="en"?"en":"zh-CN"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${slides[0][0]}</title><style>
+  *{box-sizing:border-box}html{scroll-snap-type:y mandatory}body{margin:0;background:#fbfaf5;color:#1e3442;font:2.1vw/1.55 "Microsoft YaHei",sans-serif}section{height:100vh;padding:5vh 9vw;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start}h1{font:600 4.2vw/1.3 Georgia,SimSun,serif;margin:0}header{color:#923f26}footer,header{font-size:1.32vw;border-top:2px solid;padding-top:1vh}footer{color:#40535b}.pr-plot{font-size:min(1.65vw,3vh)}.pr-plot div{display:flex;justify-content:space-between}.pr-axis{margin:.4vh 0 1vh;background:#e9e7de}.pr-axis b{height:1.4vh;background:#175c61;border-left:solid #175c61 1px}p{max-width:35em;margin:0}
+  @media screen and (max-aspect-ratio:1/1){body{font-size:5vw}header,footer{font-size:3.2vw}h1{font-size:8vw}.pr-plot{font-size:3.6vw}}
+  @page{size:A4 landscape;margin:0}@media print{html{scroll-snap-type:none}section{height:209mm;break-after:page;print-color-adjust:exact}section:last-child{break-after:auto}.pr-axis b{border-bottom:2mm solid #175c61}}</style>
+  ${slides.map(([title,line],i)=>`<section><header>${t("医学 AI 分享站 · 组会","Med AI Hub · Journal club")}　　 0${i+1} / 05</header><h1>${title}</h1>${i===2?line:`<p>${line}</p>`}<footer>Gilson et al. · JMIR Med Educ 2023 · doi:10.2196/45312 · ${i===4?t("讨论问题","Discussion"):t("摘要与正文","Abstract and article")}</footer></section>`).join("")}</html>`;
+}
+const PROJECT_EXPORTS = {
+  book: c=>[c.id+"-"+lang+".md",projectBook(c),"text/markdown;charset=utf-8"],
+  csv: c=>[c.id+"-"+lang+".csv",projectCSV(c),"text/csv;charset=utf-8"],
+  slides: ()=>["journal-club-"+lang+".html",projectDeck(),"text/html;charset=utf-8"],
+  script: ()=>["nhanes-bmi.R",PROJECT_R,"text/plain;charset=utf-8"]
+};
+function projectFiles(c) {
+  const files=[["book",t("下载工作手册","Workbook")+" .md"],["csv",({review:t("证据表","Evidence"),proposal:t("变量字典","Dictionary"),talk:t("图表数据","Chart data"),nhanes:t("参考结果","Reference")})[c.id]+" .csv"]];
+  if(c.id==="talk")files.unshift(["slides",t("五页演示稿","Five slides")+" .html"]);
+  if(c.id==="nhanes")files.unshift(["script",t("下载 R 脚本","Download R script")]);
+  return `<div class="pr-files">${files.map(([kind,label])=>`<button type="button" data-pr-file="${kind}">${label} ↓</button>`).join("")}<span role="status"></span></div>`;
+}
+function projectKey(id,i){return "medai.project.v1."+id+"."+i}
+function renderProject(c) {
+  const {id,title,lead,steps,product}=c;
+  const done=steps.map((_,i)=>storeGet(projectKey(id,i))==="1");
+  const jump=(i,label)=>`<button type="button" data-pr-to="${i}">${label}</button>`;
+  const [head,...rows]=projectTable(c);
+  const next=({review:"proposal",proposal:"talk",talk:"nhanes",nhanes:"review"})[id];
+  return `<article class="ai-study pr" data-project="${id}">
+    <header class="pr-head"><a href="#/ai">← ${t("AI 实操","AI tutorials")}</a>
+    <h1>${esc(title)}</h1><p class="ai-intro">${esc(lead)}</p>
+    <div class="pr-result">${steps.length} ${t("步完成","steps to complete")} · ${esc(c.deliverable)}　${jump("end",t("先看成品","Preview the outcome")+" ↓")}</div>
+    ${projectFiles(c)}</header>
+    <div class="pr-layout"><aside>
+      <div class="pr-tracker">${t("已完成","Done")} <strong data-pr-count>${done.filter(Boolean).length} / ${steps.length}</strong></div>
+      <nav aria-label="${t("项目步骤","Project steps")}">${steps.map(([name],i)=>jump(i,`<b>${done[i]?"✓":"0"+(i+1)}</b>${esc(name)}`)).join("")}${jump("draft",t("合稿与追问","Draft and revise"))}${jump("end",t("成品与记录表","Outcome and logs"))}</nav>
+      <small data-pr-save role="status">${t("勾选进度仅保存在本浏览器","Checks stay in this browser")}</small>
+    </aside>
+    <div class="pr-body">
+    <section class="pr-start"><h2>${t("开始之前","Before you start")}</h2>
+    ${projectStart(c).map(v=>`<p>${esc(v)}</p>`).join("")}
+    <div class="pr-links">${c.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join("")}</div>
+    <small>${id==="nhanes"?t("htm 是变量字典，XPT 是原始文件。真实分析需要联网取得两张表，模拟练习可离线运行。","htm files are codebooks. Download the two XPT files for the public analysis. The simulation works offline."):t("A 为已更正的期刊论文，B 只使用摘要，C 是 A 的更正声明。组会只讲 A。","A is the corrected article. B is abstract only. C corrects A. The talk covers A alone.")}</small></section>
+    ${steps.map(([name,action,prompt,worked,check,fix],i)=>`<section class="pr-step" tabindex="-1" id="pr-${i}">
+      <h2><i>0${i+1}</i>${esc(name)}</h2><p>${esc(action)}</p>
+      ${projectPrompt(prompt)}
+      <h3>${t("对照示例","Worked example")}</h3><p>${esc(worked)}</p>
+      ${id==="talk"&&i===3?projectPlot():""}
+      <h3>${t("自己核对","Your check")}</h3><p>${esc(check)}</p>
+      <details><summary>${t("卡住了，怎么改？","Troubleshooting")}</summary><p>${esc(fix)}</p></details>
+      <div class="pr-foot"><label><input type="checkbox" data-pr-check="${i}" ${done[i]?"checked":""}> ${t("我已核对这一步","I checked this step")}</label>${jump(i+1<steps.length?i+1:"draft",t(i+1<steps.length?"下一步":"合稿与追问",i+1<steps.length?"Next":"Draft and revise")+" →")}</div>
+    </section>`).join("")}
+    ${projectWrap(id)}
+    <section id="pr-end" tabindex="-1"><h2>${t("成品示例","Worked outcome")}</h2>
+      <h3>${esc(product[0])}</h3>${product.slice(1).map(line=>`<p>${esc(line)}</p>`).join("")}
+      <div class="pr-table"><table><thead><tr>${head.map(v=>`<th scope="col">${esc(v)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${projectFiles(c)}
+      <h3>${t("工作手册中的记录表","Workbook logs")}</h3>
+      ${projectTemplates(c).map(([name,fields])=>`<p><b>${name}</b><br>${fields}</p>`).join("")}
+      <nav class="ai-next"><a href="#/ai">${t("全部项目","All projects")}</a><a href="#/ai/${next}">${esc(projectContent(next).title)} →</a></nav>
+    </section></div></div></article>`;
+}
+function initProject(){
+  const root=document.querySelector("[data-project]");
+  if(!root)return;
+  const c=projectContent(root.dataset.project);
+  root.querySelectorAll("[data-pr-to]").forEach(btn=>btn.onclick=()=>{
+    const section=document.getElementById("pr-"+btn.dataset.prTo);
+    section.focus({preventScroll:true});
+    section.scrollIntoView({block:"start",behavior:"instant"});
+  });
+  root.querySelectorAll("[data-pr-copy]").forEach(btn=>btn.onclick=async()=>{
+    const ok=await copyText(btn.parentElement.nextElementSibling.textContent);
+    btn.previousElementSibling.textContent=ok?t("已复制","Copied"):t("请手动复制","Select text to copy");
+  });
+  const checks=[...root.querySelectorAll("[data-pr-check]")];
+  checks.forEach((input,i)=>input.onchange=()=>{
+    const saved=storeSet(projectKey(c.id,i),input.checked?"1":"0");
+    root.querySelector("[data-pr-count]").textContent=checks.filter(el=>el.checked).length+" / "+checks.length;
+    root.querySelector('aside [data-pr-to="'+i+'"] b').textContent=input.checked?"✓":"0"+(i+1);
+    if(!saved)root.querySelector("[data-pr-save]").textContent=t("浏览器限制保存，刷新后进度会丢失","Storage unavailable. Progress will reset.");
+  });
+  root.querySelectorAll("[data-pr-file]").forEach(btn=>btn.onclick=()=>{
+    const [name,body,mime]=PROJECT_EXPORTS[btn.dataset.prFile](c);
+    const status=btn.parentElement.querySelector("[role=status]");
+    try{
+      const url=URL.createObjectURL(new Blob([mime.startsWith("text/csv")?"\ufeff":"",body],{type:mime}));
+      const el=document.createElement("a");
+      el.href=url;el.download=name;document.body.appendChild(el);el.click();el.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),3000);
+      status.textContent=t("已请求下载 ","Download requested ")+name;
+    }catch{status.textContent=t("下载失败，请在浏览器中重试","Retry in a browser");}
+  });
+}
+
+
 const AI_START = ["abstract","revision","literature","journal-club","code"];
 function aiText(id) {
   return Object.hasOwn(AI_LESSONS,id) ? AI_LESSONS[id][lang === "en" ? 1 : 0] : null;
@@ -9306,7 +9716,7 @@ function aiExercise(id, inline = false) {
           <div>${t("“在 120 名学生的横断面调查中，每周运动至少 3 次组的平均睡眠评分比另一组高 6 分。摘要没写这个量表高分代表什么，所以还不能说哪组睡得更好。”","“In a cross-sectional survey of 120 students, the group exercising at least three times weekly scored six points higher on average. The scale direction is missing, so we cannot say which group slept better.”")}</div>` : ""}
       </details>
     </div>
-    ${inline ? `<nav class="ai-next"><a href="#/ai/${id}">${t("单独打开这道练习","Open exercise separately")} ↗</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>` : ""}
+    ${inline ? `<nav class="ai-next">${projectRelated(id)}<a href="#/ai/${id}">${t("单独打开这道练习","Open exercise separately")} ↗</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>` : ""}
   </section>`;
 }
 function initAI() {
@@ -9325,6 +9735,8 @@ function initAI() {
   });
 }
 function renderAI(id) {
+  const course=projectContent(id);
+  if(course) return renderProject(course);
   const hub = t("AI 实操","AI tutorials");
   const intro = t("医学生的 AI 实操手册","A medical student's guide to AI");
   if (!id) {
@@ -9335,7 +9747,9 @@ function renderAI(id) {
     ];
     return `<article class="ai-study">
       <h1>${intro}</h1>
-      <p class="ai-intro">${t("先挑一份模拟材料，让 AI 试做一次。对照原文找出它多写、漏写或算错的地方，再追问一次。每道练习都附有预写示范，离线也能对照。","Pick an example and try it with an AI assistant. Check for unsupported claims, omissions and arithmetic errors, then ask a follow-up. Prewritten examples also work offline.")}</p>
+      <p class="ai-intro">${t("想完成一项作业，从下面四个项目选一个。每一步都有操作说明和核对办法。只想练一种技巧，可以继续往下找单项练习。","Choose a complete project for a guided assignment with checks at each step. Scroll down for short exercises on specific skills.")}</p>
+      ${projectMenu()}
+      <h2 class="pr-short">${t("单项练习","Short exercises")}</h2>
       <div class="ai-note">${aiSafety()}</div>
       ${groups.map(([heading,keys])=>`<section class="ai-group"><h2>${heading}</h2><div>${keys.map(key=>`<a href="#/ai/${key}"><span>${esc(aiText(key)[0])}</span><span aria-hidden="true">→</span></a>`).join("")}</div></section>`).join("")}
     </article>`;
@@ -9349,7 +9763,7 @@ function renderAI(id) {
     next ? ["#/ai/"+next,t("下一练","Next")+" · "+aiText(next)[0]] : ["#/toolkit",t("浏览代码模板","Explore code templates")];
   return `<article class="ai-study ai-single"><a href="#/ai">← ${hub}</a>
     <h1>${esc(row[0])}</h1>${aiExercise(id)}
-    <nav class="ai-next"><a href="#/ai">${t("全部练习","All exercises")}</a><a href="${more[0]}">${esc(more[1])} →</a></nav>
+    <nav class="ai-next">${projectRelated(id)}<a href="#/ai">${t("全部练习","All exercises")}</a><a href="${more[0]}">${esc(more[1])} →</a></nav>
   </article>`;
 }
 
@@ -9385,6 +9799,10 @@ function crossIndex() {
   TOOLKIT_RECIPES.forEach((x, i) => add("recipe", x.title, `#/toolkit?r=${x.id}`, x.desc, `${x.id} · ${x.lang} · ${x.cat}`, `${x.output} ${x.needs}`));
   Object.entries(PUBLIC_COURSES).forEach(([k, c]) => add("course", c[0], `#/roadmap?tab=open&course=${k}`, c[3], `${c[1]} · ${c[2]}`, k));
   AGENT_LESSONS.forEach(x => add("lesson", x.title, `#/agents/${x.slug}`, x.intro, `${x.level} · Agent 课`, `${x.slug} ${x.scene}`));
+  Object.keys(PROJECTS).forEach(id=>{
+    const c=projectContent(id);
+    add("project",c.title,"#/ai/"+id,c.lead,t("AI 完整项目","AI projects"),"AI 工作流程 workflow "+PROJECTS[id].head.flat().join(" ")+" "+c.steps.map(s=>s[0]).join(" "));
+  });
   Object.entries(AI_LESSONS).forEach(([id,[zh,en]])=>{
     const row = aiText(id);
     add("ai",row[0],"#/ai/"+id,row[2],t("AI 实操","AI tutorials"),"AI 提示词 追问 prompt "+zh[0]+" "+en[0]+" "+zh[2]+" "+en[2]);
@@ -9396,7 +9814,7 @@ function crossIndex() {
   });
   return CROSS_INDEX_CACHE;
 }
-const SEARCH_TYPES = [["", "全部", "All"], ["ai","AI 实操","AI tutorials"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
+const SEARCH_TYPES = [["", "全部", "All"], ["project","AI 完整项目","AI projects"], ["ai","AI 实操","AI tutorials"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
 const SEARCH_CHIPS = ["SBAR", "MIMIC-IV", "多重插补", "NHANES", "森林图", "Cronbach", "肺结节", "PRISMA", "数据泄漏", "问卷"];
 const SEARCH_CHIP_EN = {"多重插补":"Multiple imputation","森林图":"Forest plot","肺结节":"Lung nodule","数据泄漏":"Data leakage","问卷":"Questionnaire"};
 function chipLabel(w) { return lang === "en" ? (SEARCH_CHIP_EN[w] || w) : w; }
@@ -12633,10 +13051,10 @@ function journalHome(lite = false) {
     <div class="ai-front">
       <div>
         <h1>${tr("医学生的 AI 实操手册","A medical student’s guide to AI")}</h1>
-        <p>${tr("从一段课堂笔记、一份交班记录或一篇论文开始。学着告诉 AI 你要做什么，再回到原文，看看它有没有说过头。","Start with lecture notes, a handover or a paper. Give AI a specific task, then go back to the source and check what it got wrong.")}</p>
+        <p>${tr("第一次用 AI，可以从读一段摘要开始。想做完一项作业，就跟着教程写综述、准备开题和组会，或用公开数据跑出第一张图。","Start with an abstract or follow a full project. Write a review, plan a study, present a paper or analyse public data.")}</p>
         <nav class="ai-start">
           <a href="${path}#/ai/abstract">${tr("第一课，和 AI 一起读摘要","Read an abstract with AI")} →</a>
-          <a href="${path}#/ai">${tr("全部练习","All exercises")} ↗</a>
+          <a href="${path}#/ai">${tr("完整项目","Full projects")} ↗</a>
         </nav>
       </div>
       <a class="ai-proof" href="${path}#/ai/abstract">
@@ -12650,6 +13068,7 @@ function journalHome(lite = false) {
     <nav class="ai-tasks">
       ${[["revision","用笔记出复习题","Make flashcards"],["sbar","整理模拟交班","Draft a handover"],["literature","写 PubMed 检索式","Search PubMed"],["journal-club","准备组会发言","Prepare a talk"],["code","检查 Python 代码","Check Python code"]].map(([id,zh,en])=>`<a href="${path}#/ai/${id}">${tr(zh,en)} <span aria-hidden="true">↗</span></a>`).join("")}
     </nav>
+    ${projectMenu(lite)}
     <div class="j-spread" id="topics">
       <section class="j-stories">
         <div class="j-heading"><h2>${tr("延伸阅读","Further reading")}</h2><a href="${path}#/topics">${tr("全部专题","All studies")} →</a></div>
@@ -13091,6 +13510,7 @@ function renderLearnHub(tab) {
       <p>${t("第一次用 AI？从一段模拟摘要开始，练习给出材料、限定回答和逐句核对。学会以后，再按任务选路线或进入 Agent 课程。","Start with a sample abstract. Practise giving context, setting constraints and checking claims. Then choose a learning path or explore the Agent lessons.")}</p>
       <nav class="ai-next"><a href="#/ai/abstract">${t("跟着示例读摘要","Try an abstract")} →</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>
     </div>
+    ${projectMenu()}
     <nav class="lh-tabs" aria-label="学习内容分类">
       ${tabs.map(([id, label, note, n]) => `<a class="lh-tab${tab === id ? " on" : ""}" href="#/roadmap?tab=${id}"${tab === id ? ' aria-current="page"' : ""}><b>${String(n).padStart(2, "0")}</b><span>${lang === "en" ? label[1] : label[0]}</span><small>${lang === "en" ? note[1] : note[0]}</small></a>`).join("")}
     </nav>
@@ -14422,7 +14842,7 @@ const navHistory = [];
 let isGoingBack = false;
 function routeTitle(raw) {
   const h = String(raw || "").replace(/^#\/?/, "").split("?")[0];
-  if (h === "ai" || h.startsWith("ai/")) return aiText(h.slice(3))?.[0] || t("AI 实操","AI tutorials");
+  if (h === "ai" || h.startsWith("ai/")) return projectContent(h.slice(3))?.title || aiText(h.slice(3))?.[0] || t("AI 实操","AI tutorials");
   if (!h) return "首页";
   const mth = MED_THEMES.find(t => t.id === h);
   if (mth) return mth.name;
@@ -15005,7 +15425,7 @@ function render() {
   if (/^cases(?:\/|$)/.test(h)) { location.replace("#/latest"); return; }
   if (mAI) {
     html = renderAI(mAI[1]);
-    document.title = (aiText(mAI[1])?.[0] || t("AI 实操","AI tutorials")) + " · " + t("医学 AI 分享站","Med AI Hub");
+    document.title = (projectContent(mAI[1])?.title || aiText(mAI[1])?.[0] || t("AI 实操","AI tutorials")) + " · " + t("医学 AI 分享站","Med AI Hub");
   }
   else if (mTopic) { html = mTopic[1] ? renderTopic(mTopic[1]) : renderTopicsIndex(); document.title = (mTopic[1] && topicOf(mTopic[1]) ? topicText(topicOf(mTopic[1]).title) : t("三篇可验收专题", "Three verifiable topics")) + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   else if (mSearch) { html = renderSearch(mSearch[1] || ""); document.title = t("全站检索", "Search") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
@@ -15159,6 +15579,7 @@ function render() {
   initMedRedesign(showMedHome);
   initMedReader();
   initAI();
+  initProject();
   initDocSemantics();
 }
 

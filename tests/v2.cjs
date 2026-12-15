@@ -115,6 +115,30 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
 }
 
 /* 3. Cross-section search and ten acceptance terms. */
+const courses = ['review','proposal','talk','nhanes'];
+assert.equal(render('#/search?type=project').document.querySelectorAll('.search-result').length,4);
+for(const route of ['#/','#/ai','#/roadmap']) assert.equal(render(route).document.querySelectorAll('.pr-menu a').length,4);
+for(const id of courses){
+  const {document,context}=render('#/ai/'+id);
+  const expected=id==='nhanes'?8:7;
+  assert.equal(document.querySelectorAll('.pr-step').length,expected);
+  assert.equal(document.querySelectorAll('#pr-draft [data-pr-copy]').length,2);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'cases/sbar.html'),'utf8'),/scroll-snap-type:y mandatory/);
+  const book=vm.runInContext("projectBook(projectContent('"+id+"'))",context);
+  assert.doesNotMatch(book,/@[A-Z]+@|undefined|\$\{/);
+  for(const step of document.querySelectorAll('.pr-step')){
+    const prompt=step.querySelector('.pr-prompt').textContent;
+    assert.ok(prompt.length>45 && book.includes(prompt),id);
+    assert.ok(step.querySelector('details p') && step.querySelector('[data-pr-copy]'));
+  }
+  const first=document.querySelector('[data-pr-check]');
+  first.checked=true;first.onchange();
+  assert.equal(document.querySelector('[data-pr-count]').textContent,'1 / '+expected);
+  assert.ok(vm.runInContext("projectCSV(projectContent('"+id+"'))",context).split('\n').length>=4);
+  if(id==='talk') assert.equal(vm.runInContext('projectDeck()',context).split('<section>').length,6);
+  if(id==='nhanes') assert.equal(vm.runInContext('PROJECT_R',context),fs.readFileSync(path.join(root,'toolkit/nhanes-bmi.R'),'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n'));
+}
+
 const aiLinks = [...render('#/ai').document.querySelectorAll('.ai-group a')].map(a => a.getAttribute('href'));
 assert.equal(new Set(aiLinks).size, 39);
 assert.equal(render('#/search?type=ai').document.querySelectorAll('.search-result').length, 39);
@@ -133,7 +157,7 @@ for (const href of aiLinks) {
 }
 for (const id of ['nhanes-description','sbar','lung-nodule-check']) assert.equal(render('#/topics/'+id).document.querySelector('#sec-ai').dataset.aiId, id);
 app = render('#/search');
-assert.match(text(app), /304/);
+assert.match(text(app), /308/);
 assert.equal(app.document.querySelectorAll('.search-seed a').length, 10, 'ten seed terms');
 const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
 for (const term of terms) {
@@ -228,9 +252,9 @@ assert.equal(app.document.querySelectorAll('.src-reg').length, 135, '135 source 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) assert.ok(sitemap.includes(f), 'sitemap includes ' + f);
 const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'search-index.json'), 'utf8'));
-assert.equal(searchIndex.count, 304);
-assert.equal(searchIndex.items.length, 304);
+assert.equal(searchIndex.count, 308);
+assert.equal(searchIndex.items.length, 308);
 assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline manifest');
 assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
 
-console.log('V2 OK: topics 3, search 304, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
+console.log('V2 OK: topics 3, search 308, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
