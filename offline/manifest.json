@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-15",
   "files": [
     "index.html",
     "app.html",
@@ -9,6 +9,10 @@
     "cases/sbar.html",
     "cases/forest.html",
     "toolkit/r21.html",
+    "toolkit/cohort.csv",
+    "toolkit/r19.R",
+    "toolkit/questionnaire.csv",
+    "toolkit/r21.R",
     "assets/fonts/charset.txt",
     "assets/fonts/fonts.css",
     "assets/fonts/inter-latin-400-normal.woff2",

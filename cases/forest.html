@@ -1757,7 +1757,7 @@ body.med-page .shell{display:block;max-width:none}
 /* ================= Claude-inspired warm skin ================= */
 :root{
   color-scheme:light;
-  --sans:"Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,"SimSun",serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --bg:#FAF9F5; --surface:#FFFFFF; --bg2:#F0EEE6; --side:#F3F1E9;
@@ -4583,8 +4583,180 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
   .theme-agent-scene-section .scene-role-strip{border-block:0}
   .theme-agent-scene-section .scene-role{border-right:0;border-bottom:1px solid var(--line)}
 }
+.demo-toggle{display:none}
 
-.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}</style>
+/* Readable theme colours and editorial previews shared by both entrances. */
+html:not([data-theme="dark"]) .evidence-home,html:not([data-theme="dark"]) .site-header{--os-coral:#a33e22;--os-muted:#505e55;--ew-coral:#a33e22;--ew-muted:#505e55}
+html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--os-muted:#adbaaf;--ew-muted:#adbaaf}
+.evidence-home .hero .hero-lead{max-width:34em;margin:16px 0 20px;font-size:16px;line-height:1.75}
+.evidence-home .hero .command-search{margin-top:12px}
+.evidence-home .hero .command-search input{font-size:16px}
+.evidence-home .hero .command-search input::placeholder{color:inherit;opacity:.73}
+.evidence-home .hero .command-search:focus-within{outline:3px solid #38826d;outline-offset:3px}
+.evidence-home .hero .task-row a{min-height:42px}
+.evidence-home .hero .hero-stats{margin-top:22px}
+.evidence-home .hero .hero-stats span{font-size:13px}
+.evidence-home .topics .topic-card{display:flex;flex-direction:column;padding:22px;gap:0;min-width:0;border-radius:12px}
+.evidence-home .topics .topic-card h3{font-size:21px;line-height:1.45;margin:12px 0 8px}
+.evidence-home .topics .topic-card p{flex:1;font-size:15px;line-height:1.7;margin:0 0 14px}
+.evidence-home .topics .topic-visual{height:154px;min-height:154px;margin:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:5px;border:0;border-radius:7px;padding:14px}
+.evidence-home .topics .flow-visual{background:#dcece2;align-items:start;gap:6px}
+.evidence-home .topics .flow-visual div{color:#fff;background:#1c574b;padding:5px 11px;text-align:left;font-size:13px;font-weight:600;line-height:1.6;border-radius:2px}
+.evidence-home .topics .flow-visual div:nth-child(1){width:100%}
+.evidence-home .topics .flow-visual div:nth-child(2){width:83.33%}
+.evidence-home .topics .flow-visual div:nth-child(3){width:75%}
+.evidence-home .topics .sbar-visual{background:#f3e5d8;color:#493324;align-items:stretch}
+.evidence-home .topics .sbar-visual .sbar-line{display:flex;gap:9px;font-size:13px;line-height:1.35;margin:0;padding:0;color:#493324;align-items:center}
+.evidence-home .topics .sbar-line i{background:#903d23;color:white;min-width:23px;height:23px;display:grid;place-items:center}
+.evidence-home .topics .matrix-visual{background:#192f3a;color:#ebf6fb}
+.evidence-home .topics .matrix{width:100%;max-width:236px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.evidence-home .topics .matrix span{color:#e0edf0;background:transparent;font-size:12px;border:0;display:grid;place-items:center;height:29px;padding:0}
+.evidence-home .topics .matrix .hit,.evidence-home .topics .matrix .miss{font-size:17px;background:#b8e4d9;color:#123b30}
+.evidence-home .topics .matrix .miss{background:#ffd3ba;color:#62301c}
+.evidence-home .topics .topic-link{margin:13px 0 0;font-size:14px;position:static;align-self:flex-start}
+.evidence-home .topics .topic-visual::before,.evidence-home .topics .topic-visual::after{display:none}
+.evidence-home .product-footer a{color:#d6f85a;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.evidence-home .topic-card:focus-visible,.evidence-home a:focus-visible{outline:3px solid #328273;outline-offset:2px}
+.evidence-home .topics.section-shell{padding-top:34px}
+.evidence-home .topics .section-heading{margin-bottom:18px}
+.command-result small{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .evidence-home .hero{padding-top:26px;padding-bottom:20px;gap:18px}
+  .evidence-home .hero #hero-title{font-size:clamp(26px,7.7vw,36px);line-height:1.25;margin:14px 0}
+  .evidence-home .hero .hero-lead{font-size:15px;margin:10px 0 14px}
+  .evidence-home .hero .hero-stats{display:none}
+  .evidence-home .hero .task-row{gap:6px;flex-wrap:wrap}
+  .evidence-home .hero .task-row a{padding:8px;gap:5px}
+  .evidence-home .hero .task-row a span{display:none}
+  .evidence-home .hero .command-search{padding:6px 7px;gap:6px}
+  .evidence-home .hero .command-search input{font-size:15px}
+  .evidence-home .hero .command-search button{padding:0 11px}
+  .evidence-home .hero .hero-product{display:none}
+  .evidence-home .hero .demo-toggle{display:flex;justify-content:space-between;align-items:center;background:#163c32;color:#fff;width:100%;padding:12px 16px;border:none;border-radius:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]+.hero-product{display:block}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+  .evidence-home .topics.section-shell{padding-top:18px}
+  .evidence-home .topics .section-heading{gap:6px;margin-bottom:13px}
+  .evidence-home .topics .section-heading h2{font-size:24px;margin:6px 0}
+  .evidence-home .topics .section-heading p{display:none}
+  .evidence-home .topics .topic-card{padding:17px}
+}
+
+/* Direct entry pages: put the matched material first. */
+.theme-index .sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.theme-index .theme-subnav .theme-subnav-cta{border-radius:6px}
+html:not([data-theme="dark"]) .evidence-home .hero #hero-title .line>span{color:#12211c}
+html[data-theme="dark"] .evidence-home .hero #hero-title .line>span{color:#eff2ed}
+
+.search-page.has-query .wf-head>p,.search-page.has-query .page-label,.search-page.has-query .search-chips,.search-page.has-query .search-form>label{display:none}
+.search-page.has-query .wf-head{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.search-page.has-query .wf-head h1{font-size:24px;margin:9px 0}
+.search-page.has-query .search-form{padding:0;margin:10px 0 12px;border:0}
+.search-page .search-line{display:flex;flex-direction:row;gap:6px}
+.search-page .search-line button{width:auto;min-height:44px;padding:0 15px}
+.search-page .search-line input{min-width:0;width:0;font-size:16px}
+.search-page .search-summary{overflow-wrap:anywhere;font-size:14px}
+.search-page .search-types{margin-bottom:12px}
+.search-page .search-type,.search-page .search-type span,.search-page .search-chips a,.search-page .search-result small,.search-page .sr-type,.search-page .med-breadcrumb{color:var(--txt)}
+.search-page .search-type.on{background:var(--txt);color:var(--bg)}
+.search-page .search-type.on span{color:inherit}
+.search-page .search-result{border-inline-start:4px solid transparent;overflow-wrap:anywhere}
+.search-page .search-result[data-result-type="topic"]{border-color:#418870}
+.search-page .search-result[data-result-type="recipe"]{border-color:#bc643a}
+.search-page .search-result:hover,.search-page .search-result:focus-visible{border-color:var(--txt)}
+.search-page .search-result p{font-size:15px;line-height:1.75}
+.search-page .search-result b{font-size:18px}
+.search-page .search-result small{font-size:13px}
+.med-directory.filtering .library-directory,.med-directory.filtering .med-library-intro>p,.med-directory.filtering .directory-metrics{display:none}
+.med-directory .med-library-intro>p[style]{color:#c3d3c9!important}
+.med-directory .med-toolbar{flex-flow:row wrap;align-items:center;gap:12px}
+.med-directory .med-toolbar a{text-decoration:underline;color:var(--txt)}
+.med-directory .med-toolbar [hidden]{display:none}
+.lh-open article.course-selected{outline:3px solid #408d73;outline-offset:3px}
+.toolkit .tk-pillar span.short-label,#recipe-picker{display:none}
+.toolkit.recipe-mode .lab-intro,.toolkit.recipe-mode #tk-cookbook{padding:0;margin:0;border:0;box-shadow:none;background:transparent}
+.toolkit.recipe-mode .lab-intro::before,.toolkit.recipe-mode .lab-intro::after,.toolkit.recipe-mode .lab-intro>:not(.tk-pillars),.toolkit.recipe-mode #tk-cookbook>.lab-head{display:none}
+.toolkit.recipe-mode .lab-intro h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toolkit.recipe-mode .tk-pillars{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toolkit.recipe-mode .tk-pillar{width:auto;min-height:40px;min-width:0;flex:1;margin:0;padding:7px;border-radius:7px;border:1px solid var(--rule);color:var(--txt);background:var(--surface);text-align:center}
+.toolkit.recipe-mode .tk-pillar[aria-pressed=true]{color:#fff;background:#185344}
+.toolkit.recipe-mode .tk-pillar>*{display:none}
+.toolkit.recipe-mode .tk-pillar .short-label{display:block;font:600 14px/1.4 var(--sans);color:inherit;margin:0}
+.toolkit.recipe-mode .tk-cook-tools{margin:0 0 12px}
+.sample-file{display:grid;gap:7px;margin:14px 0;padding:14px 16px;background:var(--surface);border-left:3px solid #408d73;overflow-wrap:anywhere;font-size:14px;line-height:1.65}
+.sample-file a,.sample-file a:visited{color:var(--txt);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+#main :is(.forest-scroll,pre,.res-table,.theme-subnav button,.tk-cook-nav button,a,input):focus-visible{outline:3px solid #00846b;outline-offset:-3px}
+#main .reader-jump>span{color:var(--txt);font-size:11px}
+@media(max-width:900px){
+  .toolkit.recipe-mode #recipe-picker{display:block;background:var(--surface);color:var(--txt);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:0 0 12px;width:100%;font:600 14px/1.5 var(--sans);cursor:pointer}
+  .toolkit.recipe-mode #tk-cookbook:not(.browsing) :is(.tk-cook-tools,.tk-cook-nav){display:none}
+  .toolkit.recipe-mode .tk-cook{grid-template-columns:minmax(0,1fr)}
+  .toolkit.recipe-mode .tk-cook-view{min-width:0;padding:14px}
+  .toolkit.recipe-mode .tk-cook-head{display:block}
+  .toolkit.recipe-mode .tk-cook-head h3{margin:0 0 8px;font-size:21px;line-height:1.4}
+  .toolkit.recipe-mode .tk-cook-meta>div{padding:10px 12px;overflow-wrap:anywhere}
+  .toolkit.recipe-mode .tk-cook-meta{gap:6px}
+  .toolkit.recipe-mode .tk-pillar{padding:7px 3px}
+  .toolkit.recipe-mode .tk-pillar .short-label{font-size:13px}
+  .theme-index .theme-hero{padding:18px;gap:12px}
+  .theme-index .theme-hero .theme-hero-copy h1{font-size:27px;margin:6px 0}
+  .theme-index .theme-hero-lead{font-size:14px;line-height:1.65;margin:6px 0}
+  .theme-index .theme-hero-meta{display:none}
+  .theme-index .theme-hero-question{padding:12px}
+  .theme-index .theme-hero-question h2{font-size:17px;line-height:1.5;margin:4px 0}
+  .theme-index .theme-rail,.theme-index .theme-subnav{margin:9px 0}
+  .theme-index #theme-articles{padding-top:12px;margin-top:8px}
+  .theme-index #theme-articles .theme-directory-group{padding:10px 0}
+}
+
+.evidence-home .hero #hero-title .line,.evidence-home .hero #hero-title .line>span{color:inherit;text-wrap:balance}
+.evidence-home .hero #hero-title em{color:#993c22}
+[data-theme="dark"] .evidence-home .hero #hero-title em{color:#ffad8a}
+.evidence-home .hero .task-row a{justify-content:center;font-size:13px}
+.evidence-home .hero .task-row{width:100%}
+.evidence-home .hero .topic-visual,.evidence-home .topics .sbar-line span{color:#3a2a1d}
+.evidence-home .topics .sbar-line span{background:#fff8ee;border-color:#e5d2c2}
+@media(max-width:760px){
+  .evidence-home .hero .task-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .evidence-home .hero .task-row a{padding:9px 2px;white-space:normal;text-align:center}
+  .evidence-home .hero .demo-toggle{font-size:14px}
+}
+
+html:not([data-theme="dark"]) .search-page :is(.search-summary,.search-result p,.wf-head p,.search-form label){color:#44524b}
+html:not([data-theme="dark"]) .search-page .search-result b{color:#195043}
+html[data-theme="dark"] .search-page :is(.search-summary,.search-result p,.wf-head p,.search-form label){color:#bccbc4}
+html[data-theme="dark"] .search-page .search-result b{color:#c4f2de}
+.toolkit.recipe-mode .tk-pillars .tk-pillar{display:flex;align-items:center;justify-content:center;box-shadow:none;transform:none}
+.toolkit.recipe-mode .tk-pillar[aria-pressed="true"] .short-label{color:white}
+.toolkit.recipe-mode .tk-pillars{border-radius:0;background:none}
+.med-directory .callout.note>b{color:var(--txt)}
+html:not([data-theme="dark"]) :is(.theme-index .page-label,.theme-section-head i,.tk-cook-meta>div>span,.tk-cook-nav button small,.tk-guide summary,.tk-cook-head .chip){color:#913b20}
+html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.theme-subnav .is-active){background:#145345;color:white}
+.theme-index .theme-rail a,.theme-index .theme-subnav .theme-subnav-cta{flex:none;min-width:max-content;white-space:nowrap}
+.theme-index .theme-rail a{flex-grow:1}
+@media(max-width:900px){
+  .theme-index .theme-hero{padding:0;gap:0}
+  .theme-index .theme-hero-copy{padding:12px 15px}
+  .theme-index .theme-hero-copy .page-label{letter-spacing:.04em;line-height:1.4;font-size:10px}
+  .theme-index .theme-hero-question{padding:12px 15px}
+  .theme-index .theme-subnav{flex-wrap:wrap;position:static;gap:2px 5px}
+  .theme-index .theme-subnav button,.theme-index .theme-subnav .theme-subnav-cta{padding:9px 7px;font-size:12px;line-height:1.3}
+  .theme-index .theme-directory-group-head{padding-bottom:6px}
+  .theme-index #theme-articles .theme-section-head p{display:none}
+}
+
+.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}.static-page .reader-rail-nav a,.static-page .reader-jump a{display:block;padding:8px 10px;font-size:14px;line-height:1.55;color:#185244;text-underline-offset:3px}
+.static-page .reader-jump a{white-space:nowrap}
+.static-page .reader-jump>div{overflow:auto;display:flex;flex-wrap:wrap}
+.static-page .reader-flow section:target{border-left:3px solid #397661;padding-left:14px}
+.static-page .static-foot a,.static-page .script-page a{text-decoration:underline;text-underline-offset:3px}
+.static-page .script-page{max-width:860px;margin:auto;padding:26px 18px}
+.static-page .script-page h1{font:700 clamp(23px,4vw,34px)/1.35 var(--serif);margin:0 0 12px}
+.static-page .script-page .codewrap{overflow:auto}
+.static-page .script-download{display:inline-block;margin:10px 0;padding:12px 18px;color:white;background:#164b40;border-radius:6px}
+.static-page .script-page .tk-cook-meta{overflow-wrap:anywhere}
+@media(max-width:760px){.static-page .script-page .tk-cook-meta{display:block}}
+</style>
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← 医学 AI 分享站</span></a><span>循证与论文写作 · 森林图</span><a href="../app.html#/search?q=%E6%A3%AE%E6%9E%97%E5%9B%BE">检索相关材料</a></header>
@@ -4605,27 +4777,27 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
   </aside>
       </div>
     </header>
-    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><button aria-current="location" type="button" data-reader-target="sec-problem" class="is-active">01 问题</button><button type="button" data-reader-target="sec-materials">02 材料来源</button><button type="button" data-reader-target="sec-workflow">03 完整流程</button><button type="button" data-reader-target="sec-method">04 方法解释</button><button type="button" data-reader-target="sec-results">05 成果与图表</button><button type="button" data-reader-target="sec-quality">06 质量说明</button><button type="button" data-reader-target="sec-sources">07 来源</button><button type="button" data-reader-target="reader-section-8">08 相关阅读</button></div></nav>
+    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><a href="#sec-problem">01 · 问题</a><a href="#sec-materials">02 · 材料来源</a><a href="#sec-workflow">03 · 完整流程</a><a href="#sec-method">04 · 方法解释</a><a href="#sec-results">05 · 成果与图表</a><a href="#sec-quality">06 · 质量说明</a><a href="#sec-sources">07 · 来源</a><a href="#reader-section-8">08 · 相关阅读</a></div></nav>
     <div class="reader-layout">
       <aside class="reader-rail" aria-label="本文阅读地图"><div class="reader-rail-inner">
-    <div class="reader-rail-label"><span>READING MAP</span><b data-reader-position="">01 / 08</b></div>
-    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><button aria-current="location" type="button" data-reader-target="sec-problem" class="is-active"><i>01</i><span>问题</span></button><button type="button" data-reader-target="sec-materials"><i>02</i><span>材料来源</span></button><button type="button" data-reader-target="sec-workflow"><i>03</i><span>完整流程</span></button><button type="button" data-reader-target="sec-method"><i>04</i><span>方法解释</span></button><button type="button" data-reader-target="sec-results"><i>05</i><span>成果与图表</span></button><button type="button" data-reader-target="sec-quality"><i>06</i><span>质量说明</span></button><button type="button" data-reader-target="sec-sources"><i>07</i><span>来源</span></button><button type="button" data-reader-target="reader-section-8"><i>08</i><span>相关阅读</span></button></nav>
-    <div class="reader-progress"><div><span>阅读进度</span><b data-reader-percent="">0%</b></div><i aria-hidden="true"><em></em></i></div>
-    <p>每个结论，都要能回到材料、字段或验收条件。</p>
+
+    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><a href="#sec-problem">01 · 问题</a><a href="#sec-materials">02 · 材料来源</a><a href="#sec-workflow">03 · 完整流程</a><a href="#sec-method">04 · 方法解释</a><a href="#sec-results">05 · 成果与图表</a><a href="#sec-quality">06 · 质量说明</a><a href="#sec-sources">07 · 来源</a><a href="#reader-section-8">08 · 相关阅读</a></nav>
+
+
   </div></aside>
       <div class="reader-flow">
         <section data-reader-index="1" class="blk reader-section in is-active" id="sec-problem"><h2 id="toc-0"><i>01</i>问题</h2><p>团队把问题限定为成年出院患者、结构化随访方案、常规照护和规定时间窗内再入院，纳入相应随机试验。不同病种、干预强度和随访长度是否适合合并，先在方案中说明，而不是把题名含“随访”的文章全部放进同一森林图。</p>
 <p>研究方案还规定数据库、注册平台、日期与语言范围、结局优先顺序、重复报告处理、偏倚评价、效应指标和综合方法。注册是否适用、何时完成以及后续偏离都如实报告。</p></section><section data-reader-index="2" class="blk reader-section in" id="sec-materials"><h2 id="toc-1"><i>02</i>材料来源</h2><p>检索从 <a href="https://pubmed.ncbi.nlm.nih.gov/help/" target="_blank" rel="noopener">PubMed 官方指南</a>核对字段与主题词，按问题补充其他适用数据库和试验注册记录。检索式在各平台单独适配，保存平台、完整式子、运行日期、限制和实际命中数。本文没有执行该题目的正式检索，所以下面流程中的数字只承担算例作用。</p>
 <p>题录以 NBIB、RIS 等格式导出，全文单独保存来源和许可，证据表定位到页码、表格或段落。PubMed 元数据不等于可自由转载全文；同一试验的论文、会议报告和注册结果需要关联到同一个 <code>study_id</code>。</p>
 <div class="callout note"><b>检索记录的最小字段</b><p>平台、完整检索式、运行日期、限制条件、命中数、导出文件名。缺任何一项，别人无法复跑，也无法判断 240 这个数是怎么来的。</p></div></section><section data-reader-index="3" class="blk reader-section in" id="sec-workflow"><h2 id="toc-2"><i>03</i>完整流程</h2><p>构造文献流转：</p>
-<pre class="res-pre">数据库共获得 240 条记录
+<pre tabindex="0" class="res-pre">数据库共获得 240 条记录
 − 40 条确定重复                     → 200 条记录进入筛选
 − 160 条题名摘要排除                → 40 篇报告尝试获取
 − 5 篇未获得                        → 35 篇全文评估
 − 29 篇排除（人群 10 / 干预 8 / 设计 6 / 无符合结局 5）
-= 6 篇报告，对应 4 项研究<button aria-label="复制代码" aria-live="polite" class="doc-copy-button" type="button">复制</button></pre>
+= 6 篇报告，对应 4 项研究</pre>
 <p>这里的 240、200 是记录数，40、35、6 是报告数，4 是研究数。6 篇报告中另有补充报告，不能在合并时重复计入患者。流程图口径参考 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram" target="_blank" rel="noopener">PRISMA 官方模板</a>。</p>
-<div class="res-table"><table aria-label="提取字段 / 核对方式 / 常见问题"><thead><tr><th>提取字段</th><th>核对方式</th><th>常见问题</th></tr></thead><tbody>
+<div tabindex="0" class="res-table"><table aria-label="提取字段 / 核对方式 / 常见问题"><thead><tr><th>提取字段</th><th>核对方式</th><th>常见问题</th></tr></thead><tbody>
 <tr><td>分组人数与分析人数</td><td>区分随机人数、随访人数和实际分母</td><td>只取表格百分比而忽略分母变化</td></tr>
 <tr><td>再入院定义与时点</td><td>对照方案、全文及补充材料</td><td>将全因与特定原因混合</td></tr>
 <tr><td>事件数</td><td>对照原文，不由百分比随意反推</td><td>舍入比例无法唯一还原计数</td></tr>
@@ -4633,16 +4805,16 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
 <tr><td>数据冲突</td><td>保留冲突记录及处理依据</td><td>用较显著的报告替换其他报告</td></tr>
 </tbody></table></div>
 <p>筛选、提取和偏倚评价由研究团队复核；AI 可辅助定位候选段落、整理格式，它生成的事件数仍需要逐项对照原文。</p></section><section data-reader-index="4" class="blk reader-section in" id="sec-method"><h2 id="toc-3"><i>04</i>方法解释</h2><p>为了让读者看清风险比从哪里来，构造四项同一结局、同一时间窗的独立两组研究：</p>
-<div class="res-table forest-source"><table aria-label="虚构研究 / 随访组事件/人数 / 常规组事件/人数 / RR（95% CI） / 权重"><thead><tr><th>虚构研究</th><th>随访组事件/人数</th><th>常规组事件/人数</th><th>RR（95% CI）</th><th>权重</th></tr></thead><tbody><tr><td data-label="虚构研究">R01</td><td data-label="随访组事件/人数">20/100</td><td data-label="常规组事件/人数">30/100</td><td data-label="RR (95% CI)">0.67 (0.41–1.09)</td><td data-label="权重">27.6%</td></tr><tr><td data-label="虚构研究">R02</td><td data-label="随访组事件/人数">18/120</td><td data-label="常规组事件/人数">30/120</td><td data-label="RR (95% CI)">0.60 (0.35–1.02)</td><td data-label="权重">24.2%</td></tr><tr><td data-label="虚构研究">R03</td><td data-label="随访组事件/人数">12/80</td><td data-label="常规组事件/人数">20/80</td><td data-label="RR (95% CI)">0.60 (0.31–1.14)</td><td data-label="权重">16.1%</td></tr><tr><td data-label="虚构研究">R04</td><td data-label="随访组事件/人数">25/150</td><td data-label="常规组事件/人数">36/150</td><td data-label="RR (95% CI)">0.69 (0.44–1.10)</td><td data-label="权重">32.1%</td></tr></tbody></table></div>
+<div tabindex="0" class="res-table forest-source"><table aria-label="虚构研究 / 随访组事件/人数 / 常规组事件/人数 / RR（95% CI） / 权重"><thead><tr><th>虚构研究</th><th>随访组事件/人数</th><th>常规组事件/人数</th><th>RR（95% CI）</th><th>权重</th></tr></thead><tbody><tr><td data-label="虚构研究">R01</td><td data-label="随访组事件/人数">20/100</td><td data-label="常规组事件/人数">30/100</td><td data-label="RR (95% CI)">0.67 (0.41–1.09)</td><td data-label="权重">27.6%</td></tr><tr><td data-label="虚构研究">R02</td><td data-label="随访组事件/人数">18/120</td><td data-label="常规组事件/人数">30/120</td><td data-label="RR (95% CI)">0.60 (0.35–1.02)</td><td data-label="权重">24.2%</td></tr><tr><td data-label="虚构研究">R03</td><td data-label="随访组事件/人数">12/80</td><td data-label="常规组事件/人数">20/80</td><td data-label="RR (95% CI)">0.60 (0.31–1.14)</td><td data-label="权重">16.1%</td></tr><tr><td data-label="虚构研究">R04</td><td data-label="随访组事件/人数">25/150</td><td data-label="常规组事件/人数">36/150</td><td data-label="RR (95% CI)">0.69 (0.44–1.10)</td><td data-label="权重">32.1%</td></tr></tbody></table></div>
 <p>两组各 450 人、总计 900 人。单项 RR 为两组风险之比。本页用<b>共同效应、对数 RR 逆方差法</b>演示合并，假设四项研究估计同一真实效应；这只是教学算例的明确假设，不因异质性检验不显著而自动成立。</p>
 <p>设事件数为 a、c，总人数为 n1、n0，则：</p>
-<pre class="res-pre">logRR = log[(a/n1)/(c/n0)]
+<pre tabindex="0" class="res-pre">logRR = log[(a/n1)/(c/n0)]
 近似方差 = 1/a − 1/n1 + 1/c − 1/n0
-合并权重 = 1 / 方差<button aria-label="复制代码" aria-live="polite" class="doc-copy-button" type="button">复制</button></pre>
+合并权重 = 1 / 方差</pre>
 <p>构造表计算得到 RR≈0.647，近似 95% 区间 0.500–0.839。这里没有零事件，故未涉及连续性校正。</p>
 <p>该区间仅属于这四项虚构研究的计算结果，不是实际文献证据。它也不等同“相对风险下降 35% 的方案已经有效”。</p></section><section data-reader-index="5" class="blk reader-section in" id="sec-results"><h2 id="toc-4"><i>05</i>成果与图表</h2><p>森林图的读法：横轴为对数尺度的 RR，无效线为 1；左侧显示研究及事件数，右侧显示单项估计与区间，底部标明共同效应合并。方块面积对应所用权重，图注写明“构造数据算例”。另一幅 PRISMA 图单独展示记录、报告和研究流转。</p>
 <figure class="med-figure forest-figure">
-<div class="forest-scroll"><p class="forest-scroll-note">左右滑动查看完整森林图；数值见下方表。</p><svg viewBox="0 0 860 332" role="img" aria-labelledby="forest-title forest-desc">
+<div class="forest-scroll" tabindex="0"><p class="forest-scroll-note">左右滑动查看完整森林图；数值见下方表。</p><svg viewBox="0 0 860 332" role="img" aria-labelledby="forest-title forest-desc">
   <title id="forest-title">四项虚构研究的再入院风险比森林图</title>
   <desc id="forest-desc">R01 到 R04 四项构造研究的 RR 与近似 95% 区间，合并 RR 0.647，区间 0.500 到 0.839，无效线为 1。</desc>
   <g font-family="var(--sans)" font-size="12" fill="var(--med-dim)">
@@ -4660,8 +4832,8 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
 </svg></div>
 <figcaption><b>图 1 · 构造数据算例，不是真实证据。</b>四项虚构研究的再入院风险比与近似 95% 区间；合并 RR 0.647（0.500–0.839），采用共同效应与对数 RR 逆方差法。事件数与分母见图左，单项区间由同一套近似方差公式计算。</figcaption>
 </figure>
-<div class="res-table forest-values"><table aria-label="虚构研究 / 随访组事件/人数 / 常规组事件/人数 / RR（95% CI） / 权重"><caption>图 1 数值表（与图同源计算）</caption><thead><tr><th>虚构研究</th><th>随访组事件/人数</th><th>常规组事件/人数</th><th>RR（95% CI）</th><th>权重</th></tr></thead><tbody><tr><td data-label="虚构研究">R01</td><td data-label="随访组事件/人数">20/100</td><td data-label="常规组事件/人数">30/100</td><td data-label="RR (95% CI)">0.67 (0.41–1.09)</td><td data-label="权重">27.6%</td></tr><tr><td data-label="虚构研究">R02</td><td data-label="随访组事件/人数">18/120</td><td data-label="常规组事件/人数">30/120</td><td data-label="RR (95% CI)">0.60 (0.35–1.02)</td><td data-label="权重">24.2%</td></tr><tr><td data-label="虚构研究">R03</td><td data-label="随访组事件/人数">12/80</td><td data-label="常规组事件/人数">20/80</td><td data-label="RR (95% CI)">0.60 (0.31–1.14)</td><td data-label="权重">16.1%</td></tr><tr><td data-label="虚构研究">R04</td><td data-label="随访组事件/人数">25/150</td><td data-label="常规组事件/人数">36/150</td><td data-label="RR (95% CI)">0.69 (0.44–1.10)</td><td data-label="权重">32.1%</td></tr><tr><td data-label="虚构研究">合并</td><td data-label="随访组事件/人数">75/450</td><td data-label="常规组事件/人数">116/450</td><td data-label="RR (95% CI)">0.65 (0.50–0.84)</td><td data-label="权重">100.0%</td></tr></tbody></table></div>
-<div class="res-table"><table aria-label="层级 / 数字 / 含义"><thead><tr><th>层级</th><th>数字</th><th>含义</th></tr></thead><tbody>
+<div tabindex="0" class="res-table forest-values"><table aria-label="虚构研究 / 随访组事件/人数 / 常规组事件/人数 / RR（95% CI） / 权重"><caption>图 1 数值表（与图同源计算）</caption><thead><tr><th>虚构研究</th><th>随访组事件/人数</th><th>常规组事件/人数</th><th>RR（95% CI）</th><th>权重</th></tr></thead><tbody><tr><td data-label="虚构研究">R01</td><td data-label="随访组事件/人数">20/100</td><td data-label="常规组事件/人数">30/100</td><td data-label="RR (95% CI)">0.67 (0.41–1.09)</td><td data-label="权重">27.6%</td></tr><tr><td data-label="虚构研究">R02</td><td data-label="随访组事件/人数">18/120</td><td data-label="常规组事件/人数">30/120</td><td data-label="RR (95% CI)">0.60 (0.35–1.02)</td><td data-label="权重">24.2%</td></tr><tr><td data-label="虚构研究">R03</td><td data-label="随访组事件/人数">12/80</td><td data-label="常规组事件/人数">20/80</td><td data-label="RR (95% CI)">0.60 (0.31–1.14)</td><td data-label="权重">16.1%</td></tr><tr><td data-label="虚构研究">R04</td><td data-label="随访组事件/人数">25/150</td><td data-label="常规组事件/人数">36/150</td><td data-label="RR (95% CI)">0.69 (0.44–1.10)</td><td data-label="权重">32.1%</td></tr><tr><td data-label="虚构研究">合并</td><td data-label="随访组事件/人数">75/450</td><td data-label="常规组事件/人数">116/450</td><td data-label="RR (95% CI)">0.65 (0.50–0.84)</td><td data-label="权重">100.0%</td></tr></tbody></table></div>
+<div tabindex="0" class="res-table"><table aria-label="层级 / 数字 / 含义"><thead><tr><th>层级</th><th>数字</th><th>含义</th></tr></thead><tbody>
 <tr><td>记录</td><td>240 → 200</td><td>数据库命中与去重后</td></tr>
 <tr><td>报告</td><td>40 → 35 → 6</td><td>获取、全文评估、最终纳入</td></tr>
 <tr><td>研究</td><td>4</td><td>6 篇报告对应 4 项研究</td></tr>
@@ -4712,6 +4884,6 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
       </div>
     </div>
   </article></main>
-<footer class="static-foot"><p>这是发布前预生成的静态正文，禁用 JavaScript 也能阅读。完整筛选、模板复制与跨栏目检索在<a href="../app.html#/evidence/systematic-review-forest">主站</a>。</p><p><a href="/med-ai-handbook/cases/forest.html">规范链接</a> · 页面生成 2026-12-09 · 内容核查 2026-12-04 · 模板与来源以原站为准</p></footer>
+<footer class="static-foot"><p>本页支持无脚本阅读。需要筛选、复制或检索时，请打开<a href="../app.html#/evidence/systematic-review-forest">主站</a>。</p><p><a href="https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html">规范链接</a> · 页面生成 2026-12-15 · 内容核查 2026-12-04 · 模板与来源以原站为准</p></footer>
 </body>
 </html>

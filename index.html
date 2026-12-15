@@ -21,7 +21,6 @@
 <meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23d6f85a'/%3E%3Cpath d='M24 49H40' stroke='%23d6f85a' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -352,13 +351,84 @@ body{font-size:16px}
 .signal-track .signal-text>span{display:block;padding:0;color:var(--os-ink);font:650 13px/1.4 var(--os-sans);letter-spacing:normal;white-space:normal}
 .signal-track .signal-text small{color:var(--os-muted);font-size:11.5px;font-weight:500;line-height:1.5;letter-spacing:0}
 @media(max-width:1120px){.nav-toggle{display:grid}}
+.demo-toggle{display:none}
+
+/* Readable theme colours and editorial previews shared by both entrances. */
+html:not([data-theme="dark"]) .evidence-home,html:not([data-theme="dark"]) .site-header{--os-coral:#a33e22;--os-muted:#505e55;--ew-coral:#a33e22;--ew-muted:#505e55}
+html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--os-muted:#adbaaf;--ew-muted:#adbaaf}
+.evidence-home .hero .hero-lead{max-width:34em;margin:16px 0 20px;font-size:16px;line-height:1.75}
+.evidence-home .hero .command-search{margin-top:12px}
+.evidence-home .hero .command-search input{font-size:16px}
+.evidence-home .hero .command-search input::placeholder{color:inherit;opacity:.73}
+.evidence-home .hero .command-search:focus-within{outline:3px solid #38826d;outline-offset:3px}
+.evidence-home .hero .task-row a{min-height:42px}
+.evidence-home .hero .hero-stats{margin-top:22px}
+.evidence-home .hero .hero-stats span{font-size:13px}
+.evidence-home .topics .topic-card{display:flex;flex-direction:column;padding:22px;gap:0;min-width:0;border-radius:12px}
+.evidence-home .topics .topic-card h3{font-size:21px;line-height:1.45;margin:12px 0 8px}
+.evidence-home .topics .topic-card p{flex:1;font-size:15px;line-height:1.7;margin:0 0 14px}
+.evidence-home .topics .topic-visual{height:154px;min-height:154px;margin:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:5px;border:0;border-radius:7px;padding:14px}
+.evidence-home .topics .flow-visual{background:#dcece2;align-items:start;gap:6px}
+.evidence-home .topics .flow-visual div{color:#fff;background:#1c574b;padding:5px 11px;text-align:left;font-size:13px;font-weight:600;line-height:1.6;border-radius:2px}
+.evidence-home .topics .flow-visual div:nth-child(1){width:100%}
+.evidence-home .topics .flow-visual div:nth-child(2){width:83.33%}
+.evidence-home .topics .flow-visual div:nth-child(3){width:75%}
+.evidence-home .topics .sbar-visual{background:#f3e5d8;color:#493324;align-items:stretch}
+.evidence-home .topics .sbar-visual .sbar-line{display:flex;gap:9px;font-size:13px;line-height:1.35;margin:0;padding:0;color:#493324;align-items:center}
+.evidence-home .topics .sbar-line i{background:#903d23;color:white;min-width:23px;height:23px;display:grid;place-items:center}
+.evidence-home .topics .matrix-visual{background:#192f3a;color:#ebf6fb}
+.evidence-home .topics .matrix{width:100%;max-width:236px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.evidence-home .topics .matrix span{color:#e0edf0;background:transparent;font-size:12px;border:0;display:grid;place-items:center;height:29px;padding:0}
+.evidence-home .topics .matrix .hit,.evidence-home .topics .matrix .miss{font-size:17px;background:#b8e4d9;color:#123b30}
+.evidence-home .topics .matrix .miss{background:#ffd3ba;color:#62301c}
+.evidence-home .topics .topic-link{margin:13px 0 0;font-size:14px;position:static;align-self:flex-start}
+.evidence-home .topics .topic-visual::before,.evidence-home .topics .topic-visual::after{display:none}
+.evidence-home .product-footer a{color:#d6f85a;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.evidence-home .topic-card:focus-visible,.evidence-home a:focus-visible{outline:3px solid #328273;outline-offset:2px}
+.evidence-home .topics.section-shell{padding-top:34px}
+.evidence-home .topics .section-heading{margin-bottom:18px}
+.command-result small{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .evidence-home .hero{padding-top:26px;padding-bottom:20px;gap:18px}
+  .evidence-home .hero #hero-title{font-size:clamp(26px,7.7vw,36px);line-height:1.25;margin:14px 0}
+  .evidence-home .hero .hero-lead{font-size:15px;margin:10px 0 14px}
+  .evidence-home .hero .hero-stats{display:none}
+  .evidence-home .hero .task-row{gap:6px;flex-wrap:wrap}
+  .evidence-home .hero .task-row a{padding:8px;gap:5px}
+  .evidence-home .hero .task-row a span{display:none}
+  .evidence-home .hero .command-search{padding:6px 7px;gap:6px}
+  .evidence-home .hero .command-search input{font-size:15px}
+  .evidence-home .hero .command-search button{padding:0 11px}
+  .evidence-home .hero .hero-product{display:none}
+  .evidence-home .hero .demo-toggle{display:flex;justify-content:space-between;align-items:center;background:#163c32;color:#fff;width:100%;padding:12px 16px;border:none;border-radius:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]+.hero-product{display:block}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+  .evidence-home .topics.section-shell{padding-top:18px}
+  .evidence-home .topics .section-heading{gap:6px;margin-bottom:13px}
+  .evidence-home .topics .section-heading h2{font-size:24px;margin:6px 0}
+  .evidence-home .topics .section-heading p{display:none}
+  .evidence-home .topics .topic-card{padding:17px}
+}
+
+.evidence-home .hero #hero-title .line,.evidence-home .hero #hero-title .line>span{color:inherit;text-wrap:balance}
+.evidence-home .hero #hero-title em{color:#993c22}
+[data-theme="dark"] .evidence-home .hero #hero-title em{color:#ffad8a}
+.evidence-home .hero .task-row a{justify-content:center;font-size:13px}
+.evidence-home .hero .task-row{width:100%}
+.evidence-home .hero .topic-visual,.evidence-home .topics .sbar-line span{color:#3a2a1d}
+.evidence-home .topics .sbar-line span{background:#fff8ee;border-color:#e5d2c2}
+@media(max-width:760px){
+  .evidence-home .hero .task-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .evidence-home .hero .task-row a{padding:9px 2px;white-space:normal;text-align:center}
+  .evidence-home .hero .demo-toggle{font-size:14px}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="医学 AI 分享站首页">
+  <a class="brand" href="#top">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <rect width="64" height="64" rx="16" fill="#12211c"/>
@@ -377,7 +447,7 @@ body{font-size:16px}
     <a href="app.html#/toolkit" data-zh="代码与接口" data-en="Code & APIs">代码与接口</a>
   </nav>
   <div class="header-actions">
-    <button class="command-trigger" type="button" data-command-open aria-label="打开快速搜索"><span data-zh="快速搜索" data-en="Quick search">快速搜索</span><kbd>⌘K</kbd></button>
+    <button class="command-trigger" type="button" data-command-open aria-label="打开快速搜索" data-zh-aria="打开快速搜索" data-en-aria="Quick search"><span data-zh="快速搜索" data-en="Quick search">快速搜索</span><kbd>⌘K</kbd></button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">◐</button>
     <a class="lang-btn" id="lang" href="?lang=en">EN</a>
     <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开主导航" data-zh-aria="打开主导航" data-en-aria="Open main navigation"><span aria-hidden="true">☰</span></button>
@@ -397,11 +467,11 @@ body{font-size:16px}
     <div class="hero-copy">
       <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI DOCUMENTATION</span><span data-zh="6 个主题 · 31 篇正文" data-en="6 THEMES · 31 ARTICLES">6 个主题 · 31 篇正文</span></div>
       <h1 id="hero-title"><span class="line"><span data-zh="医学 AI 文档，" data-en="Medical AI documentation,">医学 AI 文档，</span></span><span class="line"><span data-zh-html="从真实问题走到<em>可核对</em>的证据。" data-en-html="from real questions to <em>checkable</em> evidence.">从真实问题走到<em>可核对</em>的证据。</span></span></h1>
-      <p class="hero-lead" data-zh="六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。" data-en="Six medical themes, 31 full articles, and three verifiable topics. Enter through a real question, then move through sources, workflow, code, and checks. Agents execute and review independently; people approve.">六个医学主题、三十一篇完整正文、三篇可验收专题。按问题进入材料、流程、代码与验收；Agent 负责执行与独立复核，人负责批准。</p>
+      <p class="hero-lead" data-zh="从一个医学问题出发，找到完整示范、原始资料和能复跑的代码。" data-en="Start with a medical question. Find a worked example, original sources and code you can run.">从一个医学问题出发，找到完整示范、原始资料和能复跑的代码。</p>
       <form id="med-home-search" class="command-search" role="search">
         <span class="search-glyph" aria-hidden="true">⌕</span>
-        <input type="search" name="q" inputmode="search" aria-label="查找医学资源" data-zh-aria="查找医学资源" data-en-aria="Search medical resources" placeholder="搜解剖、指南、统计或 PubMed…" data-zh-placeholder="搜解剖、指南、统计或 PubMed…" data-en-placeholder="Search anatomy, guidelines, stats, or PubMed…" data-zh-placeholder-short="搜解剖、指南或 PubMed" data-en-placeholder-short="Search anatomy, guidelines, PubMed">
-        <button type="submit"><span data-zh="查资源" data-en="Search">查资源</span><span aria-hidden="true">→</span></button>
+        <input type="search" name="q" inputmode="search" aria-label="搜索全站" data-zh-aria="搜索全站" data-en-aria="Search the whole site" placeholder="搜 SBAR、森林图、问卷或模板编号" data-zh-placeholder="搜 SBAR、森林图、问卷或模板编号" data-en-placeholder="Search SBAR, forest plot, or a template ID" data-zh-placeholder-short="搜 SBAR、问卷、r21" data-en-placeholder-short="SBAR, forest plot, r21">
+        <button type="submit"><span data-zh="搜全站" data-en="Search">搜全站</span><span aria-hidden="true">→</span></button>
       </form>
       <nav class="task-row" aria-label="三个任务入口" data-zh-aria="三个任务入口" data-en-aria="Three task entries">
         <a href="app.html#/clinical"><span>01</span><b data-zh="找医学案例" data-en="Find a case">找医学案例</b></a>
@@ -416,10 +486,11 @@ body{font-size:16px}
       </div>
     </div>
 
-    <div class="hero-product" aria-label="证据工作台演示" data-zh-aria="证据工作台演示" data-en-aria="Evidence workbench demo">
+    <button type="button" class="demo-toggle" aria-controls="quick-demo" aria-expanded="false"><span data-zh="查看 NHANES 资料核对步骤" data-en="See NHANES source checks">查看 NHANES 资料核对步骤</span> <span aria-hidden="true">⌄</span></button>
+    <div id="quick-demo" class="hero-product" aria-label="证据工作台演示" data-zh-aria="证据工作台演示" data-en-aria="Evidence workbench demo">
       <div class="product-window">
         <div class="product-bar"><span class="live"><i></i>LIVE WORKFLOW</span><span>med / evidence_console</span></div>
-        <div class="product-query"><small>RESEARCH QUESTION / 001</small><strong data-zh="NHANES 的加权描述统计，应该怎么做？" data-en="How should weighted descriptive statistics be reported for NHANES?">NHANES 的加权描述统计，应该怎么做？</strong></div>
+        <div class="product-query"><small>RESEARCH QUESTION / 001</small><strong data-zh="NHANES 描述表，分母用哪一组人？" data-en="Which sample belongs in an NHANES table?">NHANES 描述表，分母用哪一组人？</strong></div>
         <div class="product-tabs" role="tablist" aria-label="证据工作台步骤" data-zh-aria="证据工作台步骤" data-en-aria="Evidence workbench steps">
           <button type="button" role="tab" aria-selected="true" data-console-tab="sources"><span data-zh="01 来源" data-en="01 Sources">01 来源</span></button>
           <button type="button" role="tab" aria-selected="false" data-console-tab="extract"><span data-zh="02 抽取" data-en="02 Extract">02 抽取</span></button>
@@ -428,7 +499,7 @@ body{font-size:16px}
         <div class="console-panels">
           <div class="console-panel is-active" data-panel="sources" role="tabpanel">
             <div class="source-card"><span class="source-icon">GUI</span><span><b data-zh="NHANES 官方教程 · 权重与抽样设计" data-en="NHANES official tutorial · weights & design">NHANES 官方教程 · 权重与抽样设计</b><small data-zh="官方文档 · 方法定义" data-en="Official documentation · methods">官方文档 · 方法定义</small></span><span class="evidence-badge">PRIMARY</span></div>
-            <div class="source-card"><span class="source-icon">RCT</span><span><b data-zh="调查加权描述分析的示例论文" data-en="Example paper on survey-weighted description">调查加权描述分析的示例论文</b><small data-zh="原文段落 · 可追溯" data-en="Full-text passage · traceable">原文段落 · 可追溯</small></span><span class="evidence-badge">METHOD</span></div>
+            <div class="source-card"><span class="source-icon">DOC</span><span><b data-zh="调查数据文档 · 变量与范围" data-en="Survey documentation · variables and scope">调查数据文档 · 变量与范围</b><small data-zh="核对字段定义与缺失编码" data-en="Check definitions and missing values">核对字段定义与缺失编码</small></span><span class="evidence-badge">METHOD</span></div>
             <div class="source-card"><span class="source-icon">NOTE</span><span><b data-zh="站内专题 · 分母、权重与一张表" data-en="Hub topic · denominators, weights, one table">站内专题 · 分母、权重与一张表</b><small data-zh="教学整理 · 非临床建议" data-en="Teaching note · not clinical advice">教学整理 · 非临床建议</small></span><span class="evidence-badge warn">SECONDARY</span></div>
           </div>
           <div class="console-panel" data-panel="extract" role="tabpanel">
@@ -448,24 +519,19 @@ body{font-size:16px}
             </div>
           </div>
         </div>
-        <div class="product-footer"><span><b>03</b> checks · <b>02</b> sources</span><span>HUMAN IN THE LOOP</span></div>
+        <div class="product-footer"><span><b>03</b> checks · <b>02</b> sources</span><a href="app.html#/topics/nhanes-description"><span data-zh="查看分母示范" data-en="See the example">查看分母示范</span> →</a></div>
       </div>
       <div class="floating-proof proof-1"><span class="proof-mark">✓</span><span><b data-zh="结论可追溯" data-en="Traceable claims">结论可追溯</b><small>SOURCE LINKED</small></span></div>
       <div class="floating-proof proof-2"><span class="proof-mark">!</span><span><b data-zh="边界先标明" data-en="Boundaries first">边界先标明</b><small>SYNTHETIC / REAL</small></span></div>
     </div>
   </section>
 
-  <div class="signal-strip" aria-label="证据工作流" data-zh-aria="证据工作流" data-en-aria="Evidence workflow"><div class="signal-track">
-    <span><b>01</b><span class="signal-text"><span data-zh="问题" data-en="Question">问题</span><small data-zh="人群、干预、结局先定下来" data-en="Fix population, intervention, outcome">人群、干预、结局先定下来</small></span></span><span><b>02</b><span class="signal-text"><span data-zh="来源" data-en="Source">来源</span><small data-zh="指南、原文、数据分开标注" data-en="Label guidelines, papers, data apart">指南、原文、数据分开标注</small></span></span><span><b>03</b><span class="signal-text"><span data-zh="抽取" data-en="Extract">抽取</span><small data-zh="只留能回到原文的字段" data-en="Keep only what maps back">只留能回到原文的字段</small></span></span><span><b>04</b><span class="signal-text"><span data-zh="验收" data-en="Verify">验收</span><small data-zh="复算、反例、边界逐项过" data-en="Recompute, test counterexamples">复算、反例、边界逐项过</small></span></span>
-  </div></div>
-
-  <section class="workflow section-shell" aria-labelledby="workflow-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title" data-zh="四步完成一次可复核的 AI 协作。" data-en="Four steps for a reviewable AI collaboration.">四步完成一次可复核的 AI 协作。</h2></div><p data-zh="每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。" data-en="Each step states its input, output, and stop condition. Execution and review stay separate, and final approval remains human.">每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。</p></div>
-    <div class="workflow-grid">
-      <article class="workflow-step reveal" data-step="0"><div class="step-top"><span>ASK</span><b>01</b></div><h3 data-zh="先把问题说清楚" data-en="Frame the question">先把问题说清楚</h3><p data-zh="人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。" data-en="Population, intervention, outcome, time window. If the question is vague, stop and add constraints.">人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。</p><div class="step-visual"><div class="mini-query"><i></i><span>PICO / research question</span></div></div></article>
-      <article class="workflow-step reveal d1" data-step="1"><div class="step-top"><span>SOURCE</span><b>02</b></div><h3 data-zh="让来源排成队" data-en="Line up the sources">让来源排成队</h3><p data-zh="指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。" data-en="Guidelines, papers, datasets, and teaching notes stay distinct. A working link is not a reuse licence.">指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。</p><div class="step-visual"><div class="mini-sources"><i></i><i></i><i></i></div></div></article>
-      <article class="workflow-step reveal d2" data-step="2"><div class="step-top"><span>EXTRACT</span><b>03</b></div><h3 data-zh="只抽取能回到原文的内容" data-en="Extract only what maps back">只抽取能回到原文的内容</h3><p data-zh="字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。" data-en="Keep fields, units, denominators, and missingness side by side. Never invent what the source omits.">字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。</p><div class="step-visual"><div class="mini-extract"><i></i><i></i><i></i><i></i></div></div></article>
-      <article class="workflow-step reveal d3" data-step="3"><div class="step-top"><span>VERIFY</span><b>04</b></div><h3 data-zh="把验收留在最后" data-en="Finish with verification">把验收留在最后</h3><p data-zh="复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。" data-en="Recompute, test counterexamples, check leakage and boundaries. If evidence is thin, say so.">复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。</p><div class="step-visual"><div class="mini-verify"><i>✓</i><i>✓</i><i>!</i></div></div></article>
+  <section class="topics section-shell" id="topics" aria-labelledby="topics-title">
+    <div class="section-heading reveal"><div><span class="section-kicker">WORKED EXAMPLES / 03</span><h2 id="topics-title" data-zh="从一份示范开始" data-en="Explore a worked example">从一份示范开始</h2></div><p data-zh="看样本如何筛选、交班记录如何核对、阈值如何改变分组。" data-en="Do not just read the conclusion. Follow the sample flow, sentence labels, and confusion matrix, then recompute the result.">看样本如何筛选、交班记录如何核对、阈值如何改变分组。</p></div>
+    <div class="topics-grid">
+      <a class="topic-card reveal" href="app.html#/topics/nhanes-description"><span class="topic-no">TOPIC 01 / DATA</span><h3 data-zh="分母、权重与一张描述表" data-en="Denominators, weights, one table">分母、权重与一张描述表</h3><p data-zh="合成示例中，12 人接受访谈，为什么只有 9 人进入分析？" data-en="Why do only 9 of 12 synthetic records enter the analysis?">合成示例中，12 人接受访谈，为什么只有 9 人进入分析？</p><div class="topic-visual flow-visual" aria-hidden="true"><div><span data-zh="12　访谈" data-en="12 · Interview">12　访谈</span></div><div><span data-zh="10　完成检查" data-en="10 · Exam">10　完成检查</span></div><div><span data-zh="9　血压有效" data-en="9 · Valid BP">9　血压有效</span></div></div><span class="topic-link"><span data-zh="打开数据专题" data-en="Open data topic">打开数据专题</span> ↗</span></a>
+      <a class="topic-card reveal d1" href="app.html#/topics/sbar"><span class="topic-no">TOPIC 02 / SBAR</span><h3 data-zh="一句口语交班变成 SBAR" data-en="From spoken handover to SBAR">一句口语交班变成 SBAR</h3><p data-zh="逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。" data-en="Check negation, missing information, and SBAR slots without turning “I think” into fact.">逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。</p><div class="topic-visual sbar-visual" aria-hidden="true"><div class="sbar-line"><i>S</i><span><span data-zh="交接当前情况" data-en="Current situation">交接当前情况</span></span></div><div class="sbar-line"><i>B</i><span><span data-zh="保留已知背景" data-en="Known background">保留已知背景</span></span></div><div class="sbar-line"><i>A</i><span><span data-zh="区分事实与判断" data-en="Facts vs assessment">区分事实与判断</span></span></div><div class="sbar-line"><i>R</i><span><span data-zh="请求核对给药记录" data-en="Check the medication log">请求核对给药记录</span></span></div></div><span class="topic-link"><span data-zh="打开逐句核验" data-en="Open sentence check">打开逐句核验</span> ↗</span></a>
+      <a class="topic-card reveal d2" href="app.html#/topics/lung-nodule-check"><span class="topic-no">TOPIC 03 / MODEL</span><h3 data-zh="肺结节模型，阈值怎样改变分组？" data-en="Thresholds, splits, model checks">肺结节模型，阈值怎样改变分组？</h3><p data-zh="用 20 条合成评分对比两个阈值。下图取 0.50。" data-en="Compare two thresholds on 20 synthetic scores. Shown at 0.50.">用 20 条合成评分对比两个阈值。下图取 0.50。</p><div class="topic-visual matrix-visual" aria-hidden="true"><div class="matrix"><span></span><span>Pred +</span><span>Pred −</span><span>True +</span><span class="hit">6</span><span class="miss">2</span><span>True −</span><span class="miss">4</span><span class="hit">8</span></div></div><span class="topic-link"><span data-zh="打开模型验收" data-en="Open model check">打开模型验收</span> ↗</span></a>
     </div>
   </section>
 
@@ -481,12 +547,17 @@ body{font-size:16px}
     </div>
   </section>
 
-  <section class="topics section-shell" id="topics" aria-labelledby="topics-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">VERIFIABLE TOPICS / 03</span><h2 id="topics-title" data-zh="三篇可以当场验收的专题。" data-en="Three topics you can verify on the spot.">三篇可以当场验收的专题。</h2></div><p data-zh="不只读结论。跟着样本流转、逐句标注和混淆矩阵，自己把结果复算一遍。" data-en="Do not just read the conclusion. Follow the sample flow, sentence labels, and confusion matrix, then recompute the result.">不只读结论。跟着样本流转、逐句标注和混淆矩阵，自己把结果复算一遍。</p></div>
-    <div class="topics-grid">
-      <a class="topic-card reveal" href="app.html#/topics/nhanes-description"><span class="topic-no">TOPIC 01 / DATA</span><h3 data-zh="分母、权重与一张描述表" data-en="Denominators, weights, one table">分母、权重与一张描述表</h3><p data-zh="从 12→10→9 的样本流转，看懂加权与未加权为什么不能混用。" data-en="Follow a 12→10→9 sample flow and see why weighted and unweighted means cannot be mixed.">从 12→10→9 的样本流转，看懂加权与未加权为什么不能混用。</p><div class="topic-visual flow-visual" aria-hidden="true"><span class="flow-node">12</span><span class="flow-arrow">→</span><span class="flow-node">10</span><span class="flow-arrow">→</span><span class="flow-node">9</span></div><span class="topic-link"><span data-zh="打开数据专题" data-en="Open data topic">打开数据专题</span> ↗</span></a>
-      <a class="topic-card reveal d1" href="app.html#/topics/sbar"><span class="topic-no">TOPIC 02 / SBAR</span><h3 data-zh="一句口语交班变成 SBAR" data-en="From spoken handover to SBAR">一句口语交班变成 SBAR</h3><p data-zh="逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。" data-en="Check negation, missing information, and SBAR slots without turning “I think” into fact.">逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。</p><div class="topic-visual sbar-visual" aria-hidden="true"><div class="sbar-line"><i>S</i><span><mark>没有</mark>明确给药记录</span></div><div class="sbar-line"><i>B</i><span>既往史待确认</span></div><div class="sbar-line"><i>A</i><span>信息不足，不能下结论</span></div><div class="sbar-line"><i>R</i><span>请求核对医嘱与时间</span></div></div><span class="topic-link"><span data-zh="打开逐句核验" data-en="Open sentence check">打开逐句核验</span> ↗</span></a>
-      <a class="topic-card reveal d2" href="app.html#/topics/lung-nodule-check"><span class="topic-no">TOPIC 03 / MODEL</span><h3 data-zh="阈值、分组与预测模型验收" data-en="Thresholds, splits, model checks">阈值、分组与预测模型验收</h3><p data-zh="用同一批评分复算混淆矩阵；患者级交叉时应立即停止。" data-en="Recompute a confusion matrix from one set of scores; stop when patients cross splits.">用同一批评分复算混淆矩阵；患者级交叉时应立即停止。</p><div class="topic-visual matrix-visual" aria-hidden="true"><div class="matrix"><span></span><span>Pred +</span><span>Pred −</span><span>True +</span><span class="hit">18</span><span class="miss">02</span><span>True −</span><span class="miss">03</span><span class="hit">27</span></div></div><span class="topic-link"><span data-zh="打开模型验收" data-en="Open model check">打开模型验收</span> ↗</span></a>
+  <div class="signal-strip" aria-label="证据工作流" data-zh-aria="证据工作流" data-en-aria="Evidence workflow"><div class="signal-track">
+    <span><b>01</b><span class="signal-text"><span data-zh="问题" data-en="Question">问题</span><small data-zh="人群、干预、结局先定下来" data-en="Fix population, intervention, outcome">人群、干预、结局先定下来</small></span></span><span><b>02</b><span class="signal-text"><span data-zh="来源" data-en="Source">来源</span><small data-zh="指南、原文、数据分开标注" data-en="Label guidelines, papers, data apart">指南、原文、数据分开标注</small></span></span><span><b>03</b><span class="signal-text"><span data-zh="抽取" data-en="Extract">抽取</span><small data-zh="只留能回到原文的字段" data-en="Keep only what maps back">只留能回到原文的字段</small></span></span><span><b>04</b><span class="signal-text"><span data-zh="验收" data-en="Verify">验收</span><small data-zh="复算、反例、边界逐项过" data-en="Recompute, test counterexamples">复算、反例、边界逐项过</small></span></span>
+  </div></div>
+
+  <section class="workflow section-shell" aria-labelledby="workflow-title">
+    <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title" data-zh="四步完成一次可复核的 AI 协作。" data-en="Four steps for a reviewable AI collaboration.">四步完成一次可复核的 AI 协作。</h2></div><p data-zh="每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。" data-en="Each step states its input, output, and stop condition. Execution and review stay separate, and final approval remains human.">每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。</p></div>
+    <div class="workflow-grid">
+      <article class="workflow-step reveal" data-step="0"><div class="step-top"><span>ASK</span><b>01</b></div><h3 data-zh="先把问题说清楚" data-en="Frame the question">先把问题说清楚</h3><p data-zh="人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。" data-en="Population, intervention, outcome, time window. If the question is vague, stop and add constraints.">人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。</p><div class="step-visual"><div class="mini-query"><i></i><span>PICO / research question</span></div></div></article>
+      <article class="workflow-step reveal d1" data-step="1"><div class="step-top"><span>SOURCE</span><b>02</b></div><h3 data-zh="让来源排成队" data-en="Line up the sources">让来源排成队</h3><p data-zh="指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。" data-en="Guidelines, papers, datasets, and teaching notes stay distinct. A working link is not a reuse licence.">指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。</p><div class="step-visual"><div class="mini-sources"><i></i><i></i><i></i></div></div></article>
+      <article class="workflow-step reveal d2" data-step="2"><div class="step-top"><span>EXTRACT</span><b>03</b></div><h3 data-zh="只抽取能回到原文的内容" data-en="Extract only what maps back">只抽取能回到原文的内容</h3><p data-zh="字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。" data-en="Keep fields, units, denominators, and missingness side by side. Never invent what the source omits.">字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。</p><div class="step-visual"><div class="mini-extract"><i></i><i></i><i></i><i></i></div></div></article>
+      <article class="workflow-step reveal d3" data-step="3"><div class="step-top"><span>VERIFY</span><b>04</b></div><h3 data-zh="把验收留在最后" data-en="Finish with verification">把验收留在最后</h3><p data-zh="复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。" data-en="Recompute, test counterexamples, check leakage and boundaries. If evidence is thin, say so.">复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。</p><div class="step-visual"><div class="mini-verify"><i>✓</i><i>✓</i><i>!</i></div></div></article>
     </div>
   </section>
 
@@ -553,8 +624,10 @@ body{font-size:16px}
   function updateLedgerCount(){var visible=ledgerRows.filter(function(row){return !row.classList.contains("is-hidden")}).length;var note=document.querySelector(".ledger-note");if(note)note.textContent=(en?visible+" ENTRIES SHOWN":"显示 "+visible+" 项")+" / 2026-12-03"}
   ledgerButtons.forEach(function(button){button.addEventListener("click",function(){var filter=button.dataset.ledgerFilter;ledgerButtons.forEach(function(btn){btn.setAttribute("aria-pressed",String(btn===button))});ledgerRows.forEach(function(row){row.classList.toggle("is-hidden",filter!=="all"&&row.dataset.ledgerGroup!==filter)});updateLedgerCount()})});
 
+  const demoToggle = document.querySelector(".demo-toggle");
+  if (demoToggle) demoToggle.addEventListener("click", () => demoToggle.setAttribute("aria-expanded", String(demoToggle.getAttribute("aria-expanded") !== "true")));
   var form=document.getElementById("med-home-search");
-  if(form)form.addEventListener("submit",function(event){event.preventDefault();var query=form.querySelector("input").value.trim();location.href="app.html#/library"+(query?"?q="+encodeURIComponent(query):"")});
+  if(form)form.addEventListener("submit",function(event){event.preventDefault();var query=form.querySelector("input").value.trim();location.href="app.html#/search"+(query?"?q="+encodeURIComponent(query):"")});
 
   var COMMANDS=[
     {icon:"L",zh:"统一学习中心",en:"Learning center",descZh:"任务地图 · 动态示范 · 课程",descEn:"Task map · live demos · courses",href:"app.html#/roadmap",keys:"learn 学习 课程 示范 零基础"},
@@ -566,16 +639,16 @@ body{font-size:16px}
     {icon:"06",zh:"科研协作复盘",en:"Research collaboration",descZh:"版本 · 断点 · 冷启动交接",descEn:"Versions · checkpoints · cold-start handover",href:"app.html#/distill",keys:"distill 协作 复盘 泄漏 agent 项目 交接"},
     {icon:"T1",zh:"分母、权重与一张描述表",en:"Denominators, weights, one table",descZh:"可验收专题 · 数据",descEn:"Verifiable topic · data",href:"app.html#/topics/nhanes-description",keys:"nhanes 权重 分母 数据"},
     {icon:"T2",zh:"一句口语交班变成 SBAR",en:"From spoken handover to SBAR",descZh:"可验收专题 · 逐句核验",descEn:"Verifiable topic · sentence check",href:"app.html#/topics/sbar",keys:"sbar 交班 否定句"},
-    {icon:"T3",zh:"阈值、分组与预测模型验收",en:"Thresholds, splits, model checks",descZh:"可验收专题 · 模型核对",descEn:"Verifiable topic · model check",href:"app.html#/topics/lung-nodule-check",keys:"lung 肺结节 混淆矩阵 阈值"},
+    {icon:"T3",zh:"肺结节模型，阈值怎样改变分组？",en:"Thresholds, splits, model checks",descZh:"可验收专题 · 模型核对",descEn:"Verifiable topic · model check",href:"app.html#/topics/lung-nodule-check",keys:"lung 肺结节 混淆矩阵 阈值"},
     {icon:"LIB",zh:"全站资源总库",en:"Resource library",descZh:"49 张资源卡 · 135 条入口",descEn:"49 resource cards · 135 entries",href:"app.html#/library",keys:"library 资料 资源 指南"},
     {icon:"API",zh:"数据库与接口",en:"Databases & APIs",descZh:"109 个接口 · 27 套模板",descEn:"109 APIs · 27 templates",href:"app.html#/toolkit",keys:"api 数据库 接口 代码 python r"}
   ];
   var dialog=document.getElementById("commandDialog"),commandInput=document.getElementById("commandInput"),commandResults=document.getElementById("commandResults"),commandIndex=0,commandMatches=[];
-  function renderCommands(){var q=commandInput.value.trim().toLowerCase();commandMatches=COMMANDS.filter(function(item){return !q||[item.zh,item.en,item.descZh,item.descEn,item.keys].join(" ").toLowerCase().includes(q)}).sort(function(a,b){var at=(en?a.en:a.zh).toLowerCase(),bt=(en?b.en:b.zh).toLowerCase();return Number(bt.includes(q))-Number(at.includes(q))});commandIndex=0;if(!commandMatches.length){commandResults.innerHTML='<div class="command-empty">'+(en?"No matching entry":"没有匹配的入口")+'</div>';return}commandResults.innerHTML=commandMatches.map(function(item,i){return '<button type="button" class="command-result'+(i===0?' is-active':'')+'" data-command-index="'+i+'" role="option"><span class="result-icon">'+item.icon+'</span><span><b>'+(en?item.en:item.zh)+'</b><small>'+(en?item.descEn:item.descZh)+'</small></span><em>↵</em></button>'}).join("");commandResults.querySelectorAll("[data-command-index]").forEach(function(btn){btn.addEventListener("click",function(){location.href=commandMatches[Number(btn.dataset.commandIndex)].href})})}
+  function renderCommands(){var q=commandInput.value.trim().toLowerCase();commandMatches=COMMANDS.filter(function(item){return !q||[item.zh,item.en,item.descZh,item.descEn,item.keys].join(" ").toLowerCase().includes(q)}).sort(function(a,b){var at=(en?a.en:a.zh).toLowerCase(),bt=(en?b.en:b.zh).toLowerCase();return Number(bt.includes(q))-Number(at.includes(q))});if(q)commandMatches.unshift({icon:"↗",zh:"搜索全站",en:"Search all sections",descZh:"文章、专题、资源、模板与课程",descEn:"Articles, examples, resources, code and courses",href:"app.html#/search?q="+encodeURIComponent(commandInput.value.trim())});commandIndex=0;if(!commandMatches.length){commandResults.innerHTML='<div class="command-empty">'+(en?"No matching entry":"没有匹配的入口")+'</div>';return}commandResults.innerHTML=commandMatches.map(function(item,i){return '<button type="button" class="command-result'+(i===0?' is-active':'')+'" data-command-index="'+i+'" role="option"><span class="result-icon">'+item.icon+'</span><span><b>'+(en?item.en:item.zh)+'</b><small>'+(en?item.descEn:item.descZh)+'</small></span><em>↵</em></button>'}).join("");commandResults.querySelectorAll("[data-command-index]").forEach(function(btn){btn.addEventListener("click",function(){location.href=commandMatches[Number(btn.dataset.commandIndex)].href})})}
   function openCommands(){renderCommands();if(!dialog.open)dialog.showModal();setTimeout(function(){commandInput.focus()},0)}
   document.querySelectorAll("[data-command-open]").forEach(function(btn){btn.addEventListener("click",openCommands)});
   commandInput.addEventListener("input",renderCommands);
-  commandInput.addEventListener("keydown",function(event){if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();if(!commandMatches.length)return;commandIndex=(commandIndex+(event.key==="ArrowDown"?1:-1)+commandMatches.length)%commandMatches.length;commandResults.querySelectorAll("[data-command-index]").forEach(function(btn,i){btn.classList.toggle("is-active",i===commandIndex)});commandResults.querySelectorAll("[data-command-index]")[commandIndex].scrollIntoView({block:"nearest"})}else if(event.key==="Enter"&&commandMatches[commandIndex]){event.preventDefault();location.href=commandMatches[commandIndex].href}});
+  commandInput.addEventListener("keydown",function(event){if(event.isComposing)return;if(event.key==="Escape"){event.preventDefault();dialog.close();return}if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();if(!commandMatches.length)return;commandIndex=(commandIndex+(event.key==="ArrowDown"?1:-1)+commandMatches.length)%commandMatches.length;commandResults.querySelectorAll("[data-command-index]").forEach(function(btn,i){btn.classList.toggle("is-active",i===commandIndex)});commandResults.querySelectorAll("[data-command-index]")[commandIndex].scrollIntoView({block:"nearest"})}else if(event.key==="Enter"&&commandMatches[commandIndex]){event.preventDefault();location.href=commandMatches[commandIndex].href}});
   document.addEventListener("keydown",function(event){if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openCommands()}});
   dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close()});
 

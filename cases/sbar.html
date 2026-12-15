@@ -1757,7 +1757,7 @@ body.med-page .shell{display:block;max-width:none}
 /* ================= Claude-inspired warm skin ================= */
 :root{
   color-scheme:light;
-  --sans:"Inter","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,"SimSun",serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --bg:#FAF9F5; --surface:#FFFFFF; --bg2:#F0EEE6; --side:#F3F1E9;
@@ -4583,8 +4583,180 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
   .theme-agent-scene-section .scene-role-strip{border-block:0}
   .theme-agent-scene-section .scene-role{border-right:0;border-bottom:1px solid var(--line)}
 }
+.demo-toggle{display:none}
 
-.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}</style>
+/* Readable theme colours and editorial previews shared by both entrances. */
+html:not([data-theme="dark"]) .evidence-home,html:not([data-theme="dark"]) .site-header{--os-coral:#a33e22;--os-muted:#505e55;--ew-coral:#a33e22;--ew-muted:#505e55}
+html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--os-muted:#adbaaf;--ew-muted:#adbaaf}
+.evidence-home .hero .hero-lead{max-width:34em;margin:16px 0 20px;font-size:16px;line-height:1.75}
+.evidence-home .hero .command-search{margin-top:12px}
+.evidence-home .hero .command-search input{font-size:16px}
+.evidence-home .hero .command-search input::placeholder{color:inherit;opacity:.73}
+.evidence-home .hero .command-search:focus-within{outline:3px solid #38826d;outline-offset:3px}
+.evidence-home .hero .task-row a{min-height:42px}
+.evidence-home .hero .hero-stats{margin-top:22px}
+.evidence-home .hero .hero-stats span{font-size:13px}
+.evidence-home .topics .topic-card{display:flex;flex-direction:column;padding:22px;gap:0;min-width:0;border-radius:12px}
+.evidence-home .topics .topic-card h3{font-size:21px;line-height:1.45;margin:12px 0 8px}
+.evidence-home .topics .topic-card p{flex:1;font-size:15px;line-height:1.7;margin:0 0 14px}
+.evidence-home .topics .topic-visual{height:154px;min-height:154px;margin:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:5px;border:0;border-radius:7px;padding:14px}
+.evidence-home .topics .flow-visual{background:#dcece2;align-items:start;gap:6px}
+.evidence-home .topics .flow-visual div{color:#fff;background:#1c574b;padding:5px 11px;text-align:left;font-size:13px;font-weight:600;line-height:1.6;border-radius:2px}
+.evidence-home .topics .flow-visual div:nth-child(1){width:100%}
+.evidence-home .topics .flow-visual div:nth-child(2){width:83.33%}
+.evidence-home .topics .flow-visual div:nth-child(3){width:75%}
+.evidence-home .topics .sbar-visual{background:#f3e5d8;color:#493324;align-items:stretch}
+.evidence-home .topics .sbar-visual .sbar-line{display:flex;gap:9px;font-size:13px;line-height:1.35;margin:0;padding:0;color:#493324;align-items:center}
+.evidence-home .topics .sbar-line i{background:#903d23;color:white;min-width:23px;height:23px;display:grid;place-items:center}
+.evidence-home .topics .matrix-visual{background:#192f3a;color:#ebf6fb}
+.evidence-home .topics .matrix{width:100%;max-width:236px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.evidence-home .topics .matrix span{color:#e0edf0;background:transparent;font-size:12px;border:0;display:grid;place-items:center;height:29px;padding:0}
+.evidence-home .topics .matrix .hit,.evidence-home .topics .matrix .miss{font-size:17px;background:#b8e4d9;color:#123b30}
+.evidence-home .topics .matrix .miss{background:#ffd3ba;color:#62301c}
+.evidence-home .topics .topic-link{margin:13px 0 0;font-size:14px;position:static;align-self:flex-start}
+.evidence-home .topics .topic-visual::before,.evidence-home .topics .topic-visual::after{display:none}
+.evidence-home .product-footer a{color:#d6f85a;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.evidence-home .topic-card:focus-visible,.evidence-home a:focus-visible{outline:3px solid #328273;outline-offset:2px}
+.evidence-home .topics.section-shell{padding-top:34px}
+.evidence-home .topics .section-heading{margin-bottom:18px}
+.command-result small{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .evidence-home .hero{padding-top:26px;padding-bottom:20px;gap:18px}
+  .evidence-home .hero #hero-title{font-size:clamp(26px,7.7vw,36px);line-height:1.25;margin:14px 0}
+  .evidence-home .hero .hero-lead{font-size:15px;margin:10px 0 14px}
+  .evidence-home .hero .hero-stats{display:none}
+  .evidence-home .hero .task-row{gap:6px;flex-wrap:wrap}
+  .evidence-home .hero .task-row a{padding:8px;gap:5px}
+  .evidence-home .hero .task-row a span{display:none}
+  .evidence-home .hero .command-search{padding:6px 7px;gap:6px}
+  .evidence-home .hero .command-search input{font-size:15px}
+  .evidence-home .hero .command-search button{padding:0 11px}
+  .evidence-home .hero .hero-product{display:none}
+  .evidence-home .hero .demo-toggle{display:flex;justify-content:space-between;align-items:center;background:#163c32;color:#fff;width:100%;padding:12px 16px;border:none;border-radius:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]+.hero-product{display:block}
+  .evidence-home .hero .demo-toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+  .evidence-home .topics.section-shell{padding-top:18px}
+  .evidence-home .topics .section-heading{gap:6px;margin-bottom:13px}
+  .evidence-home .topics .section-heading h2{font-size:24px;margin:6px 0}
+  .evidence-home .topics .section-heading p{display:none}
+  .evidence-home .topics .topic-card{padding:17px}
+}
+
+/* Direct entry pages: put the matched material first. */
+.theme-index .sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.theme-index .theme-subnav .theme-subnav-cta{border-radius:6px}
+html:not([data-theme="dark"]) .evidence-home .hero #hero-title .line>span{color:#12211c}
+html[data-theme="dark"] .evidence-home .hero #hero-title .line>span{color:#eff2ed}
+
+.search-page.has-query .wf-head>p,.search-page.has-query .page-label,.search-page.has-query .search-chips,.search-page.has-query .search-form>label{display:none}
+.search-page.has-query .wf-head{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.search-page.has-query .wf-head h1{font-size:24px;margin:9px 0}
+.search-page.has-query .search-form{padding:0;margin:10px 0 12px;border:0}
+.search-page .search-line{display:flex;flex-direction:row;gap:6px}
+.search-page .search-line button{width:auto;min-height:44px;padding:0 15px}
+.search-page .search-line input{min-width:0;width:0;font-size:16px}
+.search-page .search-summary{overflow-wrap:anywhere;font-size:14px}
+.search-page .search-types{margin-bottom:12px}
+.search-page .search-type,.search-page .search-type span,.search-page .search-chips a,.search-page .search-result small,.search-page .sr-type,.search-page .med-breadcrumb{color:var(--txt)}
+.search-page .search-type.on{background:var(--txt);color:var(--bg)}
+.search-page .search-type.on span{color:inherit}
+.search-page .search-result{border-inline-start:4px solid transparent;overflow-wrap:anywhere}
+.search-page .search-result[data-result-type="topic"]{border-color:#418870}
+.search-page .search-result[data-result-type="recipe"]{border-color:#bc643a}
+.search-page .search-result:hover,.search-page .search-result:focus-visible{border-color:var(--txt)}
+.search-page .search-result p{font-size:15px;line-height:1.75}
+.search-page .search-result b{font-size:18px}
+.search-page .search-result small{font-size:13px}
+.med-directory.filtering .library-directory,.med-directory.filtering .med-library-intro>p,.med-directory.filtering .directory-metrics{display:none}
+.med-directory .med-library-intro>p[style]{color:#c3d3c9!important}
+.med-directory .med-toolbar{flex-flow:row wrap;align-items:center;gap:12px}
+.med-directory .med-toolbar a{text-decoration:underline;color:var(--txt)}
+.med-directory .med-toolbar [hidden]{display:none}
+.lh-open article.course-selected{outline:3px solid #408d73;outline-offset:3px}
+.toolkit .tk-pillar span.short-label,#recipe-picker{display:none}
+.toolkit.recipe-mode .lab-intro,.toolkit.recipe-mode #tk-cookbook{padding:0;margin:0;border:0;box-shadow:none;background:transparent}
+.toolkit.recipe-mode .lab-intro::before,.toolkit.recipe-mode .lab-intro::after,.toolkit.recipe-mode .lab-intro>:not(.tk-pillars),.toolkit.recipe-mode #tk-cookbook>.lab-head{display:none}
+.toolkit.recipe-mode .lab-intro h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.toolkit.recipe-mode .tk-pillars{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toolkit.recipe-mode .tk-pillar{width:auto;min-height:40px;min-width:0;flex:1;margin:0;padding:7px;border-radius:7px;border:1px solid var(--rule);color:var(--txt);background:var(--surface);text-align:center}
+.toolkit.recipe-mode .tk-pillar[aria-pressed=true]{color:#fff;background:#185344}
+.toolkit.recipe-mode .tk-pillar>*{display:none}
+.toolkit.recipe-mode .tk-pillar .short-label{display:block;font:600 14px/1.4 var(--sans);color:inherit;margin:0}
+.toolkit.recipe-mode .tk-cook-tools{margin:0 0 12px}
+.sample-file{display:grid;gap:7px;margin:14px 0;padding:14px 16px;background:var(--surface);border-left:3px solid #408d73;overflow-wrap:anywhere;font-size:14px;line-height:1.65}
+.sample-file a,.sample-file a:visited{color:var(--txt);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+#main :is(.forest-scroll,pre,.res-table,.theme-subnav button,.tk-cook-nav button,a,input):focus-visible{outline:3px solid #00846b;outline-offset:-3px}
+#main .reader-jump>span{color:var(--txt);font-size:11px}
+@media(max-width:900px){
+  .toolkit.recipe-mode #recipe-picker{display:block;background:var(--surface);color:var(--txt);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:0 0 12px;width:100%;font:600 14px/1.5 var(--sans);cursor:pointer}
+  .toolkit.recipe-mode #tk-cookbook:not(.browsing) :is(.tk-cook-tools,.tk-cook-nav){display:none}
+  .toolkit.recipe-mode .tk-cook{grid-template-columns:minmax(0,1fr)}
+  .toolkit.recipe-mode .tk-cook-view{min-width:0;padding:14px}
+  .toolkit.recipe-mode .tk-cook-head{display:block}
+  .toolkit.recipe-mode .tk-cook-head h3{margin:0 0 8px;font-size:21px;line-height:1.4}
+  .toolkit.recipe-mode .tk-cook-meta>div{padding:10px 12px;overflow-wrap:anywhere}
+  .toolkit.recipe-mode .tk-cook-meta{gap:6px}
+  .toolkit.recipe-mode .tk-pillar{padding:7px 3px}
+  .toolkit.recipe-mode .tk-pillar .short-label{font-size:13px}
+  .theme-index .theme-hero{padding:18px;gap:12px}
+  .theme-index .theme-hero .theme-hero-copy h1{font-size:27px;margin:6px 0}
+  .theme-index .theme-hero-lead{font-size:14px;line-height:1.65;margin:6px 0}
+  .theme-index .theme-hero-meta{display:none}
+  .theme-index .theme-hero-question{padding:12px}
+  .theme-index .theme-hero-question h2{font-size:17px;line-height:1.5;margin:4px 0}
+  .theme-index .theme-rail,.theme-index .theme-subnav{margin:9px 0}
+  .theme-index #theme-articles{padding-top:12px;margin-top:8px}
+  .theme-index #theme-articles .theme-directory-group{padding:10px 0}
+}
+
+.evidence-home .hero #hero-title .line,.evidence-home .hero #hero-title .line>span{color:inherit;text-wrap:balance}
+.evidence-home .hero #hero-title em{color:#993c22}
+[data-theme="dark"] .evidence-home .hero #hero-title em{color:#ffad8a}
+.evidence-home .hero .task-row a{justify-content:center;font-size:13px}
+.evidence-home .hero .task-row{width:100%}
+.evidence-home .hero .topic-visual,.evidence-home .topics .sbar-line span{color:#3a2a1d}
+.evidence-home .topics .sbar-line span{background:#fff8ee;border-color:#e5d2c2}
+@media(max-width:760px){
+  .evidence-home .hero .task-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .evidence-home .hero .task-row a{padding:9px 2px;white-space:normal;text-align:center}
+  .evidence-home .hero .demo-toggle{font-size:14px}
+}
+
+html:not([data-theme="dark"]) .search-page :is(.search-summary,.search-result p,.wf-head p,.search-form label){color:#44524b}
+html:not([data-theme="dark"]) .search-page .search-result b{color:#195043}
+html[data-theme="dark"] .search-page :is(.search-summary,.search-result p,.wf-head p,.search-form label){color:#bccbc4}
+html[data-theme="dark"] .search-page .search-result b{color:#c4f2de}
+.toolkit.recipe-mode .tk-pillars .tk-pillar{display:flex;align-items:center;justify-content:center;box-shadow:none;transform:none}
+.toolkit.recipe-mode .tk-pillar[aria-pressed="true"] .short-label{color:white}
+.toolkit.recipe-mode .tk-pillars{border-radius:0;background:none}
+.med-directory .callout.note>b{color:var(--txt)}
+html:not([data-theme="dark"]) :is(.theme-index .page-label,.theme-section-head i,.tk-cook-meta>div>span,.tk-cook-nav button small,.tk-guide summary,.tk-cook-head .chip){color:#913b20}
+html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.theme-subnav .is-active){background:#145345;color:white}
+.theme-index .theme-rail a,.theme-index .theme-subnav .theme-subnav-cta{flex:none;min-width:max-content;white-space:nowrap}
+.theme-index .theme-rail a{flex-grow:1}
+@media(max-width:900px){
+  .theme-index .theme-hero{padding:0;gap:0}
+  .theme-index .theme-hero-copy{padding:12px 15px}
+  .theme-index .theme-hero-copy .page-label{letter-spacing:.04em;line-height:1.4;font-size:10px}
+  .theme-index .theme-hero-question{padding:12px 15px}
+  .theme-index .theme-subnav{flex-wrap:wrap;position:static;gap:2px 5px}
+  .theme-index .theme-subnav button,.theme-index .theme-subnav .theme-subnav-cta{padding:9px 7px;font-size:12px;line-height:1.3}
+  .theme-index .theme-directory-group-head{padding-bottom:6px}
+  .theme-index #theme-articles .theme-section-head p{display:none}
+}
+
+.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}.static-page .reader-rail-nav a,.static-page .reader-jump a{display:block;padding:8px 10px;font-size:14px;line-height:1.55;color:#185244;text-underline-offset:3px}
+.static-page .reader-jump a{white-space:nowrap}
+.static-page .reader-jump>div{overflow:auto;display:flex;flex-wrap:wrap}
+.static-page .reader-flow section:target{border-left:3px solid #397661;padding-left:14px}
+.static-page .static-foot a,.static-page .script-page a{text-decoration:underline;text-underline-offset:3px}
+.static-page .script-page{max-width:860px;margin:auto;padding:26px 18px}
+.static-page .script-page h1{font:700 clamp(23px,4vw,34px)/1.35 var(--serif);margin:0 0 12px}
+.static-page .script-page .codewrap{overflow:auto}
+.static-page .script-download{display:inline-block;margin:10px 0;padding:12px 18px;color:white;background:#164b40;border-radius:6px}
+.static-page .script-page .tk-cook-meta{overflow-wrap:anywhere}
+@media(max-width:760px){.static-page .script-page .tk-cook-meta{display:block}}
+</style>
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← 医学 AI 分享站</span></a><span>教学与沟通 · SBAR</span><a href="../app.html#/search?q=SBAR">检索相关材料</a></header>
@@ -4605,17 +4777,17 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
   </aside>
       </div>
     </header>
-    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><button aria-current="location" type="button" data-reader-target="sec-problem" class="is-active">01 问题</button><button type="button" data-reader-target="sec-materials">02 材料来源</button><button type="button" data-reader-target="sec-workflow">03 完整流程</button><button type="button" data-reader-target="sec-method">04 方法解释</button><button type="button" data-reader-target="sec-results">05 成果与图表</button><button type="button" data-reader-target="sec-quality">06 质量说明</button><button type="button" data-reader-target="sec-sources">07 来源</button><button type="button" data-reader-target="reader-section-8">08 相关阅读</button></div></nav>
+    <nav class="reader-jump" aria-label="跳转到章节"><span>JUMP TO</span><div data-reader-jump=""><a href="#sec-problem">01 · 问题</a><a href="#sec-materials">02 · 材料来源</a><a href="#sec-workflow">03 · 完整流程</a><a href="#sec-method">04 · 方法解释</a><a href="#sec-results">05 · 成果与图表</a><a href="#sec-quality">06 · 质量说明</a><a href="#sec-sources">07 · 来源</a><a href="#reader-section-8">08 · 相关阅读</a></div></nav>
     <div class="reader-layout">
       <aside class="reader-rail" aria-label="本文阅读地图"><div class="reader-rail-inner">
-    <div class="reader-rail-label"><span>READING MAP</span><b data-reader-position="">01 / 08</b></div>
-    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><button aria-current="location" type="button" data-reader-target="sec-problem" class="is-active"><i>01</i><span>问题</span></button><button type="button" data-reader-target="sec-materials"><i>02</i><span>材料来源</span></button><button type="button" data-reader-target="sec-workflow"><i>03</i><span>完整流程</span></button><button type="button" data-reader-target="sec-method"><i>04</i><span>方法解释</span></button><button type="button" data-reader-target="sec-results"><i>05</i><span>成果与图表</span></button><button type="button" data-reader-target="sec-quality"><i>06</i><span>质量说明</span></button><button type="button" data-reader-target="sec-sources"><i>07</i><span>来源</span></button><button type="button" data-reader-target="reader-section-8"><i>08</i><span>相关阅读</span></button></nav>
-    <div class="reader-progress"><div><span>阅读进度</span><b data-reader-percent="">0%</b></div><i aria-hidden="true"><em></em></i></div>
-    <p>每个结论，都要能回到材料、字段或验收条件。</p>
+
+    <nav class="reader-rail-nav" data-reader-nav="" aria-label="章节导航"><a href="#sec-problem">01 · 问题</a><a href="#sec-materials">02 · 材料来源</a><a href="#sec-workflow">03 · 完整流程</a><a href="#sec-method">04 · 方法解释</a><a href="#sec-results">05 · 成果与图表</a><a href="#sec-quality">06 · 质量说明</a><a href="#sec-sources">07 · 来源</a><a href="#reader-section-8">08 · 相关阅读</a></nav>
+
+
   </div></aside>
       <div class="reader-flow">
         <section data-reader-index="1" class="blk reader-section in is-active" id="sec-problem"><h2 id="toc-0"><i>01</i>问题</h2><p>护理学生要在交班案例中说明一名虚构术后患者的当前情况，但记录同时包含既往病史、正常指标、变更医嘱和未核实信息。难点不是写全，而是分清“已知、未知、请求”。</p></section><section data-reader-index="2" class="blk reader-section in" id="sec-materials"><h2 id="toc-1"><i>02</i>材料来源</h2><p>输入是一份虚构记录，结构大致如下：</p>
-<div class="res-table"><table aria-label="记录片段 / 性质 / 交班时怎么用"><thead><tr><th>记录片段</th><th>性质</th><th>交班时怎么用</th></tr></thead><tbody>
+<div tabindex="0" class="res-table"><table aria-label="记录片段 / 性质 / 交班时怎么用"><thead><tr><th>记录片段</th><th>性质</th><th>交班时怎么用</th></tr></thead><tbody>
 <tr><td>“术后第 2 天，切口疼痛 NRS 4 分”</td><td>当班观察</td><td>进 S 段</td></tr>
 <tr><td>“昨日 15:00 白班交接，疼痛 NRS 2 分”</td><td>历史信息</td><td>进 B 段，注明来源</td></tr>
 <tr><td>“夜间未再给药”（夜班记录未写）</td><td>未核实</td><td>标待确认，不写成事实</td></tr>
@@ -4627,7 +4799,7 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
 <li>把记录没提供的药物、过敏、关键生命体征列为缺口，不猜。</li>
 <li>R 段每条写清谁做、何时做、谁确认。</li>
 </ol>
-<pre class="res-pre">【S 现状】3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。
+<pre tabindex="0" class="res-pre">【S 现状】3 床，男，72 岁，术后第 2 天，今晨主诉切口疼痛 NRS 4 分。
 （虚构教学情境，无真实身份信息）
 【B 背景】昨日 15:00 由白班交接，当时疼痛 NRS 2 分，已按医嘱镇痛；
           夜间未再给药[待确认：夜班记录未写]。
@@ -4635,10 +4807,10 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
           体温 37.8 ℃[已测]，是否与疼痛相关[未判断]。
 【R 建议】① 请白班复核夜间镇痛执行情况；
           ② 若 NRS ≥4 持续，联系主管医师评估；
-          ③ 下一次评估时间：今日 14:00[我负责确认]。<button aria-label="复制代码" aria-live="polite" class="doc-copy-button" type="button">复制</button></pre></section><section data-reader-index="4" class="blk reader-section in" id="sec-method"><h2 id="toc-3"><i>04</i>方法解释</h2><p>SBAR 的价值在于把“说清楚”变成可检查的结构：S 只写当下，B 只写相关背景，A 只写观察与已做的判断，R 只写请求。四段混在一起，接收方就得自己拆。</p>
+          ③ 下一次评估时间：今日 14:00[我负责确认]。</pre></section><section data-reader-index="4" class="blk reader-section in" id="sec-method"><h2 id="toc-3"><i>04</i>方法解释</h2><p>SBAR 的价值在于把“说清楚”变成可检查的结构：S 只写当下，B 只写相关背景，A 只写观察与已做的判断，R 只写请求。四段混在一起，接收方就得自己拆。</p>
 <p>未知项必须留在稿子里。省略未知项，接收方会默认“已处理”，这是交班最常见的信息损失方式。</p>
 <div class="callout note"><b>判断交班是否合格</b><p>念完只需对方回答一个问题：“哪一项要我现在接手？”如果答不出来，说明 R 段写的是感想不是请求。</p></div></section><section data-reader-index="5" class="blk reader-section in" id="sec-results"><h2 id="toc-4"><i>05</i>成果与图表</h2><p>交付三样：四段交班稿、原文定位表（每条信息对应记录哪一句）、未确认事项清单。长度可以调整，但不能为了固定字数丢失重要信息。</p>
-<div class="res-table"><table aria-label="未确认事项 / 为什么重要 / 向谁确认"><thead><tr><th>未确认事项</th><th>为什么重要</th><th>向谁确认</th></tr></thead><tbody>
+<div tabindex="0" class="res-table"><table aria-label="未确认事项 / 为什么重要 / 向谁确认"><thead><tr><th>未确认事项</th><th>为什么重要</th><th>向谁确认</th></tr></thead><tbody>
 <tr><td>夜间是否给药</td><td>影响疼痛评估与后续医嘱</td><td>夜班护士/带教</td></tr>
 <tr><td>过敏史</td><td>记录未提供</td><td>病历与患者本人</td></tr>
 <tr><td>完整生命体征</td><td>只有体温一项</td><td>护理记录</td></tr>
@@ -4663,15 +4835,15 @@ body.reader-page .med-reader{max-width:1280px;padding:20px 28px 96px}
 </ul>
 <p class="src-note">核验层次：SBAR 结构按官方教学资源记录；案例与稿件为构造。</p></section>
         <section data-reader-index="8" id="reader-section-8" class="blk reader-section in"><h2 id="toc-7"><i>08</i>相关阅读</h2><div class="medv-rel"><a href="../app.html#/communication/record-fact-plan-unknown"><b>病历中的事实、计划与未报告 →</b><span>同样的“计划≠已做”，换成门诊记录。</span></a><a href="../app.html#/communication/ai-note-errors"><b>AI 临床记录：定位遗漏、添加与否定词错误 →</b><span>当记录由系统生成，错误类型会更隐蔽。</span></a></div></section>
-        <section class="article-handoff"><span>读完接着做</span>
-    <a href="../app.html#/toolkit?r=r21"><b>R21 · <span>21 · 问卷反向计分、维度得分与 Cronbach α</span></b><small>复制代码，按验收卡核对</small></a>
-    <a href="../app.html#/library/sources?q=SBAR"><b>核对原始来源</b><small><span>SBAR</span> · 资料总表</small></a>
+        <section class="article-handoff"><span>继续查证</span>
+    <a href="../app.html#/topics/sbar"><b>逐句核验交班稿</b><small>对照原句、否定词和待核实信息</small></a>
+    <a href="../app.html#/library/sources?q=SBAR"><b>核对原始来源</b><small>SBAR</small></a>
   </section>
         <nav class="page-foot" aria-label="接着看"><div class="pf-ctx"><span>当前</span> 教学与健康沟通 · 病例与交班 · 第 2 / 9</div>
           <div class="pf-links"><a class="pf-a prev" href="../app.html#/communication/course-evaluation">← 怎样评价一门医学课程的学习成果</a><a class="pf-a next" href="../app.html#/communication/record-fact-plan-unknown">病历中的事实、计划与未报告 →</a><a class="pf-a" href="../app.html#/communication">回到 <span>教学与健康沟通</span></a></div></nav>
       </div>
     </div>
   </article></main>
-<footer class="static-foot"><p>这是发布前预生成的静态正文，禁用 JavaScript 也能阅读。完整筛选、模板复制与跨栏目检索在<a href="../app.html#/communication/sbar-handover">主站</a>。</p><p><a href="/med-ai-handbook/cases/sbar.html">规范链接</a> · 页面生成 2026-12-09 · 内容核查 2026-12-04 · 模板与来源以原站为准</p></footer>
+<footer class="static-foot"><p>本页支持无脚本阅读。需要筛选、复制或检索时，请打开<a href="../app.html#/communication/sbar-handover">主站</a>。</p><p><a href="https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html">规范链接</a> · 页面生成 2026-12-15 · 内容核查 2026-12-04 · 模板与来源以原站为准</p></footer>
 </body>
 </html>

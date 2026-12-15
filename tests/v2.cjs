@@ -122,6 +122,49 @@ const types = [...sbar.document.querySelectorAll('.search-result')].map(x => x.d
 assert.ok(types.includes('article') && types.includes('topic') && types.includes('source'), 'SBAR spans article/topic/source');
 assert.equal(render('#/search?q=SBAR&type=topic').document.querySelectorAll('.search-result').length, 1, 'type filter works');
 
+/* Release gates for search fidelity, link targets and script-free reading. */
+for (const [term, href] of [
+  ['问卷', '#/toolkit?r=r21'], ['Questionnaire', '#/toolkit?r=r21'],
+  ['Multiple imputation', '#/toolkit?r=r16'], ['Forest plot', '#/evidence/systematic-review-forest'],
+  ['Data leakage', '#/distill/prediction-project-postmortem'],
+  ['肺结节', '#/topics/lung-nodule-check'], ['Lung nodule', '#/topics/lung-nodule-check']
+]) {
+  const r = render('#/search?q=' + encodeURIComponent(term));
+  assert.equal(r.document.querySelector('.search-result').getAttribute('href'), href, term);
+}
+const literal = 'A < B & "quoted" > C';
+const summary = render('#/search?q=' + encodeURIComponent(literal)).document.querySelector('#search-count');
+assert.ok(summary.textContent.includes(literal));
+assert.equal(summary.children.length, 0);
+assert.equal(sbar.document.querySelector('.search-type.on span').textContent, '3');
+const courseLinks = [...render('#/search?type=course').document.querySelectorAll('.search-result')].map(a => a.getAttribute('href'));
+assert.equal(new Set(courseLinks).size, 9);
+for (const link of courseLinks) {
+  assert.ok(render(link).document.getElementById('course-' + link.split('course=')[1]));
+}
+for (const f of ['cases/sbar.html','cases/forest.html','toolkit/r21.html']) {
+  const page = parseHTML(fs.readFileSync(path.join(root,f),'utf8')).document;
+  assert.equal(page.querySelectorAll('script,button').length, 0, f);
+  if (f.startsWith('cases/')) {
+    const links = page.querySelectorAll('[data-reader-nav] a');
+    assert.ok(links.length >= 7);
+    for (const link of links) assert.ok(page.getElementById(link.getAttribute('href').slice(1)), f);
+  } else {
+    const download = page.querySelector('a[download="r21.R"]');
+    assert.equal(Buffer.from(download.getAttribute('href').split(',')[1], 'base64').toString(), fs.readFileSync(path.join(root,'toolkit/r21.R'),'utf8').replace(/\r\n/g,'\n'));
+  }
+}
+for (const id of ['r19','r21']) {
+  const ctx = setup().context;
+  const sample = vm.runInContext('RECIPE_SAMPLES.' + id, ctx);
+  const code = vm.runInContext('TOOLKIT_RECIPES.find(r=>r.id==="' + id + '").code',ctx);
+  assert.equal(fs.readFileSync(path.join(root,'toolkit',sample.file),'utf8').replace(/\r\n/g,'\n'),sample.rows);
+  assert.equal(fs.readFileSync(path.join(root,'toolkit',id+'.R'),'utf8').replace(/\r\n/g,'\n'),code);
+  assert.ok(code.includes(sample.file));
+  if (id==='r19') assert.match(code,/complete\.cases[\s\S]*paired = TRUE/);
+  if (id==='r21') assert.match(sample.rows,/^q1,q2,q3,q4,q5/);
+}
+
 /* 4. Article preview and handoff. */
 const articles = vm.runInContext('Object.values(MED_ARTICLES).map(a => ({theme:a.theme,slug:a.slug}))', setup().context);
 for (const a of articles) {

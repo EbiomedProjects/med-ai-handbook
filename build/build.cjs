@@ -49,14 +49,55 @@ const pages = [
   {route: '#/toolkit?r=r21', file: 'toolkit/r21.html', title: '模板 21 · 问卷反向计分、维度得分与 Cronbach α', kicker: '数据库、接口与科研工具 · 模板', desc: '问卷反向计分、维度得分与 Cronbach α 的可复制代码、运行输入和验收卡。', image: 'share-r21.svg', imagePng: 'share-r21.png'}
 ];
 
+// The offline files come from the same template data as the live downloads.
+const samples = q("RECIPE_SAMPLES");
+const sampleFiles = [];
+fs.mkdirSync(path.join(root, "toolkit"), {recursive:true});
+for (const [id, sample] of Object.entries(samples)) {
+  const recipe = q("TOOLKIT_RECIPES").find(r => r.id === id);
+  for (const [name, data] of [[sample.file, sample.rows], [id + ".R", recipe.code]]) {
+    const file = "toolkit/" + name;
+    fs.writeFileSync(path.join(root,file), data);
+    sampleFiles.push(file);
+  }
+}
+
+function readingContent(page) {
+  const {document} = render(page.route);
+  const main = document.querySelector("#main");
+  if (page.file === "toolkit/r21.html") {
+    const view = main.querySelector("#tk-cook-view");
+    view.querySelector(".tk-cook-head h3").remove();
+    view.querySelector(".codebar").remove();
+    view.querySelector(".sample-file a").setAttribute("href", samples.r21.file);
+    // file:// browsers may navigate to a local .R file instead of downloading it.
+    const script64 = Buffer.from(q('TOOLKIT_RECIPES.find(r => r.id === "r21").code')).toString('base64');
+    main.innerHTML = `<article class="script-page"><h1>${esc(page.title)}</h1>
+      <a class="script-download" download="r21.R" href="data:text/plain;charset=utf-8;base64,${script64}">下载 R 脚本 ↓</a>
+      ${view.innerHTML}</article>`;
+  } else {
+    // Anchors remain operable with scripting disabled. Drop live progress indicators.
+    main.querySelectorAll("[data-reader-target]").forEach(button => {
+      const id = button.getAttribute("data-reader-target");
+      if (!document.getElementById(id)) throw new Error("Missing reader section " + id);
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = button.textContent.replace(/^(\d{2})\s*/, "$1 · ");
+      button.replaceWith(link);
+    });
+    main.querySelectorAll(".reader-rail-label, .reader-rail-inner>p, .reader-rail-progress, .reader-progress").forEach(el=>el.remove());
+  }
+  main.querySelectorAll("button").forEach(button => button.remove());
+  main.querySelectorAll("a").forEach(link => {
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#/")) link.setAttribute("href", "../app.html" + href);
+  });
+  return main.innerHTML.replace(/^[ \t]+$/gm, '').replace(/src="assets\//g, 'src="../assets/').replace(/href="assets\//g, 'href="../assets/');
+}
+
 const generated = [];
 for (const page of pages) {
-  const r = render(page.route);
-  let main = r.document.querySelector('#main').innerHTML;
-  main = main.replace(/href="#\//g, 'href="../app.html#/').replace(/href="#(?=[^/])/g, 'href="#').replace(/src="assets\//g, 'src="../assets/').replace(/href="assets\//g, 'href="../assets/');
-  // Remove app-only controls that have no handler without the full application.
-  main = main.replace(/<button[^>]*data-copy[^>]*>[\s\S]*?<\/button>/g, '');
-  if (page.file.indexOf('toolkit/') === 0) main = main.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, '<h1>' + esc(page.title) + '</h1>');
+  const main = readingContent(page);
   const title = page.title;
   const canonical = 'https://ebiomedprojects.github.io/med-ai-handbook/' + page.file;
   const shell = `<!doctype html>
@@ -77,12 +118,23 @@ for (const page of pages) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/${page.imagePng || page.image}">
 <style>${css}
-.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}</style>
+.static-bar{display:flex;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid #d9d3c6;background:#faf8f5;font:13px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;flex-wrap:wrap}.static-bar a{color:#141413;text-decoration:none;border-bottom:1px solid #b8b2a6}.static-bar span{color:#6f6a5e}.static-bar a:last-child{margin-left:auto;color:#8a241b}.static-brand{display:inline-flex;align-items:center;gap:8px}.static-brand span{color:#141413;border:0}.static-brand svg{width:26px;height:26px;flex:none}.static-foot{max-width:1120px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #d9d3c6;color:#6f6a5e;font:12px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif}.static-foot a{color:#8a241b}@media(max-width:640px){.static-bar{padding:10px 14px;gap:8px;font-size:11.5px}.static-bar a:last-child{margin-left:0}.static-foot{padding:16px 14px 28px}}.static-page .reader-rail-nav a,.static-page .reader-jump a{display:block;padding:8px 10px;font-size:14px;line-height:1.55;color:#185244;text-underline-offset:3px}
+.static-page .reader-jump a{white-space:nowrap}
+.static-page .reader-jump>div{overflow:auto;display:flex;flex-wrap:wrap}
+.static-page .reader-flow section:target{border-left:3px solid #397661;padding-left:14px}
+.static-page .static-foot a,.static-page .script-page a{text-decoration:underline;text-underline-offset:3px}
+.static-page .script-page{max-width:860px;margin:auto;padding:26px 18px}
+.static-page .script-page h1{font:700 clamp(23px,4vw,34px)/1.35 var(--serif);margin:0 0 12px}
+.static-page .script-page .codewrap{overflow:auto}
+.static-page .script-download{display:inline-block;margin:10px 0;padding:12px 18px;color:white;background:#164b40;border-radius:6px}
+.static-page .script-page .tk-cook-meta{overflow-wrap:anywhere}
+@media(max-width:760px){.static-page .script-page .tk-cook-meta{display:block}}
+</style>
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← ${esc('医学 AI 分享站')}</span></a><span>${esc(page.kicker)}</span><a href="../app.html#/search?q=${encodeURIComponent(page.kicker.split('·').pop().trim())}">检索相关材料</a></header>
 <main id="main">${main}</main>
-<footer class="static-foot"><p>这是发布前预生成的静态正文，禁用 JavaScript 也能阅读。完整筛选、模板复制与跨栏目检索在<a href="../app.html#${page.route.replace(/^#/, '')}">主站</a>。</p><p><a href="${canonical.replace('https://ebiomedprojects.github.io', '')}">规范链接</a> · 页面生成 ${buildDate} · 内容核查 2026-12-04 · 模板与来源以原站为准</p></footer>
+<footer class="static-foot"><p>本页支持无脚本阅读。需要筛选、复制或检索时，请打开<a href="../app.html#${page.route.replace(/^#/, '')}">主站</a>。</p><p><a href="${canonical}">规范链接</a> · 页面生成 ${buildDate} · 内容核查 ${page.file === "toolkit/r21.html" ? "2026-12-15" : "2026-12-04"} · 模板与来源以原站为准</p></footer>
 </body>
 </html>`;
   const out = path.join(root, page.file);
@@ -103,7 +155,7 @@ for (const [image, title, desc] of shares) {
 }
 
 /* Search index: same fields the browser uses, no raw patient text. */
-const index = q('crossIndex().map(x => ({type:x.type,title:x.title,href:x.href,summary:x.summary,meta:x.meta}))');
+const index = q('crossIndex().map(x => ({type:x.type,title:x.title,href:x.href,summary:x.summary,meta:x.meta,alias:x.alias,extra:x.extra}))');
 fs.writeFileSync(path.join(root, 'search-index.json'), JSON.stringify({ generatedAt: buildDate, count: index.length, items: index }, null, 1) + '\n');
 
 /* Sitemap: only real, crawlable URLs. Hash routes are ignored by search engines, so they stay out. */
@@ -114,7 +166,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n');
 
 /* Offline manifest; the ZIP itself is produced by build/offline.ps1. */
-const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', ...pages.map(p => p.file), ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
+const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
 fs.mkdirSync(path.join(root, 'offline'), { recursive: true });
 fs.writeFileSync(path.join(root, 'offline', 'manifest.json'), JSON.stringify({ generatedAt: buildDate, files: offlineFiles }, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'offline', 'README.txt'), '断网阅读包：解压后打开 index.html。若浏览器限制本地脚本，请用本地静态服务器打开；完整交互见 app.html。\n');
