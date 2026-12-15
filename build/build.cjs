@@ -39,6 +39,14 @@ const stripHash = s => s.replace(/^#\//, '');
 
 const app = setup('#/');
 const q = expr => vm.runInContext(expr, app.context);
+// Keep the lightweight and full landing pages in sync.
+const litePath = path.join(root, 'index.html');
+const liteSource = fs.readFileSync(litePath, 'utf8');
+const journalRegion = /<!-- journal:start -->[\s\S]*?<!-- journal:end -->/;
+if (!journalRegion.test(liteSource)) throw new Error('Missing homepage markers');
+const landing = q('journalHome(true)');
+fs.writeFileSync(litePath, liteSource.replace(journalRegion, () =>
+  '<!-- journal:start -->\n' + landing + '\n<!-- journal:end -->'));
 const articles = q('Object.values(MED_ARTICLES).map(a => ({slug:a.slug,theme:a.theme,title:a.title,question:a.question,outcome:a.outcome}))');
 const themes = q('MED_THEMES.map(t => ({id:t.id,name:t.name,no:t.no,lead:t.lead}))');
 const topics = q('TOPIC_META.map(m => ({id:m.id,title:m.title[0],theme:m.theme}))');
@@ -130,6 +138,7 @@ for (const page of pages) {
 .static-page .script-page .tk-cook-meta{overflow-wrap:anywhere}
 @media(max-width:760px){.static-page .script-page .tk-cook-meta{display:block}}
 </style>
+<link rel="stylesheet" href="../assets/journal.css">
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← ${esc('医学 AI 分享站')}</span></a><span>${esc(page.kicker)}</span><a href="../app.html#/search?q=${encodeURIComponent(page.kicker.split('·').pop().trim())}">检索相关材料</a></header>
@@ -166,7 +175,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n');
 
 /* Offline manifest; the ZIP itself is produced by build/offline.ps1. */
-const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
+const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', 'assets/journal.css', 'assets/cover-lung.webp', 'assets/handover.webp', 'assets/sample.svg', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
 fs.mkdirSync(path.join(root, 'offline'), { recursive: true });
 fs.writeFileSync(path.join(root, 'offline', 'manifest.json'), JSON.stringify({ generatedAt: buildDate, files: offlineFiles }, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'offline', 'README.txt'), '断网阅读包：解压后打开 index.html。若浏览器限制本地脚本，请用本地静态服务器打开；完整交互见 app.html。\n');

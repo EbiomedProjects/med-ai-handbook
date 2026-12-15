@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <rect width="180" height="180" fill="#dbe5da"/>
+  <defs>
+    <path id="person" d="M0-17a6 6 0 1 0 .1 0M-11 15v-9c0-13 22-13 22 0v9Z" stroke="#275954" stroke-width="1.5"/>
+    <g id="row"><use href="#person" x="36"/><use href="#person" x="72"/><use href="#person" x="108"/><use href="#person" x="144"/></g>
+    <filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <g fill="#275954"><use href="#row" y="47"/><use href="#row" y="91"/><use href="#person" x="36" y="135"/></g>
+  <g fill="none"><use href="#person" x="72" y="135"/><use href="#person" x="108" y="135"/><use href="#person" x="144" y="135"/></g>
+  <rect width="100%" height="100%" filter="url(#grain)" opacity=".2"/>
+</svg>

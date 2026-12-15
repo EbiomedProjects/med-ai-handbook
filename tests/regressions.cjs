@@ -55,7 +55,7 @@ assert.equal(actions.length, 3);
 assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=r1']);
 const topics = [...app.document.querySelectorAll('.topic-card')];
 assert.equal(topics.length, 3);
-assert.deepEqual(topics.map(a => a.getAttribute('href')), ['#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check']);
+assert.deepEqual(topics.map(a => a.getAttribute('href')), ['#/topics/lung-nodule-check', '#/topics/nhanes-description', '#/topics/sbar']);
 assert.equal(app.document.querySelectorAll('[data-console-tab]').length, 3);
 assert.ok(app.document.getElementById('commandDialog'));
 

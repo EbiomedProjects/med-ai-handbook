@@ -262,7 +262,7 @@ async function main() {
     await cdp.send('Page.navigate', { url: origin + '/index.html?v=documentation-v4-20261209' });
     await wait(900);
     const lite = await cdp.eval(`({h1:document.querySelector('#main h1')?.textContent||'',rows:document.querySelectorAll('.theme-directory-row').length,atlas:Boolean(document.querySelector('.atlas-map')),cw:document.documentElement.clientWidth,sw:document.documentElement.scrollWidth,search:getComputedStyle(document.querySelector('.command-trigger'),'::before').content})`);
-    assert.match(lite.h1, /医学 AI 文档/, 'lite homepage states the documentation purpose');
+    assert.match(lite.h1, /肺结节预测模型/, 'lite homepage features the lung nodule case');
     assert.equal(lite.rows, 6, 'lite homepage keeps six themes as a directory');
     assert.equal(lite.atlas, false, 'lite homepage removes the decorative atlas');
     assert.ok(lite.sw <= lite.cw, 'lite homepage has no horizontal overflow at ' + width + 'px');

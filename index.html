@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="医学 AI 分享站 · 医学 AI 文档与项目协作手册">
 <meta name="twitter:description" content="六个医学主题、31 篇完整正文、135 条资料入口、109 个数据库接口与 27 套可跑代码。">
 <meta name="twitter:image" content="https://ebiomedprojects.github.io/med-ai-handbook/assets/share-home.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312211c'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23d6f85a'/%3E%3Cpath d='M24 49H40' stroke='%23d6f85a' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318364f'/%3E%3Cpath d='M15 47V18L32 35L49 18V47' fill='none' stroke='%23f1eee5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='35' r='4.6' fill='%23f7d5ad'/%3E%3Cpath d='M24 49H40' stroke='%23f7d5ad' stroke-width='2.6' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -47,7 +47,6 @@ button,input{font:inherit}
 button{cursor:pointer}
 ::selection{background:var(--os-acid);color:#12211c}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--os-coral);outline-offset:3px}
-.scroll-progress{position:fixed;z-index:300;left:0;top:0;width:0;height:3px;background:linear-gradient(90deg,var(--os-coral),var(--os-acid));box-shadow:0 0 18px rgba(214,248,90,.55)}
 .site-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:24px;height:72px;padding:0 max(24px,calc((100vw - 1320px)/2));border-bottom:1px solid var(--os-line);background:color-mix(in srgb,var(--os-paper) 88%,transparent);backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:transparent;box-shadow:4px 4px 0 var(--os-acid);overflow:visible}
@@ -62,183 +61,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .command-trigger kbd{padding:2px 6px;border:1px solid var(--os-line);border-radius:5px;color:var(--os-muted);font:500 10px/1.4 var(--os-mono)}
 .icon-btn{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--os-line);border-radius:10px;background:var(--os-panel);color:var(--os-ink);font-size:13px;font-weight:700}
 .lang-btn{height:38px;padding:0 12px;border:1px solid var(--os-line);border-radius:10px;background:var(--os-panel);color:var(--os-ink);font:700 11px/1 var(--os-mono)}
-.evidence-home{position:relative;overflow:clip;background:var(--os-paper)}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:48px;max-width:1320px;min-height:760px;margin:auto;padding:82px 24px 74px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(circle at 1px 1px,var(--os-line) 1px,transparent 0);background-size:26px 26px;mask-image:linear-gradient(90deg,#000,transparent 72%);opacity:.5}
-.hero::after{content:"";position:absolute;z-index:-1;right:-160px;top:40px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(214,248,90,.24),rgba(159,216,182,.12) 42%,transparent 70%);filter:blur(10px)}
-.hero-copy{position:relative;z-index:2;min-width:0}
-.issue-line{display:flex;align-items:center;gap:14px;margin-bottom:28px;color:var(--os-dim);font:600 10.5px/1.4 var(--os-mono);letter-spacing:.14em;text-transform:uppercase}
-.issue-line i{width:34px;height:1px;background:var(--os-coral)}
-.issue-line span:last-child{color:var(--os-muted)}
-.hero h1{margin:0;font:650 clamp(48px,4.5vw,68px)/1.08 var(--os-serif);letter-spacing:-.055em}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
-.hero h1 .line>span{display:block;animation:lineUp .9s var(--os-ease) both}
-.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
-.hero h1 em{position:relative;color:var(--os-coral);font-style:normal;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.18em;z-index:-1;background:var(--os-acid);transform:rotate(-1.5deg)}
-.hero-lead{max-width:610px;margin:26px 0 0;color:var(--os-dim);font-size:17px;line-height:1.85;text-wrap:pretty}
-.hero-lead b{color:var(--os-ink);font-weight:650}
-.command-search{display:flex;align-items:center;gap:10px;max-width:640px;margin-top:30px;padding:8px 8px 8px 18px;border:1px solid var(--os-line-strong);border-radius:16px;background:var(--os-panel);box-shadow:var(--os-shadow-sm);transition:transform .25s,border-color .25s,box-shadow .25s}
-.command-search:focus-within{transform:translateY(-2px);border-color:var(--os-coral);box-shadow:0 20px 44px -26px rgba(242,100,69,.55)}
-.search-glyph{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--os-dim);border-radius:50%;color:var(--os-dim);font:700 12px/1 var(--os-mono)}
-.command-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--os-ink);font-size:15px}
-.command-search input::placeholder{color:var(--os-muted)}
-.command-search button{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;border:0;border-radius:11px;background:var(--os-ink);color:var(--os-paper);font-size:13px;font-weight:700;transition:.2s}
-.command-search button:hover{background:var(--os-coral);color:#fff;transform:translateX(2px)}
-.task-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.task-row a{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--os-line);border-radius:999px;color:var(--os-dim);font-size:12px;transition:.2s}
-.task-row a span{color:var(--os-coral);font:700 10px/1 var(--os-mono)}
-.task-row a:hover{border-color:var(--os-ink);color:var(--os-ink);transform:translateY(-1px)}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px;margin-top:34px;padding-top:22px;border-top:1px solid var(--os-line)}
-.hero-stats div+div{padding-left:18px;border-left:1px solid var(--os-line)}
-.hero-stats strong{display:block;font:600 32px/1 var(--os-serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.hero-stats span{display:block;margin-top:7px;color:var(--os-muted);font-size:11.5px}
-.hero-product{position:relative;z-index:2;min-width:0;perspective:1400px}
-.product-window{position:relative;overflow:hidden;border:1px solid rgba(214,248,90,.24);border-radius:22px;background:var(--os-dark);color:var(--os-on-dark);box-shadow:0 50px 100px -50px rgba(7,16,13,.85);transform:rotate(-2deg);animation:productIn 1s .18s var(--os-ease) both}
-.product-window::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 8%,rgba(214,248,90,.12),transparent 34%),linear-gradient(120deg,rgba(255,255,255,.03),transparent 40%)}
-.product-bar{position:relative;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid rgba(243,241,231,.12);color:var(--os-on-dark-dim);font:500 10px/1.3 var(--os-mono);letter-spacing:.08em}
-.product-bar .live{display:inline-flex;align-items:center;gap:7px;color:var(--os-acid)}
-.product-bar .live i{width:6px;height:6px;border-radius:50%;background:var(--os-acid);box-shadow:0 0 0 5px rgba(214,248,90,.1);animation:pulse 2.4s infinite}
-.product-query{position:relative;padding:20px 20px 16px}
-.product-query small{display:block;margin-bottom:8px;color:var(--os-on-dark-dim);font:500 9.5px/1.3 var(--os-mono);letter-spacing:.12em}
-.product-query strong{display:block;font:600 18px/1.55 var(--os-serif);color:#fff}
-.product-tabs{position:relative;display:flex;gap:4px;padding:0 16px;border-bottom:1px solid rgba(243,241,231,.12)}
-.product-tabs button{position:relative;padding:9px 10px;border:0;background:transparent;color:var(--os-on-dark-dim);font:600 10.5px/1.3 var(--os-mono);letter-spacing:.04em}
-.product-tabs button[aria-selected="true"]{color:var(--os-acid)}
-.product-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--os-acid)}
-.console-panels{position:relative;min-height:286px;padding:16px}
-.console-panel{display:none;animation:panelIn .35s var(--os-ease)}
-.console-panel.is-active{display:block}
-.source-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid rgba(243,241,231,.12);border-radius:11px;background:rgba(255,255,255,.035)}
-.source-card+.source-card{margin-top:8px}
-.source-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:rgba(214,248,90,.12);color:var(--os-acid);font:700 9px/1 var(--os-mono)}
-.source-card b{display:block;color:#fff;font-size:12px;line-height:1.45}
-.source-card small{display:block;margin-top:2px;color:var(--os-on-dark-dim);font-size:10px}
-.evidence-badge{padding:4px 7px;border-radius:999px;background:rgba(159,216,182,.13);color:var(--os-mint);font:700 8.5px/1 var(--os-mono);letter-spacing:.06em}
-.evidence-badge.warn{background:rgba(242,100,69,.14);color:#ff9b82}
-.extract-table{width:100%;border-collapse:collapse;font-size:11px}
-.extract-table th{padding:8px;border-bottom:1px solid rgba(243,241,231,.16);color:var(--os-on-dark-dim);text-align:left;font:600 9px/1.3 var(--os-mono);letter-spacing:.08em}
-.extract-table td{padding:10px 8px;border-bottom:1px solid rgba(243,241,231,.09);color:#fff}
-.extract-table td:first-child{color:var(--os-on-dark-dim);font-family:var(--os-mono);font-size:9.5px}
-.extract-note{display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 10px;border-radius:9px;background:rgba(139,184,214,.1);color:#b9d8ea;font-size:10px}
-.verify-list{display:grid;gap:8px}
-.verify-item{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 11px;border:1px solid rgba(243,241,231,.12);border-radius:10px;background:rgba(255,255,255,.03)}
-.verify-item i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--os-acid);color:#12211c;font:700 11px/1 var(--os-mono)}
-.verify-item.warn i{background:var(--os-coral);color:#fff}
-.verify-item b{display:block;color:#fff;font-size:11.5px}
-.verify-item small{display:block;color:var(--os-on-dark-dim);font-size:9.5px}
-.verify-item em{color:var(--os-acid);font:700 9px/1 var(--os-mono);font-style:normal}
-.product-footer{position:relative;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid rgba(243,241,231,.12);color:var(--os-on-dark-dim);font:500 9.5px/1.3 var(--os-mono)}
-.product-footer b{color:var(--os-acid);font-weight:600}
-.floating-proof{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:11px 13px;border:1px solid var(--os-line);border-radius:13px;background:var(--os-panel);color:var(--os-ink);box-shadow:var(--os-shadow);animation:float 6s ease-in-out infinite}
-.floating-proof b{display:block;font:650 12px/1.3 var(--os-serif)}
-.floating-proof small{display:block;color:var(--os-muted);font:500 8.5px/1.3 var(--os-mono);letter-spacing:.06em}
-.proof-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--os-acid);color:#12211c;font:700 12px/1 var(--os-mono)}
-.proof-1{left:-34px;bottom:54px;animation-delay:-1s}
-.proof-2{right:-22px;top:44px;animation-delay:-3s}
-.proof-2 .proof-mark{background:var(--os-coral);color:#fff}
-.signal-strip{overflow:hidden;border-top:1px solid rgba(214,248,90,.18);border-bottom:1px solid rgba(214,248,90,.18);background:var(--os-dark);color:var(--os-on-dark)}
-.signal-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
-.signal-track span{display:inline-flex;align-items:center;gap:26px;padding:15px 26px 15px 0;color:var(--os-on-dark-dim);font:600 10.5px/1 var(--os-mono);letter-spacing:.16em;white-space:nowrap}
-.signal-track span::after{content:"✳";color:var(--os-acid);font-size:14px}
-.section-shell{max-width:1320px;margin:auto;padding:96px 24px}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:42px}
-.section-kicker{display:block;margin-bottom:12px;color:var(--os-coral);font:700 10.5px/1.4 var(--os-mono);letter-spacing:.16em;text-transform:uppercase}
-.section-heading h2{margin:0;font:650 clamp(34px,4vw,54px)/1.14 var(--os-serif);letter-spacing:-.04em}
-.section-heading p{max-width:420px;margin:0;color:var(--os-dim);font-size:14px;line-height:1.8}
-.workflow{background:var(--os-dark);color:var(--os-on-dark)}
-.workflow .section-kicker{color:var(--os-acid)}
-.workflow .section-heading p{color:var(--os-on-dark-dim)}
-.workflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.workflow-step{position:relative;min-height:310px;padding:22px;border:1px solid rgba(243,241,231,.13);border-radius:18px;background:rgba(255,255,255,.025);transition:.35s var(--os-ease)}
-.workflow-step.is-active{border-color:rgba(214,248,90,.55);background:rgba(214,248,90,.055);transform:translateY(-6px)}
-.step-top{display:flex;align-items:center;justify-content:space-between;color:var(--os-on-dark-dim);font:600 10px/1 var(--os-mono);letter-spacing:.1em}
-.step-top b{color:var(--os-acid);font:600 38px/1 var(--os-serif);letter-spacing:-.04em}
-.workflow-step h3{margin:34px 0 10px;font:650 20px/1.35 var(--os-serif);color:#fff}
-.workflow-step p{margin:0;color:var(--os-on-dark-dim);font-size:12.5px;line-height:1.75}
-.step-visual{position:relative;height:82px;margin-top:24px;overflow:hidden;border:1px solid rgba(243,241,231,.1);border-radius:11px;background:rgba(0,0,0,.16)}
-.step-visual{display:block}
-.mini-query{position:absolute;left:12px;right:12px;top:18px;padding:9px 10px;border-radius:8px;background:#f3f1e7;color:#12211c;font-size:10px}
-.mini-query i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--os-coral)}
-.mini-sources{position:absolute;inset:16px 12px;display:grid;gap:6px}
-.mini-sources i{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,rgba(214,248,90,.65),rgba(214,248,90,.12));transform-origin:left;animation:grow 2.8s var(--os-ease) infinite}
-.mini-sources i:nth-child(2){animation-delay:.2s;width:82%}.mini-sources i:nth-child(3){animation-delay:.4s;width:64%}
-.mini-extract{position:absolute;inset:14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.mini-extract i{border:1px solid rgba(214,248,90,.22);border-radius:5px;background:rgba(214,248,90,.06)}
-.mini-extract i:nth-child(2){background:rgba(242,100,69,.14);border-color:rgba(242,100,69,.3)}
-.mini-verify{position:absolute;inset:14px 12px;display:flex;align-items:center;justify-content:center;gap:8px}
-.mini-verify i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--os-acid);color:#12211c;font:700 12px/1 var(--os-mono);font-style:normal}
-.mini-verify i:last-child{background:var(--os-coral);color:#fff}
-.atlas{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:64px;align-items:center}
-.atlas-copy p{max-width:430px;margin:20px 0 0;color:var(--os-dim);font-size:14px;line-height:1.85}
-.atlas-detail{position:relative;margin-top:30px;padding:22px;border:1px solid var(--os-line);border-radius:16px;background:var(--os-panel);box-shadow:var(--os-shadow-sm)}
-.atlas-detail .detail-no{color:var(--os-coral);font:700 10px/1 var(--os-mono);letter-spacing:.12em}
-.atlas-detail h3{margin:10px 0 8px;font:650 23px/1.35 var(--os-serif)}
-.atlas-detail p{margin:0;color:var(--os-dim);font-size:13px;line-height:1.75}
-.atlas-detail a{display:inline-flex;align-items:center;gap:10px;margin-top:16px;color:var(--os-ink);font-size:12px;font-weight:700;border-bottom:1px solid var(--os-ink)}
-.atlas-map{position:relative;height:520px;border:1px solid var(--os-line);border-radius:26px;background:radial-gradient(circle at center,rgba(214,248,90,.16),transparent 46%),var(--os-panel);overflow:hidden;box-shadow:var(--os-shadow-sm)}
-.atlas-map::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,var(--os-line) 1px,transparent 0);background-size:22px 22px;mask-image:radial-gradient(circle,#000,transparent 75%);opacity:.55}
-.atlas-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.atlas-lines line{stroke:var(--os-line-strong);stroke-width:1;stroke-dasharray:4 7;animation:dash 18s linear infinite}
-.atlas-lines circle{fill:var(--os-acid);opacity:.7}
-.atlas-center{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:132px;height:132px;border:1px solid var(--os-line-strong);border-radius:50%;background:var(--os-ink);color:var(--os-paper);text-align:center;transform:translate(-50%,-50%);box-shadow:0 0 0 16px rgba(214,248,90,.1)}
-.atlas-center b{display:block;font:650 30px/1 var(--os-serif)}
-.atlas-center span{display:block;margin-top:7px;font:600 8.5px/1.4 var(--os-mono);letter-spacing:.1em}
-.theme-node{position:absolute;display:flex;align-items:center;gap:8px;max-width:180px;padding:9px 12px;border:1px solid var(--os-line);border-radius:999px;background:var(--os-panel);color:var(--os-ink);box-shadow:var(--os-shadow-sm);font-size:11.5px;font-weight:650;transform:translate(-50%,-50%);transition:.25s var(--os-ease)}
-.theme-node i{width:7px;height:7px;border-radius:50%;background:var(--node-color,var(--os-coral));box-shadow:0 0 0 4px color-mix(in srgb,var(--node-color,var(--os-coral)) 18%,transparent)}
-.theme-node:hover,.theme-node.is-active{border-color:var(--os-ink);background:var(--os-ink);color:var(--os-paper);transform:translate(-50%,-50%) scale(1.06)}
-.node-clinical{left:18%;top:24%;--node-color:#f26445}.node-omics{left:48%;top:15%;--node-color:#9fd8b6}.node-imaging{left:79%;top:25%;--node-color:#8bb8d6}.node-evidence{left:82%;top:70%;--node-color:#d6f85a}.node-communication{left:50%;top:84%;--node-color:#d8b36a}.node-distill{left:17%;top:72%;--node-color:#b9a3d6}
-.topics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.topic-card{position:relative;display:flex;flex-direction:column;min-height:430px;padding:24px;border:1px solid var(--os-line);border-radius:22px;background:var(--os-panel);overflow:hidden;box-shadow:var(--os-shadow-sm);transition:.35s var(--os-ease)}
-.topic-card:hover{transform:translateY(-7px);border-color:var(--os-line-strong);box-shadow:var(--os-shadow)}
-.topic-card .topic-no{color:var(--os-coral);font:700 10px/1 var(--os-mono);letter-spacing:.12em}
-.topic-card h3{margin:16px 0 10px;font:650 24px/1.35 var(--os-serif);letter-spacing:-.02em}
-.topic-card p{margin:0;color:var(--os-dim);font-size:13px;line-height:1.75}
-.topic-link{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:700}
-.topic-visual{position:relative;height:170px;margin:24px -24px -24px;border-top:1px solid var(--os-line);background:var(--os-paper-2);overflow:hidden}
-.flow-visual{display:flex;align-items:center;justify-content:center;gap:12px}
-.flow-node{display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--os-line-strong);border-radius:50%;background:var(--os-panel);font:650 20px/1 var(--os-serif)}
-.flow-node:last-child{background:var(--os-ink);color:var(--os-acid);border-color:var(--os-ink)}
-.flow-arrow{color:var(--os-coral);font:700 18px/1 var(--os-mono)}
-.sbar-visual{padding:22px 18px;display:grid;gap:8px;align-content:center}
-.sbar-line{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--os-line);border-radius:8px;background:var(--os-panel);font-size:10px}
-.sbar-line i{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:var(--os-ink);color:var(--os-acid);font:700 8px/1 var(--os-mono);font-style:normal}
-.sbar-line mark{background:rgba(242,100,69,.2);color:var(--os-coral);padding:1px 3px;border-radius:3px}
-.matrix-visual{display:grid;place-items:center}
-.matrix{display:grid;grid-template-columns:24px repeat(2,54px);grid-template-rows:24px repeat(2,54px);gap:4px}
-.matrix span{display:grid;place-items:center;border-radius:6px;background:var(--os-panel);color:var(--os-dim);font:600 10px/1 var(--os-mono)}
-.matrix .hit{background:var(--os-ink);color:var(--os-acid)}.matrix .miss{background:rgba(242,100,69,.22);color:var(--os-coral)}
-.ledger{background:var(--os-paper-2)}
-.ledger-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
-.ledger-filters{display:flex;gap:7px;flex-wrap:wrap}
-.ledger-filters button{padding:8px 13px;border:1px solid var(--os-line);border-radius:999px;background:transparent;color:var(--os-dim);font-size:12px;font-weight:650}
-.ledger-filters button[aria-pressed="true"]{background:var(--os-ink);border-color:var(--os-ink);color:var(--os-paper)}
-.ledger-note{color:var(--os-muted);font:500 10px/1.4 var(--os-mono);letter-spacing:.08em}
-.ledger-table{border-top:1px solid var(--os-line-strong)}
-.ledger-row{display:grid;grid-template-columns:52px minmax(0,1.4fr) minmax(0,1fr) 90px 28px;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--os-line);transition:.2s}
-.ledger-row:hover{background:rgba(255,255,255,.28);padding-left:12px;padding-right:12px}
-[data-theme="dark"] .ledger-row:hover{background:rgba(255,255,255,.03)}
-.ledger-row.is-hidden{display:none}
-.ledger-index{color:var(--os-muted);font:500 10px/1 var(--os-mono)}
-.ledger-row b{display:block;font:650 18px/1.35 var(--os-serif)}
-.ledger-row small{display:block;margin-top:3px;color:var(--os-muted);font-size:11px}
-.ledger-desc{color:var(--os-dim);font-size:12.5px}
-.ledger-count{font:600 24px/1 var(--os-serif);text-align:right;font-variant-numeric:tabular-nums}
-.ledger-arrow{color:var(--os-coral);font:700 18px/1 var(--os-mono)}
-.closing{position:relative;overflow:hidden;background:var(--os-acid);color:#12211c}
-.closing::after{content:"✳";position:absolute;right:-30px;bottom:-140px;color:rgba(18,33,28,.1);font:700 420px/1 var(--os-serif);transform:rotate(12deg)}
-.closing-inner{position:relative;z-index:1;display:flex;align-items:end;justify-content:space-between;gap:32px;max-width:1320px;margin:auto;padding:78px 24px}
-.closing h2{margin:0;font:650 clamp(38px,5vw,68px)/1.1 var(--os-serif);letter-spacing:-.045em}
-.closing p{max-width:420px;margin:0;color:rgba(18,33,28,.72);font-size:14px;line-height:1.8}
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1320px;margin:auto;padding:28px 24px 40px;color:var(--os-muted);font-size:11px}
 .site-footer nav{display:flex;gap:16px}.site-footer a:hover{color:var(--os-ink)}
-.reveal{opacity:1;transform:none}
-body.os-ready .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--os-ease),transform .7s var(--os-ease)}
-body.os-ready .reveal.in{opacity:1;transform:none}
-body.os-ready .reveal.d1{transition-delay:.08s}body.os-ready .reveal.d2{transition-delay:.16s}body.os-ready .reveal.d3{transition-delay:.24s}
-.cursor-glow{position:fixed;left:0;top:0;z-index:0;width:480px;height:480px;margin:-240px 0 0 -240px;pointer-events:none;background:radial-gradient(circle,rgba(214,248,90,.12),rgba(159,216,182,.06) 42%,transparent 70%);opacity:0;transition:opacity .3s;mix-blend-mode:multiply}
-[data-theme="dark"] .cursor-glow{mix-blend-mode:screen;background:radial-gradient(circle,rgba(214,248,90,.08),rgba(139,184,214,.05) 42%,transparent 70%)}
-body.cursor-active .cursor-glow{opacity:1}
 .command-dialog{width:min(620px,calc(100vw - 32px));padding:0;border:1px solid var(--os-line-strong);border-radius:18px;background:var(--os-panel);color:var(--os-ink);box-shadow:0 40px 120px -40px rgba(0,0,0,.6)}
 .command-dialog::backdrop{background:rgba(7,16,13,.55);backdrop-filter:blur(6px)}
 .command-input-row{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--os-line)}
@@ -252,92 +76,6 @@ body.cursor-active .cursor-glow{opacity:1}
 .command-result b{display:block;font-size:12.5px;line-height:1.4}.command-result small{display:block;color:var(--os-muted);font-size:10px}
 .command-result em{color:var(--os-muted);font:500 9px/1 var(--os-mono);font-style:normal}
 .command-empty{padding:28px;color:var(--os-muted);text-align:center;font-size:12px}
-@keyframes lineUp{from{transform:translateY(115%) rotate(2deg)}to{transform:none}}
-@keyframes productIn{from{opacity:0;transform:translateY(26px) rotate(2deg) scale(.96)}to{opacity:1;transform:rotate(-2deg)}}
-@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(214,248,90,0)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes marquee{to{transform:translateX(-50%)}}
-@keyframes grow{0%,100%{transform:scaleX(.72);opacity:.55}50%{transform:scaleX(1);opacity:1}}
-@keyframes dash{to{stroke-dashoffset:-220}}
-@media(max-width:1120px){
-  .site-nav{display:none}.hero{gap:26px;min-height:720px}.hero h1{font-size:clamp(50px,6vw,72px)}.floating-proof{display:none}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas{gap:34px}.atlas-map{height:470px}.theme-node{font-size:10.5px;padding:8px 10px}
-}
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:58px}.hero-copy{max-width:720px}.hero-product{width:min(620px,100%);margin:8px auto 0}.product-window{transform:none;animation-name:panelIn}.hero::after{right:-280px;top:220px}.section-shell{padding:72px 20px}.section-heading{align-items:start;flex-direction:column;gap:16px}.atlas{grid-template-columns:1fr}.atlas-copy{max-width:640px}.atlas-map{height:500px}.topics-grid{grid-template-columns:1fr}.topic-card{min-height:380px}.topic-visual{height:180px}.closing-inner{align-items:start;flex-direction:column}.ledger-row{grid-template-columns:38px minmax(0,1fr) 70px 20px}.ledger-desc{display:none}
-}
-@media(max-width:620px){
-  .site-header{height:62px;padding:0 14px;gap:8px}.brand b{font-size:14px}.brand small{font-size:8px}.brand-mark{width:30px;height:30px}.command-trigger{width:38px;padding:0;justify-content:center}.command-trigger span,.command-trigger kbd{display:none}.header-actions{gap:6px}.icon-btn,.lang-btn{height:36px}.icon-btn{width:36px}.lang-btn{padding:0 9px}
-  .hero{padding:42px 16px 54px;gap:34px}.issue-line{font-size:9px;margin-bottom:20px}.hero h1{font-size:clamp(42px,12vw,58px)}.hero-lead{font-size:15px;margin-top:20px}.command-search{padding-left:13px;margin-top:24px}.command-search button{padding:0 13px}.task-row{gap:6px}.task-row a{font-size:11px;padding:6px 9px}.hero-stats{margin-top:26px;padding-top:18px}.hero-stats div+div{padding-left:10px}.hero-stats strong{font-size:25px}.hero-stats span{font-size:9.5px;line-height:1.4}.product-window{border-radius:17px}.product-query{padding:16px}.product-query strong{font-size:16px}.console-panels{min-height:280px;padding:12px}.source-card{grid-template-columns:30px minmax(0,1fr) auto;padding:9px}.source-icon{width:28px;height:28px}.source-card b{font-size:10.5px}.source-card small{font-size:9px}.evidence-badge{font-size:7.5px}.product-tabs{padding:0 10px}.product-tabs button{font-size:9.5px;padding:9px 8px}
-  .section-shell{padding:58px 16px}.section-heading{margin-bottom:28px}.section-heading h2{font-size:34px}.workflow-grid{grid-template-columns:1fr}.workflow-step{min-height:260px}.workflow-step h3{margin-top:22px}.atlas-map{height:430px;border-radius:20px}.atlas-center{width:104px;height:104px}.atlas-center b{font-size:24px}.theme-node{max-width:128px;padding:7px 8px;font-size:9px;gap:5px}.theme-node i{width:5px;height:5px}.node-clinical{left:20%;top:20%}.node-omics{left:52%;top:12%}.node-imaging{left:80%;top:22%}.node-evidence{left:79%;top:76%}.node-communication{left:48%;top:88%}.node-distill{left:18%;top:77%}.topic-card{padding:20px}.topic-visual{margin:20px -20px -20px}.ledger-toolbar{align-items:start;flex-direction:column}.ledger-row{grid-template-columns:28px minmax(0,1fr) 54px 16px;gap:10px;padding:17px 2px}.ledger-row b{font-size:15px}.ledger-row small{font-size:10px}.ledger-count{font-size:20px}.closing-inner{padding:56px 16px}.site-footer{align-items:start;flex-direction:column;padding:24px 16px 32px}.site-footer nav{flex-wrap:wrap;gap:12px}.cursor-glow{display:none}
-}
-@media(max-width:380px){.hero h1{font-size:39px}.hero-stats strong{font-size:22px}.hero-stats span{font-size:8.8px}.command-search button{font-size:12px}.theme-node{max-width:112px;font-size:8.3px}.atlas-map{height:400px}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.hero h1 .line>span,.product-window,.signal-track,.floating-proof,.mini-sources i,.atlas-lines line,.product-bar .live i{animation:none!important}body.os-ready .reveal{opacity:1!important;transform:none!important;transition:none!important}.cursor-glow{display:none}.workflow-step,.topic-card,.command-search{transition:none!important}
-}
-/* Readability OS v3 · shared with app.html */
-html{scroll-padding-top:84px}
-body{font-size:16px}
-.hero{min-height:700px;padding-top:68px;padding-bottom:62px}
-.hero-lead{font-size:17.5px;line-height:1.85}
-.command-search input{font-size:16px}
-.task-row a{font-size:13px}
-.hero-stats span{font-size:12px}
-.section-shell{padding-block:82px}
-.section-heading p{font-size:15px;line-height:1.85}
-.workflow-step p{font-size:14px;line-height:1.8}
-.atlas-copy p,.atlas-detail p{font-size:14.5px;line-height:1.85}
-.topic-card p{font-size:14.5px;line-height:1.8}
-.ledger-row b{font-size:19px}
-.ledger-row small{font-size:12px}
-.ledger-desc{font-size:14px}
-.closing p{font-size:15px;line-height:1.85}
-.site-footer{font-size:12px}
-@media(max-width:900px){.hero{min-height:0;padding-top:54px}.section-shell{padding-block:70px}}
-@media(max-width:620px){
-  .hero{padding-top:38px;padding-bottom:48px}.hero-lead{font-size:15.5px}.task-row a{font-size:11.5px}.hero-stats span{font-size:10.5px}.section-shell{padding-block:58px}.section-heading p,.workflow-step p,.topic-card p,.atlas-copy p,.atlas-detail p,.closing p{font-size:14px}.ledger-row b{font-size:16px}.ledger-row small{font-size:11px}
-}
-/* Documentation System v4 · documentation landing */
-:root{--ds-max:1240px;--ds-radius:12px}
-.site-header{height:64px;border-bottom-color:var(--os-line);box-shadow:none}
-.hero{grid-template-columns:minmax(0,1.08fr) minmax(420px,.92fr);gap:56px;max-width:var(--ds-max);min-height:0;padding:58px 32px 52px}
-.hero::before{opacity:.28}.hero::after{right:-220px;top:-120px;width:520px;height:520px;opacity:.55}
-.issue-line{margin-bottom:22px;font-size:10.5px;letter-spacing:.1em}
-.hero h1{font-size:clamp(38px,3vw,44px);line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
-.hero-lead{max-width:62ch;margin-top:20px;font-size:17px;line-height:1.85}
-.command-search{max-width:680px;margin-top:26px;border-radius:12px;box-shadow:none}
-.command-search:focus-within{transform:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--os-coral) 18%,transparent)}
-.task-row a{padding:8px 12px;border-radius:8px;background:var(--os-panel)}
-.hero-product{perspective:none}.product-window{transform:none!important;border-radius:14px;box-shadow:0 24px 60px -42px rgba(18,33,28,.55)}
-.floating-proof{display:none}.hero-stats{max-width:680px;margin-top:28px}.hero-stats strong{font-size:30px}.hero-stats span{font-size:12px}
-.signal-strip{border-block:1px solid var(--os-line);background:transparent}
-.signal-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:min(var(--ds-max),calc(100% - 64px));margin:auto;padding:0;animation:none!important}
-.signal-track>span{display:flex;align-items:center;gap:10px;padding:15px 18px;border-right:1px solid var(--os-line);color:var(--os-dim);font-size:13px;font-weight:600;white-space:normal}
-.signal-track>span:last-child{border-right:0}.signal-track span::after{content:none}.signal-track b{color:var(--os-coral);font:700 10px/1 var(--os-mono)}
-.section-shell{width:min(var(--ds-max),100%);margin-inline:auto;padding:72px 32px}
-.section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.52fr);gap:48px;align-items:end;margin-bottom:34px}
-.section-heading h2{font-size:clamp(30px,3vw,40px);line-height:1.2;letter-spacing:-.03em}.section-heading p{max-width:46ch;margin:0;font-size:15px;line-height:1.8}
-.workflow{background:transparent;color:var(--os-ink)}
-.workflow .section-kicker{color:var(--os-coral)}.workflow .section-heading h2{color:var(--os-ink)}.workflow .section-heading p{color:var(--os-dim)}.workflow-step h3{color:var(--os-ink)}.workflow-step p{color:var(--os-dim)}.workflow-step .step-top span{color:var(--os-muted)}
-.workflow-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--os-line-strong)}
-.workflow-step{min-height:0;padding:24px 22px 26px;border:0;border-right:1px solid var(--os-line);border-radius:0;background:transparent;box-shadow:none}
-.workflow-step:last-child{border-right:0}.workflow-step:hover{transform:none;box-shadow:none}.step-top{margin-bottom:18px}.step-top span{font-size:10px;letter-spacing:.1em}.step-top b{font-size:13px;color:var(--os-coral)}
-.workflow-step h3{font:650 19px/1.45 var(--os-sans);letter-spacing:-.01em}.workflow-step p{font-size:14.5px;line-height:1.8}.step-visual{display:none}
-.theme-directory{border-top:1px solid var(--os-line-strong)}
-.atlas{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:48px;align-items:start}.atlas .section-heading{display:block;margin:0;position:sticky;top:96px}.atlas .section-heading p{margin-top:16px}
-.theme-directory-row{display:grid;grid-template-columns:54px minmax(0,1fr) 210px;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--os-line)}
-.theme-directory-no{padding-top:4px;color:var(--os-coral);font:700 12px/1 var(--os-mono)}
-.theme-directory-title{display:inline-block;color:var(--os-ink);font:650 21px/1.4 var(--os-sans);letter-spacing:-.015em}.theme-directory-title:hover{color:var(--os-coral)}
-.theme-directory-main p{max-width:70ch;margin:7px 0 0;color:var(--os-dim);font-size:14.5px;line-height:1.8}
-.theme-directory-meta{display:flex;flex-direction:column;align-items:flex-end;gap:9px;padding-top:3px;color:var(--os-muted);font-size:12.5px}.theme-directory-meta a{color:var(--os-ink);font-weight:650}.theme-directory-meta a:hover{color:var(--os-coral)}
-.topics-grid{gap:20px}.topic-card{min-height:0;padding:22px;border-radius:var(--ds-radius);background:var(--os-panel);box-shadow:none}.topic-card:hover{transform:none;border-color:var(--os-line-strong);box-shadow:0 18px 40px -32px rgba(18,33,28,.4)}
-.topic-card h3{margin:14px 0 9px;font:650 20px/1.45 var(--os-sans);letter-spacing:-.015em}.topic-card p{font-size:14px;line-height:1.8}.topic-visual{min-height:132px;margin-top:18px;border-radius:10px}.topic-link{margin-top:18px}
-.closing{border-top:1px solid var(--os-line);background:transparent;padding:56px 32px 64px}.closing-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:min(var(--ds-max),100%);margin:auto;padding:0}
-.closing-inner h2{color:var(--os-ink);font-size:clamp(30px,3vw,40px);line-height:1.2}.closing-inner p{max-width:56ch;margin:12px 0 0;color:var(--os-dim);font-size:15px;line-height:1.8}
-.closing-actions{display:flex;flex-wrap:wrap;gap:10px;flex:none}.closing-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:650}
-.closing-primary{background:var(--os-ink);color:var(--os-paper)!important}.closing-primary:hover{background:var(--os-coral);color:#fff!important}.closing-secondary{border:1px solid var(--os-line-strong);color:var(--os-ink)!important}.closing-secondary:hover{border-color:var(--os-ink)}
-@media(max-width:1080px){.hero{grid-template-columns:1fr;gap:38px}.hero-product{max-width:760px}.section-heading{grid-template-columns:1fr;gap:14px}.atlas{grid-template-columns:1fr;gap:28px}.atlas .section-heading{position:static}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-step:nth-child(2){border-right:0}.workflow-step:nth-child(-n+2){border-bottom:1px solid var(--os-line)}}
-@media(max-width:720px){.command-trigger::before{content:"⌕";font-size:17px;color:var(--os-dim)}.issue-line span:last-child{display:none}.hero{padding:38px 18px 34px}.hero h1{font-size:clamp(34px,10vw,42px)}.hero-lead{font-size:15.5px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}.hero-stats div:nth-child(3){padding-left:0;border-left:0}.signal-track{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.signal-track>span:nth-child(2){border-right:0}.signal-track>span:nth-child(-n+2){border-bottom:1px solid var(--os-line)}.section-shell{padding:54px 18px}.workflow-grid{grid-template-columns:1fr}.workflow-step,.workflow-step:nth-child(2){border-right:0;border-bottom:1px solid var(--os-line)}.workflow-step:last-child{border-bottom:0}.theme-directory-row{grid-template-columns:38px minmax(0,1fr);gap:8px 14px}.theme-directory-meta{grid-column:2;align-items:flex-start;flex-direction:row;gap:14px;padding-top:0}.topics-grid{grid-template-columns:1fr}.closing{padding:44px 18px 52px}.closing-inner{display:block}.closing-actions{margin-top:24px}}
 /* Audit 2026-12-09 · skip link, mobile nav, strip captions */
 .skip-link{position:fixed;left:0;top:0;z-index:400;padding:10px 16px;border-radius:0 0 10px 0;background:var(--os-ink);color:var(--os-paper);font-size:13px;font-weight:650;transform:translateY(-130%);transition:transform .2s var(--os-ease)}
 .skip-link:focus{transform:none}
@@ -347,102 +85,27 @@ body{font-size:16px}
 .mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--os-line);color:var(--os-ink);font-size:15px;font-weight:650}
 .mobile-nav a:last-child{border-bottom:0}
 .mobile-nav a::after{content:"→";color:var(--os-muted);font:600 12px/1 var(--os-mono)}
-.signal-track .signal-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:0;font:inherit;letter-spacing:normal;white-space:normal}
-.signal-track .signal-text>span{display:block;padding:0;color:var(--os-ink);font:650 13px/1.4 var(--os-sans);letter-spacing:normal;white-space:normal}
-.signal-track .signal-text small{color:var(--os-muted);font-size:11.5px;font-weight:500;line-height:1.5;letter-spacing:0}
-@media(max-width:1120px){.nav-toggle{display:grid}}
-.demo-toggle{display:none}
-
-/* Readable theme colours and editorial previews shared by both entrances. */
-html:not([data-theme="dark"]) .evidence-home,html:not([data-theme="dark"]) .site-header{--os-coral:#a33e22;--os-muted:#505e55;--ew-coral:#a33e22;--ew-muted:#505e55}
-html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--os-muted:#adbaaf;--ew-muted:#adbaaf}
-.evidence-home .hero .hero-lead{max-width:34em;margin:16px 0 20px;font-size:16px;line-height:1.75}
-.evidence-home .hero .command-search{margin-top:12px}
-.evidence-home .hero .command-search input{font-size:16px}
-.evidence-home .hero .command-search input::placeholder{color:inherit;opacity:.73}
-.evidence-home .hero .command-search:focus-within{outline:3px solid #38826d;outline-offset:3px}
-.evidence-home .hero .task-row a{min-height:42px}
-.evidence-home .hero .hero-stats{margin-top:22px}
-.evidence-home .hero .hero-stats span{font-size:13px}
-.evidence-home .topics .topic-card{display:flex;flex-direction:column;padding:22px;gap:0;min-width:0;border-radius:12px}
-.evidence-home .topics .topic-card h3{font-size:21px;line-height:1.45;margin:12px 0 8px}
-.evidence-home .topics .topic-card p{flex:1;font-size:15px;line-height:1.7;margin:0 0 14px}
-.evidence-home .topics .topic-visual{height:154px;min-height:154px;margin:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:5px;border:0;border-radius:7px;padding:14px}
-.evidence-home .topics .flow-visual{background:#dcece2;align-items:start;gap:6px}
-.evidence-home .topics .flow-visual div{color:#fff;background:#1c574b;padding:5px 11px;text-align:left;font-size:13px;font-weight:600;line-height:1.6;border-radius:2px}
-.evidence-home .topics .flow-visual div:nth-child(1){width:100%}
-.evidence-home .topics .flow-visual div:nth-child(2){width:83.33%}
-.evidence-home .topics .flow-visual div:nth-child(3){width:75%}
-.evidence-home .topics .sbar-visual{background:#f3e5d8;color:#493324;align-items:stretch}
-.evidence-home .topics .sbar-visual .sbar-line{display:flex;gap:9px;font-size:13px;line-height:1.35;margin:0;padding:0;color:#493324;align-items:center}
-.evidence-home .topics .sbar-line i{background:#903d23;color:white;min-width:23px;height:23px;display:grid;place-items:center}
-.evidence-home .topics .matrix-visual{background:#192f3a;color:#ebf6fb}
-.evidence-home .topics .matrix{width:100%;max-width:236px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.evidence-home .topics .matrix span{color:#e0edf0;background:transparent;font-size:12px;border:0;display:grid;place-items:center;height:29px;padding:0}
-.evidence-home .topics .matrix .hit,.evidence-home .topics .matrix .miss{font-size:17px;background:#b8e4d9;color:#123b30}
-.evidence-home .topics .matrix .miss{background:#ffd3ba;color:#62301c}
-.evidence-home .topics .topic-link{margin:13px 0 0;font-size:14px;position:static;align-self:flex-start}
-.evidence-home .topics .topic-visual::before,.evidence-home .topics .topic-visual::after{display:none}
-.evidence-home .product-footer a{color:#d6f85a;font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.evidence-home .topic-card:focus-visible,.evidence-home a:focus-visible{outline:3px solid #328273;outline-offset:2px}
-.evidence-home .topics.section-shell{padding-top:34px}
-.evidence-home .topics .section-heading{margin-bottom:18px}
-.command-result small{overflow-wrap:anywhere}
-@media(max-width:760px){
-  .evidence-home .hero{padding-top:26px;padding-bottom:20px;gap:18px}
-  .evidence-home .hero #hero-title{font-size:clamp(26px,7.7vw,36px);line-height:1.25;margin:14px 0}
-  .evidence-home .hero .hero-lead{font-size:15px;margin:10px 0 14px}
-  .evidence-home .hero .hero-stats{display:none}
-  .evidence-home .hero .task-row{gap:6px;flex-wrap:wrap}
-  .evidence-home .hero .task-row a{padding:8px;gap:5px}
-  .evidence-home .hero .task-row a span{display:none}
-  .evidence-home .hero .command-search{padding:6px 7px;gap:6px}
-  .evidence-home .hero .command-search input{font-size:15px}
-  .evidence-home .hero .command-search button{padding:0 11px}
-  .evidence-home .hero .hero-product{display:none}
-  .evidence-home .hero .demo-toggle{display:flex;justify-content:space-between;align-items:center;background:#163c32;color:#fff;width:100%;padding:12px 16px;border:none;border-radius:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-  .evidence-home .hero .demo-toggle[aria-expanded="true"]+.hero-product{display:block}
-  .evidence-home .hero .demo-toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
-  .evidence-home .topics.section-shell{padding-top:18px}
-  .evidence-home .topics .section-heading{gap:6px;margin-bottom:13px}
-  .evidence-home .topics .section-heading h2{font-size:24px;margin:6px 0}
-  .evidence-home .topics .section-heading p{display:none}
-  .evidence-home .topics .topic-card{padding:17px}
-}
-
-.evidence-home .hero #hero-title .line,.evidence-home .hero #hero-title .line>span{color:inherit;text-wrap:balance}
-.evidence-home .hero #hero-title em{color:#993c22}
-[data-theme="dark"] .evidence-home .hero #hero-title em{color:#ffad8a}
-.evidence-home .hero .task-row a{justify-content:center;font-size:13px}
-.evidence-home .hero .task-row{width:100%}
-.evidence-home .hero .topic-visual,.evidence-home .topics .sbar-line span{color:#3a2a1d}
-.evidence-home .topics .sbar-line span{background:#fff8ee;border-color:#e5d2c2}
-@media(max-width:760px){
-  .evidence-home .hero .task-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .evidence-home .hero .task-row a{padding:9px 2px;white-space:normal;text-align:center}
-  .evidence-home .hero .demo-toggle{font-size:14px}
-}
 </style>
+<link rel="stylesheet" href="assets/journal.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
-<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
-  <a class="brand" href="#top">
+  <a class="brand" href="./">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" rx="16" fill="#12211c"/>
+        <rect width="64" height="64" rx="16" fill="#18364f"/>
         <path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="32" cy="35" r="4.6" fill="#d6f85a"/>
-        <path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+        <circle cx="32" cy="35" r="4.6" fill="#f7d5ad"/>
+        <path d="M24 49H40" stroke="#f7d5ad" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
       </svg>
     </span>
-    <span><b data-zh="医学 AI 分享站" data-en="Med AI Hub">医学 AI 分享站</b><small>EVIDENCE WORKBENCH</small></span>
+    <span><b data-zh="医学 AI 分享站" data-en="Med AI Hub">医学 AI 分享站</b></span>
   </a>
   <nav class="site-nav" aria-label="主导航">
     <a href="app.html#/roadmap" data-zh="学习中心" data-en="Learn">学习中心</a>
     <a href="app.html#/map" data-zh="医学主题" data-en="Themes">医学主题</a>
-    <a href="app.html#/topics" data-zh="可验收专题" data-en="Topics">可验收专题</a>
+    <a href="app.html#/topics" data-zh="互动专题" data-en="Topics">互动专题</a>
     <a href="app.html#/library" data-zh="资料库" data-en="Library">资料库</a>
     <a href="app.html#/toolkit" data-zh="代码与接口" data-en="Code & APIs">代码与接口</a>
   </nav>
@@ -455,130 +118,101 @@ html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--o
   <nav class="mobile-nav" id="mobileNav" aria-label="主导航（移动端）" data-zh-aria="主导航（移动端）" data-en-aria="Main navigation (mobile)">
     <a href="app.html#/roadmap" data-zh="学习中心" data-en="Learn">学习中心</a>
     <a href="app.html#/map" data-zh="医学主题" data-en="Themes">医学主题</a>
-    <a href="app.html#/topics" data-zh="可验收专题" data-en="Topics">可验收专题</a>
+    <a href="app.html#/topics" data-zh="互动专题" data-en="Topics">互动专题</a>
     <a href="app.html#/library" data-zh="资料库" data-en="Library">资料库</a>
     <a href="app.html#/toolkit" data-zh="代码与接口" data-en="Code &amp; APIs">代码与接口</a>
   </nav>
 </header>
 
 <main id="main">
-<div class="evidence-home" id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <div class="issue-line"><i aria-hidden="true"></i><span>MEDICAL AI DOCUMENTATION</span><span data-zh="6 个主题 · 31 篇正文" data-en="6 THEMES · 31 ARTICLES">6 个主题 · 31 篇正文</span></div>
-      <h1 id="hero-title"><span class="line"><span data-zh="医学 AI 文档，" data-en="Medical AI documentation,">医学 AI 文档，</span></span><span class="line"><span data-zh-html="从真实问题走到<em>可核对</em>的证据。" data-en-html="from real questions to <em>checkable</em> evidence.">从真实问题走到<em>可核对</em>的证据。</span></span></h1>
-      <p class="hero-lead" data-zh="从一个医学问题出发，找到完整示范、原始资料和能复跑的代码。" data-en="Start with a medical question. Find a worked example, original sources and code you can run.">从一个医学问题出发，找到完整示范、原始资料和能复跑的代码。</p>
-      <form id="med-home-search" class="command-search" role="search">
-        <span class="search-glyph" aria-hidden="true">⌕</span>
-        <input type="search" name="q" inputmode="search" aria-label="搜索全站" data-zh-aria="搜索全站" data-en-aria="Search the whole site" placeholder="搜 SBAR、森林图、问卷或模板编号" data-zh-placeholder="搜 SBAR、森林图、问卷或模板编号" data-en-placeholder="Search SBAR, forest plot, or a template ID" data-zh-placeholder-short="搜 SBAR、问卷、r21" data-en-placeholder-short="SBAR, forest plot, r21">
-        <button type="submit"><span data-zh="搜全站" data-en="Search">搜全站</span><span aria-hidden="true">→</span></button>
-      </form>
-      <nav class="task-row" aria-label="三个任务入口" data-zh-aria="三个任务入口" data-en-aria="Three task entries">
-        <a href="app.html#/clinical"><span>01</span><b data-zh="找医学案例" data-en="Find a case">找医学案例</b></a>
-        <a href="app.html#/library"><span>02</span><b data-zh="查资料与工具" data-en="Find sources">查资料与工具</b></a>
-        <a href="app.html#/toolkit?r=r1"><span>03</span><b data-zh="找可跑代码" data-en="Find runnable code">找可跑代码</b></a>
+<!-- journal:start -->
+<div class="journal" id="top">
+    <div class="j-utility">
+      <nav class="task-row">
+        <a href="app.html#/clinical"><span data-zh="临床案例" data-en="Clinical cases">临床案例</span></a>
+        <a href="app.html#/library"><span data-zh="查找资料" data-en="Find sources">查找资料</span></a>
+        <a href="app.html#/toolkit?r=r1"><span data-zh="代码模板" data-en="Code templates">代码模板</span></a>
       </nav>
-      <div class="hero-stats" aria-label="内容概览" data-zh-aria="内容概览" data-en-aria="Content at a glance">
-        <div><strong data-count="6">6</strong><span data-zh="医学主题" data-en="medical themes">医学主题</span></div>
-        <div><strong data-count="31">31</strong><span data-zh="完整正文" data-en="full articles">完整正文</span></div>
-        <div><strong data-count="135">135</strong><span data-zh="资料入口" data-en="source entries">资料入口</span></div>
-        <div><strong data-count="109">109</strong><span data-zh="数据库接口" data-en="database APIs">数据库接口</span></div>
+      <form id="med-home-search" role="search">
+        <input type="search" name="q" inputmode="search" aria-label="搜索全站" data-zh-aria="搜索全站" data-en-aria="Search the site" placeholder="搜文章、数据库、代码…" data-zh-placeholder="搜文章、数据库、代码…" data-en-placeholder="Articles, databases, code…">
+        <button type="submit"><span data-zh="搜索" data-en="Search">搜索</span> <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
+    <a class="topic-card j-cover" href="app.html#/topics/lung-nodule-check">
+      <div class="j-lead">
+        <span class="j-label"><span data-zh="影像与预测模型" data-en="Imaging and prediction">影像与预测模型</span></span>
+        <h1><span data-zh="肺结节预测模型，" data-en="Lung nodule prediction">肺结节预测模型，</span><br><span data-zh="阈值该怎么选？" data-en="Where to set the cutoff?">阈值该怎么选？</span></h1>
+        <p><span data-zh="把阈值从 0.50 调到 0.70，误报从 4 例降到 1 例，漏报却从 2 例增加到 4 例。用 20 条模拟记录，看看哪些人的分类变了。" data-en="Raising the cutoff from 0.50 to 0.70 cuts false alarms from four to one, but doubles the missed cases from two to four. See who changes groups in 20 simulated records.">把阈值从 0.50 调到 0.70，误报从 4 例降到 1 例，漏报却从 2 例增加到 4 例。用 20 条模拟记录，看看哪些人的分类变了。</span></p>
+        <span class="j-go"><span data-zh="阅读专题" data-en="Read the study">阅读专题</span> <span aria-hidden="true">→</span></span>
       </div>
+      <img src="assets/cover-lung.webp" width="1200" height="800" fetchpriority="high" alt="">
+    </a>
+    <div class="j-spread" id="topics">
+      <section class="j-stories">
+        <div class="j-heading"><h2><span data-zh="延伸阅读" data-en="Further reading">延伸阅读</span></h2><a href="app.html#/topics"><span data-zh="全部专题" data-en="All studies">全部专题</span> →</a></div>
+        <a class="topic-card j-story" href="app.html#/topics/nhanes-description">
+          <img src="assets/sample.svg" width="144" height="144" alt="">
+          <div><span class="j-label"><span data-zh="人群研究" data-en="Population studies">人群研究</span> · NHANES</span>
+          <h3><span data-zh="访谈了 12 人，为什么只分析了 9 人？" data-en="Twelve interviews. Why only nine in the analysis?">访谈了 12 人，为什么只分析了 9 人？</span></h3>
+          <p><span data-zh="从访谈到体检，看看哪三人的记录没能用于计算平均血压。" data-en="Follow a blood pressure table from interview to examination and account for the three missing people.">从访谈到体检，看看哪三人的记录没能用于计算平均血压。</span></p></div>
+        </a>
+        <a class="topic-card j-story" href="app.html#/topics/sbar">
+          <img src="assets/handover.webp" width="400" height="400" loading="lazy" alt="">
+          <div><span class="j-label"><span data-zh="临床沟通" data-en="Clinical communication">临床沟通</span> · SBAR</span>
+          <h3><span data-zh="“好像早上给过药”，交班时怎么写？" data-en="“I think the morning dose was given.” How do you record it?">“好像早上给过药”，交班时怎么写？</span></h3>
+          <p><span data-zh="对照口述原文和交班记录，看看一个“好像”如何影响下一班的核对工作。" data-en="Compare a spoken handover with the written note. What does the next shift still need to check?">对照口述原文和交班记录，看看一个“好像”如何影响下一班的核对工作。</span></p></div>
+        </a>
+      </section>
+      <section id="atlas">
+        <div class="j-heading"><h2><span data-zh="医学主题" data-en="Browse by theme">医学主题</span></h2><a href="app.html#/map"><span data-zh="总览" data-en="Overview">总览</span> →</a></div>
+        <div class="theme-directory-row">
+            <a href="app.html#/clinical"><span data-zh="临床与人群研究" data-en="Clinical &amp; population">临床与人群研究</span> <small>6 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/clinical/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div><div class="theme-directory-row">
+            <a href="app.html#/omics"><span data-zh="基础实验与组学" data-en="Lab &amp; omics">基础实验与组学</span> <small>4 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/omics/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div><div class="theme-directory-row">
+            <a href="app.html#/imaging"><span data-zh="影像与预测模型" data-en="Imaging &amp; models">影像与预测模型</span> <small>2 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/imaging/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div><div class="theme-directory-row">
+            <a href="app.html#/evidence"><span data-zh="循证与论文写作" data-en="Evidence &amp; writing">循证与论文写作</span> <small>4 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/evidence/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div><div class="theme-directory-row">
+            <a href="app.html#/communication"><span data-zh="教学与健康沟通" data-en="Teaching &amp; communication">教学与健康沟通</span> <small>9 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/communication/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div><div class="theme-directory-row">
+            <a href="app.html#/distill"><span data-zh="科研协作复盘" data-en="Research collaboration">科研协作复盘</span> <small>6 <span data-zh="篇" data-en="articles">篇</span></small></a>
+            <a href="app.html#/distill/agent"><span data-zh="Agent 项目课" data-en="Agent project">Agent 项目课</span> ↗</a>
+          </div>
+      </section>
     </div>
-
-    <button type="button" class="demo-toggle" aria-controls="quick-demo" aria-expanded="false"><span data-zh="查看 NHANES 资料核对步骤" data-en="See NHANES source checks">查看 NHANES 资料核对步骤</span> <span aria-hidden="true">⌄</span></button>
-    <div id="quick-demo" class="hero-product" aria-label="证据工作台演示" data-zh-aria="证据工作台演示" data-en-aria="Evidence workbench demo">
-      <div class="product-window">
-        <div class="product-bar"><span class="live"><i></i>LIVE WORKFLOW</span><span>med / evidence_console</span></div>
-        <div class="product-query"><small>RESEARCH QUESTION / 001</small><strong data-zh="NHANES 描述表，分母用哪一组人？" data-en="Which sample belongs in an NHANES table?">NHANES 描述表，分母用哪一组人？</strong></div>
-        <div class="product-tabs" role="tablist" aria-label="证据工作台步骤" data-zh-aria="证据工作台步骤" data-en-aria="Evidence workbench steps">
-          <button type="button" role="tab" aria-selected="true" data-console-tab="sources"><span data-zh="01 来源" data-en="01 Sources">01 来源</span></button>
-          <button type="button" role="tab" aria-selected="false" data-console-tab="extract"><span data-zh="02 抽取" data-en="02 Extract">02 抽取</span></button>
-          <button type="button" role="tab" aria-selected="false" data-console-tab="verify"><span data-zh="03 验收" data-en="03 Verify">03 验收</span></button>
+    <section class="workflow">
+      <h2><span data-zh="如何核对 AI 整理的资料" data-en="Checking AI-assisted notes">如何核对 AI 整理的资料</span></h2>
+      <ol>
+        <li><span data-zh="写清研究对象和问题" data-en="Define the population and question">写清研究对象和问题</span></li>
+        <li><span data-zh="查找原始文档" data-en="Locate the original documents">查找原始文档</span></li>
+        <li><span data-zh="记录字段和出处" data-en="Record fields and sources">记录字段和出处</span></li>
+        <li><span data-zh="独立复算结果" data-en="Repeat the calculations">独立复算结果</span></li>
+      </ol>
+      <details><summary class="demo-toggle"><span data-zh="看一个例子，核对 NHANES 描述表的分母" data-en="Worked example — checking an NHANES denominator">看一个例子，核对 NHANES 描述表的分母</span></summary>
+        <div id="quick-demo">
+          <button type="button" data-console-tab="sources" aria-pressed="true" aria-controls="example-sources"><span data-zh="原始资料" data-en="Sources">原始资料</span></button><p class="is-active" data-panel="sources" id="example-sources"><span data-zh="对照 NHANES 官方教程和本周期的变量文档，分别查找访谈、体检和血压测量记录。" data-en="Check the NHANES tutorial and cycle documentation for interview, examination and blood pressure records.">对照 NHANES 官方教程和本周期的变量文档，分别查找访谈、体检和血压测量记录。</span></p><button type="button" data-console-tab="extract" aria-pressed="false" aria-controls="example-extract"><span data-zh="记录字段" data-en="Fields">记录字段</span></button><p class="" data-panel="extract" id="example-extract"><span data-zh="按受访者编号连接记录，分别标出是否参加体检、是否有完整的血压读数。权重的选择另查对应周期的说明。" data-en="Link records by participant ID. Mark examination attendance and complete readings separately. Check the cycle documentation for weights.">按受访者编号连接记录，分别标出是否参加体检、是否有完整的血压读数。权重的选择另查对应周期的说明。</span></p><button type="button" data-console-tab="verify" aria-pressed="false" aria-controls="example-verify"><span data-zh="复算人数" data-en="Recount">复算人数</span></button><p class="" data-panel="verify" id="example-verify"><span data-zh="在这组模拟记录中，12 人接受访谈，2 人未参加体检，另 1 人缺少完整读数，最终纳入 9 人。" data-en="Of 12 simulated respondents, two missed the exam and one lacked complete readings. Nine remain.">在这组模拟记录中，12 人接受访谈，2 人未参加体检，另 1 人缺少完整读数，最终纳入 9 人。</span></p>
+          <a href="app.html#/topics/nhanes-description"><span data-zh="打开模拟数据" data-en="Explore the example">打开模拟数据</span> →</a>
         </div>
-        <div class="console-panels">
-          <div class="console-panel is-active" data-panel="sources" role="tabpanel">
-            <div class="source-card"><span class="source-icon">GUI</span><span><b data-zh="NHANES 官方教程 · 权重与抽样设计" data-en="NHANES official tutorial · weights & design">NHANES 官方教程 · 权重与抽样设计</b><small data-zh="官方文档 · 方法定义" data-en="Official documentation · methods">官方文档 · 方法定义</small></span><span class="evidence-badge">PRIMARY</span></div>
-            <div class="source-card"><span class="source-icon">DOC</span><span><b data-zh="调查数据文档 · 变量与范围" data-en="Survey documentation · variables and scope">调查数据文档 · 变量与范围</b><small data-zh="核对字段定义与缺失编码" data-en="Check definitions and missing values">核对字段定义与缺失编码</small></span><span class="evidence-badge">METHOD</span></div>
-            <div class="source-card"><span class="source-icon">NOTE</span><span><b data-zh="站内专题 · 分母、权重与一张表" data-en="Hub topic · denominators, weights, one table">站内专题 · 分母、权重与一张表</b><small data-zh="教学整理 · 非临床建议" data-en="Teaching note · not clinical advice">教学整理 · 非临床建议</small></span><span class="evidence-badge warn">SECONDARY</span></div>
-          </div>
-          <div class="console-panel" data-panel="extract" role="tabpanel">
-            <table class="extract-table"><thead><tr><th>FIELD</th><th>EXTRACTED</th><th>SOURCE</th></tr></thead><tbody>
-              <tr><td>design</td><td data-zh="复杂抽样 / 分层" data-en="complex survey / stratified">复杂抽样 / 分层</td><td>NHANES</td></tr>
-              <tr><td>weight</td><td>WTMEC2YR</td><td>Tutorial</td></tr>
-              <tr><td>unit</td><td data-zh="个体，不是记录" data-en="person, not row">个体，不是记录</td><td>Topic 01</td></tr>
-              <tr><td>missing</td><td data-zh="加权前后均需报告" data-en="report before & after">加权前后均需报告</td><td>Paper</td></tr>
-            </tbody></table>
-            <div class="extract-note"><span aria-hidden="true">↳</span><span data-zh="每个字段都保留来源，不把摘要改写成事实。" data-en="Every field keeps its source; summaries are not promoted to facts.">每个字段都保留来源，不把摘要改写成事实。</span></div>
-          </div>
-          <div class="console-panel" data-panel="verify" role="tabpanel">
-            <div class="verify-list">
-              <div class="verify-item"><i>✓</i><span><b data-zh="抽样设计与权重变量已核对" data-en="Survey design and weight variable checked">抽样设计与权重变量已核对</b><small data-zh="来源：官方教程" data-en="Source: official tutorial">来源：官方教程</small></span><em>PASS</em></div>
-              <div class="verify-item"><i>✓</i><span><b data-zh="样本流转 12 → 10 → 9 可复算" data-en="Sample flow 12 → 10 → 9 recomputes">样本流转 12 → 10 → 9 可复算</b><small data-zh="来源：站内专题" data-en="Source: hub topic">来源：站内专题</small></span><em>PASS</em></div>
-              <div class="verify-item warn"><i>!</i><span><b data-zh="结论外推范围仍需人工确认" data-en="Generalizability still needs human review">结论外推范围仍需人工确认</b><small data-zh="没有自动通过" data-en="Not auto-approved">没有自动通过</small></span><em>REVIEW</em></div>
-            </div>
-          </div>
-        </div>
-        <div class="product-footer"><span><b>03</b> checks · <b>02</b> sources</span><a href="app.html#/topics/nhanes-description"><span data-zh="查看分母示范" data-en="See the example">查看分母示范</span> →</a></div>
+      </details>
+    </section>
+    <section id="library">
+      <div class="j-heading"><h2><span data-zh="站内索引" data-en="Site index">站内索引</span></h2>
+        <div><button type="button" data-ledger-filter="all" aria-pressed="true"><span data-zh="全部" data-en="All">全部</span></button><button type="button" data-ledger-filter="read" aria-pressed="false"><span data-zh="阅读" data-en="Reading">阅读</span></button><button type="button" data-ledger-filter="data" aria-pressed="false"><span data-zh="数据" data-en="Data">数据</span></button><button type="button" data-ledger-filter="code" aria-pressed="false"><span data-zh="代码" data-en="Code">代码</span></button></div>
       </div>
-      <div class="floating-proof proof-1"><span class="proof-mark">✓</span><span><b data-zh="结论可追溯" data-en="Traceable claims">结论可追溯</b><small>SOURCE LINKED</small></span></div>
-      <div class="floating-proof proof-2"><span class="proof-mark">!</span><span><b data-zh="边界先标明" data-en="Boundaries first">边界先标明</b><small>SYNTHETIC / REAL</small></span></div>
-    </div>
-  </section>
-
-  <section class="topics section-shell" id="topics" aria-labelledby="topics-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">WORKED EXAMPLES / 03</span><h2 id="topics-title" data-zh="从一份示范开始" data-en="Explore a worked example">从一份示范开始</h2></div><p data-zh="看样本如何筛选、交班记录如何核对、阈值如何改变分组。" data-en="Do not just read the conclusion. Follow the sample flow, sentence labels, and confusion matrix, then recompute the result.">看样本如何筛选、交班记录如何核对、阈值如何改变分组。</p></div>
-    <div class="topics-grid">
-      <a class="topic-card reveal" href="app.html#/topics/nhanes-description"><span class="topic-no">TOPIC 01 / DATA</span><h3 data-zh="分母、权重与一张描述表" data-en="Denominators, weights, one table">分母、权重与一张描述表</h3><p data-zh="合成示例中，12 人接受访谈，为什么只有 9 人进入分析？" data-en="Why do only 9 of 12 synthetic records enter the analysis?">合成示例中，12 人接受访谈，为什么只有 9 人进入分析？</p><div class="topic-visual flow-visual" aria-hidden="true"><div><span data-zh="12　访谈" data-en="12 · Interview">12　访谈</span></div><div><span data-zh="10　完成检查" data-en="10 · Exam">10　完成检查</span></div><div><span data-zh="9　血压有效" data-en="9 · Valid BP">9　血压有效</span></div></div><span class="topic-link"><span data-zh="打开数据专题" data-en="Open data topic">打开数据专题</span> ↗</span></a>
-      <a class="topic-card reveal d1" href="app.html#/topics/sbar"><span class="topic-no">TOPIC 02 / SBAR</span><h3 data-zh="一句口语交班变成 SBAR" data-en="From spoken handover to SBAR">一句口语交班变成 SBAR</h3><p data-zh="逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。" data-en="Check negation, missing information, and SBAR slots without turning “I think” into fact.">逐句核对否定句、缺失信息和四段位置，不把“好像”升级成事实。</p><div class="topic-visual sbar-visual" aria-hidden="true"><div class="sbar-line"><i>S</i><span><span data-zh="交接当前情况" data-en="Current situation">交接当前情况</span></span></div><div class="sbar-line"><i>B</i><span><span data-zh="保留已知背景" data-en="Known background">保留已知背景</span></span></div><div class="sbar-line"><i>A</i><span><span data-zh="区分事实与判断" data-en="Facts vs assessment">区分事实与判断</span></span></div><div class="sbar-line"><i>R</i><span><span data-zh="请求核对给药记录" data-en="Check the medication log">请求核对给药记录</span></span></div></div><span class="topic-link"><span data-zh="打开逐句核验" data-en="Open sentence check">打开逐句核验</span> ↗</span></a>
-      <a class="topic-card reveal d2" href="app.html#/topics/lung-nodule-check"><span class="topic-no">TOPIC 03 / MODEL</span><h3 data-zh="肺结节模型，阈值怎样改变分组？" data-en="Thresholds, splits, model checks">肺结节模型，阈值怎样改变分组？</h3><p data-zh="用 20 条合成评分对比两个阈值。下图取 0.50。" data-en="Compare two thresholds on 20 synthetic scores. Shown at 0.50.">用 20 条合成评分对比两个阈值。下图取 0.50。</p><div class="topic-visual matrix-visual" aria-hidden="true"><div class="matrix"><span></span><span>Pred +</span><span>Pred −</span><span>True +</span><span class="hit">6</span><span class="miss">2</span><span>True −</span><span class="miss">4</span><span class="hit">8</span></div></div><span class="topic-link"><span data-zh="打开模型验收" data-en="Open model check">打开模型验收</span> ↗</span></a>
-    </div>
-  </section>
-
-  <section class="atlas section-shell" id="atlas" aria-labelledby="atlas-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">KNOWLEDGE DIRECTORY / 06 THEMES</span><h2 id="atlas-title" data-zh="六个主题，按问题进入。" data-en="Six themes, entered through real questions.">六个主题，按问题进入。</h2></div><p data-zh="每个主题都包含完整正文与独立 Agent 项目课。先看问题，再决定读方法、查来源还是直接运行代码。" data-en="Every theme includes full articles and a standalone Agent project class. Start with the question, then choose methods, sources, or runnable code.">每个主题都包含完整正文与独立 Agent 项目课。先看问题，再决定读方法、查来源还是直接运行代码。</p></div>
-    <div class="theme-directory reveal d1">
-      <div class="theme-directory-row"><span class="theme-directory-no">01</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/clinical" data-zh="临床与人群研究" data-en="Clinical & population">临床与人群研究</a><p data-zh="从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。" data-en="Cases, cohorts, and population data. Define the unit before cleaning, analysis, and interpretation.">从病例、队列和人群数据进入，先定研究单位，再谈清洗、分析和结论边界。</p></div><div class="theme-directory-meta"><span data-zh="6 篇正文" data-en="6 articles">6 篇正文</span><a href="app.html#/clinical/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-      <div class="theme-directory-row"><span class="theme-directory-no">02</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/omics" data-zh="基础实验与组学" data-en="Lab & omics">基础实验与组学</a><p data-zh="样本、计数、差异表达与候选解释；先分清视野、孔、批次、细胞与供者的层级。" data-en="Samples, counts, differential expression, and candidate explanations, with measurement levels kept explicit.">样本、计数、差异表达与候选解释；先分清视野、孔、批次、细胞与供者的层级。</p></div><div class="theme-directory-meta"><span data-zh="4 篇正文" data-en="4 articles">4 篇正文</span><a href="app.html#/omics/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-      <div class="theme-directory-row"><span class="theme-directory-no">03</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/imaging" data-zh="影像与预测模型" data-en="Imaging & models">影像与预测模型</a><p data-zh="先看分组、时间窗与阈值，再看 AUC、校准和临床效用。" data-en="Check splits, time windows, and thresholds before AUC, calibration, and clinical utility.">先看分组、时间窗与阈值，再看 AUC、校准和临床效用。</p></div><div class="theme-directory-meta"><span data-zh="2 篇正文" data-en="2 articles">2 篇正文</span><a href="app.html#/imaging/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-      <div class="theme-directory-row"><span class="theme-directory-no">04</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/evidence" data-zh="循证与论文写作" data-en="Evidence & writing">循证与论文写作</a><p data-zh="检索、筛选、森林图与报告规范；每个数字都要能回到来源和口径。" data-en="Search, screening, forest plots, and reporting standards, with every number traced to a source.">检索、筛选、森林图与报告规范；每个数字都要能回到来源和口径。</p></div><div class="theme-directory-meta"><span data-zh="4 篇正文" data-en="4 articles">4 篇正文</span><a href="app.html#/evidence/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-      <div class="theme-directory-row"><span class="theme-directory-no">05</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/communication" data-zh="教学与健康沟通" data-en="Teaching & communication">教学与健康沟通</a><p data-zh="交班、患者解释、组会与复述确认；把已知、未知和请求分开。" data-en="Handovers, patient explanations, meetings, and teach-back, separating facts, unknowns, and requests.">交班、患者解释、组会与复述确认；把已知、未知和请求分开。</p></div><div class="theme-directory-meta"><span data-zh="9 篇正文" data-en="9 articles">9 篇正文</span><a href="app.html#/communication/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-      <div class="theme-directory-row"><span class="theme-directory-no">06</span><div class="theme-directory-main"><a class="theme-directory-title" href="app.html#/distill" data-zh="科研协作复盘" data-en="Research collaboration">科研协作复盘</a><p data-zh="泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。" data-en="Leakage, failure modes, errors, and pre-delivery checks turned into reusable acceptance tests.">泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。</p></div><div class="theme-directory-meta"><span data-zh="6 篇正文" data-en="6 articles">6 篇正文</span><a href="app.html#/distill/agent" data-zh="Agent 项目课 →" data-en="Agent project class →">Agent 项目课 →</a></div></div>
-    </div>
-  </section>
-
-  <div class="signal-strip" aria-label="证据工作流" data-zh-aria="证据工作流" data-en-aria="Evidence workflow"><div class="signal-track">
-    <span><b>01</b><span class="signal-text"><span data-zh="问题" data-en="Question">问题</span><small data-zh="人群、干预、结局先定下来" data-en="Fix population, intervention, outcome">人群、干预、结局先定下来</small></span></span><span><b>02</b><span class="signal-text"><span data-zh="来源" data-en="Source">来源</span><small data-zh="指南、原文、数据分开标注" data-en="Label guidelines, papers, data apart">指南、原文、数据分开标注</small></span></span><span><b>03</b><span class="signal-text"><span data-zh="抽取" data-en="Extract">抽取</span><small data-zh="只留能回到原文的字段" data-en="Keep only what maps back">只留能回到原文的字段</small></span></span><span><b>04</b><span class="signal-text"><span data-zh="验收" data-en="Verify">验收</span><small data-zh="复算、反例、边界逐项过" data-en="Recompute, test counterexamples">复算、反例、边界逐项过</small></span></span>
-  </div></div>
-
-  <section class="workflow section-shell" aria-labelledby="workflow-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">HOW THE WORKBENCH WORKS</span><h2 id="workflow-title" data-zh="四步完成一次可复核的 AI 协作。" data-en="Four steps for a reviewable AI collaboration.">四步完成一次可复核的 AI 协作。</h2></div><p data-zh="每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。" data-en="Each step states its input, output, and stop condition. Execution and review stay separate, and final approval remains human.">每一步都写清输入、产物与停止条件。执行 Agent 与复核 Agent 分开，最终批准权留在人手里。</p></div>
-    <div class="workflow-grid">
-      <article class="workflow-step reveal" data-step="0"><div class="step-top"><span>ASK</span><b>01</b></div><h3 data-zh="先把问题说清楚" data-en="Frame the question">先把问题说清楚</h3><p data-zh="人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。" data-en="Population, intervention, outcome, time window. If the question is vague, stop and add constraints.">人群、干预、结局、时间窗。问题不够具体时，先停下来补条件。</p><div class="step-visual"><div class="mini-query"><i></i><span>PICO / research question</span></div></div></article>
-      <article class="workflow-step reveal d1" data-step="1"><div class="step-top"><span>SOURCE</span><b>02</b></div><h3 data-zh="让来源排成队" data-en="Line up the sources">让来源排成队</h3><p data-zh="指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。" data-en="Guidelines, papers, datasets, and teaching notes stay distinct. A working link is not a reuse licence.">指南、原文、数据集和教学笔记分开标注；入口能打开，不等于内容能转载。</p><div class="step-visual"><div class="mini-sources"><i></i><i></i><i></i></div></div></article>
-      <article class="workflow-step reveal d2" data-step="2"><div class="step-top"><span>EXTRACT</span><b>03</b></div><h3 data-zh="只抽取能回到原文的内容" data-en="Extract only what maps back">只抽取能回到原文的内容</h3><p data-zh="字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。" data-en="Keep fields, units, denominators, and missingness side by side. Never invent what the source omits.">字段、单位、分母和缺失情况并排保留；摘要里没有的，不补成事实。</p><div class="step-visual"><div class="mini-extract"><i></i><i></i><i></i><i></i></div></div></article>
-      <article class="workflow-step reveal d3" data-step="3"><div class="step-top"><span>VERIFY</span><b>04</b></div><h3 data-zh="把验收留在最后" data-en="Finish with verification">把验收留在最后</h3><p data-zh="复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。" data-en="Recompute, test counterexamples, check leakage and boundaries. If evidence is thin, say so.">复算、反例、泄漏和边界逐项过。证据不足就写证据不足，不给出均匀的漂亮答案。</p><div class="step-visual"><div class="mini-verify"><i>✓</i><i>✓</i><i>!</i></div></div></article>
-    </div>
-  </section>
-
-  <section class="ledger section-shell" id="library" aria-labelledby="ledger-title">
-    <div class="section-heading reveal"><div><span class="section-kicker">RESOURCE LEDGER / OPEN INDEX</span><h2 id="ledger-title" data-zh="所有入口，都有一笔清楚账。" data-en="Every entry has a clear ledger.">所有入口，都有一笔清楚账。</h2></div><p data-zh="按你要做的事筛选。数量不是装饰，每一项都对应真实页面、代码或官方入口。" data-en="Filter by what you need to do. Every number maps to a real page, recipe, or official source.">按你要做的事筛选。数量不是装饰，每一项都对应真实页面、代码或官方入口。</p></div>
-    <div class="ledger-toolbar reveal d1"><div class="ledger-filters" role="group" aria-label="筛选资源台账" data-zh-aria="筛选资源台账" data-en-aria="Filter resource ledger"><button type="button" data-ledger-filter="all" aria-pressed="true" data-zh="全部" data-en="All">全部</button><button type="button" data-ledger-filter="read" aria-pressed="false" data-zh="阅读与证据" data-en="Read & evidence">阅读与证据</button><button type="button" data-ledger-filter="data" aria-pressed="false" data-zh="数据与接口" data-en="Data & APIs">数据与接口</button><button type="button" data-ledger-filter="code" aria-pressed="false" data-zh="代码与模板" data-en="Code & templates">代码与模板</button></div><span class="ledger-note">LAST REVIEWED / 2026-12-03</span></div>
-    <div class="ledger-table reveal d2">
-      <a class="ledger-row" data-ledger-group="read" href="app.html#/map"><span class="ledger-index">01</span><span><b data-zh="医学主题" data-en="Medical themes">医学主题</b><small data-zh="临床、组学、影像、循证、沟通、协作" data-en="Clinical, omics, imaging, evidence, communication, collaboration">临床、组学、影像、循证、沟通、协作</small></span><span class="ledger-desc" data-zh="从问题进入完整正文" data-en="Enter full articles through real questions">从问题进入完整正文</span><span class="ledger-count">06</span><span class="ledger-arrow">↗</span></a>
-      <a class="ledger-row" data-ledger-group="read" href="app.html#/map"><span class="ledger-index">02</span><span><b data-zh="完整正文" data-en="Full articles">完整正文</b><small data-zh="材料来源、流程、产物与核对" data-en="Sources, workflow, outputs, and checks">材料来源、流程、产物与核对</small></span><span class="ledger-desc" data-zh="不是摘要卡片，是可复算过程" data-en="Recomputable process, not summary cards">不是摘要卡片，是可复算过程</span><span class="ledger-count">31</span><span class="ledger-arrow">↗</span></a>
-      <a class="ledger-row" data-ledger-group="read" href="app.html#/library/sources"><span class="ledger-index">03</span><span><b data-zh="资料入口" data-en="Source entries">资料入口</b><small data-zh="指南、数据库、论文与教学资源" data-en="Guidelines, databases, papers, teaching resources">指南、数据库、论文与教学资源</small></span><span class="ledger-desc" data-zh="逐条标明来源层次与使用边界" data-en="Source level and reuse boundaries per entry">逐条标明来源层次与使用边界</span><span class="ledger-count">135</span><span class="ledger-arrow">↗</span></a>
-      <a class="ledger-row" data-ledger-group="data" href="app.html#/toolkit"><span class="ledger-index">04</span><span><b data-zh="数据库接口" data-en="Database APIs">数据库接口</b><small data-zh="开放 API、数据标准与科研数据库" data-en="Open APIs, data standards, research databases">开放 API、数据标准与科研数据库</small></span><span class="ledger-desc" data-zh="访问条件、限额与示例" data-en="Access, limits, and examples">访问条件、限额与示例</span><span class="ledger-count">109</span><span class="ledger-arrow">↗</span></a>
-      <a class="ledger-row" data-ledger-group="code" href="app.html#/toolkit?r=r1"><span class="ledger-index">05</span><span><b data-zh="可跑代码模板" data-en="Runnable code templates">可跑代码模板</b><small data-zh="Python / R，含输入、输出与失败样例" data-en="Python / R with inputs, outputs, failure cases">Python / R，含输入、输出与失败样例</small></span><span class="ledger-desc" data-zh="先跑通，再换成自己的数据" data-en="Run first, then adapt to your data">先跑通，再换成自己的数据</span><span class="ledger-count">27</span><span class="ledger-arrow">↗</span></a>
-      <a class="ledger-row" data-ledger-group="read" href="app.html#/topics"><span class="ledger-index">06</span><span><b data-zh="可验收专题" data-en="Verifiable topics">可验收专题</b><small data-zh="数据描述、SBAR、预测模型核对" data-en="Data description, SBAR, prediction-model checks">数据描述、SBAR、预测模型核对</small></span><span class="ledger-desc" data-zh="读完可以当场复算" data-en="Verify immediately after reading">读完可以当场复算</span><span class="ledger-count">03</span><span class="ledger-arrow">↗</span></a>
-    </div>
-  </section>
-
-  <section class="closing"><div class="closing-inner"><div><h2 data-zh="从一个真实问题开始。" data-en="Start with a real question.">从一个真实问题开始。</h2><p data-zh="不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。" data-en="No coding or installation required to start. Choose a task you need now, then decide which tools it requires.">不用先学编程，也不用先装软件。选一个现在就要做的任务，再决定需要哪些工具。</p></div><div class="closing-actions"><a class="closing-primary" href="app.html#/roadmap" data-zh="打开学习中心 →" data-en="Open learning center →">打开学习中心 →</a><a class="closing-secondary" href="app.html#/clinical" data-zh="从临床主题开始" data-en="Start with clinical research">从临床主题开始</a></div></div></section>
-</div>
+      <div class="j-index"><a data-ledger-group="read" href="app.html#/map"><span data-zh="主题总览" data-en="All themes">主题总览</span> →</a><a data-ledger-group="read" href="app.html#/topics"><span data-zh="互动专题" data-en="Interactive studies">互动专题</span> →</a><a data-ledger-group="read" href="app.html#/library/sources"><span data-zh="原始资料" data-en="Source documents">原始资料</span> →</a><a data-ledger-group="data" href="app.html#/toolkit"><span data-zh="数据库与接口" data-en="Databases and APIs">数据库与接口</span> →</a><a data-ledger-group="code" href="app.html#/toolkit?r=r1"><span data-zh="R 与 Python 模板" data-en="R and Python templates">R 与 Python 模板</span> →</a><a data-ledger-group="read" href="app.html#/roadmap"><span data-zh="学习中心" data-en="Learning centre">学习中心</span> →</a></div>
+    </section>
+    <p class="j-credit"><span data-zh="肺部与交班题图由 AI 生成，仅作插图。" data-en="The lung and handover illustrations are AI-generated artwork.">肺部与交班题图由 AI 生成，仅作插图。</span></p>
+  </div>
+<!-- journal:end -->
 </main>
 
-<footer class="site-footer"><span data-zh="内容用于教学与方法演示，不替代临床判断。构造数据与授权边界在各篇开头单独标注。" data-en="For teaching and methods demonstration, not clinical judgement. Constructed data and permission boundaries are marked in each article.">内容用于教学与方法演示，不替代临床判断。构造数据与授权边界在各篇开头单独标注。</span><nav><a href="app.html#/open" data-zh="站点说明与来源" data-en="About & sources">站点说明与来源</a><a href="sitemap.xml">Sitemap</a><a href="app.html#/topics" data-zh="可验收专题" data-en="Topics">可验收专题</a></nav></footer>
+<footer class="site-footer"><span data-zh="内容用于教学与方法演示，不替代临床判断。构造数据与授权边界在各篇开头单独标注。" data-en="For teaching and methods demonstration, not clinical judgement. Constructed data and permission boundaries are marked in each article.">内容用于教学与方法演示，不替代临床判断。构造数据与授权边界在各篇开头单独标注。</span><nav><a href="app.html#/open" data-zh="站点说明与来源" data-en="About & sources">站点说明与来源</a><a href="sitemap.xml">Sitemap</a><a href="app.html#/topics" data-zh="互动专题" data-en="Topics">互动专题</a></nav></footer>
 
 <dialog class="command-dialog" id="commandDialog" aria-label="快速搜索" data-zh-aria="快速搜索" data-en-aria="Quick search">
   <div class="command-input-row"><span>⌕</span><input id="commandInput" type="search" autocomplete="off" placeholder="搜索主题、专题或资源…" data-zh-placeholder="搜索主题、专题或资源…" data-en-placeholder="Search themes, topics, or resources…" aria-label="搜索主题、专题或资源" data-zh-aria="搜索主题、专题或资源" data-en-aria="Search themes, topics, or resources"><kbd>ESC</kbd></div>
@@ -594,7 +228,6 @@ html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--o
   var langLink=document.getElementById("lang");
   var params=new URLSearchParams(location.search);
   var en=params.get("lang")==="en"||(!params.has("lang")&&(function(){try{return localStorage.getItem("medai.lang")==="en"}catch(e){return false}})());
-  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cleanups=[];
   function on(target,type,handler,options){target.addEventListener(type,handler,options);cleanups.push(function(){target.removeEventListener(type,handler,options)})}
   function paintTheme(){var dark=root.dataset.theme==="dark";themeBtn.textContent=dark?"☀":"◐";themeBtn.setAttribute("aria-label",dark?(en?"Switch to light mode":"切换到浅色模式"):(en?"Switch to dark mode":"切换到深色模式"));themeBtn.setAttribute("aria-pressed",String(dark))}
@@ -605,27 +238,23 @@ html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--o
     document.querySelectorAll("[data-zh-html]").forEach(function(el){el.innerHTML=en?el.getAttribute("data-en-html"):el.getAttribute("data-zh-html")});
     document.querySelectorAll("[data-zh-aria]").forEach(function(el){el.setAttribute("aria-label",en?el.getAttribute("data-en-aria"):el.getAttribute("data-zh-aria"))});
     paintPlaceholder();
-    langLink.textContent=en?"中文":"EN";langLink.href=en?"?lang=zh":"?lang=en";paintTheme();updateLedgerCount();
+    langLink.textContent=en?"中文":"EN";langLink.href=en?"?lang=zh":"?lang=en";paintTheme();
   }
   themeBtn.addEventListener("click",function(){var next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("medai.theme",next)}catch(e){}paintTheme()});
   langLink.addEventListener("click",function(){try{localStorage.setItem("medai.lang",en?"zh":"en")}catch(e){}});
   if(params.get("lang")==="zh"||params.get("lang")==="en"){try{localStorage.setItem("medai.lang",params.get("lang"))}catch(e){}}
-  if(location.hash&&location.hash!=="#/"&&!location.hash.startsWith("#/?")){location.replace("app.html"+location.hash);return}
+  if(location.hash&&location.hash!=="#main"&&location.hash!=="#/"&&!location.hash.startsWith("#/?")){location.replace("app.html"+location.hash);return}
 
   var consoleTabs=[...document.querySelectorAll("[data-console-tab]")];
   var consolePanels=[...document.querySelectorAll("[data-panel]")];
-  var consoleIndex=0,consoleTimer=0,consoleTouched=false;
-  function showConsole(index){consoleIndex=index;consoleTabs.forEach(function(tab,i){tab.setAttribute("aria-selected",String(i===index))});consolePanels.forEach(function(panel,i){panel.classList.toggle("is-active",i===index)})}
-  consoleTabs.forEach(function(tab,i){tab.addEventListener("click",function(){consoleTouched=true;clearInterval(consoleTimer);showConsole(i)})});
-  if(!reduced){consoleTimer=setInterval(function(){if(consoleTouched||document.hidden)return;showConsole((consoleIndex+1)%consoleTabs.length)},4600);cleanups.push(function(){clearInterval(consoleTimer)})}
-
+  consoleTabs.forEach(function(button,index){button.addEventListener("click",function(){
+    consoleTabs.forEach(function(tab,i){tab.setAttribute("aria-pressed",String(i===index))});
+    consolePanels.forEach(function(panel,i){panel.classList.toggle("is-active",i===index)});
+  })});
   var ledgerButtons=[...document.querySelectorAll("[data-ledger-filter]")];
   var ledgerRows=[...document.querySelectorAll("[data-ledger-group]")];
-  function updateLedgerCount(){var visible=ledgerRows.filter(function(row){return !row.classList.contains("is-hidden")}).length;var note=document.querySelector(".ledger-note");if(note)note.textContent=(en?visible+" ENTRIES SHOWN":"显示 "+visible+" 项")+" / 2026-12-03"}
-  ledgerButtons.forEach(function(button){button.addEventListener("click",function(){var filter=button.dataset.ledgerFilter;ledgerButtons.forEach(function(btn){btn.setAttribute("aria-pressed",String(btn===button))});ledgerRows.forEach(function(row){row.classList.toggle("is-hidden",filter!=="all"&&row.dataset.ledgerGroup!==filter)});updateLedgerCount()})});
+  ledgerButtons.forEach(function(button){button.addEventListener("click",function(){var filter=button.dataset.ledgerFilter;ledgerButtons.forEach(function(btn){btn.setAttribute("aria-pressed",String(btn===button))});ledgerRows.forEach(function(row){row.classList.toggle("is-hidden",filter!=="all"&&row.dataset.ledgerGroup!==filter)});})});
 
-  const demoToggle = document.querySelector(".demo-toggle");
-  if (demoToggle) demoToggle.addEventListener("click", () => demoToggle.setAttribute("aria-expanded", String(demoToggle.getAttribute("aria-expanded") !== "true")));
   var form=document.getElementById("med-home-search");
   if(form)form.addEventListener("submit",function(event){event.preventDefault();var query=form.querySelector("input").value.trim();location.href="app.html#/search"+(query?"?q="+encodeURIComponent(query):"")});
 
@@ -637,9 +266,9 @@ html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--o
     {icon:"04",zh:"循证与论文写作",en:"Evidence & writing",descZh:"检索留痕 · 主张溯源 · 引用复核",descEn:"Search logs · claim tracing · citation review",href:"app.html#/evidence",keys:"evidence 循证 论文 pubmed prisma agent 协作 项目"},
     {icon:"05",zh:"教学与健康沟通",en:"Teaching & communication",descZh:"逐句台账 · 事实与未知 · 沟通验收",descEn:"Sentence ledger · facts and unknowns · review",href:"app.html#/communication",keys:"communication 沟通 sbar 教学 agent 协作 项目"},
     {icon:"06",zh:"科研协作复盘",en:"Research collaboration",descZh:"版本 · 断点 · 冷启动交接",descEn:"Versions · checkpoints · cold-start handover",href:"app.html#/distill",keys:"distill 协作 复盘 泄漏 agent 项目 交接"},
-    {icon:"T1",zh:"分母、权重与一张描述表",en:"Denominators, weights, one table",descZh:"可验收专题 · 数据",descEn:"Verifiable topic · data",href:"app.html#/topics/nhanes-description",keys:"nhanes 权重 分母 数据"},
-    {icon:"T2",zh:"一句口语交班变成 SBAR",en:"From spoken handover to SBAR",descZh:"可验收专题 · 逐句核验",descEn:"Verifiable topic · sentence check",href:"app.html#/topics/sbar",keys:"sbar 交班 否定句"},
-    {icon:"T3",zh:"肺结节模型，阈值怎样改变分组？",en:"Thresholds, splits, model checks",descZh:"可验收专题 · 模型核对",descEn:"Verifiable topic · model check",href:"app.html#/topics/lung-nodule-check",keys:"lung 肺结节 混淆矩阵 阈值"},
+    {icon:"T1",zh:"分母、权重与一张描述表",en:"Denominators, weights, one table",descZh:"互动专题 · 数据",descEn:"Verifiable topic · data",href:"app.html#/topics/nhanes-description",keys:"nhanes 权重 分母 数据"},
+    {icon:"T2",zh:"一句口语交班变成 SBAR",en:"From spoken handover to SBAR",descZh:"互动专题 · 逐句核验",descEn:"Verifiable topic · sentence check",href:"app.html#/topics/sbar",keys:"sbar 交班 否定句"},
+    {icon:"T3",zh:"肺结节模型，阈值怎样改变分组？",en:"Thresholds, splits, model checks",descZh:"互动专题 · 模型核对",descEn:"Verifiable topic · model check",href:"app.html#/topics/lung-nodule-check",keys:"lung 肺结节 混淆矩阵 阈值"},
     {icon:"LIB",zh:"全站资源总库",en:"Resource library",descZh:"49 张资源卡 · 135 条入口",descEn:"49 resource cards · 135 entries",href:"app.html#/library",keys:"library 资料 资源 指南"},
     {icon:"API",zh:"数据库与接口",en:"Databases & APIs",descZh:"109 个接口 · 27 套模板",descEn:"109 APIs · 27 templates",href:"app.html#/toolkit",keys:"api 数据库 接口 代码 python r"}
   ];
@@ -652,22 +281,6 @@ html[data-theme="dark"] .evidence-home{--os-coral:#ff997b;--ew-coral:#ff997b;--o
   document.addEventListener("keydown",function(event){if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="k"){event.preventDefault();openCommands()}});
   dialog.addEventListener("click",function(event){if(event.target===dialog)dialog.close()});
 
-  function animateCount(el){var target=Number(el.dataset.count)||0;if(reduced){el.textContent=target;return}var start=performance.now();function tick(now){var p=Math.min(1,(now-start)/1100),eased=1-Math.pow(1-p,3);el.textContent=Math.round(target*eased);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
-  if(!reduced&&"IntersectionObserver" in window){
-    document.body.classList.add("os-ready");
-    var revealObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("in");revealObserver.unobserve(entry.target)}})},{threshold:.1,rootMargin:"0px 0px -8% 0px"});
-    document.querySelectorAll(".reveal").forEach(function(el){revealObserver.observe(el)});cleanups.push(function(){revealObserver.disconnect()});
-    var countObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){animateCount(entry.target);countObserver.unobserve(entry.target)}})},{threshold:.4});
-    document.querySelectorAll("[data-count]").forEach(function(el){el.textContent="0";countObserver.observe(el)});cleanups.push(function(){countObserver.disconnect()});
-    var stepObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-active");stepObserver.unobserve(entry.target)}})},{threshold:.35});
-    document.querySelectorAll("[data-step]").forEach(function(el){stepObserver.observe(el)});cleanups.push(function(){stepObserver.disconnect()});
-    setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})},2200);
-  }else{document.querySelectorAll("[data-count]").forEach(function(el){el.textContent=el.dataset.count});document.querySelectorAll("[data-step]").forEach(function(el){el.classList.add("is-active")})}
-
-  var progress=document.querySelector(".scroll-progress");
-  function paintProgress(){var max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;progress.style.width=(p*100)+"%"}
-  on(window,"scroll",paintProgress,{passive:true});on(window,"resize",paintProgress);paintProgress();
-  if(!reduced&&window.matchMedia("(pointer:fine)").matches){var glow=document.createElement("div");glow.className="cursor-glow";glow.setAttribute("aria-hidden","true");document.body.appendChild(glow);var gx=innerWidth/2,gy=innerHeight/2,raf=0;function loop(){glow.style.transform="translate3d("+gx+"px,"+gy+"px,0)";document.body.classList.add("cursor-active");raf=requestAnimationFrame(loop)}on(window,"pointermove",function(e){gx=e.clientX;gy=e.clientY;if(!raf)loop()},{passive:true});on(document,"pointerleave",function(){document.body.classList.remove("cursor-active")});cleanups.push(function(){cancelAnimationFrame(raf);document.body.classList.remove("cursor-active");if(glow.isConnected)glow.remove()})}
   var navToggle=document.getElementById("navToggle"),mobileNav=document.getElementById("mobileNav");
   if(navToggle&&mobileNav){
     function closeNav(){mobileNav.classList.remove("is-open");navToggle.setAttribute("aria-expanded","false")}

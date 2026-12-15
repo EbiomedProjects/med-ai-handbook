@@ -68,7 +68,9 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]'), '侧栏保留全部推文入口');
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]').hidden, '无推文时侧栏入口隐藏');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
-  assert.match(app.document.querySelector('#main h1').textContent, /医学 AI 文档|真实问题/);
+  assert.match(app.document.querySelector('#main h1').textContent, /肺结节预测模型/);
+  assert.equal(app.document.querySelector('.j-cover img').getAttribute('src'), 'assets/cover-lung.webp');
+  assert.ok(lightHome.includes('肺结节预测模型') && lightHome.includes('href="app.html#/topics/lung-nodule-check"'));
   assert.ok(app.document.querySelector('.top-nav a[data-topnav="themes"]').getAttribute('href') === '#/map', '四组导航的医学主题落到主题索引');
   for (const th of themes) {
     assert.ok(app.document.querySelector('.sb-top a[href="#/' + th.id + '"]'), '侧栏有 ' + th.name);

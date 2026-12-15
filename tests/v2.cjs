@@ -76,6 +76,12 @@ app = render('#/roadmap?tab=demo');
 assert.equal(app.document.querySelectorAll('.lh-demo-card').length, 3, 'demo gallery contains three topics');
 assert.equal(app.document.querySelectorAll('[data-topic-demo]').length, 3, 'demo gallery contains three interactive demonstrations');
 let lung = render('#/topics/lung-nodule-check');
+assert.equal(lung.document.querySelectorAll('[data-score]').length, 20);
+for (const [threshold, fp, fn] of [['0.5',4,2],['0.7',1,4],['0.9',0,7]]) {
+  lung.document.querySelector(`[data-lung-threshold="${threshold}"]`).onclick();
+  assert.equal(lung.document.querySelectorAll('.misclassified[data-actual="false"]').length,fp);
+  assert.equal(lung.document.querySelectorAll('.misclassified[data-actual="true"]').length,fn);
+}
 assert.match(text(lung), /TP/);
 assert.match(text(lung), /PPV/);
 assert.ok(/P001/.test(text(lung)), 'duplicate patient visible');
