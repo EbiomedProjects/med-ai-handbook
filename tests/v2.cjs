@@ -432,3 +432,38 @@ console.log('V2 OK: topics 3, search 555, articles 31, courses 9, resources 49/1
   assert.equal(prompts.size,articles.length);
   console.log('Task guide OK: 6 tasks, 31 article follow-ups, expanded search and lesson links');
 }
+
+// Project kits, handoff to the reader's own AI account, and local checks.
+{
+  const kit=JSON.parse(fs.readFileSync(path.join(root,'content/kits.json'),'utf8'));
+  const fill=s=>s.trim().split('\n').map((r,i)=>i?r.slice(0,-1)+['44,100','42,100','56,87','59,102','82,93','91,106','108,120'][i-1]:r).join('\n');
+  const tasks={
+    review:fill(kit.review['evidence.csv']),
+    talk:fill(kit.talk['scores.csv']),
+    proposal:kit.proposal['demo.csv'].replace('0,0,absent','0,NA,absent'),
+    nhanes:fs.readFileSync(path.join(root,'toolkit/nhanes-reference/bmi.csv'),'utf8')
+  };
+  for(const [id,rows] of Object.entries(tasks)){
+    const d=render('#/ai/'+id).document;
+    assert.equal(d.querySelectorAll('.desk-op').length,id==='nhanes'?8:7,id);
+    const href=d.querySelector('a.desk-kit').getAttribute('href');
+    assert.equal(href,'toolkit/'+id+'-kit.zip');
+    assert.equal(fs.readFileSync(path.join(root,href)).readUInt16LE(),0x4b50);
+    const input=d.querySelector('[data-desk-text]'), run=d.querySelector('[data-desk-run]'), ready=d.querySelector('.desk-ready');
+    input.value=rows.replace(/\d+$/, '9999').replace('NA,absent','0,absent');
+    if(id==='nhanes') input.value=rows.replace('1687','1688');
+    run.click();
+    assert.ok(ready.hidden,id);
+    input.value=rows;
+    run.click();
+    assert.ok(!ready.hidden,id);
+    assert.ok(ready.querySelector('pre').textContent.includes(rows.trim()),id);
+    input.value='changed';
+    input.oninput();
+    assert.ok(ready.hidden);
+    assert.equal(ready.querySelector('pre').textContent,'');
+    d.querySelector('[data-desk-clear]').click();
+    assert.equal(input.value,'');
+  }
+  console.log('Project kits OK: 29 steps, 4 downloads, check/revise/clear and prompt assembly');
+}

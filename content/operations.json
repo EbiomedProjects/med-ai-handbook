@@ -1,0 +1,196 @@
+{
+  "review": [
+    [
+      "chat",
+      "在 ChatGPT 左栏点“新聊天”。将本课和对话并排，复制下面的提问，粘贴到消息框。检查末句是“不推荐文献”，按发送箭头。~Open a new ChatGPT chat beside this lesson. Paste the prompt below, check the final instruction excludes references, then send.",
+      "打开资料包里的 review.txt，只保留“模型答题”这一题，把另一题留给开题课。~In review.txt keep the model-performance question. Reserve the student outcome for the proposal.",
+      "review.txt"
+    ],
+    [
+      "pub",
+      "先把本步提问发给 ChatGPT，取回检索式。打开 PubMed，把式子单独贴进顶端检索框，点 Search。点 Advanced，在 History and Search Details 展开这一行的 Details 检查翻译。~Ask ChatGPT for a query. Paste the query alone into PubMed and choose Search. In Advanced expand the row in History and Search Details to inspect the translation.",
+      "把实际日期、原式、筛选器和命中数填入 search.csv。回到结果页勾选要保存的记录，点 Save，Format 选 CSV，点 Create file。另存 pubmed.csv。~Log date, exact query, filters and actual count in search.csv. Select records in results, choose Save, CSV under Format and Create file. Save as pubmed.csv.",
+      "search.csv + pubmed.csv"
+    ],
+    [
+      "web",
+      "在 PubMed 分别查两条 PMID。点 A 的 DOI 到期刊页，沿更正链接打开 C。若想让 ChatGPT 帮找原件，在输入框点 ＋，选 Web search，要求给出原文和更正的链接，逐个点开。~Look up both PMIDs. Follow A’s DOI to the journal and open its correction C. In ChatGPT use + then Web search to find original and correction links. Open each one.",
+      "在 records.csv 核对三个标识，把更正关联到 A。点回复内的引用或“⋯ → View sources”检查链接。找不到更正时，从下方期刊原文进入。~Verify all three IDs in records.csv. Link the correction to A. Inspect inline citations or … then View sources. Use the journal link below if needed.",
+      "records.csv"
+    ],
+    [
+      "file",
+      "在新对话框点 ＋ → Add photos & files，选资料包中的 records.csv。看到文件名后再发提问，要求按 A、B、C 保留原编号。未开通上传时，用文本编辑器打开 CSV，复制表头和三行正文。~Choose + then Add photos & files, attach records.csv and wait for its name. Preserve IDs A, B and C. Without uploads, open the CSV as text and paste its header and rows.",
+      "把 AI 的建议写入 screen.csv 的 suggestion 列。回到原记录，自己填 decision 和 reason。题录不足就写待查，C 留在更正记录中。~Put the suggestion in screen.csv. Decide and document the reason yourself from the originals. Flag unclear records and retain C as a correction.",
+      "screen.csv",
+      "依据上传的 records.csv，保留 id，按原始评估、关联更正、待查三类分行标记。题录类型只支持初步分类。不要假装已读全文，列出要从摘要核对的人群或模型、任务与分开报告的结果。~Use records.csv. Keep IDs and classify as original assessment, linked correction or unclear. Metadata is preliminary only. Do not claim full-text review. List the model or population, task and separate results to check in each abstract."
+    ],
+    [
+      "note",
+      "打开 Google 的笔记工具，新建笔记本。左侧 Sources → Add sources → Copied text。把 A.txt 和 B.txt 分两次粘贴并分别命名。先只勾 A，发下面的提取要求。点回复中的引用，回到来源逐项核对，再换 B。~Create a Google notebook. In Sources select Add sources then Copied text. Paste A.txt and B.txt separately. Select A only, ask for extraction, inspect each citation, then repeat for B.",
+      "在 evidence.csv 填写七行整数。笔记引用只能证明抄录自笔记，仍须打开 A、B 的摘要 Results 核原文。下方可检查数字。~Fill the seven evidence.csv rows. Notebook citations trace to notes only. Check both original abstracts and run the check below.",
+      "evidence.csv",
+      "只用当前勾选的笔记。每个题集和阶段各一行，给我 PMID、题库、阶段、答对数、纳入题数，并附来源定位。不要把两组相加。找不到的格子写待查。~Use only the selected note. One row per set and step. Return PMID, bank, step, correct and included counts with source locations. Do not pool. Mark missing cells unknown."
+    ],
+    [
+      "file",
+      "把自己核过的 evidence.csv 附到新的 ChatGPT 对话。先让它读出列名和行数，再追问比较段。若只读到一列，回到 CSV 检查分隔符，不要继续写。~Attach the checked evidence.csv in a fresh ChatGPT chat. Ask for columns and row count before the paragraph. If the table has a single column, correct the delimiter first.",
+      "把修改后的段落存入 review.txt。将每个数字旁边标上 PMID，确认 44/100 和 56/87 的阶段均为 Step 1。~Save the edited paragraph in review.txt. Tag numbers by PMID and verify both Step 1 rows.",
+      "review.txt",
+      "先列出附件列名、数据行数和每项研究的行数。有七行才继续。仅比较 A 的两个 Step 1 题集，用原分数和一位小数百分比写三句话；B 另写一句说明不能直接排名的原因。每句带 PMID。~List columns, row count and rows per study. Continue only for seven rows. Compare A’s two Step 1 sets in three sentences with raw fractions and one-decimal percentages. Explain separately why B cannot be ranked directly. Cite PMIDs."
+    ],
+    [
+      "chat",
+      "另开空白聊天，粘贴自己写完的正文和核过的两份笔记，不附上一轮评价。先删掉个人信息，发送下面的审读要求。~Start a fresh chat. Paste your finished text and the two verified notes without prior feedback or personal information. Send the audit request.",
+      "逐行处理意见，回到 PubMed 记录点 Cite 导出引用并人工核对。保存终稿和 ai-log.csv，标题注明这是两篇种子研究的小综述。~Resolve comments line by line. Use Cite on each PubMed record and verify the citations. Save final text and ai-log.csv. Label it a two-paper mini-review.",
+      "review.txt + ai-log.csv",
+      "把我的正文拆成“主张、对应 PMID、笔记中的原数、缺口、最小修订”五列。找出从模型得分推断学生进步的句子。没有正文或笔记先停下来索要，不得替我补文献。~Split my draft into claim, PMID, source numbers, gaps and minimal edit. Flag inferences about student learning. Ask for missing inputs instead of inventing references."
+    ]
+  ],
+  "proposal": [
+    [
+      "note",
+      "新建 Google 笔记本，在 Sources → Add sources → Copied text 分别贴入 A.txt 和 B.txt，勾选两条。在 Chat 里问测量对象。点引用核对，再把生成的候选检索式拿到 PubMed 的搜索框，点 Search 试跑。~In a new Google notebook add A.txt and B.txt separately via Sources, Add sources, Copied text. Select both and ask what was measured. Check the citations and run the proposed query in PubMed.",
+      "在 proposal.txt 分开记录“两篇没测什么”和“扩大检索后还要确认什么”。将检索日期和命中数填进 search.csv。~Separate what the two studies missed from what the broader search must establish. Record actual counts and date in search.csv.",
+      "proposal.txt + search.csv",
+      "只根据 A 和 B 笔记，分别列出测量对象、任务、能回答的问题和不能支持的推断，附来源定位。另给一条供我在 PubMed 试跑的候选检索式，寻找医学生使用 AI 后的延迟测验或证据核查表现，不推断检索结果。~Use only notes A and B. List subjects, tasks, supported claims and limits with citations. Suggest a PubMed query on student delayed tests or verification after using AI. Do not claim a search result."
+    ],
+    [
+      "project",
+      "在 ChatGPT 侧栏将鼠标移到 Projects，点旁边的 ＋，命名为 Teaching-7d，选 Create project。在项目内开一段对话，粘贴本步教学设计。没有 Projects 就用普通新聊天。~Hover over Projects in the ChatGPT sidebar. Select +, name it Teaching-7d and choose Create project. Start a chat inside. A plain chat also works.",
+      "把五个字段逐项写进 proposal.txt。检查是否保留第 7 天且无 AI 的新题测验。不要邀请参与者或上传学生信息。~Transfer the five fields to proposal.txt. Preserve the unaided day-seven test on unseen items. No recruitment or student data.",
+      "proposal.txt"
+    ],
+    [
+      "chat",
+      "在同一对话底部发送虚构摘要。拿到两组材料后，把教师答案单独放到 teacher.txt。打开 worksheets.txt，在两个小标题下各粘三条提示。~Send the fictional abstract in the same chat. Keep the answer key in teacher.txt. Place three prompts per arm in worksheets.txt.",
+      "用查找功能搜索“75%”和“60/80”，排除学生版泄题。教师版保留分母理由和修改记录。~Search the student copy for 75% and 60/80 to catch answer leaks. Keep reasoning and edits in the teacher copy.",
+      "worksheets.txt + teacher.txt"
+    ],
+    [
+      "chat",
+      "把上一轮经人工修改的两组提示贴回原对话，附本步提问。要求它按制表符输出。点回复中的复制，把内容贴到 timeline.csv 对应列。~Paste the manually edited prompts back with this step. Ask for tab-separated output and transfer it to the columns in timeline.csv.",
+      "逐行检查执行人、能看到什么和留下的文件。确认招募者不能提前看到分组，评分者只看到编码。~Check the owner, permitted view and file for each phase. Keep allocation concealed from recruiters and identities hidden from scorers.",
+      "timeline.csv"
+    ],
+    [
+      "file",
+      "打开资料包的 demo.csv，先看两行虚构记录。用 ChatGPT 的 ＋ 上传这一个文件，要求按下面的字段规则找错。现场改正后，将 CSV 全文粘贴到本站检查区。~Inspect two fictional records in demo.csv. Attach only this file using + in ChatGPT. Request the rule check, fix the mistake and paste the CSV into the local checker.",
+      "保留原始错例。修订版另存 demo-fixed.csv，缺席行用 NA。再根据检查结果修订字典，不能用两行样例报告研究发现。~Keep the faulty example. Save demo-fixed.csv using NA for absence. Revise the dictionary and do not report these rows as findings.",
+      "demo-fixed.csv + dictionary.csv",
+      "仅审查附件两行虚构数据。sid 不重复，arm 为 A/B，baseline 为 0–10 整数，attend7 为 0/1，到场 score7 为 0–10 整数，缺席必须为 NA。指出错误单元格、原值、违反的规则与建议修订。没有附件就停下。~Audit only the two fictional rows. Require unique sid, arm A/B, integer baseline 0–10, attend7 0/1, integer score7 0–10 when present and NA when absent. Return cell, value, broken rule and correction. Stop without the input."
+    ],
+    [
+      "chat",
+      "在 Teaching-7d 的新对话中发送本步演算，要求每个数字后附算式。在本地表格空白单元格输入 =7.2-6.5，和回答对比。~Use a fresh chat for the arithmetic and request each expression. Enter =7.2-6.5 in a blank spreadsheet cell to cross-check.",
+      "把演算标注为虚构示例，仅用于导师讨论。方案正文写主要比较、缺失处理和样本量规划待补参数。~Label the calculation fictional. In the protocol record the estimand, missing-data plan and inputs still needed for sample-size planning.",
+      "proposal.txt"
+    ],
+    [
+      "chat",
+      "从 proposal.txt 复制去掉个人信息的一页方案到新对话，发下方审阅指令。按“导师问题、证据、待决定、负责人”把问题分行记入 decisions.csv。~Paste the one-page fictional plan without personal details into a new chat. Request review and log questions, evidence, decisions and owners in decisions.csv.",
+      "另存日期版，把审批、样本量和可行性标为待确认。此处交付的是讨论稿，到此停止，不启动真实研究。~Save a dated discussion draft. Mark approvals, sample size and feasibility pending. Do not start recruitment.",
+      "proposal.txt + decisions.csv",
+      "只看我贴的一页设计。先复述第 7 天主要结局，再就分配、评分、缺席、样本量、审批各提一个具体问题。把缺失信息列成待确认清单，不生成审批号或研究结果。若未见草案请先索取。~Use my pasted design only. Restate the day-seven endpoint. Ask about allocation, scoring, absence, sample size and review. List gaps without inventing approval numbers or findings. Request the draft if absent."
+    ]
+  ],
+  "talk": [
+    [
+      "note",
+      "新建 Google 笔记本。Sources → Add sources → Copied text 只粘 A.txt。在 Chat 提问，点引用核对来源，再点本课 A 的期刊链接，对照 Methods、Table 1 和更正声明。~Create a Google notebook. Add only A.txt via Sources, Add sources, Copied text. Ask in Chat, inspect citations, then open A to check Methods, Table 1 and the correction.",
+      "把自己能用 30 秒说清楚的一句话写进 notes.txt。若提到学生进步，回到原文找测量对象。~Write a 30-second summary in notes.txt. Check the measured subject before mentioning student learning.",
+      "notes.txt"
+    ],
+    [
+      "file",
+      "打开 scores.csv，用 A 的正文填四行数据。用表格软件在 D2 输入 =B2/C2，向下填到 D5，设为百分比一位小数。把 A 到 C 列复制到下方检查区。~Fill scores.csv from A. In D2 enter =B2/C2, fill through D5 and display as percentage with one decimal. Copy columns A to C into the checker below.",
+      "将计算版另存为 scores.xlsx 保留公式。再点 ChatGPT 消息框的 ＋，选择刚保存的表格，要求逐行复算。没有上传就粘贴三列。~Save scores.xlsx to preserve formulas. Attach it via + in ChatGPT or paste three columns for an independent check.",
+      "scores.xlsx",
+      "读取我给的四行题集，每行用 correct 除以 included，不用现有百分比。写出分数和保留一位小数的百分比。指出第一和第三行相差多少个百分点，保留原顺序。~Use correct divided by included in each of four rows. Ignore existing percentages. Return fractions and percentages to one decimal and the first-to-third percentage-point difference in the original order."
+    ],
+    [
+      "chat",
+      "在同一对话输入 300 秒的要求。把回复中每页的标题和秒数填入 timing.csv。用表格软件在空白单元格输入 =SUM(C2:C6)。~Request a 300-second plan in the same chat. Enter titles and seconds in timing.csv, then use =SUM(C2:C6) in an empty cell.",
+      "总和必须为 300 秒。打开本站五页 HTML 参考稿，对照第三页是否留足读数时间。~Check for 300 seconds and inspect the third slide of the downloadable HTML deck.",
+      "timing.csv"
+    ],
+    [
+      "file",
+      "在表格软件选中题集名和正确率两列，插入水平条形图，数值轴从 0% 到 100%。截取图表本身，在 ChatGPT 点 ＋ → Add photos & files，选图和 scores.xlsx，核对两个附件名再发送。~Select set names and percentages, insert horizontal bars and set the axis from 0% to 100%. Capture only the chart. Attach the chart and scores.xlsx via + then Add photos & files.",
+      "对照图、原表和回复逐条复核。图像功能不可用时，把图上标签手抄成第二列供对比，坐标轴自己检查。~Compare plot, source and reply. Without image support, transcribe the displayed labels alongside the source and inspect the axis yourself.",
+      "results.png",
+      "先逐条抄录图中题集名和百分比，再用表格整数复算，比对顺序、标签、舍入和横轴。看不清的地方写无法辨认，没收到图片请明确说明，不要假装看过。~Transcribe each label and percentage from the chart. Recompute from integer counts. Check order, rounding and axis. Flag unreadable details or a missing image explicitly."
+    ],
+    [
+      "chat",
+      "粘贴自己写的第三页讲稿和核过的四个原分数。要求 AI 删减，不让它增添图外结论。打开计时器，一边指图一边完整读一遍。~Paste your own slide-three narration and verified fractions. Ask for cuts with no new claims. Time a complete reading while pointing at the chart.",
+      "在 timing.csv 填实际用时。超时先删重复背景，保留来源、分母和限制，再试讲一次。~Record elapsed seconds. Cut repeated background first, retain sources, denominators and limits, then rehearse again.",
+      "notes.txt + timing.csv"
+    ],
+    [
+      "chat",
+      "新开对话，贴入允许分享的演讲笔记和下方指令。等它问完第一题，先自己答，再贴出 A 的原数请它复核。~Start a fresh chat with shareable speaker notes and the prompt below. Answer the first question yourself, then supply A’s verified data for review.",
+      "把未解决的问题写到 qa.csv。结论超出 A 的范围时标为本文未测。~Save unresolved questions to qa.csv. Label issues outside A as unmeasured.",
+      "qa.csv"
+    ],
+    [
+      "chat",
+      "将自己的五个标题和四个原分数发给助手做最终清点。另开下载的 HTML 或自己的演示稿，按页核查数字、图源与字号，打印预览横向五页。~Send the five titles and fractions for a final check. Open your own deck or the HTML download, inspect each slide and preview five landscape pages.",
+      "把演示稿、讲稿和答疑表放进同一目录。断网打开，确认图在、文字没截断、文件中没有个人信息。~Bundle the slides, notes and Q&A. Open offline and check that charts and text are intact and personal details are absent.",
+      "slides.pdf + notes.txt + qa.csv"
+    ]
+  ],
+  "nhanes": [
+    [
+      "r",
+      "先安装 R，再装 RStudio Desktop。把资料包完整解压到可写目录。打开 RStudio，File → Open File 选 nhanes-bmi.R。找到 Source 编辑区、Console 控制台和 Files 文件栏。~Install R before RStudio Desktop. Extract the kit into a writable folder. Use File → Open File for nhanes-bmi.R. Locate the Source editor, Console and Files.",
+      "在 plan.txt 锁定周期、年龄、变量和不加权的样本描述目标。用 ChatGPT 查漏，不把 XPT 数据交给它。~Define cycle, age, variables and the unweighted descriptive goal in plan.txt. Ask ChatGPT to review the plan without uploading XPT files.",
+      "plan.txt"
+    ],
+    [
+      "r",
+      "在编辑器点开 practice.R。选 Session → Set Working Directory → To Source File Location，在 Console 输入 getwd() 回车。确认目录正确，再点编辑器的 Source 运行整个脚本。~Open practice.R. Use Session → Set Working Directory → To Source File Location. Run getwd() in Console. Confirm the folder and click Source to run the full script.",
+      "从 Files 打开 practice-output。应有 6 名模拟对象、5 名成人、3 个有效值。若只运行了一行，改用 Source。~Open practice-output from Files. Expect 6 simulated people, 5 adults and 3 observations. Use Source if only a single line ran.",
+      "practice-output/flow.csv"
+    ],
+    [
+      "cdc",
+      "分别打开 CDC 的 DEMO_J 和 BMX_J 文档，查字段后下载同名 XPT。放到脚本旁边。在 Console 执行 list.files()，检查文件名及大小写，勿用网页另存为代替数据下载。~Read both CDC codebooks, then download both XPT files beside the script. Run list.files() in Console to check names and case. Do not save a web page as data.",
+      "在 sources.csv 记录下载日期和来源。Console 执行 tools::md5sum(c(\"DEMO_J.XPT\",\"BMX_J.XPT\"))。若和本课参考值不同先核对发布版本。~Record dates and URLs in sources.csv. Run tools::md5sum(c(\"DEMO_J.XPT\",\"BMX_J.XPT\")). Investigate version changes before comparing mismatched files.",
+      "sources.csv"
+    ],
+    [
+      "chat",
+      "打开 nhanes-bmi.R，找到 merge 那行，连同前面的唯一性检查一起复制到 ChatGPT。仅复制代码，别附文件、路径、控制台截图或数据。~Open nhanes-bmi.R and copy the merge line and preceding uniqueness checks to ChatGPT. Share code only, with no paths, console captures or records.",
+      "在脚本中亲自确认 all.x = TRUE 和合并后行数断言，再用 Source 运行 nhanes-bmi.R。出现红色报错时停在第一条错误。~Verify all.x = TRUE and the row-count assertion before sourcing nhanes-bmi.R. Stop at the first error.",
+      "nhanes-output/flow.csv",
+      "检查我贴出的 R 代码。目标是保留人口表 d 全部记录，再关联体测表 b。指出合并方向、主键与行数断言，列出会让脚本停止的条件。没见到代码先索取，不得声称运行了脚本。~Inspect the pasted R code for retaining all d rows when joining b. Explain the join direction, key checks, row assertions and stop conditions. Ask for missing code. Do not claim execution."
+    ],
+    [
+      "r",
+      "在 Files 里打开 nhanes-output/flow.csv，也可以在 Console 运行 read.csv(\"nhanes-output/flow.csv\")。先读列名，手算 adults 减去两类缺失。~Open nhanes-output/flow.csv from Files or run read.csv(\"nhanes-output/flow.csv\") in Console. Subtract both missing categories from adults.",
+      "核对 5569 − 304 − 90 = 5175。只把这五个汇总数发给 AI，请它写一条不推测缺失原因的流转说明。~Check 5569 − 304 − 90 = 5175. Share only five aggregate counts and request a flow summary without guessing causes.",
+      "flow.csv + plan.txt"
+    ],
+    [
+      "r",
+      "在 Files 里打开刚生成的 bmi.csv 和 means.png。将 bmi.csv 的表头和三行粘入下方，核对各组人数、均值与中位数。把同一段汇总值附在提问后面，别选练习目录。~Open the new bmi.csv and means.png. Paste the header and three rows below to verify counts, means and medians. Append the same aggregates to your prompt. Avoid the practice folder.",
+      "按图下方年龄顺序逐行核对有效人数和柱顶均值。结果不符时回到 flow.csv 查分母，不手改图。~Inspect labels and counts in age order. Trace any mismatch back to flow.csv. Do not edit the plot to force agreement.",
+      "bmi.csv + means.png",
+      "我会粘贴本地 bmi.csv 的三行汇总表。逐行验证 total 是否等于 observed + missing，再合计各列人数。指出应如何检查图中分母，不要把各组均值直接平均。未提供汇总表先停下。~Check total = observed + missing using the three aggregate rows of bmi.csv I will paste. Sum the counts and describe how to check chart labels. Do not average group means. Stop without the table."
+    ],
+    [
+      "file",
+      "确认文件只有汇总计数和统计量。开新聊天，点 ＋ → Add photos & files，只选 nhanes-output 里的 flow.csv 与 bmi.csv。看到两个附件名再发下方要求。~Verify aggregates only. Start a new chat. Use + then Add photos & files for just flow.csv and bmi.csv in nhanes-output. Confirm both names before sending.",
+      "在 results.txt 保留方法、流转、均值和限制。没有文件上传时用文本编辑器复制两份汇总表的表头和数据行。~Save methods, counts, means and limitations to results.txt. Without attachments, paste both aggregate tables with headers.",
+      "results.txt",
+      "只读我提供的两张汇总表。先列出列名，核对成人总数与两类缺失和有效数相加是否一致，再核对分组人数。若不一致先停止。用四句话报告 NHANES 2017–2018 满 20 岁的未加权样本，写出各组有效人数、均值和单位。不要作总体推断。~Read the two aggregate tables only. List columns. Reconcile adults, both missing categories, observed and group counts. Stop on discrepancies. In four sentences report the NHANES 2017–2018 unweighted sample aged 20+, with group counts, means and units. No population inference."
+    ],
+    [
+      "r",
+      "另建干净目录，只放正式脚本和相同版本的两个 XPT。重启 R 会话，在新目录重新 Source。对两次的 flow.csv 和 bmi.csv 分别运行 tools::md5sum()，只在本地比较。~In a fresh directory place only the main script and same two XPT files. Restart R, set the working directory again and source the script. Compare both flow.csv and bmi.csv with tools::md5sum() locally.",
+      "填写 rerun.csv。若文本校验值不同先核对换行符、R 版本与各列数值。保留 inputs.csv、session.txt 在本地，交接包提供官方链接，不打包个体数据。~Fill rerun.csv. For different checksums inspect line endings, R versions and values. Keep inputs.csv and session.txt local. Share official source links, not individual records.",
+      "rerun.csv + results.txt"
+    ]
+  ]
+}

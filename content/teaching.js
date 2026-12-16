@@ -42,7 +42,7 @@ function renderField(item) {
       <div class="field-steps">
         <section><h2><i>01</i>${t("新建对话，发送材料","Start a chat")}</h2>
         <p>${t("在学校允许的助手中新建对话，把下面整段粘到输入框，检查表头和每一行再发送。只练习本站模拟材料。没有账号也可以直接读下一步的预写示例。","Paste this block into a new chat in an approved assistant. Verify each row before sending. Use only fictional material. Without an account, use the prepared draft below.")}</p>
-        ${fieldPrompt(fieldStarter(item))}</section>
+        ${fieldPrompt(fieldStarter(item))}${useRealChat()}</section>
         <section><h2><i>02</i>${t("回到原表查错","Check against the source")}</h2>
         <blockquote><small>${t("待纠正的示例草稿","Flawed sample draft")}</small>${tx(item.draft)}</blockquote>
         ${explorePanel(item)}

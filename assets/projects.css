@@ -100,3 +100,56 @@ html body #main .pr-menu a small{text-wrap:pretty}
  #main .pr aside button{text-wrap:balance}
  html body #main .pr-menu a strong{font-size:18px}
 }
+
+/* Real-tool workflow. Provider screenshots are links, not embedded content. */
+#main .pr .desk-launch{padding:18px 0 2px}
+#main .pr .desk-launch p{margin:0 0 12px;font:500 17px/1.75 var(--plain)}
+#main .pr .desk-launch a.desk-kit{display:inline-block;color:var(--paper);background:var(--ink);padding:10px 16px;border-radius:3px;font-size:16px;text-decoration:none}
+#main .pr .desk-launch span{font-size:14px;color:var(--faint);display:inline-block;margin:6px 0 4px 14px}
+#main .pr .desk-start ol{margin:12px 0 16px;padding-left:1.5em}
+#main .pr .desk-start li{margin:8px 0;padding-left:6px}
+#main .pr .desk-start li::marker{color:var(--rust);font:italic 18px Georgia}
+#main .pr :is(.desk-start,.desk-links,.desk-actual) a{color:var(--rust);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#main .pr .desk-gallery,#main .pr .desk-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;font:500 15px/1.9 var(--plain);margin-bottom:16px}
+#main .pr .desk-links a:first-child{font-weight:650;color:var(--series0)}
+#main .pr .desk-route{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:var(--ink);padding:0 0 15px}
+#main .pr .desk-route i{font-style:normal;color:var(--rust)}
+#main .pr .desk-route span{font:500 15px/1.5 var(--plain);border:1px solid var(--rule);padding:6px 10px;box-shadow:0 2px var(--rule);border-radius:4px}
+#main .pr .desk-record{border-left:3px solid var(--series0);padding:0 0 0 15px;margin:20px 0;font-size:16px}
+#main .pr .desk-record strong{display:block;color:var(--series0);overflow-wrap:anywhere;font:600 17px/1.6 var(--plain);margin-bottom:8px}
+#main .pr .desk-record p{font-size:16px}
+#main .pr .desk-record p:last-child{margin:6px 0}
+#main .pr .desk-check{padding:18px;background:var(--wash);margin:20px 0}
+#main .pr .desk-check :is(label,small,b,textarea){display:block}
+#main .pr .desk-check textarea{background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;padding:12px;margin-block:12px;resize:vertical;font:400 16px/1.55 Consolas,monospace;border:1px solid var(--rule);border-radius:2px}
+#main .pr .desk-check button{padding:8px 12px;margin-right:6px;min-height:42px}
+#main .pr .desk-check [data-desk-run]{background:var(--series0);color:var(--paper);border-radius:2px}
+#main .pr .desk-check [role=status]{margin:10px 0 0;color:var(--ink);font:500 15px/1.7 var(--plain);overflow-wrap:anywhere;white-space:pre-line}
+#main .pr .desk-actual{margin:16px 0}
+#main .pr .desk-actual img{display:block;width:100%;height:auto}
+#main .pr .desk-actual figcaption{color:var(--faint);font:400 14px/1.7 var(--plain);margin-top:8px}
+#main .pr .pr-step{overflow-wrap:anywhere}
+#main .pr .pr-step>details{border-top:1px solid var(--rule)}
+#main .pr .pr-step>details>summary{padding:10px 0}
+#main .pr .pr-head .pr-files button:first-child{color:var(--rust);background:none;border-bottom:1px solid var(--rust);padding:6px 0}
+#main .journal .desk-index{border-top:2px solid var(--ink);margin-top:16px;padding:18px 0 8px}
+#main .journal .desk-index h2{font:600 23px/1.5 var(--book);margin-bottom:10px}
+#main .journal .desk-index div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 3%}
+#main .journal .desk-index a{font:600 17px/1.65 var(--book);padding:10px 0;border-top:1px solid var(--rule)}
+#main .journal .desk-index small{display:block;font:400 14px/1.65 var(--plain);color:var(--faint)}
+@media(max-width:750px){
+ #main .pr .desk-launch span{display:block;margin-left:0}
+ #main .pr .desk-check{padding:14px}
+ #main .pr .desk-route{gap:6px}
+ #main .journal .desk-index div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{#main .pr .desk-check{display:none}}
+
+#main .pr .pr-step h2 i{white-space:nowrap;flex-shrink:0}
+#main .pr .desk-check .desk-ready[hidden]{display:none}
+#main .pr .desk-ready{padding-top:12px;border-top:1px solid var(--rule)}
+#main .pr .desk-ready pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--rule);font:400 15px/1.65 var(--plain);padding:12px}
+#main .desk-real,#main .pr .desk-shots{font:500 15px/1.85 var(--plain);margin:10px 0}
+#main .desk-real summary{cursor:pointer;color:var(--rust);padding:5px 0}
+#main .desk-real ol{padding-left:1.3em;font-weight:400}
+#main .desk-real a,#main .pr .desk-ready a{display:inline-block;color:var(--rust);text-decoration:underline;text-underline-offset:4px}

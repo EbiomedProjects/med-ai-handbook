@@ -2439,7 +2439,7 @@
    "summary": "AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "AI 工作流程 workflow 写一篇有出处的文献小综述 AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。 检索日志、证据表、带来源的短综述 浏览器、电子表格、文档编辑器 Write a short literature review Does model accuracy tell us whether students learn more? Use two traceable papers to practise searching, screening, extraction, synthesis and revision. Search log, evidence table and referenced review Browser, spreadsheet and word processor 把兴趣缩成能回答的问题 搭一条可以试跑的检索式 找到两篇种子文献，核实版本 先试筛三条，再处理整批 逐行提取，保留分子分母 从表格写出比较段 交稿前反查每一个结论"
+   "extra": "PubMed NotebookLM Gemini Notebook AI 工作流程 workflow 写一篇有出处的文献小综述 AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。 检索日志、证据表、带来源的短综述 浏览器、电子表格、文档编辑器 Write a short literature review Does model accuracy tell us whether students learn more? Use two traceable papers to practise searching, screening, extraction, synthesis and revision. Search log, evidence table and referenced review Browser, spreadsheet and word processor 把兴趣缩成能回答的问题 搭一条可以试跑的检索式 找到两篇种子文献，核实版本 先试筛三条，再处理整批 逐行提取，保留分子分母 从表格写出比较段 交稿前反查每一个结论"
   },
   {
    "type": "project",
@@ -2448,7 +2448,7 @@
    "summary": "模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "AI 工作流程 workflow 从文献缺口写到开题报告 模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。 一页开题草案、变量字典、答辩问题 空白文档、电子表格、两篇研究的阅读笔记 Draft a research proposal Can students independently detect evidence errors a week later? Turn an unanswered question into a teaching study to discuss with a supervisor. One-page proposal, data dictionary and defence questions Document, spreadsheet and two reading notes 先写下已知和未知 把问题定到人、任务和时间 做一份别人能照着教的材料 写清分组、测量和评分 把主要结局写成数据字典 预先说清要比较什么 写成一页，模拟导师答辩"
+   "extra": "ChatGPT Projects NotebookLM AI 工作流程 workflow 从文献缺口写到开题报告 模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。 一页开题草案、变量字典、答辩问题 空白文档、电子表格、两篇研究的阅读笔记 Draft a research proposal Can students independently detect evidence errors a week later? Turn an unanswered question into a teaching study to discuss with a supervisor. One-page proposal, data dictionary and defence questions Document, spreadsheet and two reading notes 先写下已知和未知 把问题定到人、任务和时间 做一份别人能照着教的材料 写清分组、测量和评分 把主要结局写成数据字典 预先说清要比较什么 写成一页，模拟导师答辩"
   },
   {
    "type": "project",
@@ -2457,7 +2457,7 @@
    "summary": "导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "AI 工作流程 workflow 准备一次五分钟组会汇报 导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。 五页演示稿、逐页讲稿、答疑备忘 论文 A、计时器、浏览器或幻灯片软件 Present a five-minute journal club Does roughly 60% accuracy justify teaching use? Build a five-slide presentation from one paper and four question sets. Practise responding to criticism. Five slides, speaker notes and Q&A Paper A, timer and browser or slide editor 用自己的话讲清论文 做一张数字底稿 把 300 秒分给五页 自己画结果页，再请 AI 查图 把论文腔改成能讲的话 排练导师最可能追问的地方 导出、投屏和最后一次核对"
+   "extra": "ChatGPT NotebookLM AI 工作流程 workflow 准备一次五分钟组会汇报 导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。 五页演示稿、逐页讲稿、答疑备忘 论文 A、计时器、浏览器或幻灯片软件 Present a five-minute journal club Does roughly 60% accuracy justify teaching use? Build a five-slide presentation from one paper and four question sets. Practise responding to criticism. Five slides, speaker notes and Q&A Paper A, timer and browser or slide editor 用自己的话讲清论文 做一张数字底稿 把 300 秒分给五页 自己画结果页，再请 AI 查图 把论文腔改成能讲的话 排练导师最可能追问的地方 导出、投屏和最后一次核对"
   },
   {
    "type": "project",
@@ -2466,7 +2466,7 @@
    "summary": "从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "AI 工作流程 workflow 用 R 完成第一次公开数据分析 从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。 带检查的 R 脚本、人数流程表、分组表、结果图 电脑、R 与 RStudio、两个公开 XPT 文件 Analyse public data in R Start from two CDC files. How many adults have BMI recorded and what are their age-group means? Practise on six fictional records before using the public sample. Checked R script, flow counts, group table and figure Computer, R and RStudio, two public XPT files 确定问题，先别让 AI 写代码 先用六个人检查环境 下载文件，对照变量字典 用 AI 检查连接方向 追踪少掉的每一批人 生成分组表和第一张图 只给 AI 汇总表，写结果段 让同学从空环境复现"
+   "extra": "RStudio ChatGPT AI 工作流程 workflow 用 R 完成第一次公开数据分析 从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。 带检查的 R 脚本、人数流程表、分组表、结果图 电脑、R 与 RStudio、两个公开 XPT 文件 Analyse public data in R Start from two CDC files. How many adults have BMI recorded and what are their age-group means? Practise on six fictional records before using the public sample. Checked R script, flow counts, group table and figure Computer, R and RStudio, two public XPT files 确定问题，先别让 AI 写代码 先用六个人检查环境 下载文件，对照变量字典 用 AI 检查连接方向 追踪少掉的每一批人 生成分组表和第一张图 只给 AI 汇总表，写结果段 让同学从空环境复现"
   },
   {
    "type": "ai",

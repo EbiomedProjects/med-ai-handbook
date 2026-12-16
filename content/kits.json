@@ -1,0 +1,44 @@
+{
+  "review": {
+    "A.txt": "A | Gilson et al., JMIR Medical Education, 2023\nPMID 36753318  DOI 10.2196/45312\nhttps://mededu.jmir.org/2023/1/e45312\nCorrection: https://mededu.jmir.org/2024/1/e57594\n个人阅读笔记范例 / Teaching note. Cross-check Abstract > Results and Table 1.\nChatGPT, correct / included\nAMBOSS Step 1 = 44/100\nAMBOSS Step 2 = 42/100\nNBME Free Step 1 = 56/87\nNBME Free Step 2 = 59/102\n测量模型答题表现。No student outcome measured here.",
+    "B.txt": "B | Medical Teacher\nPMID 37839017  DOI 10.1080/0142159X.2023.2249588\nhttps://pubmed.ncbi.nlm.nih.gov/37839017/\n摘要阅读笔记范例 / Teaching note from abstract only. Check Results.\nChatGPT-4, textual USMLE practice items, correct / included\nStep 1 = 82/93\nStep 2 CK = 91/106\nStep 3 = 108/120\n不要假定两篇使用相同题目。Do not assume identical items across papers.",
+    "search.csv": "date,database,query,filters,hits,change_reason\n",
+    "records.csv": "id,PMID,DOI,type,link\nA,36753318,10.2196/45312,original,https://mededu.jmir.org/2023/1/e45312\nB,37839017,10.1080/0142159X.2023.2249588,original,https://pubmed.ncbi.nlm.nih.gov/37839017/\nC,,10.2196/57594,correction_of_A,https://mededu.jmir.org/2024/1/e57594",
+    "screen.csv": "id,suggestion,decision,reason,checked_source\nA,,,,\nB,,,,\nC,,,,",
+    "evidence.csv": "id,bank,step,correct,included\nA,AMBOSS,Step 1,,\nA,AMBOSS,Step 2,,\nA,NBME Free,Step 1,,\nA,NBME Free,Step 2,,\nB,USMLE,Step 1,,\nB,USMLE,Step 2 CK,,\nB,USMLE,Step 3,,",
+    "review.txt": "问题 / Question\n\n纳入范围 / Scope\n\n证据与 PMID / Evidence\n\n比较 / Comparison\n\n限制 / Limitations\n\n进一步检索 / Further searches\n\n引文 / Citations",
+    "ai-log.csv": "date,tool,model_if_shown,step,prompt,retained,rejected,source,checked_by\n",
+    "START.txt": "https://ebiomedprojects.github.io/med-ai-handbook/app.html#/ai/review\n解压到新目录。先按网页步骤操作，原文件留底，工作表另存。仅用公开笔记或虚构示例，不上传个人记录、未公开稿件或密钥。\nExtract into a new folder. Follow the linked lesson. Keep originals. Do not upload individual records, unpublished manuscripts or credentials.\n阅读笔记须与原文核对。Verify notes against original sources."
+  },
+  "proposal": {
+    "A.txt": "A | Gilson et al., JMIR Medical Education, 2023\nPMID 36753318  DOI 10.2196/45312\nhttps://mededu.jmir.org/2023/1/e45312\nCorrection: https://mededu.jmir.org/2024/1/e57594\n个人阅读笔记范例 / Teaching note. Cross-check Abstract > Results and Table 1.\nChatGPT, correct / included\nAMBOSS Step 1 = 44/100\nAMBOSS Step 2 = 42/100\nNBME Free Step 1 = 56/87\nNBME Free Step 2 = 59/102\n测量模型答题表现。No student outcome measured here.",
+    "B.txt": "B | Medical Teacher\nPMID 37839017  DOI 10.1080/0142159X.2023.2249588\nhttps://pubmed.ncbi.nlm.nih.gov/37839017/\n摘要阅读笔记范例 / Teaching note from abstract only. Check Results.\nChatGPT-4, textual USMLE practice items, correct / included\nStep 1 = 82/93\nStep 2 CK = 91/106\nStep 3 = 108/120\n不要假定两篇使用相同题目。Do not assume identical items across papers.",
+    "search.csv": "date,database,query,filters,hits,change_reason\n",
+    "proposal.txt": "已有证据 / Known\n\n未知 / Unknown\n\n重要性 / Rationale\n\n下一步检索 / Next search\n\nPICO + Time\n\n分组与测量 / Design\n\n主要结局 / Outcome\n\n分析与缺失 / Analysis and missingness\n\n风险、审批及进度 / Risks, approvals and timing",
+    "worksheets.txt": "A 追问单 / Guided prompts\n1.\n2.\n3.\n\nB 常规单 / Standard prompts\n1.\n2.\n3.",
+    "teacher.txt": "仅教师 / Instructor only\n\n答案与理由 / Key and reasoning\n\n修改记录 / Changes",
+    "timeline.csv": "phase,owner,action,visible_fields,records\nbaseline,,,,\nday0,,,,\nday7,,,,\nscoring,,,,",
+    "demo.csv": "sid,arm,baseline,attend7,score7,deviation\nDEMO01,A,6,1,8,none\nDEMO02,B,7,0,0,absent",
+    "dictionary.csv": "field,type,allowed,missing,check\nsid,,,,\narm,,,,\nbaseline,,,,\nattend7,,,,\nscore7,,,,\ndeviation,,,,",
+    "decisions.csv": "question,evidence,decision,owner,date",
+    "ai-log.csv": "date,tool,model_if_shown,step,prompt,retained,rejected,source,checked_by\n",
+    "START.txt": "https://ebiomedprojects.github.io/med-ai-handbook/app.html#/ai/proposal\n解压到新目录。先按网页步骤操作，原文件留底，工作表另存。仅用公开笔记或虚构示例，不上传个人记录、未公开稿件或密钥。\nExtract into a new folder. Follow the linked lesson. Keep originals. Do not upload individual records, unpublished manuscripts or credentials.\ndemo.csv 故意保留一处缺席计分错误，须在第 5 步找出并修正。Deliberately faulty demo for step 5."
+  },
+  "talk": {
+    "A.txt": "A | Gilson et al., JMIR Medical Education, 2023\nPMID 36753318  DOI 10.2196/45312\nhttps://mededu.jmir.org/2023/1/e45312\nCorrection: https://mededu.jmir.org/2024/1/e57594\n个人阅读笔记范例 / Teaching note. Cross-check Abstract > Results and Table 1.\nChatGPT, correct / included\nAMBOSS Step 1 = 44/100\nAMBOSS Step 2 = 42/100\nNBME Free Step 1 = 56/87\nNBME Free Step 2 = 59/102\n测量模型答题表现。No student outcome measured here.",
+    "notes.txt": "30 秒概括 / 30-second pitch\n\n第 1 页 / Slide 1\n主张 / Claim\n证据位置 / Location\n口播 / Narration\n\n第 2 页 / Slide 2\n主张 / Claim\n证据位置 / Location\n口播 / Narration\n\n第 3 页 / Slide 3\n主张 / Claim\n证据位置 / Location\n口播 / Narration\n\n第 4 页 / Slide 4\n主张 / Claim\n证据位置 / Location\n口播 / Narration\n\n第 5 页 / Slide 5\n主张 / Claim\n证据位置 / Location\n口播 / Narration",
+    "scores.csv": "set,correct,included\nAMBOSS Step 1,,\nAMBOSS Step 2,,\nNBME Free Step 1,,\nNBME Free Step 2,,",
+    "timing.csv": "slide,title,planned_seconds,actual_seconds,cut\n1,,,,\n2,,,,\n3,,,,\n4,,,,\n5,,,,",
+    "qa.csv": "question,reply,evidence,unresolved",
+    "ai-log.csv": "date,tool,model_if_shown,step,prompt,retained,rejected,source,checked_by\n",
+    "START.txt": "https://ebiomedprojects.github.io/med-ai-handbook/app.html#/ai/talk\n解压到新目录。先按网页步骤操作，原文件留底，工作表另存。仅用公开笔记或虚构示例，不上传个人记录、未公开稿件或密钥。\nExtract into a new folder. Follow the linked lesson. Keep originals. Do not upload individual records, unpublished manuscripts or credentials.\n阅读笔记须与原文核对。Verify notes against original sources."
+  },
+  "nhanes": {
+    "plan.txt": "Cycle / 周期\nAge / 年龄\nFields / 字段\nDenominators / 分母\nMissing data / 缺失\nInterpretation / 解释范围",
+    "results.txt": "Unweighted sample / 未加权样本\n\nMethod / 方法\n\nFlow / 流转\n\nMeans / 均值\n\nLimits / 限制",
+    "sources.csv": "file,download_date,url,md5\nDEMO_J.XPT,,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.XPT,\nBMX_J.XPT,,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.XPT,",
+    "rerun.csv": "date,environment,script_version,file,checksum,match,followup\n,,,flow.csv,,,\n,,,bmi.csv,,,",
+    "ai-log.csv": "date,tool,model_if_shown,step,prompt,retained,rejected,source,checked_by\n",
+    "START.txt": "https://ebiomedprojects.github.io/med-ai-handbook/app.html#/ai/nhanes\n解压到新目录。先按网页步骤操作，原文件留底，工作表另存。仅用公开笔记或虚构示例，不上传个人记录、未公开稿件或密钥。\nExtract into a new folder. Follow the linked lesson. Keep originals. Do not upload individual records, unpublished manuscripts or credentials.\n先运行 practice.R。reference 中仅含本课实际运行生成的公开汇总结果，原始 XPT 从 CDC 自行下载并留在本地。Start with practice.R. Reference aggregates only. Keep raw CDC files local."
+  }
+}

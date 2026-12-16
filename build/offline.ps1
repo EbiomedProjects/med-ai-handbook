@@ -1,6 +1,7 @@
 # Build the offline archive from an explicit manifest without changing source files.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+& (Join-Path $PSScriptRoot 'kits.ps1')
 $out = Join-Path $root 'offline\med-ai-handbook.zip'
 $manifest = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $root 'offline\manifest.json') | ConvertFrom-Json
 $files = [ordered]@{}

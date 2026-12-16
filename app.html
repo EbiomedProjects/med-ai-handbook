@@ -9923,8 +9923,8 @@ const PROJECTS = {
         ["Pilot screening","Create screen with ID, initial decision, evidence, review and reason. Pilot these three, then use only permitted records or your own notes.","Include original ChatGPT evaluations with separate USMLE results. Label candidate, exclude or uncertain with reason. A tests two banks. B tests ChatGPT-4 across three steps. C corrects A.","A and B are candidates with separate version labels. Link C to A. Keep unclear denominators pending.","Review independently, reconcile counts and record one primary reason per exclusion. Only mark full text if read.","If version drives inconsistent exclusions, explicitly allow separate versions without pooling and apply the rule consistently."]
       ],
       [
-        ["逐行提取，保留分子分母","新建 evidence 表。先看 A 的摘要 Results，读出四组数，再看 B 的 Results。关闭网页，自己按记忆复述两项研究的区别，然后打开原文纠正。用下列已核对的笔记试一次。","@PAPERS@\n请输出制表符分隔的表，每个题集一行，列为来源、模型、题库、阶段、答对数、纳入数、百分比、原文位置。保留一位小数，百分比注明是复算。不要跨题集合并，不虚构模型版本。","A 的四行依次为 44.0%、42.0%、64.4%、57.8%。B 的三行为 88.2%、85.8%、90.0%。B 的摘要按整数报告，表中保留一位是我们重算的结果。","把输出粘进表格。若答对数在 E、纳入数在 F，在 G2 输入 =E2/F2，格式设为百分比一位小数，向下填充。逐行对 DOI 和 Results。应有 7 行，B 的三个分母加起来为 319。","若只有一个总正确率，追问“还原七个题集，保留计数和来源。没有总分母的地方不要用百分比平均。”"],
-        ["Extract counts","Create evidence. Read the Results sections of both abstracts, restate differences, then check the sources again.","@PAPERS@\nProduce tab-separated source, model, bank, step, correct, included, recomputed percent to one decimal and location. One row per set. No pooling or invented versions.","A gives 44.0%, 42.0%, 64.4%, 57.8%. B gives 88.2%, 85.8%, 90.0% after recalculation from counts.","Paste into a sheet. In G2 enter =E2/F2, format as percent to one decimal and fill down. Check seven rows against Results. B denominators sum to 319.","Request seven separate sets with counts and sources. Never average percentages into a total."]
+        ["逐行提取，保留分子分母","新建 evidence 表。先看 A 的摘要 Results，读出四组数，再看 B 的 Results。关闭网页，自己按记忆复述两项研究的区别，然后打开原文纠正。用下列已核对的笔记试一次。","@PAPERS@\n请输出制表符分隔的表，每个题集一行，列为来源、模型、题库、阶段、答对数、纳入数、百分比、原文位置。保留一位小数，百分比注明是复算。不要跨题集合并，不虚构模型版本。","A 的四行依次为 44.0%、42.0%、64.4%、57.8%。B 的三行为 88.2%、85.8%、90.0%。B 的摘要按整数报告，表中保留一位是我们重算的结果。","起步包的 evidence.csv 中，D 列是答对数，E 列是纳入数。先复制 A–E 列到检查区，再在 F2 输入 =D2/E2，格式设为百分比一位小数，向下填充。逐行对 DOI 和 Results。应有 7 行，B 的三个分母加起来为 319。","若只有一个总正确率，追问“还原七个题集，保留计数和来源。没有总分母的地方不要用百分比平均。”"],
+        ["Extract counts","Create evidence. Read the Results sections of both abstracts, restate differences, then check the sources again.","@PAPERS@\nProduce tab-separated source, model, bank, step, correct, included, recomputed percent to one decimal and location. One row per set. No pooling or invented versions.","A gives 44.0%, 42.0%, 64.4%, 57.8%. B gives 88.2%, 85.8%, 90.0% after recalculation from counts.","Check columns A–E of the starter evidence.csv first. In F2 enter =D2/E2, format as percent to one decimal and fill down. Check seven rows against Results. B denominators sum to 319.","Request seven separate sets with counts and sources. Never average percentages into a total."]
       ],
       [
         ["从表格写出比较段","先在文档写一句判断，然后挑能支持它的两行数据。比如同一篇文章、同一阶段，换了题库结果仍不同。再让 AI 检查你能否把两篇结果连起来。","@PAPERS@\n只用这些笔记写一段短综述。先写 A 内部 Step 1 两个题库，再举 B 一项结果。每个数字后标 A 或 B。末句写不能回答的教育问题。把事实和解释分开，绝不把两项研究差异全归给模型版本。","同为 Step 1，A 的两个题库分别答对 44/100 和 56/87。B 在其 Step 1 文字练习题中答对 82/93。题集与测试条件并未固定，不能把比例差直接解释为版本升级带来的收益。","逐句在旁边加批注，分别标“原文报告、本人复算、解释”。对找不到证据的句子，删掉或改成待验证的问题。","若 AI 写“明显提升”，要求它指出同一批考题、相同提示、相同评分规则的证据。缺任一项，改写为并列描述。"],
@@ -10022,8 +10022,8 @@ const PROJECTS = {
         ["Plan before coding","Install R, then RStudio Desktop. Create bmi-lab, put the downloaded script inside and open via File → Open File. The default uses public files.","Plan an unweighted NHANES 2017–2018 sample description for age 20 and above, grouped 20–39, 40–59 and 60+. Define eligible, observed and mean denominators. No code or national estimates.","Keep all eligible adults. Count everyone in each group, and calculate means among observed BMI only.","Save plan.txt. Explain the two denominators. Work locally without uploading records.","Limit to a sample table. No modelling, causality or national inference."]
       ],
       [
-        ["先用六个人检查环境","选 Session → Set Working Directory → To Source File Location。在 Console 输入 getwd() 回车，再输入 list.files()。确认看到 nhanes-bmi.R。在脚本开头把 practice <- FALSE 改成 practice <- TRUE，保存后点 Source 从头运行。","模拟人口表 ID 1 到 6，年龄依次 19、20、39、40、60、80。体测表只有 ID 1、2、4、5、6，BMI 依次 20、24、27、缺失、30。请先手推每个年龄组的人数、有效人数和均值，解释两种缺失，别假装执行了 R。","19 岁不入组。20–39 岁 2 人有 1 个值，均值 24。40–59 岁 1 人有 1 个值，均值 27。60 岁及以上 2 人有 1 个值，均值 30。3 号没有体测行，5 号有行但 BMI 空。","打开 practice-output/bmi.csv 对照。模拟结果应是 5 名合格者、3 个有效值。改回 practice <- FALSE 并保存。脚本重跑会覆盖同名输出，改动前另存备份。","若提示找不到对象，重启 R 会话后完整 Source，别只运行最后几行。把第一条错误和相关代码交给 AI，删除真实路径、账号和原始记录。"],
-        ["Run the six-person test","Session → Set Working Directory → To Source File Location. Check getwd() and list.files() in Console. Set practice <- TRUE, save and click Source.","IDs 1–6 have ages 19,20,39,40,60,80. Exam IDs 1,2,4,5,6 have BMI 20,24,27,missing,30. Derive group totals, observed counts and means by hand. Explain both gaps.","Exclude age 19. The three groups have totals 2,1,2, observed 1,1,1 and means 24,27,30. ID 3 lacks an exam row. ID 5 lacks BMI.","Check practice-output/bmi.csv. Five adults and three observations. Restore practice <- FALSE. Back up derived outputs before reruns.","Restart R and source the whole file. Send only a sanitised error and code to the assistant."]
+        ["先用六个人检查环境","选 Session → Set Working Directory → To Source File Location。在 Console 输入 getwd() 回车，再输入 list.files()。确认看到 practice.R。打开它，确认 practice <- TRUE，点 Source 从头运行。","模拟人口表 ID 1 到 6，年龄依次 19、20、39、40、60、80。体测表只有 ID 1、2、4、5、6，BMI 依次 20、24、27、缺失、30。请先手推每个年龄组的人数、有效人数和均值，解释两种缺失，别假装执行了 R。","19 岁不入组。20–39 岁 2 人有 1 个值，均值 24。40–59 岁 1 人有 1 个值，均值 27。60 岁及以上 2 人有 1 个值，均值 30。3 号没有体测行，5 号有行但 BMI 空。","打开 practice-output/bmi.csv 对照。模拟结果应是 5 名合格者、3 个有效值。练习文件保持不变，正式分析请打开 nhanes-bmi.R，确认 practice <- FALSE。脚本重跑会覆盖同名输出，改动前另存备份。","若提示找不到对象，重启 R 会话后完整 Source，别只运行最后几行。把第一条错误和相关代码交给 AI，删除真实路径、账号和原始记录。"],
+        ["Run the six-person test","Session → Set Working Directory → To Source File Location. Check getwd() and list.files() in Console. Open practice.R, confirm practice <- TRUE and click Source.","IDs 1–6 have ages 19,20,39,40,60,80. Exam IDs 1,2,4,5,6 have BMI 20,24,27,missing,30. Derive group totals, observed counts and means by hand. Explain both gaps.","Exclude age 19. The three groups have totals 2,1,2, observed 1,1,1 and means 24,27,30. ID 3 lacks an exam row. ID 5 lacks BMI.","Check practice-output/bmi.csv. Five adults and three observations. Keep practice.R unchanged. For public data open nhanes-bmi.R and verify practice <- FALSE. Back up derived outputs before reruns.","Restart R and source the whole file. Send only a sanitised error and code to the assistant."]
       ],
       [
         ["下载文件，对照变量字典","打开本课 DEMO_J 与 BMX_J 文档，搜索 SEQN、RIDAGEYR、BMXBMI。再点两个 XPT 链接，保存到同一文件夹。文件名应为 DEMO_J.XPT 和 BMX_J.XPT。不要用 Excel 打开后另存。","根据变量笔记生成字典。DEMO_J 的 SEQN 是参与者编号，RIDAGEYR 是筛查年龄，80 代表 80 岁及以上。BMX_J 的 SEQN 是参与者编号，BMXBMI 单位为 kg/m²。列出来源、用途、同名键、年龄上限和缺失检查。不要补其他变量。","两表通过 SEQN 关联，年龄来自人口表，BMI 来自体测表。80 是合并后的最高年龄编码，本例只分到 60 岁及以上，无需还原确切年龄。","在 Console 输入 file.exists(c(\"DEMO_J.XPT\",\"BMX_J.XPT\"))，应返回两个 TRUE。检查周期和扩展名，留存官方下载地址、下载日期和文件大小。","若得到 FALSE，核对工作目录、自动添加的 (1)、双扩展名和大小写。若下载成网页，重新从 CDC 文件入口获取，不能靠改扩展名修复。"],
@@ -10179,7 +10179,10 @@ function projectBook(c) {
   const [name,draft,wrong,follow,verify]=projectFinish(c.id);
   const labels=lang==="en"?["Action","Prompt","Worked example","Check","If stuck"]:["动手做","发给 AI","对照示例","自己核对","卡住时"];
   return ["# "+c.title,c.lead,c.deliverable,...projectStart(c),...c.links.map(([name,url])=>"- ["+name+"]("+url+")"),
-    ...c.steps.map(([title,...fields],i)=>["## "+(i+1)+". "+title,...fields.map((v,j)=>"**"+labels[j]+"**\n\n"+v),t("- [ ] 我的输出和待核对项","- [ ] My output and open questions")+"\n\n___"].join("\n\n")),
+    ...c.steps.map(([title,...fields],i)=>["## "+(i+1)+". "+title,
+      t("工具与操作","Tools and actions")+" · "+DESK_TOOLS[deskStep(c,i).tool].join(" / "),deskStep(c,i).action,
+      t("实际提问","Working prompt")+"\n\n"+deskStep(c,i).prompt,deskStep(c,i).keep,deskStep(c,i).out,
+      "### "+t("对照示例","Example"),...fields.map((v,j)=>"**"+labels[j]+"**\n\n"+v),t("- [ ] 我的输出和待核对项","- [ ] My output and open questions")+"\n\n___"].join("\n\n")),
     "## "+name,draft,t("故意写错的示例","Deliberate error")+" · "+wrong,t("纠错追问","Follow-up")+" · "+follow,verify,
     "## "+c.product[0],...c.product.slice(1),...projectTable(c).map(row=>row.join(" / ")),
     ...projectTemplates(c).map(([title,head])=>"## "+title+"\n\n"+head+"\n\n___")].join("\n\n");
@@ -10244,29 +10247,31 @@ function renderProject(c) {
     <header class="pr-head">${learnCrumb(t("科研项目","Research project"))}
     <h1>${esc(title)}</h1><p class="ai-intro">${esc(lead)}</p>
     <div class="pr-result">${steps.length} ${t("步完成","steps to complete")} · ${esc(c.deliverable)}　${jump("end",t("先看成品","Preview the outcome")+" ↓")}</div>
-    ${projectFiles(c)}</header>
+    ${deskLaunch(c)}${projectFiles(c)}</header>
     <div class="pr-layout"><aside>
       <div class="pr-tracker">${t("已完成","Done")} <strong data-pr-count>${done.filter(Boolean).length} / ${steps.length}</strong></div>
       <nav aria-label="${t("项目步骤","Project steps")}">${steps.map(([name],i)=>jump(i,`<b>${done[i]?"✓":"0"+(i+1)}</b>${esc(name)}`)).join("")}${jump("draft",t("合稿与追问","Draft and revise"))}${jump("end",t("成品与记录表","Outcome and logs"))}</nav>
       <small data-pr-save role="status">${t("勾选进度仅保存在本浏览器","Checks stay in this browser")}</small>
     </aside>
     <div class="pr-body">
-    <section class="pr-start"><h2>${t("开始之前","Before you start")}</h2>
-    ${researchFigure(id)}
-    <a class="case-sim" href="${studioHref(id==="nhanes"?"sample":"papers")}">${id==="nhanes"?t("先用 12 行模拟记录练习检查分母","Check a 12-row sample first"):t("先在模拟室核对论文里的数字","Try checking the paper’s numbers")} →</a>
-    ${projectStart(c).map(v=>`<p>${esc(v)}</p>`).join("")}
-    <div class="pr-links">${c.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join("")}</div>
-    <small>${id==="nhanes"?t("htm 是变量字典，XPT 是原始文件。真实分析需要联网取得两张表，模拟练习可离线运行。","htm files are codebooks. Download the two XPT files for the public analysis. The simulation works offline."):t("A 为已更正的期刊论文，B 只使用摘要，C 是 A 的更正声明。组会只讲 A。","A is the corrected article. B is abstract only. C corrects A. The talk covers A alone.")}</small></section>
-    ${steps.map(([name,action,prompt,worked,check,fix],i)=>`<section class="pr-step" tabindex="-1" id="pr-${i}">
-      <h2><i>0${i+1}</i>${esc(name)}</h2><p>${esc(action)}</p>
+    ${deskStart(c)}
+    ${steps.map(([name,action,prompt,worked,check,fix],i)=>{const operation=deskStep(c,i);return `<section class="pr-step" tabindex="-1" id="pr-${i}">
+      <h2><i>0${i+1}</i>${esc(name)}</h2>
+      ${deskTools(c,i,operation)}
+      ${projectPrompt(operation.prompt)}
+      <div class="desk-record"><strong>${t("这一步留下","Save")} · ${esc(operation.out)}</strong>
+      <p>${esc(operation.keep)}</p><p>${esc(check)}</p></div>
+      ${id==="nhanes"&&i===5?`<figure class="desk-actual"><a href="toolkit/nhanes-reference/means.png" target="_blank" rel="noopener"><img src="toolkit/nhanes-reference/means.png" alt="20–39: 29.38, 40–59: 30.63, 60+: 29.58 kg/m²" width="1350" height="870" loading="lazy"></a><figcaption>${t("本课脚本在 R 4.3.3 实际输出的图。仅为 2017–2018 公开样本的未加权均值。点击看原图。","Actual plot from this script in R 4.3.3. Unweighted 2017–2018 sample means only. Open for full size.")}</figcaption></figure>`:""}
+      ${deskCheck(c,i)}
+      <details><summary>${t("对照示例与分步讲解","Worked example and walkthrough")}</summary><p>${esc(action)}</p>
       ${lessonWindow(name,[
-        [t("提问","Prompt"),projectPrompt(prompt)+walkTip(t("复制到获准使用的助手，核对示例输入和任务要求，点发送。","Paste into an approved assistant. Check the inputs and requirements before sending.")),t("模拟发送","Simulate send")],
+        [t("提问","Prompt"),projectPrompt(prompt)+walkTip(t("复制到获准使用的助手，核对示例输入和任务要求，点发送。","Paste into an approved assistant. Check the inputs and requirements before sending.")),t("查看预写示例","See prepared output")],
         [t("对照示例","Example"),walkMsg("answer",esc(worked),t("示范产物","Worked output"))+(id==="talk"&&i===3?projectPlot():""),t("对照材料","Check source")],
         [t("自己核对","Verify"),walkMsg("source",esc(check),t("回查这一项","Check this point"))+walkTip(t("打开自己的文件逐项核对。示例回复不能证明你已实际完成。","Check your own files. An example does not establish completion."))]
-      ])}
+      ])}</details>
       <details><summary>${t("卡住了，怎么改？","Troubleshooting")}</summary><p>${esc(fix)}</p></details>
       <div class="pr-foot"><label><input type="checkbox" data-pr-check="${i}" ${done[i]?"checked":""}> ${t("我已核对这一步","I checked this step")}</label>${jump(i+1<steps.length?i+1:"draft",t(i+1<steps.length?"下一步":"合稿与追问",i+1<steps.length?"Next":"Draft and revise")+" →")}</div>
-    </section>`).join("")}
+    </section>`}).join("")}
     ${projectWrap(id)}
     <section id="pr-end" tabindex="-1"><h2>${t("成品示例","Worked outcome")}</h2>
       <h3>${esc(product[0])}</h3>${product.slice(1).map(line=>`<p>${esc(line)}</p>`).join("")}
@@ -10281,6 +10286,7 @@ function initProject(){
   const root=document.querySelector("[data-project]");
   if(!root)return;
   const c=projectContent(root.dataset.project);
+  initDesk(root,c);
   root.querySelectorAll("[data-pr-to]").forEach(btn=>btn.onclick=()=>{
     const section=document.getElementById("pr-"+btn.dataset.prTo);
     section.focus({preventScroll:true});
@@ -10391,7 +10397,7 @@ function guidedCase(key) {
   const item=CASE_FILES[key];
   const [note,ask,bad,redo,final]=[item.review,item.ask,item.bad,item.redo,item.final].map(sceneText);
   return lessonWindow(t("动手试一次","Try this task"),[
-    [t("提问","Prompt"),walkTip(t("在获准使用的 AI 助手中新建对话，复制下方虚构场景并发送。这里用预写回复演示。","In an approved assistant, open a new chat and send the fictional example below. Replies here are prewritten."))+walkMsg("user",esc(ask)),t("模拟发送","Simulate send")],
+    [t("提问","Prompt"),walkTip(t("在获准使用的 AI 助手中新建对话，复制下方虚构场景并发送。这里用预写回复演示。","In an approved assistant, open a new chat and send the fictional example below. Replies here are prewritten."))+walkMsg("user",esc(ask))+useRealChat(),t("模拟发送","Simulate send")],
     [t("查错","Check"),walkMsg("error",esc(bad),t("AI 草稿 · 含错误","AI draft · Error"))+walkTip(note)+walkMsg("source",esc(ask),t("回看输入","Recheck input")),t("改写指令","Refine prompt")],
     [t("追问","Follow up"),walkTip(t("在原对话下方的输入框追问，保留上一轮材料。","Use the same conversation so the original material stays in context."))+walkMsg("user",esc(redo)),t("发送追问","Send follow-up")],
     [t("复核","Review"),walkMsg("answer",esc(final),t("修订示例","Revised example"))+walkTip(note)]
@@ -10473,7 +10479,7 @@ function aiExercise(id, inline = false) {
     </div>
     <div class="walk-compose">
       <div class="ai-prompt" aria-live="polite">${esc(aiPrompt(id,"full"))}</div>
-      ${copy("prompt",t("复制提问","Copy prompt"))}
+      ${copy("prompt",t("复制提问","Copy prompt"))}${useRealChat()}
     </div>
     <p class="walk-mode">${t("复制后粘贴到新对话的输入框，检查材料、任务和输出格式，点发送。","Paste into a new chat. Check the source, task and output format, then send.")}</p>`;
   const correction=t("请回看模拟材料，指出下面这句话哪里缺少依据。修订要求是“"+rules+"”\n“"+bad+"”","Check the sentence against the simulated source. Identify unsupported details. Revise using these instructions. "+rules+"\n“"+bad+"”");
@@ -10869,7 +10875,7 @@ function renderField(item) {
       <div class="field-steps">
         <section><h2><i>01</i>${t("新建对话，发送材料","Start a chat")}</h2>
         <p>${t("在学校允许的助手中新建对话，把下面整段粘到输入框，检查表头和每一行再发送。只练习本站模拟材料。没有账号也可以直接读下一步的预写示例。","Paste this block into a new chat in an approved assistant. Verify each row before sending. Use only fictional material. Without an account, use the prepared draft below.")}</p>
-        ${fieldPrompt(fieldStarter(item))}</section>
+        ${fieldPrompt(fieldStarter(item))}${useRealChat()}</section>
         <section><h2><i>02</i>${t("回到原表查错","Check against the source")}</h2>
         <blockquote><small>${t("待纠正的示例草稿","Flawed sample draft")}</small>${tx(item.draft)}</blockquote>
         ${explorePanel(item)}
@@ -11230,6 +11236,372 @@ function bindEntryCheck(){
     });
   });
 }
+
+const OPERATIONS = {
+  "review": [
+    [
+      "chat",
+      "在 ChatGPT 左栏点“新聊天”。将本课和对话并排，复制下面的提问，粘贴到消息框。检查末句是“不推荐文献”，按发送箭头。~Open a new ChatGPT chat beside this lesson. Paste the prompt below, check the final instruction excludes references, then send.",
+      "打开资料包里的 review.txt，只保留“模型答题”这一题，把另一题留给开题课。~In review.txt keep the model-performance question. Reserve the student outcome for the proposal.",
+      "review.txt"
+    ],
+    [
+      "pub",
+      "先把本步提问发给 ChatGPT，取回检索式。打开 PubMed，把式子单独贴进顶端检索框，点 Search。点 Advanced，在 History and Search Details 展开这一行的 Details 检查翻译。~Ask ChatGPT for a query. Paste the query alone into PubMed and choose Search. In Advanced expand the row in History and Search Details to inspect the translation.",
+      "把实际日期、原式、筛选器和命中数填入 search.csv。回到结果页勾选要保存的记录，点 Save，Format 选 CSV，点 Create file。另存 pubmed.csv。~Log date, exact query, filters and actual count in search.csv. Select records in results, choose Save, CSV under Format and Create file. Save as pubmed.csv.",
+      "search.csv + pubmed.csv"
+    ],
+    [
+      "web",
+      "在 PubMed 分别查两条 PMID。点 A 的 DOI 到期刊页，沿更正链接打开 C。若想让 ChatGPT 帮找原件，在输入框点 ＋，选 Web search，要求给出原文和更正的链接，逐个点开。~Look up both PMIDs. Follow A’s DOI to the journal and open its correction C. In ChatGPT use + then Web search to find original and correction links. Open each one.",
+      "在 records.csv 核对三个标识，把更正关联到 A。点回复内的引用或“⋯ → View sources”检查链接。找不到更正时，从下方期刊原文进入。~Verify all three IDs in records.csv. Link the correction to A. Inspect inline citations or … then View sources. Use the journal link below if needed.",
+      "records.csv"
+    ],
+    [
+      "file",
+      "在新对话框点 ＋ → Add photos & files，选资料包中的 records.csv。看到文件名后再发提问，要求按 A、B、C 保留原编号。未开通上传时，用文本编辑器打开 CSV，复制表头和三行正文。~Choose + then Add photos & files, attach records.csv and wait for its name. Preserve IDs A, B and C. Without uploads, open the CSV as text and paste its header and rows.",
+      "把 AI 的建议写入 screen.csv 的 suggestion 列。回到原记录，自己填 decision 和 reason。题录不足就写待查，C 留在更正记录中。~Put the suggestion in screen.csv. Decide and document the reason yourself from the originals. Flag unclear records and retain C as a correction.",
+      "screen.csv",
+      "依据上传的 records.csv，保留 id，按原始评估、关联更正、待查三类分行标记。题录类型只支持初步分类。不要假装已读全文，列出要从摘要核对的人群或模型、任务与分开报告的结果。~Use records.csv. Keep IDs and classify as original assessment, linked correction or unclear. Metadata is preliminary only. Do not claim full-text review. List the model or population, task and separate results to check in each abstract."
+    ],
+    [
+      "note",
+      "打开 Google 的笔记工具，新建笔记本。左侧 Sources → Add sources → Copied text。把 A.txt 和 B.txt 分两次粘贴并分别命名。先只勾 A，发下面的提取要求。点回复中的引用，回到来源逐项核对，再换 B。~Create a Google notebook. In Sources select Add sources then Copied text. Paste A.txt and B.txt separately. Select A only, ask for extraction, inspect each citation, then repeat for B.",
+      "在 evidence.csv 填写七行整数。笔记引用只能证明抄录自笔记，仍须打开 A、B 的摘要 Results 核原文。下方可检查数字。~Fill the seven evidence.csv rows. Notebook citations trace to notes only. Check both original abstracts and run the check below.",
+      "evidence.csv",
+      "只用当前勾选的笔记。每个题集和阶段各一行，给我 PMID、题库、阶段、答对数、纳入题数，并附来源定位。不要把两组相加。找不到的格子写待查。~Use only the selected note. One row per set and step. Return PMID, bank, step, correct and included counts with source locations. Do not pool. Mark missing cells unknown."
+    ],
+    [
+      "file",
+      "把自己核过的 evidence.csv 附到新的 ChatGPT 对话。先让它读出列名和行数，再追问比较段。若只读到一列，回到 CSV 检查分隔符，不要继续写。~Attach the checked evidence.csv in a fresh ChatGPT chat. Ask for columns and row count before the paragraph. If the table has a single column, correct the delimiter first.",
+      "把修改后的段落存入 review.txt。将每个数字旁边标上 PMID，确认 44/100 和 56/87 的阶段均为 Step 1。~Save the edited paragraph in review.txt. Tag numbers by PMID and verify both Step 1 rows.",
+      "review.txt",
+      "先列出附件列名、数据行数和每项研究的行数。有七行才继续。仅比较 A 的两个 Step 1 题集，用原分数和一位小数百分比写三句话；B 另写一句说明不能直接排名的原因。每句带 PMID。~List columns, row count and rows per study. Continue only for seven rows. Compare A’s two Step 1 sets in three sentences with raw fractions and one-decimal percentages. Explain separately why B cannot be ranked directly. Cite PMIDs."
+    ],
+    [
+      "chat",
+      "另开空白聊天，粘贴自己写完的正文和核过的两份笔记，不附上一轮评价。先删掉个人信息，发送下面的审读要求。~Start a fresh chat. Paste your finished text and the two verified notes without prior feedback or personal information. Send the audit request.",
+      "逐行处理意见，回到 PubMed 记录点 Cite 导出引用并人工核对。保存终稿和 ai-log.csv，标题注明这是两篇种子研究的小综述。~Resolve comments line by line. Use Cite on each PubMed record and verify the citations. Save final text and ai-log.csv. Label it a two-paper mini-review.",
+      "review.txt + ai-log.csv",
+      "把我的正文拆成“主张、对应 PMID、笔记中的原数、缺口、最小修订”五列。找出从模型得分推断学生进步的句子。没有正文或笔记先停下来索要，不得替我补文献。~Split my draft into claim, PMID, source numbers, gaps and minimal edit. Flag inferences about student learning. Ask for missing inputs instead of inventing references."
+    ]
+  ],
+  "proposal": [
+    [
+      "note",
+      "新建 Google 笔记本，在 Sources → Add sources → Copied text 分别贴入 A.txt 和 B.txt，勾选两条。在 Chat 里问测量对象。点引用核对，再把生成的候选检索式拿到 PubMed 的搜索框，点 Search 试跑。~In a new Google notebook add A.txt and B.txt separately via Sources, Add sources, Copied text. Select both and ask what was measured. Check the citations and run the proposed query in PubMed.",
+      "在 proposal.txt 分开记录“两篇没测什么”和“扩大检索后还要确认什么”。将检索日期和命中数填进 search.csv。~Separate what the two studies missed from what the broader search must establish. Record actual counts and date in search.csv.",
+      "proposal.txt + search.csv",
+      "只根据 A 和 B 笔记，分别列出测量对象、任务、能回答的问题和不能支持的推断，附来源定位。另给一条供我在 PubMed 试跑的候选检索式，寻找医学生使用 AI 后的延迟测验或证据核查表现，不推断检索结果。~Use only notes A and B. List subjects, tasks, supported claims and limits with citations. Suggest a PubMed query on student delayed tests or verification after using AI. Do not claim a search result."
+    ],
+    [
+      "project",
+      "在 ChatGPT 侧栏将鼠标移到 Projects，点旁边的 ＋，命名为 Teaching-7d，选 Create project。在项目内开一段对话，粘贴本步教学设计。没有 Projects 就用普通新聊天。~Hover over Projects in the ChatGPT sidebar. Select +, name it Teaching-7d and choose Create project. Start a chat inside. A plain chat also works.",
+      "把五个字段逐项写进 proposal.txt。检查是否保留第 7 天且无 AI 的新题测验。不要邀请参与者或上传学生信息。~Transfer the five fields to proposal.txt. Preserve the unaided day-seven test on unseen items. No recruitment or student data.",
+      "proposal.txt"
+    ],
+    [
+      "chat",
+      "在同一对话底部发送虚构摘要。拿到两组材料后，把教师答案单独放到 teacher.txt。打开 worksheets.txt，在两个小标题下各粘三条提示。~Send the fictional abstract in the same chat. Keep the answer key in teacher.txt. Place three prompts per arm in worksheets.txt.",
+      "用查找功能搜索“75%”和“60/80”，排除学生版泄题。教师版保留分母理由和修改记录。~Search the student copy for 75% and 60/80 to catch answer leaks. Keep reasoning and edits in the teacher copy.",
+      "worksheets.txt + teacher.txt"
+    ],
+    [
+      "chat",
+      "把上一轮经人工修改的两组提示贴回原对话，附本步提问。要求它按制表符输出。点回复中的复制，把内容贴到 timeline.csv 对应列。~Paste the manually edited prompts back with this step. Ask for tab-separated output and transfer it to the columns in timeline.csv.",
+      "逐行检查执行人、能看到什么和留下的文件。确认招募者不能提前看到分组，评分者只看到编码。~Check the owner, permitted view and file for each phase. Keep allocation concealed from recruiters and identities hidden from scorers.",
+      "timeline.csv"
+    ],
+    [
+      "file",
+      "打开资料包的 demo.csv，先看两行虚构记录。用 ChatGPT 的 ＋ 上传这一个文件，要求按下面的字段规则找错。现场改正后，将 CSV 全文粘贴到本站检查区。~Inspect two fictional records in demo.csv. Attach only this file using + in ChatGPT. Request the rule check, fix the mistake and paste the CSV into the local checker.",
+      "保留原始错例。修订版另存 demo-fixed.csv，缺席行用 NA。再根据检查结果修订字典，不能用两行样例报告研究发现。~Keep the faulty example. Save demo-fixed.csv using NA for absence. Revise the dictionary and do not report these rows as findings.",
+      "demo-fixed.csv + dictionary.csv",
+      "仅审查附件两行虚构数据。sid 不重复，arm 为 A/B，baseline 为 0–10 整数，attend7 为 0/1，到场 score7 为 0–10 整数，缺席必须为 NA。指出错误单元格、原值、违反的规则与建议修订。没有附件就停下。~Audit only the two fictional rows. Require unique sid, arm A/B, integer baseline 0–10, attend7 0/1, integer score7 0–10 when present and NA when absent. Return cell, value, broken rule and correction. Stop without the input."
+    ],
+    [
+      "chat",
+      "在 Teaching-7d 的新对话中发送本步演算，要求每个数字后附算式。在本地表格空白单元格输入 =7.2-6.5，和回答对比。~Use a fresh chat for the arithmetic and request each expression. Enter =7.2-6.5 in a blank spreadsheet cell to cross-check.",
+      "把演算标注为虚构示例，仅用于导师讨论。方案正文写主要比较、缺失处理和样本量规划待补参数。~Label the calculation fictional. In the protocol record the estimand, missing-data plan and inputs still needed for sample-size planning.",
+      "proposal.txt"
+    ],
+    [
+      "chat",
+      "从 proposal.txt 复制去掉个人信息的一页方案到新对话，发下方审阅指令。按“导师问题、证据、待决定、负责人”把问题分行记入 decisions.csv。~Paste the one-page fictional plan without personal details into a new chat. Request review and log questions, evidence, decisions and owners in decisions.csv.",
+      "另存日期版，把审批、样本量和可行性标为待确认。此处交付的是讨论稿，到此停止，不启动真实研究。~Save a dated discussion draft. Mark approvals, sample size and feasibility pending. Do not start recruitment.",
+      "proposal.txt + decisions.csv",
+      "只看我贴的一页设计。先复述第 7 天主要结局，再就分配、评分、缺席、样本量、审批各提一个具体问题。把缺失信息列成待确认清单，不生成审批号或研究结果。若未见草案请先索取。~Use my pasted design only. Restate the day-seven endpoint. Ask about allocation, scoring, absence, sample size and review. List gaps without inventing approval numbers or findings. Request the draft if absent."
+    ]
+  ],
+  "talk": [
+    [
+      "note",
+      "新建 Google 笔记本。Sources → Add sources → Copied text 只粘 A.txt。在 Chat 提问，点引用核对来源，再点本课 A 的期刊链接，对照 Methods、Table 1 和更正声明。~Create a Google notebook. Add only A.txt via Sources, Add sources, Copied text. Ask in Chat, inspect citations, then open A to check Methods, Table 1 and the correction.",
+      "把自己能用 30 秒说清楚的一句话写进 notes.txt。若提到学生进步，回到原文找测量对象。~Write a 30-second summary in notes.txt. Check the measured subject before mentioning student learning.",
+      "notes.txt"
+    ],
+    [
+      "file",
+      "打开 scores.csv，用 A 的正文填四行数据。用表格软件在 D2 输入 =B2/C2，向下填到 D5，设为百分比一位小数。把 A 到 C 列复制到下方检查区。~Fill scores.csv from A. In D2 enter =B2/C2, fill through D5 and display as percentage with one decimal. Copy columns A to C into the checker below.",
+      "将计算版另存为 scores.xlsx 保留公式。再点 ChatGPT 消息框的 ＋，选择刚保存的表格，要求逐行复算。没有上传就粘贴三列。~Save scores.xlsx to preserve formulas. Attach it via + in ChatGPT or paste three columns for an independent check.",
+      "scores.xlsx",
+      "读取我给的四行题集，每行用 correct 除以 included，不用现有百分比。写出分数和保留一位小数的百分比。指出第一和第三行相差多少个百分点，保留原顺序。~Use correct divided by included in each of four rows. Ignore existing percentages. Return fractions and percentages to one decimal and the first-to-third percentage-point difference in the original order."
+    ],
+    [
+      "chat",
+      "在同一对话输入 300 秒的要求。把回复中每页的标题和秒数填入 timing.csv。用表格软件在空白单元格输入 =SUM(C2:C6)。~Request a 300-second plan in the same chat. Enter titles and seconds in timing.csv, then use =SUM(C2:C6) in an empty cell.",
+      "总和必须为 300 秒。打开本站五页 HTML 参考稿，对照第三页是否留足读数时间。~Check for 300 seconds and inspect the third slide of the downloadable HTML deck.",
+      "timing.csv"
+    ],
+    [
+      "file",
+      "在表格软件选中题集名和正确率两列，插入水平条形图，数值轴从 0% 到 100%。截取图表本身，在 ChatGPT 点 ＋ → Add photos & files，选图和 scores.xlsx，核对两个附件名再发送。~Select set names and percentages, insert horizontal bars and set the axis from 0% to 100%. Capture only the chart. Attach the chart and scores.xlsx via + then Add photos & files.",
+      "对照图、原表和回复逐条复核。图像功能不可用时，把图上标签手抄成第二列供对比，坐标轴自己检查。~Compare plot, source and reply. Without image support, transcribe the displayed labels alongside the source and inspect the axis yourself.",
+      "results.png",
+      "先逐条抄录图中题集名和百分比，再用表格整数复算，比对顺序、标签、舍入和横轴。看不清的地方写无法辨认，没收到图片请明确说明，不要假装看过。~Transcribe each label and percentage from the chart. Recompute from integer counts. Check order, rounding and axis. Flag unreadable details or a missing image explicitly."
+    ],
+    [
+      "chat",
+      "粘贴自己写的第三页讲稿和核过的四个原分数。要求 AI 删减，不让它增添图外结论。打开计时器，一边指图一边完整读一遍。~Paste your own slide-three narration and verified fractions. Ask for cuts with no new claims. Time a complete reading while pointing at the chart.",
+      "在 timing.csv 填实际用时。超时先删重复背景，保留来源、分母和限制，再试讲一次。~Record elapsed seconds. Cut repeated background first, retain sources, denominators and limits, then rehearse again.",
+      "notes.txt + timing.csv"
+    ],
+    [
+      "chat",
+      "新开对话，贴入允许分享的演讲笔记和下方指令。等它问完第一题，先自己答，再贴出 A 的原数请它复核。~Start a fresh chat with shareable speaker notes and the prompt below. Answer the first question yourself, then supply A’s verified data for review.",
+      "把未解决的问题写到 qa.csv。结论超出 A 的范围时标为本文未测。~Save unresolved questions to qa.csv. Label issues outside A as unmeasured.",
+      "qa.csv"
+    ],
+    [
+      "chat",
+      "将自己的五个标题和四个原分数发给助手做最终清点。另开下载的 HTML 或自己的演示稿，按页核查数字、图源与字号，打印预览横向五页。~Send the five titles and fractions for a final check. Open your own deck or the HTML download, inspect each slide and preview five landscape pages.",
+      "把演示稿、讲稿和答疑表放进同一目录。断网打开，确认图在、文字没截断、文件中没有个人信息。~Bundle the slides, notes and Q&A. Open offline and check that charts and text are intact and personal details are absent.",
+      "slides.pdf + notes.txt + qa.csv"
+    ]
+  ],
+  "nhanes": [
+    [
+      "r",
+      "先安装 R，再装 RStudio Desktop。把资料包完整解压到可写目录。打开 RStudio，File → Open File 选 nhanes-bmi.R。找到 Source 编辑区、Console 控制台和 Files 文件栏。~Install R before RStudio Desktop. Extract the kit into a writable folder. Use File → Open File for nhanes-bmi.R. Locate the Source editor, Console and Files.",
+      "在 plan.txt 锁定周期、年龄、变量和不加权的样本描述目标。用 ChatGPT 查漏，不把 XPT 数据交给它。~Define cycle, age, variables and the unweighted descriptive goal in plan.txt. Ask ChatGPT to review the plan without uploading XPT files.",
+      "plan.txt"
+    ],
+    [
+      "r",
+      "在编辑器点开 practice.R。选 Session → Set Working Directory → To Source File Location，在 Console 输入 getwd() 回车。确认目录正确，再点编辑器的 Source 运行整个脚本。~Open practice.R. Use Session → Set Working Directory → To Source File Location. Run getwd() in Console. Confirm the folder and click Source to run the full script.",
+      "从 Files 打开 practice-output。应有 6 名模拟对象、5 名成人、3 个有效值。若只运行了一行，改用 Source。~Open practice-output from Files. Expect 6 simulated people, 5 adults and 3 observations. Use Source if only a single line ran.",
+      "practice-output/flow.csv"
+    ],
+    [
+      "cdc",
+      "分别打开 CDC 的 DEMO_J 和 BMX_J 文档，查字段后下载同名 XPT。放到脚本旁边。在 Console 执行 list.files()，检查文件名及大小写，勿用网页另存为代替数据下载。~Read both CDC codebooks, then download both XPT files beside the script. Run list.files() in Console to check names and case. Do not save a web page as data.",
+      "在 sources.csv 记录下载日期和来源。Console 执行 tools::md5sum(c(\"DEMO_J.XPT\",\"BMX_J.XPT\"))。若和本课参考值不同先核对发布版本。~Record dates and URLs in sources.csv. Run tools::md5sum(c(\"DEMO_J.XPT\",\"BMX_J.XPT\")). Investigate version changes before comparing mismatched files.",
+      "sources.csv"
+    ],
+    [
+      "chat",
+      "打开 nhanes-bmi.R，找到 merge 那行，连同前面的唯一性检查一起复制到 ChatGPT。仅复制代码，别附文件、路径、控制台截图或数据。~Open nhanes-bmi.R and copy the merge line and preceding uniqueness checks to ChatGPT. Share code only, with no paths, console captures or records.",
+      "在脚本中亲自确认 all.x = TRUE 和合并后行数断言，再用 Source 运行 nhanes-bmi.R。出现红色报错时停在第一条错误。~Verify all.x = TRUE and the row-count assertion before sourcing nhanes-bmi.R. Stop at the first error.",
+      "nhanes-output/flow.csv",
+      "检查我贴出的 R 代码。目标是保留人口表 d 全部记录，再关联体测表 b。指出合并方向、主键与行数断言，列出会让脚本停止的条件。没见到代码先索取，不得声称运行了脚本。~Inspect the pasted R code for retaining all d rows when joining b. Explain the join direction, key checks, row assertions and stop conditions. Ask for missing code. Do not claim execution."
+    ],
+    [
+      "r",
+      "在 Files 里打开 nhanes-output/flow.csv，也可以在 Console 运行 read.csv(\"nhanes-output/flow.csv\")。先读列名，手算 adults 减去两类缺失。~Open nhanes-output/flow.csv from Files or run read.csv(\"nhanes-output/flow.csv\") in Console. Subtract both missing categories from adults.",
+      "核对 5569 − 304 − 90 = 5175。只把这五个汇总数发给 AI，请它写一条不推测缺失原因的流转说明。~Check 5569 − 304 − 90 = 5175. Share only five aggregate counts and request a flow summary without guessing causes.",
+      "flow.csv + plan.txt"
+    ],
+    [
+      "r",
+      "在 Files 里打开刚生成的 bmi.csv 和 means.png。将 bmi.csv 的表头和三行粘入下方，核对各组人数、均值与中位数。把同一段汇总值附在提问后面，别选练习目录。~Open the new bmi.csv and means.png. Paste the header and three rows below to verify counts, means and medians. Append the same aggregates to your prompt. Avoid the practice folder.",
+      "按图下方年龄顺序逐行核对有效人数和柱顶均值。结果不符时回到 flow.csv 查分母，不手改图。~Inspect labels and counts in age order. Trace any mismatch back to flow.csv. Do not edit the plot to force agreement.",
+      "bmi.csv + means.png",
+      "我会粘贴本地 bmi.csv 的三行汇总表。逐行验证 total 是否等于 observed + missing，再合计各列人数。指出应如何检查图中分母，不要把各组均值直接平均。未提供汇总表先停下。~Check total = observed + missing using the three aggregate rows of bmi.csv I will paste. Sum the counts and describe how to check chart labels. Do not average group means. Stop without the table."
+    ],
+    [
+      "file",
+      "确认文件只有汇总计数和统计量。开新聊天，点 ＋ → Add photos & files，只选 nhanes-output 里的 flow.csv 与 bmi.csv。看到两个附件名再发下方要求。~Verify aggregates only. Start a new chat. Use + then Add photos & files for just flow.csv and bmi.csv in nhanes-output. Confirm both names before sending.",
+      "在 results.txt 保留方法、流转、均值和限制。没有文件上传时用文本编辑器复制两份汇总表的表头和数据行。~Save methods, counts, means and limitations to results.txt. Without attachments, paste both aggregate tables with headers.",
+      "results.txt",
+      "只读我提供的两张汇总表。先列出列名，核对成人总数与两类缺失和有效数相加是否一致，再核对分组人数。若不一致先停止。用四句话报告 NHANES 2017–2018 满 20 岁的未加权样本，写出各组有效人数、均值和单位。不要作总体推断。~Read the two aggregate tables only. List columns. Reconcile adults, both missing categories, observed and group counts. Stop on discrepancies. In four sentences report the NHANES 2017–2018 unweighted sample aged 20+, with group counts, means and units. No population inference."
+    ],
+    [
+      "r",
+      "另建干净目录，只放正式脚本和相同版本的两个 XPT。重启 R 会话，在新目录重新 Source。对两次的 flow.csv 和 bmi.csv 分别运行 tools::md5sum()，只在本地比较。~In a fresh directory place only the main script and same two XPT files. Restart R, set the working directory again and source the script. Compare both flow.csv and bmi.csv with tools::md5sum() locally.",
+      "填写 rerun.csv。若文本校验值不同先核对换行符、R 版本与各列数值。保留 inputs.csv、session.txt 在本地，交接包提供官方链接，不打包个体数据。~Fill rerun.csv. For different checksums inspect line endings, R versions and values. Keep inputs.csv and session.txt local. Share official source links, not individual records.",
+      "rerun.csv + results.txt"
+    ]
+  ]
+};
+
+// Each link opens the provider. No text, credentials or files are sent by this site.
+const DESK_TOOLS = {
+  chat:["ChatGPT","https://chatgpt.com/","https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"],
+  file:["ChatGPT","https://chatgpt.com/","https://help.openai.com/en/articles/8555545"],
+  project:["ChatGPT Projects","https://chatgpt.com/","https://help.openai.com/en/articles/10169521-projects-in-chatgpt"],
+  web:["ChatGPT Search","https://chatgpt.com/","https://help.openai.com/en/articles/9237897-chatgpt-search"],
+  pub:["PubMed","https://pubmed.ncbi.nlm.nih.gov/","https://pubmed.ncbi.nlm.nih.gov/help/"],
+  note:["Google · NotebookLM / Gemini Notebook","https://notebooklm.google.com/","https://support.google.com/gemininotebook/answer/16179559?hl=en"],
+  cdc:["CDC · NHANES",PROJECT_CDC+"DEMO_J.htm",PROJECT_CDC+"BMX_J.htm"],
+  r:["RStudio Desktop","https://posit.co/download/rstudio-desktop/","https://docs.posit.co/ide/user/ide/guide/code/execution.html"]
+};
+const DESK_IMAGES={
+  project:"https://images.ctfassets.net/j22is2dtoxu1/lbas_img_o4yfprShPOxQ5OASkgtw-DsVMiQVR4K6Md3ya-AkLqI/6b12333ebd7d00da31486ca227f66c8f/lbas_img_o4yfprShPOxQ5OASkgtw-DsVMiQVR4K6Md3ya-AkLqI.png?fm=webp&q=80&w=384",
+  file:"https://images.ctfassets.net/j22is2dtoxu1/lbas_img_NpgVRc9D22ix1s7NyAHOoe27HU066XZ1bgR9StdsGYQ/d796c72ecfca354e2dae9163e59ce65a/lbas_img_NpgVRc9D22ix1s7NyAHOoe27HU066XZ1bgR9StdsGYQ.png?fm=webp&q=80&w=1344",
+  web:"https://images.ctfassets.net/j22is2dtoxu1/lbas_img_Bb9tW_J1S1GzBuMydWjrZpfs7h4vX9lOZbxl9lbMuAQ/46427c9656dbbc325c5618dabf24df9d/lbas_img_Bb9tW_J1S1GzBuMydWjrZpfs7h4vX9lOZbxl9lbMuAQ.png?fm=webp&q=80&w=1344",
+  sources:"https://images.ctfassets.net/j22is2dtoxu1/lbas_img_dQgVXIxpT9R9LX-owPtzDWC2p_c550Dx2kfErfFa0a8/3cbee40fc53c62ac36379ec2c958a09a/lbas_img_dQgVXIxpT9R9LX-owPtzDWC2p_c550Dx2kfErfFa0a8.png?fm=webp&q=80&w=1344",
+  r:"https://docs.posit.co/ide/user/ide/guide/code/images/re-run-source.png",
+  panes:"https://docs.posit.co/ide/user/ide/guide/ui/images/rstudio-panes-labeled.png"
+};
+function deskLink(url,label){
+  return `<a href="${escAttr(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+}
+function deskStep(c,i) {
+  const [tool,action,keep,out,custom]=OPERATIONS[c.id][i];
+  return {tool,action:sceneText(action),keep:sceneText(keep),out,prompt:custom?sceneText(custom):c.steps[i][2]};
+}
+function deskLaunch(c){
+  const lead={
+    review:t("从 PubMed 导出题录，在笔记中核对两篇研究，再写有出处的比较段。","Export PubMed citations, check two studies against source notes and draft a comparison."),
+    proposal:t("把研究想法写成可讨论的一页方案，并找出虚构数据里的计分错误。","Draft a one-page protocol and find a scoring error in fictional rows."),
+    talk:t("从论文的四行分数出发，复算、画图，再排练一场五分钟汇报。","Recalculate four fractions, check your chart and rehearse a five-minute talk."),
+    nhanes:t("用 R 跑本地脚本，再请 AI 复核两张汇总表。不要上传 XPT。","Run R locally. Ask AI to review only two aggregate tables. Never upload XPT files.")
+  };
+  return `<div class="desk-launch"><p>${lead[c.id]}</p>
+    <a class="desk-kit" download href="toolkit/${c.id}-kit.zip">${t("下载起步资料包","Download starter files")}　.zip ↓</a>
+    <span>${t("先解压，再从 START.txt 开始","Extract first and open START.txt")}</span></div>`;
+}
+function deskStart(c){
+  const isR=c.id==="nhanes";
+  return `<section class="pr-start desk-start" id="pr-start" tabindex="-1">
+    <h2>${t("第一次使用这些工具","Set up your first session")}</h2>
+    <ol><li>${t("电脑上把教程放在左边，右边打开","Keep this guide beside ")}${deskLink(DESK_TOOLS.chat[1],"ChatGPT")}${t("。按页面提示登录自己的获准账号，点“新聊天 / New chat”。本站没有接入你的账号或模型。",". Sign in with an approved account if prompted. Start a new chat. This site has no account connection.")}</li>
+    <li>${t("点下面的“复制提问”，在消息框粘贴，核对内容后按发送箭头。等回复结束，先和原件比对，再把采纳的部分写入资料包里的文件。","Copy a prompt below, paste it in the composer, review and send. Check the reply against the source before transferring accepted text to your files.")}</li>
+    <li>${t("在 ai-log.csv 记录日期、界面显示的工具或模型、采用和舍弃的内容。仅使用本课公开笔记、虚构案例或汇总值，不提交病历、同学信息、未公开稿件或密钥。","Log the date, displayed tool or model, accepted edits and rejected claims in ai-log.csv. Use public notes, fictional examples or aggregates only. Never submit private records, unpublished manuscripts or keys.")}</li></ol>
+    <div class="desk-shots">${deskLink(DESK_IMAGES.file,t("查看 ChatGPT 上传界面原图","ChatGPT upload screenshot"))}　${deskLink(isR?DESK_IMAGES.panes:DESK_IMAGES.sources,isR?t("RStudio 窗格原图","RStudio panes"):t("引用菜单原图","Sources menu"))}</div>
+    <details class="desk-map"><summary>${t("找不到按钮？对照官方界面和替代操作","Find controls and alternatives")}</summary>
+      <p>${t("下列链接在新标签页打开厂商发布的原图。菜单因账号、语言和版本而异。","Links open official screenshots in new tabs. Controls vary by account, language and version.")}</p>
+      <div class="desk-gallery">${[["file","加号与上传文件","Attach files"],["project","侧栏新建项目","Create a project"],["web","开启网页搜索","Web search"],["sources","展开引用来源","View sources"],...(isR?[["panes","RStudio 窗格","RStudio panes"],["r","运行整份脚本","Run the whole script"]]:[])].map(([k,z,e])=>deskLink(DESK_IMAGES[k],t(z,e))).join("")}</div>
+      <p>${t("无法上传就用记事本打开课堂文本或 CSV，把表头和必要行粘贴到输入框。仅做文字任务时，也可在学校允许使用的 ","For text or CSV, paste the header and required lines if uploads are unavailable. For text tasks you can also use an approved ")}${deskLink("https://chat.deepseek.com/","DeepSeek")}${t(" 新对话中分段粘贴。搜索、图片识别和代码执行不能假定可用，分别改用 PubMed、人工对图和本地 R。"," chat. If search, vision or code execution is unavailable, use PubMed, manual comparison and local R.")}</p>
+      <p>${t("笔记工具未开放时，把 A、B 分开贴到新聊天，要求按编号引用，再逐条回原文核对。所有外部操作由你在对应网站完成。","If notebooks are unavailable, paste the labelled notes separately in a new chat and verify citations against the original papers. All external actions remain with you.")}</p>
+    </details>
+    <details><summary>${t("原始资料与课前准备","Original sources and preparation")}</summary>
+      ${researchFigure(c.id)}
+      <div class="pr-links">${c.links.map(([label,url])=>deskLink(url,label)).join("")}</div>
+      <small>${isR?t("htm 是字典，XPT 是公开文件。","htm is the codebook, XPT the public file."):t("A 用更正后的论文，B 仅核到摘要，C 是 A 的更正通知。","A is the corrected paper, B is abstract only. C corrects A.")}</small>
+      <a class="case-sim" href="${studioHref(isR?"sample":"papers")}">${t("选做 · 先在模拟室熟悉核对方法","Optional simulator practice")} →</a>
+    </details>
+  </section>`;
+}
+function deskTools(c,i,step){
+  const {tool,action,out,keep}=step;
+  const [name,url,guide]=DESK_TOOLS[tool];
+  const first=OPERATIONS[c.id].findIndex(s=>s[0]===tool)===i;
+  const actions=[deskLink(url,tool==="r"?t("安装 RStudio","Install RStudio"):name)];
+  if(!["chat","web","file","project"].includes(tool))actions.push(deskLink(DESK_TOOLS.chat[1],"ChatGPT"));
+  if(tool==="pub") actions.push(deskLink(url+"?term="+encodeURIComponent(PROJECT_QUERY),t("试跑课程检索式","Run lesson query")));
+  if(tool==="web"||tool==="note") {
+    actions.push(deskLink(PROJECT_PAPERS[0][1],"A · JMIR"));
+    if(c.id!=="talk")actions.push(deskLink(PROJECT_PAPERS[1][1],"B · PubMed"));
+    actions.push(deskLink(PROJECT_PAPERS[2][1],t("更正 C","Correction C")));
+  }
+  if(tool==="note")actions.push(deskLink("https://support.google.com/gemininotebook/answer/16215270?hl=en",t("添加来源","Add sources")));
+  if(tool==="cdc") actions.push(...PROJECT_DATA_LINKS.slice(2,6).map(([label,path])=>deskLink(path,label)));
+  if(tool==="r"&&i===0)actions.unshift(deskLink(PROJECT_DATA_LINKS[0][1],t("安装 R","Install R")));
+  if(tool!=="cdc")actions.push(deskLink(guide,t("官方说明","Official guide")));
+  if(DESK_IMAGES[tool])actions.push(deskLink(DESK_IMAGES[tool],t("查看官方界面图","Official screenshot")));
+  const route={
+    chat:["New chat",t("消息框","Composer"),t("发送 ↑","Send ↑")],
+    project:["Projects ＋","New project","Create project"],
+    file:["＋","Add photos & files",t("核对文件名","Check filenames")],
+    web:["＋","Web search","⋯  View sources"],
+    note:["Sources","Add sources","Copied text","Chat"],
+    pub:["Search","Save","CSV","Create file"],
+    r:["File","Open File","Source","Console"],
+    cdc:["DEMO_J / BMX_J",t("核对字段","Fields"),"XPT"]
+  }[tool];
+  return `<div class="desk-op"><div class="desk-links">${actions.join("")}</div>
+    ${first?`<div class="desk-route">${route.map(x=>`<span>${esc(x)}</span>`).join("<i>→</i>")}</div>`:""}
+    <p>${esc(action)}</p></div>`;
+}
+const DESK_CHECK={review:[4,"evidence.csv"],proposal:[4,"demo-fixed.csv"],talk:[1,"scores.csv"],nhanes:[5,"bmi.csv"]};
+function deskCheck(c,i){
+  const [at,file]=DESK_CHECK[c.id];
+  if(at!==i)return "";
+  return `<div class="desk-check"><label><b>${t("核对我的文件","Check my file")} · ${file}</b>
+    <small>${t("只粘贴本课指定表格的表头和数据，支持逗号或制表符分隔。检查在浏览器内运行，不保存输入。","Paste the lesson header and rows only, separated by tabs or commas. Checked locally without saving.")}</small>
+    <textarea rows="4" spellcheck="false" autocomplete="off" maxlength="4000" data-desk-text></textarea></label>
+    <button type="button" data-desk-run>${t("逐行检查","Check rows")}</button>
+    <button type="button" data-desk-clear>${t("清空","Clear")}</button>
+    <p role="status"></p><div class="desk-ready" hidden>
+      <b>${t("下一轮提问 · 已带入核对过的表格","Follow-up with your checked rows")}</b>
+      <pre></pre><button type="button" data-copy-checked>${t("复制提问和表格","Copy prompt and table")}</button>
+      ${deskLink(DESK_TOOLS.chat[1],"ChatGPT")} <span role="status"></span></div></div>`;
+}
+function deskValidate(id,raw,success){
+  const header={review:"id,bank,step,correct,included",talk:"set,correct,included",proposal:"sid,arm,baseline,attend7,score7,deviation",nhanes:"age_group,total,observed,missing,mean_bmi,median_bmi"}[id];
+  const [head,...rows]=raw.trim().split(/\r?\n/).map(line=>line.split(/[,\t]/).map(v=>v.trim().replace(/^"|"$/g,"")));
+  if(head.join(",")!==header)return t("检查表头，按起步文件的列顺序粘贴。应为 ","Use the starter header and column order. Expected ")+header;
+  const expected={review:7,talk:4,proposal:2,nhanes:3}[id];
+  if(rows.length!==expected)return t("数据行数应为 ","Expected rows: ")+expected+t("，实际为 ",", received ")+rows.length;
+  const errors=[];
+  rows.forEach((row,i)=>{
+    const err=message=>errors.push(t("第 ","Line ")+(i+2)+t(" 行 · "," · ")+message);
+    if(row.length!==head.length)return err(t("列数不对，请勿包含额外列或单元格内的逗号。","Check columns and remove commas inside cells."));
+    if(id==="proposal"){
+      const [sid,arm,baseline,attend,score,reason]=row;
+      if(!/^DEMO0[12]$/.test(sid)||rows.some((r,j)=>i!==j&&r[0]===sid))err(t("只核对两个不同的 DEMO 编号。","Use the two distinct DEMO IDs."));
+      if(!/^[AB]$/.test(arm)||!/^(10|[0-9])$/.test(baseline)||!/^[01]$/.test(attend))err(t("检查组别、基线得分和出勤编码。","Check arm, baseline and attendance."));
+      if(attend==="0"&&score!=="NA")err(t("缺席行的 score7 应为 NA，不能记零分。","Absent rows require NA for score7, not zero."));
+      if(attend==="1"&&!/^(10|[0-9])$/.test(score))err(t("到场者得分应为 0 至 10 的整数。","Attendees need an integer 0–10."));
+      const info=sid==="DEMO01"?["A","6","1","8","none"]:["B","7","0","NA","absent"];
+      if([arm,baseline,attend,score,reason].some((x,j)=>x!==info[j]&&j!==3))err(t("回看原文件，不要修改分组或出勤来消除错误。","Recheck the starter file. Do not change attendance or arm to silence errors."));
+      if(attend==="1"&&score!==info[3])err(t("复核原始得分。","Verify original score."));
+    }else{
+      const [s,bank,stage,x,n]=PROJECT_SCORES[i];
+      const values=id==="review"?[s,bank,stage,x,n]:id==="talk"?[bank+" "+stage,x,n]:
+        [["20-39",1687,1574,113,29.38,28],["40-59",1732,1638,94,30.63,29.1],["60+",2150,1963,187,29.58,28.5]][i];
+      values.forEach((v,j)=>{
+        if(typeof v==="number"?(!/^\d+(\.\d+)?$/.test(row[j])||Number(row[j])!==v):row[j]!==v)err(head[j]+t(" 与本课原始顺序或参考数值不符。"," differs from the expected order or reference value."));
+      });
+    }
+  });
+  if(!errors.length&&success)success();
+  return errors.length?errors.join("\n"):t("逐行核对通过。仅检查本课指定字段和数值，请另外核对来源和结论。","Rows match this lesson. Check sources and interpretations separately.");
+}
+function initDesk(root,c){
+  const text=root.querySelector("[data-desk-text]"),box=text.closest(".desk-check");
+  const status=box.querySelector("[role=status]");
+  const ready=box.querySelector(".desk-ready"),out=ready.querySelector("pre"),copied=ready.querySelector("[role=status]");
+  const reset=()=>{status.textContent="";out.textContent="";copied.textContent="";ready.hidden=true};
+  box.querySelector("[data-desk-run]").onclick=()=>{
+    reset();
+    status.textContent=deskValidate(c.id,text.value,()=>{out.textContent=checkedPrompt(c.id,text.value);ready.hidden=false});
+  };
+  ready.querySelector("button").onclick=async()=>{
+    if(!ready.hidden)copied.textContent=await copyText(out.textContent)?t("已复制","Copied"):t("请手动复制","Copy manually");
+  };
+  text.oninput=reset;
+  box.querySelector("[data-desk-clear]").onclick=()=>{text.value="";reset();text.focus()};
+}
+function useRealChat(){
+  return `<div class="desk-real">${t("用自己的账号练习","Try in your own account")}　${deskLink(DESK_TOOLS.chat[1],"ChatGPT")}　${deskLink("https://chat.deepseek.com/","DeepSeek")}
+  <details><summary>${t("第一次发送提问","Send your first prompt")}</summary>
+    <ol><li>${t("只复制本课可公开的示例。打开学校允许的工具，登录后点“新聊天”或“开启新对话”。","Copy only this public exercise. Open an approved tool and start a new conversation.")}</li>
+    <li>${t("点页面底部的消息框，粘贴整段，核对材料和任务都在，再按发送箭头。不要添加病历、稿件或密钥。","Paste into the message box. Confirm the source and task are present before sending. Keep records, manuscripts and keys private.")}</li>
+    <li>${t("逐句与原文对照。把实际答错的句子粘到同一对话，要求标明出处、保留未知项，再核对。","Compare with the source. In the same chat quote the incorrect sentence, request evidence and preserve unknowns.")}</li></ol>
+    ${deskLink(DESK_IMAGES.file,t("看 ChatGPT 附件菜单原图","See the ChatGPT attachment menu"))}
+  </details></div>`;
+}
+function checkedPrompt(id,text) {
+  const ask={
+    review:t("按 PMID 36753318（A）和 37839017（B）分开，逐行复算正确率，保留一位小数。比较 A 的两个 Step 1 题集，不把 B 与 A 直接排名。","Recalculate accuracy per row to one decimal for PMID 36753318 (A) and 37839017 (B). Compare the two Step 1 sets in A without ranking A against B."),
+    talk:t("按照表中顺序复算四个百分比，用一句便于口头讲解的话比较两组 Step 1。列出横向条形图要标的分子分母。","Recompute four percentages in order. Compare the Step 1 sets in one spoken sentence and give raw fractions for the chart."),
+    proposal:t("仅用下面的两行虚构资料展示缺席与零分的区别，写出三条数据检查规则。禁止推算组别差异。","Use these two fictional rows to explain absence versus zero and propose three validation rules. Do not infer group differences."),
+    nhanes:t("这是 NHANES 2017–2018 未加权汇总。检查分组总人数等于有效加缺失，逐组写出均值与有效人数，标注 BMI 单位 kg/m²。不从汇总表猜测具体缺失原因。","Check total = observed + missing. Report mean BMI in kg/m² and observed counts for this unweighted NHANES 2017–2018 sample. Do not speculate about missingness.")
+  };
+  return ask[id]+"\n\n"+text.trim();
+}
 /* teaching:end */
 
 const SEARCH_ALIASES = {
@@ -11269,7 +11641,7 @@ function crossIndex() {
   });
   Object.keys(PROJECTS).forEach(id=>{
     const c=projectContent(id);
-    add("project",c.title,"#/ai/"+id,c.lead,t("AI 完整项目","AI projects"),"AI 工作流程 workflow "+PROJECTS[id].head.flat().join(" ")+" "+c.steps.map(s=>s[0]).join(" "));
+    add("project",c.title,"#/ai/"+id,c.lead,t("AI 完整项目","AI projects"),({review:"PubMed NotebookLM Gemini Notebook",proposal:"ChatGPT Projects NotebookLM",talk:"ChatGPT NotebookLM",nhanes:"RStudio ChatGPT"})[id]+" AI 工作流程 workflow "+PROJECTS[id].head.flat().join(" ")+" "+c.steps.map(s=>s[0]).join(" "));
   });
   Object.entries(AI_LESSONS).forEach(([id,[zh,en]])=>{
     const row = aiText(id);
@@ -14518,6 +14890,9 @@ function journalHome(lite = false) {
       </div>
       ${homeExample(tr)}
     </div>
+    <section class="desk-index"><h2>${tr("用真实工具做科研","Work with research tools")}</h2>
+      <div>${[["review","写文献综述","Literature review","PubMed · NotebookLM"],["proposal","准备开题","Research proposal","ChatGPT Projects"],["talk","做组会汇报","Journal club","ChatGPT · CSV"],["nhanes","分析公开数据","Analyse public data","RStudio · ChatGPT"]].map(([id,z,e,tool])=>`<a href="${path}#/ai/${id}">${tr(z,e)} →<small>${tool}</small></a>`).join("")}</div>
+    </section>
     ${taskShelf(path,tr)}
     <nav class="task-row study-shortcuts">
       <a href="${path}#/map">${tr("按医学主题阅读","Browse themes")}</a>
