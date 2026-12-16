@@ -1,6 +1,6 @@
 function taskShelf(path, tr, compact=false) {
   return `<section class="field-shelf">
-    <div class="field-heading"><h2>${tr("今天要完成什么？","What do you need to finish?")}</h2>
+    <div class="field-heading"><h2>${tr("课堂与见习","What do you need to finish?")}</h2>
     ${compact?"":`<a href="${path}#/roadmap?tab=tasks">${tr("任务课目录","Task guide")} →</a>`}</div>
     <div class="field-list">${FIELD_TASKS.map((item,i)=>`<a href="${path}#/field/${item.id}">
       <small>0${i+1}</small><div><strong>${tr(...item.title.split("~"))}</strong>

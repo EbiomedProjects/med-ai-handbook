@@ -25,20 +25,14 @@ function deskStep(c,i) {
   return {tool,action:sceneText(action),keep:sceneText(keep),out,prompt:custom?sceneText(custom):c.steps[i][2]};
 }
 function deskLaunch(c){
-  const lead={
-    review:t("从 PubMed 导出题录，在笔记中核对两篇研究，再写有出处的比较段。","Export PubMed citations, check two studies against source notes and draft a comparison."),
-    proposal:t("把研究想法写成可讨论的一页方案，并找出虚构数据里的计分错误。","Draft a one-page protocol and find a scoring error in fictional rows."),
-    talk:t("从论文的四行分数出发，复算、画图，再排练一场五分钟汇报。","Recalculate four fractions, check your chart and rehearse a five-minute talk."),
-    nhanes:t("用 R 跑本地脚本，再请 AI 复核两张汇总表。不要上传 XPT。","Run R locally. Ask AI to review only two aggregate tables. Never upload XPT files.")
-  };
-  return `<div class="desk-launch"><p>${lead[c.id]}</p>
+  return `<div class="desk-launch">
     <a class="desk-kit" download href="toolkit/${c.id}-kit.zip">${t("下载起步资料包","Download starter files")}　.zip ↓</a>
     <span>${t("先解压，再从 START.txt 开始","Extract first and open START.txt")}</span></div>`;
 }
 function deskStart(c){
   const isR=c.id==="nhanes";
   return `<section class="pr-start desk-start" id="pr-start" tabindex="-1">
-    <h2>${t("第一次使用这些工具","Set up your first session")}</h2>
+    <h2>${t("开始前的准备","Set up your first session")}</h2>
     <ol><li>${t("电脑上把教程放在左边，右边打开","Keep this guide beside ")}${deskLink(DESK_TOOLS.chat[1],"ChatGPT")}${t("。按页面提示登录自己的获准账号，点“新聊天 / New chat”。本站没有接入你的账号或模型。",". Sign in with an approved account if prompted. Start a new chat. This site has no account connection.")}</li>
     <li>${t("点下面的“复制提问”，在消息框粘贴，核对内容后按发送箭头。等回复结束，先和原件比对，再把采纳的部分写入资料包里的文件。","Copy a prompt below, paste it in the composer, review and send. Check the reply against the source before transferring accepted text to your files.")}</li>
     <li>${t("在 ai-log.csv 记录日期、界面显示的工具或模型、采用和舍弃的内容。仅使用本课公开笔记、虚构案例或汇总值，不提交病历、同学信息、未公开稿件或密钥。","Log the date, displayed tool or model, accepted edits and rejected claims in ai-log.csv. Use public notes, fictional examples or aggregates only. Never submit private records, unpublished manuscripts or keys.")}</li></ol>
@@ -50,7 +44,6 @@ function deskStart(c){
       <p>${t("笔记工具未开放时，把 A、B 分开贴到新聊天，要求按编号引用，再逐条回原文核对。所有外部操作由你在对应网站完成。","If notebooks are unavailable, paste the labelled notes separately in a new chat and verify citations against the original papers. All external actions remain with you.")}</p>
     </details>
     <details><summary>${t("原始资料与课前准备","Original sources and preparation")}</summary>
-      ${researchFigure(c.id)}
       <div class="pr-links">${c.links.map(([label,url])=>deskLink(url,label)).join("")}</div>
       <small>${isR?t("htm 是字典，XPT 是公开文件。","htm is the codebook, XPT the public file."):t("A 用更正后的论文，B 仅核到摘要，C 是 A 的更正通知。","A is the corrected paper, B is abstract only. C corrects A.")}</small>
       <a class="case-sim" href="${studioHref(isR?"sample":"papers")}">${t("选做 · 先在模拟室熟悉核对方法","Optional simulator practice")} →</a>

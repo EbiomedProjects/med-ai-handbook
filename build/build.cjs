@@ -15,7 +15,8 @@ const source = name => fs.readFileSync(path.join(root, 'content', name), 'utf8')
 const notes = JSON.parse(source('article-notes.json'));
 const teaching = [source('tasks.js'), 'const FIELD_NOTES = ' + JSON.stringify(notes, null, 2) + ';', source('teaching.js'),
   'const CASE_CHECKS = ' + JSON.stringify(JSON.parse(source('worksheet.json')), null, 2) + ';',
-  source('explore.js'), 'const OPERATIONS = '+JSON.stringify(JSON.parse(source('operations.json')),null,2)+';', source('workbench.js')].join('\n\n');
+  source('explore.js'), 'const OPERATIONS = '+JSON.stringify(JSON.parse(source('operations.json')),null,2)+';', source('workbench.js'),
+  'const CASE_LEADS = '+JSON.stringify(JSON.parse(source('case-leads.json')),null,2)+';', source('folio.js')].join('\n\n');
 const region = /\/\* teaching:start \*\/[\s\S]*?\/\* teaching:end \*\//;
 const original = fs.readFileSync(path.join(root, entry), 'utf8');
 if (!region.test(original) || /<\/script/i.test(teaching)) throw Error('Invalid teaching module');

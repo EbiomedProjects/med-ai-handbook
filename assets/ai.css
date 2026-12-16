@@ -84,3 +84,86 @@ html body .ai-class .ai-example .ai-grid th:first-child:nth-last-child(3){width:
 @media(max-width:540px){
  html body .ai-class .ai-example .ai-grid :is(th,td){font-size:14px;padding:8px 6px 8px 0}
 }
+
+/* Case index and annotated proofs */
+html body #main .ai-study.folio{width:min(90%,1120px);padding-top:32px}
+#main .folio .folio-lead{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:6%;padding:18px 0 44px}
+#main .folio-lead small{font:600 14px/1.6 var(--plain);color:var(--rust);letter-spacing:.06em}
+html body #main .folio-lead h1{font:650 clamp(29px,3.2vw,44px)/1.38 var(--book);letter-spacing:-.038em;color:var(--ink);margin:13px 0 16px;text-wrap:balance}
+#main .folio-lead p{margin:0 0 24px;max-width:30em;color:var(--body-ink);font:400 17px/1.95 var(--plain)}
+#main .folio-lead a{color:var(--series0);font:600 16px/1.8 var(--plain);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+#main .folio-lead a:hover{color:var(--rust)}
+#main .folio-lead a span{margin-left:5px}
+#main figure.proof-desk{margin:0;background-color:#dee4db;background-image:repeating-linear-gradient(120deg,transparent 0 3px,#25361f04 3px 4px);padding:7% 9%;color:#233734}
+html[data-theme=dark] #main .proof-desk{background-color:#31413e}
+#main .proof-slip{transform:rotate(-3deg);background:#fffdf5;padding:6% 7% 4%;box-shadow:1px 3px 3px #3934211c,3px 10px 26px -10px #39342152;position:relative}
+#main .proof-slip:before{content:"";position:absolute;background:#d2c79e8c;width:26%;height:21px;left:37%;top:-11px;transform:rotate(5deg);clip-path:polygon(0 0,100% 0,98% 23%,100% 42%,98% 59%,100% 100%,0 100%,1% 68%,0 45%,2% 18%)}
+#main .proof-slip .proof-line,#main .proof-slip figcaption{display:flex;gap:8px;align-items:baseline;justify-content:space-between;color:inherit;font:600 17px/1.6 var(--book);padding:0;margin:0}
+#main .proof-line i{font:italic 17px Georgia;white-space:nowrap}
+html body #main .proof-slip table{border:solid #485650;border-width:1.5px 0;width:100%;background:none;color:inherit;margin:12px 0 8px;border-collapse:collapse;display:table;table-layout:fixed}
+html body #main .proof-slip :is(th,td){border:0;color:inherit;font:500 17px/1.4 var(--book);padding:7px 0;text-align:center;background:none;white-space:normal}
+html body #main .proof-slip :is(tr,tbody,thead){background:none;color:inherit}
+html body #main .proof-slip tr :first-child:is(th){text-align:left}
+html body #main .proof-slip thead th{border-bottom:1px solid #9fa8a3;font-size:15px}
+#main .proof-slip .proof-no{position:relative}
+#main .proof-no svg{position:absolute;left:50%;top:50%;width:52px;height:30px;transform:translate(-50%,-48%);stroke:#b53720;fill:none;stroke-linecap:round;stroke-width:2.9}
+#main .proof-slip tr+tr .proof-no svg{transform:translate(-52%,-51%) rotate(10deg)}
+html body #main .proof-slip figcaption{align-items:center;text-align:left;min-height:44px;color:#95331c;font:600 15px/1.5 var(--book)}
+#main .proof-slip ins{color:#234f49;font:600 14px var(--book);text-decoration:none}
+#main .folio :is(button,input){cursor:pointer;appearance:none;box-shadow:none;border:0;border-radius:0;font:500 15px/1.6 var(--plain);padding:0;margin:0;background:none;color:inherit}
+#main .folio .proof-slip button,#main .folio-empty button{text-decoration:underline;text-underline-offset:4px;min-height:42px;white-space:nowrap}
+#main .folio .proof-slip button:hover{color:#172e24}
+#main .folio .folio-band{display:flex;align-items:center;gap:8px 24px;border-top:2px solid var(--ink);padding:19px 0 14px;border-bottom:1px solid var(--rule);scroll-margin:75px}
+#main .folio .folio-band h2{font:600 27px/1.5 var(--book);border:0;color:var(--ink);padding:0;margin:0}
+#main .folio-band>span{font:400 14px/1.6 var(--plain);color:var(--faint)}
+#main .folio-band label{display:flex;order:3;align-items:center;gap:10px;color:var(--faint);border-bottom:1px solid currentColor;width:min(48%,310px);margin:0 0 0 auto}
+#main .folio-band input{min-width:0;flex:auto;color:var(--ink);padding:8px 0;cursor:text}
+#main .folio-band input::placeholder{color:var(--faint);opacity:1}
+#main .folio-list{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6%;align-items:start;margin:24px 0 36px}
+#main .folio-list nav{display:flex;flex-direction:column;position:sticky;top:85px;gap:0;max-height:calc(100vh - 104px);overflow:auto}
+#main .folio-list nav button{color:var(--faint);text-align:left;line-height:1.5;padding:10px 0 10px 18px;border-left:1px solid var(--rule)}
+#main .folio-list nav button[aria-pressed=true]{color:var(--series0);font-weight:650;border-left:3px solid;padding-left:16px}
+#main .folio-list nav button:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+html body #main .folio .ai-group{display:block;margin:0 0 38px;padding:0;border:none}
+html body #main .folio [hidden]{display:none}
+html body #main .folio .ai-group h2{font:600 16px/1.65 var(--plain);color:var(--rust);padding:7px 0 10px}
+html body #main .folio .ai-group a{display:flex;align-items:baseline;justify-content:space-between;padding:15px 0;gap:12px 20px;font:600 21px/1.6 var(--book);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+html body #main .folio .ai-group a[hidden],html body #main .folio .ai-group[hidden]{display:none}
+html body #main .folio .ai-group a span{color:inherit}
+html body #main .folio .ai-group a:hover{color:var(--series0);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#main .folio .ai-group small{font:400 14px/1.5 var(--plain);color:var(--faint);flex-shrink:0}
+#main .folio-empty{margin:14px 0 80px}
+#main .folio-empty button{color:var(--rust)}
+@media(max-width:920px){
+ #main .folio .folio-lead{gap:4%;grid-template-columns:1fr 1fr}
+ #main figure.proof-desk{padding:9% 6%}
+ #main .proof-slip .proof-line{font-size:15px}
+ #main .folio-list{grid-template-columns:165px minmax(0,1fr);gap:4%}
+}
+@media(max-width:760px){
+ html body #main .ai-study.folio{padding-top:20px}
+ #main .folio .folio-lead{grid-template-columns:1fr;gap:28px;padding:0 0 28px}
+ #main .folio .folio-lead p{font-size:16px;margin-bottom:14px}
+ #main figure.proof-desk{width:100%;max-width:460px;justify-self:center;box-sizing:border-box}
+ #main .folio .folio-band{flex-wrap:wrap;gap:5px 14px;padding:14px 0 0;border-bottom:none}
+ #main .folio .folio-band h2{font-size:23px}
+ #main .folio-band label{width:100%}
+ #main .folio-band input{font-size:16px}
+ #main .folio-list{display:block;margin:14px 0}
+ #main .folio-list nav{position:static;display:flex;flex-flow:row wrap;max-height:none;gap:0 16px;padding:0 0 12px;border-bottom:1px solid var(--rule);margin:0 0 18px}
+ #main .folio-list nav button,#main .folio-list nav button[aria-pressed=true]{border:0;padding:9px 0;font-size:14px}
+ #main .folio-list nav button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+ html body #main .folio .ai-group a{font-size:18px;padding:12px 0;gap:10px;align-items:center}
+ #main .folio .ai-group small{max-width:6em;font-size:12px;text-align:right;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ #main .proof-slip{padding:7% 5% 3%}
+ #main .proof-slip .proof-line,#main .proof-line i,html body #main .proof-slip figcaption,#main .folio .proof-slip button{font-size:14px}
+ html body #main .proof-slip :is(th,td){padding:6px 0;font-size:15px}
+ #main .proof-slip ins{font-size:12px}
+}
+@media print{
+ #main .folio-list{display:block}
+ #main .folio-list nav,#main .folio-band label{display:none}
+ #main .proof-slip{transform:none;box-shadow:none}
+}

@@ -123,3 +123,67 @@ html body #main .desk-send span{display:inline-block;text-align:center;font:600 
 html body #main .walk-caption{display:none}
 html body #main .walk:has([data-unfold][aria-pressed=true]) .walk-caption,html body.static-page #main .walk-caption{display:block}
 @media print {html body #main .walk .walk-caption{display:block}}
+
+/* Retain the familiar step controls without a mock application frame. */
+html body #main .ai-single{width:min(90%,920px);max-width:920px;padding-top:32px}
+html body #main .ai-single .ed-open{gap:6%;padding:10px 0 32px;margin:0;border:0}
+html body #main .ai-single .ed-open h1{font:650 clamp(29px,3vw,40px)/1.42 var(--book);letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px}
+html body #main .ai-single .ed-open p{font:400 17px/1.95 var(--plain)}
+html body #main .ai-single .ed-open .lesson-plate{padding:16px 0 16px 20px;background:none;border-left:1px solid var(--rule)}
+html body #main .ai-class .walk{max-width:100%;border:none;border-radius:0;margin:0 auto 18px;overflow:visible}
+html body #main .ai-class .walk-top{background:none;color:var(--ink);border-top:2px solid var(--ink);padding:15px 0}
+html body #main .ai-class .walk-top strong{font-size:22px}
+html body #main .ai-class .walk-top span{color:var(--faint);opacity:1}
+html body #main .ai-class .walk-index{background:none}
+html body #main .ai-class .walk-index button{color:var(--faint);padding:12px 0;font-size:16px}
+html body #main .ai-class .walk-index button[aria-pressed=true]{color:var(--series0);box-shadow:inset 0 -2px currentColor}
+html body #main .ai-class .walk-frame{padding:26px 0 16px}
+html body #main .ai-class .walk-frame>.walk-msg.source{max-width:45em;margin:0 auto 24px}
+html body #main .ai-class .walk-msg.source .walk-text{border-left:0;font:500 18px/1.95 var(--book);background:none;padding:0}
+html body #main .ai-class .walk-bottom{border-top:1px solid var(--rule);background:none;padding:6px 0}
+html body #main .ai-class .walk-compose{padding:15px 0;border-radius:0;border:none}
+html body #main .ai-class .walk .walk-send{border-radius:1px;background:var(--series0);padding:10px 18px}
+html body #main .ai-class .walk-frame:not([hidden])+.walk-frame:not([hidden]){padding-top:26px}
+html body #main .ai-class .walk-msg.user{margin-left:0}
+html body #main .ai-class .walk-msg.user .walk-by{text-align:left}
+#main .walk .folio-draft{max-width:45em;margin:12px auto 20px;padding:18px 24px;background:var(--wash);box-sizing:border-box}
+#main .walk .folio-draft span{font:600 14px/1.6 var(--plain);color:var(--rust)}
+html body #main .walk .folio-draft blockquote{font:500 18px/1.85 var(--book);color:var(--ink);margin:4px 0 0;padding:0;background:none;border:none}
+html body #main .ed-steps .folio-print img{height:300px;object-fit:cover;object-position:50% 33%;filter:sepia(.16)}
+#main .pr-head .folio-project{display:grid;align-items:center;grid-template-columns:1.5fr 1fr;gap:6%}
+#main .pr .folio-project .pr-sketch{margin:0;padding:12px 0 12px 24px;border:0;border-left:1px solid var(--rule)}
+#main .pr .folio-project .lesson-bar{grid-template-columns:minmax(84px,1.4fr) 2fr minmax(78px,1fr);font-size:14px;margin:14px 0}
+#main .pr .folio-project .lesson-bar b{height:10px}
+#main .pr .folio-project .lesson-bar strong{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#main .pr .folio-project .lesson-bar i{background:var(--rule)}
+#main .pr .folio-project .pr-sketch small{font:400 14px/1.7 var(--plain);color:var(--faint)}
+#main .pr .desk-op .desk-route span{border:0;padding:0;font:500 15px/1.7 var(--plain);box-shadow:none}
+#main .pr .pr-step .pr-paste{border:0;padding:16px 24px 20px;margin:22px 0}
+#main .pr .pr-step .desk-record{padding:0;border:0;margin:16px 0 24px}
+#main .pr .pr-step .desk-record strong{font:600 16px/1.7 var(--plain)}
+#main .pr .pr-step .desk-record p{line-height:1.9}
+@media(max-width:960px){
+ #main .pr-head .folio-project{grid-template-columns:1fr;gap:16px}
+ #main .pr .folio-project .pr-sketch{max-width:540px;padding:18px 0 4px;border:0;border-top:1px solid var(--rule)}
+}
+@media(max-width:760px){
+ html body #main .ai-single .ed-open:has(figure){grid-template-columns:1fr;gap:18px;padding:0 0 16px}
+ html body #main .ai-single .ed-open .lesson-plate{padding:10px 0;border:0}
+ html body #main .ai-single .ed-open p{font-size:16px}
+ html body #main .ai-class .walk-index button{font-size:14px}
+ html body #main .ai-class .walk-index button i{display:none}
+ html body #main .ai-class .walk-msg.source .walk-text,html body #main .walk .folio-draft blockquote{font-size:17px}
+ #main .walk .folio-draft{padding:14px 16px}
+ html body #main .ed-steps .folio-print img{height:152px}
+ #main .pr .pr-step .pr-paste{padding:12px 15px 15px}
+ #main .pr .folio-project .lesson-bar{grid-template-columns:78px 1fr 78px;gap:6px}
+}
+
+html body #main .walk .folio-draft mark{color:inherit;background:transparent;padding:0}
+html body #main .walk .folio-draft:has(details[open]) mark{text-decoration:underline wavy var(--rust);text-decoration-thickness:1.3px;text-underline-offset:4px}
+html body #main .walk .folio-draft details{margin:6px 0 0;border:0;padding:0;background:none}
+html body #main .walk .folio-draft summary{font:500 15px/1.7 var(--plain);cursor:pointer;color:var(--rust);padding:6px 0}
+html body #main .walk .folio-draft details p{border-top:1px solid var(--rule);padding-top:12px;font:400 16px/1.95 var(--plain);color:var(--body-ink);margin:4px 0}
+@media(max-width:520px){
+ html body #main .ai-single .ed-open h1,html body #main .folio-lead h1{font-size:clamp(24px,7.15vw,30px);text-wrap:pretty}
+}

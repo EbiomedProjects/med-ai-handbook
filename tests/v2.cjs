@@ -180,12 +180,34 @@ for(const id of courses){
 const aiLinks = [...render('#/ai').document.querySelectorAll('.ai-group a')].map(a => a.getAttribute('href'));
 assert.equal(new Set(aiLinks).size, 39);
 assert.equal(render('#/search?type=ai').document.querySelectorAll('.search-result').length, 39);
+{
+  const folioPage=render('#/ai').document;
+  const btn=folioPage.querySelector('[data-proof]');
+  btn.click();
+  assert.equal(folioPage.querySelectorAll('.proof-no[hidden]').length,2);
+  assert.equal(folioPage.querySelectorAll('.proof-slip ins[hidden]').length,0);
+  btn.click();
+  assert.equal(folioPage.querySelectorAll('.proof-slip ins[hidden]').length,2);
+  const search=folioPage.querySelector('.folio-band input');
+  search.value='45 个视野';
+  search.oninput();
+  assert.equal(folioPage.querySelectorAll('.ai-group a:not([hidden])').length,1);
+  folioPage.querySelector('[data-filter-shelf="0"]').click();
+  assert.ok(!folioPage.querySelector('.folio-empty').hidden);
+  folioPage.querySelector('.folio-empty button').click();
+  assert.equal(folioPage.querySelectorAll('.ai-group a:not([hidden])').length,39);
+}
+const caseNotes=new Set();
 for (const href of aiLinks) {
   const lesson = render(href);
   assert.ok(lesson.document.querySelector('.ed-open figure'), href + ' has an illustrated opening');
   const root = lesson.document.querySelector('.ai-class');
   assert.equal(root.dataset.aiId, href.split('/').pop());
   for (const target of ['.ai-prompt','.ai-error','.ai-check','.ai-example','.ai-follow']) assert.ok(root.querySelector(target).textContent.trim(), href + target);
+  assert.ok(root.querySelector('.folio-draft mark')?.textContent,href+' has a phrase to inspect');
+  const note=root.querySelector('.folio-draft details p').textContent;
+  assert.ok(note.length>25&&!caseNotes.has(note),href+' has an individual note');
+  caseNotes.add(note);
   const full = root.querySelector('.ai-prompt').textContent;
   root.querySelector('[data-ai-mode="short"]').click();
   assert.ok(root.querySelector('.ai-prompt').textContent.length < full.length);

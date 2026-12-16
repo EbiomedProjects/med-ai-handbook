@@ -2436,19 +2436,19 @@
    "type": "project",
    "title": "写一篇有出处的文献小综述",
    "href": "#/ai/review",
-   "summary": "AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。",
+   "summary": "同样是 Step 1，一套题答对了 44%，另一套约为 64%。写进综述时，哪几个字一省，读者就可能误解？我们从 PubMed 里找到的两篇论文读起。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "PubMed NotebookLM Gemini Notebook AI 工作流程 workflow 写一篇有出处的文献小综述 AI 做题的正确率，能说明学生学得更好吗？用两篇可查到原文或摘要的研究，走一遍定题、检索、筛选、提取、综合和改稿。 检索日志、证据表、带来源的短综述 浏览器、电子表格、文档编辑器 Write a short literature review Does model accuracy tell us whether students learn more? Use two traceable papers to practise searching, screening, extraction, synthesis and revision. Search log, evidence table and referenced review Browser, spreadsheet and word processor 把兴趣缩成能回答的问题 搭一条可以试跑的检索式 找到两篇种子文献，核实版本 先试筛三条，再处理整批 逐行提取，保留分子分母 从表格写出比较段 交稿前反查每一个结论"
+   "extra": "PubMed NotebookLM Gemini Notebook AI 工作流程 workflow 写一篇有出处的文献小综述 同样是 Step 1，一套题答对了 44%，另一套约为 64%。写进综述时，哪几个字一省，读者就可能误解？我们从 PubMed 里找到的两篇论文读起。 检索日志、证据表、带来源的短综述 浏览器、电子表格、文档编辑器 Write a short literature review Does model accuracy tell us whether students learn more? Use two traceable papers to practise searching, screening, extraction, synthesis and revision. Search log, evidence table and referenced review Browser, spreadsheet and word processor 答题正确率能说明教学效果吗？ 在 PubMed 试搜一次 两篇研究和一份更正通知 先试筛三条，再处理整批 逐行提取，保留分子分母 从表格写出比较段 交稿前反查每一个结论"
   },
   {
    "type": "project",
    "title": "从文献缺口写到开题报告",
    "href": "#/ai/proposal",
-   "summary": "模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。",
+   "summary": "今天有 AI 帮着读论文。过一周，关掉对话框，学生自己还能找出证据里的错误吗？这份开题报告要设计一次能回答这个问题的测验。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "ChatGPT Projects NotebookLM AI 工作流程 workflow 从文献缺口写到开题报告 模型答对了题，学生一周后能否独立识别证据错误？从这个区别出发，设计一个小型教学研究，写出可以和导师逐条讨论的方案。 一页开题草案、变量字典、答辩问题 空白文档、电子表格、两篇研究的阅读笔记 Draft a research proposal Can students independently detect evidence errors a week later? Turn an unanswered question into a teaching study to discuss with a supervisor. One-page proposal, data dictionary and defence questions Document, spreadsheet and two reading notes 先写下已知和未知 把问题定到人、任务和时间 做一份别人能照着教的材料 写清分组、测量和评分 把主要结局写成数据字典 预先说清要比较什么 写成一页，模拟导师答辩"
+   "extra": "ChatGPT Projects NotebookLM AI 工作流程 workflow 从文献缺口写到开题报告 今天有 AI 帮着读论文。过一周，关掉对话框，学生自己还能找出证据里的错误吗？这份开题报告要设计一次能回答这个问题的测验。 一页开题草案、变量字典、答辩问题 空白文档、电子表格、两篇研究的阅读笔记 Draft a research proposal Can students independently detect evidence errors a week later? Turn an unanswered question into a teaching study to discuss with a supervisor. One-page proposal, data dictionary and defence questions Document, spreadsheet and two reading notes 两篇论文各回答了什么 一周后，学生能独立找错吗？ 给带教老师的两份讲义 写清分组、测量和评分 把主要结局写成数据字典 预先说清要比较什么 写成一页，模拟导师答辩"
   },
   {
    "type": "project",
@@ -2457,7 +2457,7 @@
    "summary": "导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "ChatGPT NotebookLM AI 工作流程 workflow 准备一次五分钟组会汇报 导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。 五页演示稿、逐页讲稿、答疑备忘 论文 A、计时器、浏览器或幻灯片软件 Present a five-minute journal club Does roughly 60% accuracy justify teaching use? Build a five-slide presentation from one paper and four question sets. Practise responding to criticism. Five slides, speaker notes and Q&A Paper A, timer and browser or slide editor 用自己的话讲清论文 做一张数字底稿 把 300 秒分给五页 自己画结果页，再请 AI 查图 把论文腔改成能讲的话 排练导师最可能追问的地方 导出、投屏和最后一次核对"
+   "extra": "ChatGPT NotebookLM AI 工作流程 workflow 准备一次五分钟组会汇报 导师问“模型答对六成，能不能放心拿来教学生？”用一篇真实论文、四组答题数据，做出五页可以投屏的汇报，再练习回答质疑。 五页演示稿、逐页讲稿、答疑备忘 论文 A、计时器、浏览器或幻灯片软件 Present a five-minute journal club Does roughly 60% accuracy justify teaching use? Build a five-slide presentation from one paper and four question sets. Practise responding to criticism. Five slides, speaker notes and Q&A Paper A, timer and browser or slide editor 组会开场的第一句话 核对两套题库的原始分数 把 300 秒分给五页 自己画结果页，再请 AI 查图 把论文腔改成能讲的话 排练导师最可能追问的地方 导出、投屏和最后一次核对"
   },
   {
    "type": "project",
@@ -2466,358 +2466,358 @@
    "summary": "从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。",
    "meta": "AI 完整项目",
    "alias": "",
-   "extra": "RStudio ChatGPT AI 工作流程 workflow 用 R 完成第一次公开数据分析 从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。 带检查的 R 脚本、人数流程表、分组表、结果图 电脑、R 与 RStudio、两个公开 XPT 文件 Analyse public data in R Start from two CDC files. How many adults have BMI recorded and what are their age-group means? Practise on six fictional records before using the public sample. Checked R script, flow counts, group table and figure Computer, R and RStudio, two public XPT files 确定问题，先别让 AI 写代码 先用六个人检查环境 下载文件，对照变量字典 用 AI 检查连接方向 追踪少掉的每一批人 生成分组表和第一张图 只给 AI 汇总表，写结果段 让同学从空环境复现"
+   "extra": "RStudio ChatGPT AI 工作流程 workflow 用 R 完成第一次公开数据分析 从两份 CDC 原始文件开始，回答“在这批受访者中，不同年龄组有多少人测到了 BMI，样本均值是多少？”先跑六人模拟表，再独立复算公开样本。 带检查的 R 脚本、人数流程表、分组表、结果图 电脑、R 与 RStudio、两个公开 XPT 文件 Analyse public data in R Start from two CDC files. How many adults have BMI recorded and what are their age-group means? Practise on six fictional records before using the public sample. Checked R script, flow counts, group table and figure Computer, R and RStudio, two public XPT files 这批受访者中，谁有 BMI 记录？ 在 RStudio 试跑六行数据 下载文件，对照变量字典 用 AI 检查连接方向 少了 394 人，分别少在哪一步？ 生成分组表和第一张图 只给 AI 汇总表，写结果段 让同学从空环境复现"
   },
   {
    "type": "ai",
-   "title": "把论文摘要读成一张证据表",
+   "title": "每组 60 人，原文写了吗？",
    "href": "#/ai/abstract",
-   "summary": "帮我为组会整理这段摘要。",
+   "summary": "组会上，有同学指着表格问两组各有多少人。你记得摘要里有个 120，翻回去一看，那是整项调查的人数。现在该怎么改这张表？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把论文摘要读成一张证据表 Turn an abstract into an evidence table 帮我为组会整理这段摘要。 Prepare a journal club summary."
+   "extra": "AI 提示词 追问 prompt 读摘要 每组 60 人，原文写了吗？ 组会上，有同学指着表格问两组各有多少人。你记得摘要里有个 120，翻回去一看，那是整项调查的人数。现在该怎么改这张表？ 把论文摘要读成一张证据表 Turn an abstract into an evidence table 帮我为组会整理这段摘要。 Prepare a journal club summary."
   },
   {
    "type": "ai",
-   "title": "从课堂笔记做一组复习卡",
+   "title": "那 10 份没交的问卷",
    "href": "#/ai/revision",
-   "summary": "把这段笔记做成两张复习卡。",
+   "summary": "一张复习卡的正面写着“问卷完整率”，背面写着 80%。翻到老师给的定义，你会发现这道题其实有两个分母。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 从课堂笔记做一组复习卡 Make flashcards from lecture notes 把这段笔记做成两张复习卡。 Make two revision cards."
+   "extra": "AI 提示词 追问 prompt 复习卡 那 10 份没交的问卷 一张复习卡的正面写着“问卷完整率”，背面写着 80%。翻到老师给的定义，你会发现这道题其实有两个分母。 从课堂笔记做一组复习卡 Make flashcards from lecture notes 把这段笔记做成两张复习卡。 Make two revision cards."
   },
   {
    "type": "ai",
-   "title": "为 PubMed 检索准备关键词",
+   "title": "轮转时用 AI，医学生怎么说？",
    "href": "#/ai/literature",
-   "summary": "把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。",
+   "summary": "想读的是学生自己的感受，检索框里却只有 AI 和医学教育。把“谁在用”“在哪里用”和“体验”分开，看看哪些词值得放进第一轮检索。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 为 PubMed 检索准备关键词 Draft keywords for PubMed 把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。 Suggest English keywords and a draft PubMed free-text query."
+   "extra": "AI 提示词 追问 prompt PubMed 轮转时用 AI，医学生怎么说？ 想读的是学生自己的感受，检索框里却只有 AI 和医学教育。把“谁在用”“在哪里用”和“体验”分开，看看哪些词值得放进第一轮检索。 为 PubMed 检索准备关键词 Draft keywords for PubMed 把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。 Suggest English keywords and a draft PubMed free-text query."
   },
   {
    "type": "ai",
-   "title": "把研究结果讲给同学听",
+   "title": "两个班都进步了",
    "href": "#/ai/journal-club",
-   "summary": "给我一份 60 秒组会讲稿提纲。",
+   "summary": "新课程的班级多考了 14 分，常规班也多考了 8 分。轮到你汇报时，可以怎样讲清这 6 分的差距？先看看是谁带的班。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把研究结果讲给同学听 Explain results at journal club 给我一份 60 秒组会讲稿提纲。 Outline a 60-second journal club talk."
+   "extra": "AI 提示词 追问 prompt 组会发言 两个班都进步了 新课程的班级多考了 14 分，常规班也多考了 8 分。轮到你汇报时，可以怎样讲清这 6 分的差距？先看看是谁带的班。 把研究结果讲给同学听 Explain results at journal club 给我一份 60 秒组会讲稿提纲。 Outline a 60-second journal club talk."
   },
   {
    "type": "ai",
-   "title": "让 AI 写一段能核对的 Python",
+   "title": "一行空白拉低了平均分",
    "href": "#/ai/code",
-   "summary": "写一个最小 Python 示例，计算非空分数的均值。",
+   "summary": "成绩表里只有三行，肉眼就能算完。正好拿它试一下 AI 写的代码，看看缺考的那一行进了哪个分母。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 写一段能核对的 Python Ask AI for a checkable Python snippet 写一个最小 Python 示例，计算非空分数的均值。 Write a minimal Python example to average nonblank scores."
+   "extra": "AI 提示词 追问 prompt Python 一行空白拉低了平均分 成绩表里只有三行，肉眼就能算完。正好拿它试一下 AI 写的代码，看看缺考的那一行进了哪个分母。 让 AI 写一段能核对的 Python Ask AI for a checkable Python snippet 写一个最小 Python 示例，计算非空分数的均值。 Write a minimal Python example to average nonblank scores."
   },
   {
    "type": "ai",
-   "title": "把口头交班里的不确定性留下来",
+   "title": "交班时那句“好像给过药”",
    "href": "#/ai/sbar",
-   "summary": "请按 SBAR 整理这段模拟交班。",
+   "summary": "口头交班里有个“好像”，整理后的记录里却消失了。请回听这段虚构的交班原话，找出下一班还需要确认的事。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把口头交班里的不确定性留下来 Preserve uncertainty in a spoken handover 请按 SBAR 整理这段模拟交班。 Organise these lines as SBAR."
+   "extra": "AI 提示词 追问 prompt SBAR 交班时那句“好像给过药” 口头交班里有个“好像”，整理后的记录里却消失了。请回听这段虚构的交班原话，找出下一班还需要确认的事。 把口头交班里的不确定性留下来 Preserve uncertainty in a spoken handover 请按 SBAR 整理这段模拟交班。 Organise these lines as SBAR."
   },
   {
    "type": "ai",
-   "title": "用 AI 检查描述表的分母",
+   "title": "从访谈到体检，少了几个人？",
    "href": "#/ai/nhanes-description",
-   "summary": "整理 NHANES 教学示例中的筛选人数。",
+   "summary": "访谈名单上有 12 个名字。要制一张血压描述表，还得翻两次记录，先查谁来体检了，再查谁有读数。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 用 AI 检查描述表的分母 Check denominators with AI 整理 NHANES 教学示例中的筛选人数。 Summarise counts by step."
+   "extra": "AI 提示词 追问 prompt 调查数据 从访谈到体检，少了几个人？ 访谈名单上有 12 个名字。要制一张血压描述表，还得翻两次记录，先查谁来体检了，再查谁有读数。 用 AI 检查描述表的分母 Check denominators with AI 整理 NHANES 教学示例中的筛选人数。 Summarise counts by step."
   },
   {
    "type": "ai",
-   "title": "让 AI 解释阈值变化",
+   "title": "少了三次误报之后",
    "href": "#/ai/lung-nodule-check",
-   "summary": "帮我写一段读图说明。",
+   "summary": "同一批记录换了一个阈值，误报数从 4 降到 1。汇报时别急着翻页，漏报那一栏也跟着变了。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 解释阈值变化 Explain a change in threshold 帮我写一段读图说明。 Write a chart interpretation."
+   "extra": "AI 提示词 追问 prompt 分类阈值 少了三次误报之后 同一批记录换了一个阈值，误报数从 4 降到 1。汇报时别急着翻页，漏报那一栏也跟着变了。 让 AI 解释阈值变化 Explain a change in threshold 帮我写一段读图说明。 Write a chart interpretation."
   },
   {
    "type": "ai",
-   "title": "让 AI 合并三组均值",
+   "title": "三组人的平均血压",
    "href": "#/ai/nhanes-bmi-sbp",
-   "summary": "求样本平均值。",
+   "summary": "人数最少的一组，收缩压均值恰好最高。要是把三个均值直接相加再除以三，会让哪一组在结果里占得太多？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 合并三组均值 Combine group means 求样本平均值。 Find the sample mean."
+   "extra": "AI 提示词 追问 prompt 分组汇总 三组人的平均血压 人数最少的一组，收缩压均值恰好最高。要是把三个均值直接相加再除以三，会让哪一组在结果里占得太多？ 让 AI 合并三组均值 Combine group means 求样本平均值。 Find the sample mean."
   },
   {
    "type": "ai",
-   "title": "请 AI 逐步解释分母",
+   "title": "180 次住院，118 个人",
    "href": "#/ai/ehr-index-creatinine",
-   "summary": "写一行检验覆盖率。",
+   "summary": "同一个人可能反复入院。想知道有多少人在首次住院当天做过检验，先得弄清表格里的一行究竟代表什么。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 逐步解释分母 Trace the denominator 写一行检验覆盖率。 Report test coverage."
+   "extra": "AI 提示词 追问 prompt 住院资料 180 次住院，118 个人 同一个人可能反复入院。想知道有多少人在首次住院当天做过检验，先得弄清表格里的一行究竟代表什么。 请 AI 逐步解释分母 Trace the denominator 写一行检验覆盖率。 Report test coverage."
   },
   {
    "type": "ai",
-   "title": "让 AI 演示一次错误连表",
+   "title": "一份检验单出现在两次住院里",
    "href": "#/ai/five-patients-three-tables",
-   "summary": "把检验接到住院表，保留全部住院。",
+   "summary": "患者编号对得上，时间却不对。沿着 L1 这份检验单找回原来的住院号，就能看出连接表格时漏掉了哪一列。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 演示一次错误连表 Demonstrate a faulty join 把检验接到住院表，保留全部住院。 Attach tests to all stays."
+   "extra": "AI 提示词 追问 prompt 数据合并 一份检验单出现在两次住院里 患者编号对得上，时间却不对。沿着 L1 这份检验单找回原来的住院号，就能看出连接表格时漏掉了哪一列。 让 AI 演示一次错误连表 Demonstrate a faulty join 把检验接到住院表，保留全部住院。 Attach tests to all stays."
   },
   {
    "type": "ai",
-   "title": "把随访时间写进提示词",
+   "title": "600 人随访了多久？",
    "href": "#/ai/new-user-hospitalization",
-   "summary": "比较住院发生率。",
+   "summary": "两组起初人数相同，累计随访时间却不一样。还有个容易忽略的细节，记录写的是住院次数，同一个人可能住过多次院。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把随访时间写进提示词 Specify follow-up time 比较住院发生率。 Compare rates."
+   "extra": "AI 提示词 追问 prompt 随访研究 600 人随访了多久？ 两组起初人数相同，累计随访时间却不一样。还有个容易忽略的细节，记录写的是住院次数，同一个人可能住过多次院。 把随访时间写进提示词 Specify follow-up time 比较住院发生率。 Compare rates."
   },
   {
    "type": "ai",
-   "title": "阻止 AI 把组均值写成个人变化",
+   "title": "没来参加第 12 周测量的人",
    "href": "#/ai/rehab-trial-repeated-measures",
-   "summary": "起草结果段。",
+   "summary": "十二周后，两组的平均步行距离都增加了。假如想知道每个人走得远了多少，还得找回哪些配对记录？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 阻止 AI 把组均值写成个人变化 Separate group means from personal change 起草结果段。 Draft results."
+   "extra": "AI 提示词 追问 prompt 重复测量 没来参加第 12 周测量的人 十二周后，两组的平均步行距离都增加了。假如想知道每个人走得远了多少，还得找回哪些配对记录？ 阻止 AI 把组均值写成个人变化 Separate group means from personal change 起草结果段。 Draft results."
   },
   {
    "type": "ai",
-   "title": "请 AI 对齐三家中心的数据字典",
+   "title": "三家医院，三种“基线”",
    "href": "#/ai/multicentre-baseline-creatinine",
-   "summary": "生成字段核查表。",
+   "summary": "三张表都有一列叫 baseline_cr。读完各院的取值说明，才知道有一家取的是出院那天的数值。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 对齐三家中心的数据字典 Align site dictionaries 生成字段核查表。 Audit fields."
+   "extra": "AI 提示词 追问 prompt 多中心研究 三家医院，三种“基线” 三张表都有一列叫 baseline_cr。读完各院的取值说明，才知道有一家取的是出院那天的数值。 请 AI 对齐三家中心的数据字典 Align site dictionaries 生成字段核查表。 Audit fields."
   },
   {
    "type": "ai",
-   "title": "让 AI 分清样本和视野",
+   "title": "45 个视野来自几份样本？",
    "href": "#/ai/microscopy-qpcr",
-   "summary": "给统计图写图注。",
+   "summary": "同一份样本换个位置又拍了一张。写图注时，这张照片能给独立样本数再加一吗？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 分清样本和视野 Count samples and fields 给统计图写图注。 Write a caption."
+   "extra": "AI 提示词 追问 prompt 显微图像 45 个视野来自几份样本？ 同一份样本换个位置又拍了一张。写图注时，这张照片能给独立样本数再加一吗？ 让 AI 分清样本和视野 Count samples and fields 给统计图写图注。 Write a caption."
   },
   {
    "type": "ai",
-   "title": "让 AI 按编号配对再计算",
+   "title": "两个编号，四个读数",
    "href": "#/ai/bulk-rnaseq-dex",
-   "summary": "按编号比较前后值。",
+   "summary": "先遮住 AI 的统计结论，拿纸把同一编号的前后读数连起来。这两对数字能直接算出什么？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 按编号配对再计算 Match by ID first 按编号比较前后值。 Compare pairs."
+   "extra": "AI 提示词 追问 prompt 配对数据 两个编号，四个读数 先遮住 AI 的统计结论，拿纸把同一编号的前后读数连起来。这两对数字能直接算出什么？ 让 AI 按编号配对再计算 Match by ID first 按编号比较前后值。 Compare pairs."
   },
   {
    "type": "ai",
-   "title": "让 AI 算两种平均比例",
+   "title": "按供者平均，还是合在一起算？",
    "href": "#/ai/scrna-donor-level",
-   "summary": "比较合并比例与供者平均比例。",
+   "summary": "第三名供者的记录最多。把三人的数据汇在一起算比例时，谁对最后的数值影响最大？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 算两种平均比例 Compare two averages 比较合并比例与供者平均比例。 Compare pooled and donor averages."
+   "extra": "AI 提示词 追问 prompt 单细胞数据 按供者平均，还是合在一起算？ 第三名供者的记录最多。把三人的数据汇在一起算比例时，谁对最后的数值影响最大？ 让 AI 算两种平均比例 Compare two averages 比较合并比例与供者平均比例。 Compare pooled and donor averages."
   },
   {
    "type": "ai",
-   "title": "给数据库摘要划定边界",
+   "title": "同一个条目，两家机构的意见",
    "href": "#/ai/clinvar-record-vs-patient",
-   "summary": "汇总提交记录。",
+   "summary": "你正在给一条虚构的数据库记录写摘要。两家机构的说法还对不上，怎样写才能让下一位读者看出分歧来自哪里？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 给数据库摘要划定边界 Keep database summaries in scope 汇总提交记录。 Summarise records."
+   "extra": "AI 提示词 追问 prompt 数据库条目 同一个条目，两家机构的意见 你正在给一条虚构的数据库记录写摘要。两家机构的说法还对不上，怎样写才能让下一位读者看出分歧来自哪里？ 给数据库摘要划定边界 Keep database summaries in scope 汇总提交记录。 Summarise records."
   },
   {
    "type": "ai",
-   "title": "请 AI 排查未来信息",
+   "title": "模型提前看到了下个月",
    "href": "#/ai/prediction-target-and-timing",
-   "summary": "检查候选变量。",
+   "summary": "准备在首诊结束时预测下月复诊。逐列想一想，当时坐在电脑前的人，已经看得见这项信息了吗？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 排查未来信息 Find future information 检查候选变量。 Audit features."
+   "extra": "AI 提示词 追问 prompt 预测时间点 模型提前看到了下个月 准备在首诊结束时预测下月复诊。逐列想一想，当时坐在电脑前的人，已经看得见这项信息了吗？ 请 AI 排查未来信息 Find future information 检查候选变量。 Audit features."
   },
   {
    "type": "ai",
-   "title": "把模型评价问题问准确",
+   "title": "同样命中 12 条，为什么有两个比例？",
    "href": "#/ai/lung-nodule-validation",
-   "summary": "以专家分级为参照做交叉表。",
+   "summary": "专家圈出了 16 条，模型选出了 18 条。两张名单里有 12 条重合。先读清问题在问哪张名单，再去看分母。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把模型评价问题问准确 Specify the reference 以专家分级为参照做交叉表。 Cross-tabulate against experts."
+   "extra": "AI 提示词 追问 prompt 模型验证 同样命中 12 条，为什么有两个比例？ 专家圈出了 16 条，模型选出了 18 条。两张名单里有 12 条重合。先读清问题在问哪张名单，再去看分母。 把模型评价问题问准确 Specify the reference 以专家分级为参照做交叉表。 Cross-tabulate against experts."
   },
   {
    "type": "ai",
-   "title": "让 AI 读出森林图里的不确定性",
+   "title": "置信区间的右端落在 1.02",
    "href": "#/ai/systematic-review-forest",
-   "summary": "为组会写一句解读。",
+   "summary": "光看 0.60，组会讲稿很容易写成“风险下降了 40%”。把视线移到横线的右端，读一遍这句话还缺什么。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 读出森林图里的不确定性 Read a forest plot cautiously 为组会写一句解读。 Write one sentence."
+   "extra": "AI 提示词 追问 prompt 森林图 置信区间的右端落在 1.02 光看 0.60，组会讲稿很容易写成“风险下降了 40%”。把视线移到横线的右端，读一遍这句话还缺什么。 让 AI 读出森林图里的不确定性 Read a forest plot cautiously 为组会写一句解读。 Write one sentence."
   },
   {
    "type": "ai",
-   "title": "让 AI 对照论文和注册记录",
+   "title": "第 12 周怎么变成了第 6 周？",
    "href": "#/ai/paper-versus-registration",
-   "summary": "做一行对照表。",
+   "summary": "论文和注册记录写了两个不同的测量时间。先把两处原话并排摆好，给作者留一个可以回答的问题。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 对照论文和注册记录 Compare registration and paper 做一行对照表。 Make a comparison row."
+   "extra": "AI 提示词 追问 prompt 注册记录 第 12 周怎么变成了第 6 周？ 论文和注册记录写了两个不同的测量时间。先把两处原话并排摆好，给作者留一个可以回答的问题。 让 AI 对照论文和注册记录 Compare registration and paper 做一行对照表。 Make a comparison row."
   },
   {
    "type": "ai",
-   "title": "请 AI 追踪一个数字的去向",
+   "title": "摘要和表 1 差了四个人",
    "href": "#/ai/one-number-through-paper",
-   "summary": "做一致性检查。",
+   "summary": "摘要写着 412 人，表 1 里只有 408 人。要是合作者说“可能是失访”，你准备去哪里找证据？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 追踪一个数字的去向 Trace a number across a paper 做一致性检查。 Check consistency."
+   "extra": "AI 提示词 追问 prompt 论文校读 摘要和表 1 差了四个人 摘要写着 412 人，表 1 里只有 408 人。要是合作者说“可能是失访”，你准备去哪里找证据？ 请 AI 追踪一个数字的去向 Trace a number across a paper 做一致性检查。 Check consistency."
   },
   {
    "type": "ai",
-   "title": "用虚构问题练习写评审意见",
+   "title": "一条关于缺失数据的审稿意见",
    "href": "#/ai/peer-review-confidentiality",
-   "summary": "写一条方法学询问。",
+   "summary": "只用课堂上虚构的一句话，试着写一条作者看完就知道该补充什么的意见。整篇稿件可以留在审稿系统里。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 用虚构问题练习写评审意见 Practise review wording 写一条方法学询问。 Write one review question."
+   "extra": "AI 提示词 追问 prompt 同行评议 一条关于缺失数据的审稿意见 只用课堂上虚构的一句话，试着写一条作者看完就知道该补充什么的意见。整篇稿件可以留在审稿系统里。 用虚构问题练习写评审意见 Practise review wording 写一条方法学询问。 Write one review question."
   },
   {
    "type": "ai",
-   "title": "让 AI 拆分课程评价的分母",
+   "title": "一个学生能出现几次？",
    "href": "#/ai/course-evaluation",
-   "summary": "为三种材料列样本量。",
+   "summary": "有的学生既做了测验，也交了问卷，还参加了访谈。把三项人数加在一起，算出来的到底是什么？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 拆分课程评价的分母 Separate course evaluation counts 为三种材料列样本量。 Report sample sizes."
+   "extra": "AI 提示词 追问 prompt 教学评价 一个学生能出现几次？ 有的学生既做了测验，也交了问卷，还参加了访谈。把三项人数加在一起，算出来的到底是什么？ 让 AI 拆分课程评价的分母 Separate course evaluation counts 为三种材料列样本量。 Report sample sizes."
   },
   {
    "type": "ai",
-   "title": "请 AI 给交班稿逐句标出处",
+   "title": "空着的夜间给药栏",
    "href": "#/ai/sbar-handover",
-   "summary": "给带教老师整理一段 SBAR 草稿。",
+   "summary": "昨日和今日的评分都写得清楚。两次评分之间发生了什么，还得回到原来的记录里查。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 给交班稿逐句标出处 Annotate a handover 给带教老师整理一段 SBAR 草稿。 Draft SBAR for a supervisor."
+   "extra": "AI 提示词 追问 prompt 交班记录 空着的夜间给药栏 昨日和今日的评分都写得清楚。两次评分之间发生了什么，还得回到原来的记录里查。 请 AI 给交班稿逐句标出处 Annotate a handover 给带教老师整理一段 SBAR 草稿。 Draft SBAR for a supervisor."
   },
   {
    "type": "ai",
-   "title": "让 AI 区分计划和执行",
+   "title": "“拟复查”的一周后",
    "href": "#/ai/record-fact-plan-unknown",
-   "summary": "整理一条时间轴。",
+   "summary": "第一条记录里有一项计划，下一条记录提到了症状变化。沿日期往下读，试着找出哪句话记载了计划的执行情况。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 区分计划和执行 Separate plans from actions 整理一条时间轴。 Build a timeline."
+   "extra": "AI 提示词 追问 prompt 病程记录 “拟复查”的一周后 第一条记录里有一项计划，下一条记录提到了症状变化。沿日期往下读，试着找出哪句话记载了计划的执行情况。 让 AI 区分计划和执行 Separate plans from actions 整理一条时间轴。 Build a timeline."
   },
   {
    "type": "ai",
-   "title": "抓住 AI 漏掉的否定词",
+   "title": "消失的“没有”",
    "href": "#/ai/ai-note-errors",
-   "summary": "审核草稿是否忠实。",
+   "summary": "这两句话只差两个字。把原话和转写稿并排读一遍，看看哪一处改动颠倒了意思。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 抓住 AI 漏掉的否定词 Catch a lost negative 审核草稿是否忠实。 Audit fidelity."
+   "extra": "AI 提示词 追问 prompt 转写校对 消失的“没有” 这两句话只差两个字。把原话和转写稿并排读一遍，看看哪一处改动颠倒了意思。 抓住 AI 漏掉的否定词 Catch a lost negative 审核草稿是否忠实。 Audit fidelity."
   },
   {
    "type": "ai",
-   "title": "把通知改成容易听懂的话",
+   "title": "周四上午，具体几点？",
    "href": "#/ai/patient-education-rewrite",
-   "summary": "改写给第一次来的人。",
+   "summary": "通知要转发给来领资料的人。地点可以说得更直白，时间却只能精确到原通知写明的程度。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 把通知改成容易听懂的话 Simplify a notice 改写给第一次来的人。 Rewrite for a first visit."
+   "extra": "AI 提示词 追问 prompt 通知改写 周四上午，具体几点？ 通知要转发给来领资料的人。地点可以说得更直白，时间却只能精确到原通知写明的程度。 把通知改成容易听懂的话 Simplify a notice 改写给第一次来的人。 Rewrite for a first visit."
   },
   {
    "type": "ai",
-   "title": "让 AI 只列清单差异",
+   "title": "出院清单里少了一项",
    "href": "#/ai/medication-differences",
-   "summary": "比对两份清单。",
+   "summary": "两份清单里有一处差异。整理给老师看时，把能从表上看到的变化和还要查证的原因分开写。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 只列清单差异 Reconcile lists without assumptions 比对两份清单。 Compare lists."
+   "extra": "AI 提示词 追问 prompt 清单比对 出院清单里少了一项 两份清单里有一处差异。整理给老师看时，把能从表上看到的变化和还要查证的原因分开写。 让 AI 只列清单差异 Reconcile lists without assumptions 比对两份清单。 Compare lists."
   },
   {
    "type": "ai",
-   "title": "让 AI 保留不同人的声音",
+   "title": "“想自己回家”是谁说的？",
    "href": "#/ai/older-adult-function",
-   "summary": "整理课堂访谈摘录。",
+   "summary": "访谈里有两个人在说话。一句谈自己的愿望，另一句谈陪同的需要。摘录时试着给每句话署上说话人的名字。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 保留不同人的声音 Preserve multiple voices 整理课堂访谈摘录。 Summarise the interview."
+   "extra": "AI 提示词 追问 prompt 访谈整理 “想自己回家”是谁说的？ 访谈里有两个人在说话。一句谈自己的愿望，另一句谈陪同的需要。摘录时试着给每句话署上说话人的名字。 让 AI 保留不同人的声音 Preserve multiple voices 整理课堂访谈摘录。 Summarise the interview."
   },
   {
    "type": "ai",
-   "title": "让 AI 给目标和测量分栏",
+   "title": "这 10 米是怎样走完的？",
    "href": "#/ai/rehab-goals-measures",
-   "summary": "整理一次课堂观察。",
+   "summary": "康复目标写着“独立行走”。读今天的记录时，把走了多远、有没有人协助分别圈出来，再看能不能谈进步。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 给目标和测量分栏 Separate goals and observations 整理一次课堂观察。 Organise observations."
+   "extra": "AI 提示词 追问 prompt 康复记录 这 10 米是怎样走完的？ 康复目标写着“独立行走”。读今天的记录时，把走了多远、有没有人协助分别圈出来，再看能不能谈进步。 让 AI 给目标和测量分栏 Separate goals and observations 整理一次课堂观察。 Organise observations."
   },
   {
    "type": "ai",
-   "title": "用 AI 排练一次倾听",
+   "title": "“晚上总想着没做完的事”",
    "href": "#/ai/mental-health-communication",
-   "summary": "扮演同学回应一句。",
+   "summary": "同学说完这句话，停了一会儿。如果你只接一句话，怎样才能给对方留出继续讲的余地？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 用 AI 排练一次倾听 Rehearse listening 扮演同学回应一句。 Respond as a peer."
+   "extra": "AI 提示词 追问 prompt 沟通练习 “晚上总想着没做完的事” 同学说完这句话，停了一会儿。如果你只接一句话，怎样才能给对方留出继续讲的余地？ 用 AI 排练一次倾听 Rehearse listening 扮演同学回应一句。 Respond as a peer."
   },
   {
    "type": "ai",
-   "title": "让 AI 解释模型分数为何变化",
+   "title": "从 0.91 到 0.63 的四次评估",
    "href": "#/ai/prediction-project-postmortem",
-   "summary": "整理四次评估。",
+   "summary": "看上去是一个分数掉了 0.28。翻开运行记录，才发现数据划分、填补方法和测试地点先后变过。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 解释模型分数为何变化 Explain score changes 整理四次评估。 Organise four evaluations."
+   "extra": "AI 提示词 追问 prompt 模型复盘 从 0.91 到 0.63 的四次评估 看上去是一个分数掉了 0.28。翻开运行记录，才发现数据划分、填补方法和测试地点先后变过。 让 AI 解释模型分数为何变化 Explain score changes 整理四次评估。 Organise four evaluations."
   },
   {
    "type": "ai",
-   "title": "让 AI 把审计意见变成待办",
+   "title": "第九条意见还没关",
    "href": "#/ai/audit-into-checklist",
-   "summary": "生成状态摘要。",
+   "summary": "“内部演示时可以接受”被写进了已解决一栏。把十二条意见重新归类，看看公开展示前还欠哪些工作。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 把审计意见变成待办 Convert an audit into actions 生成状态摘要。 Summarise status."
+   "extra": "AI 提示词 追问 prompt 项目审查 第九条意见还没关 “内部演示时可以接受”被写进了已解决一栏。把十二条意见重新归类，看看公开展示前还欠哪些工作。 让 AI 把审计意见变成待办 Convert an audit into actions 生成状态摘要。 Summarise status."
   },
   {
    "type": "ai",
-   "title": "请 AI 先读报错再提建议",
+   "title": "终端能用，笔记本却找不到 pandas",
    "href": "#/ai/environment-and-path",
-   "summary": "解释环境差异。",
+   "summary": "终端和笔记本看起来都在跑 Python。请先读一遍报错里的两个环境名，暂时不用重装任何东西。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 请 AI 先读报错再提建议 Read the error before fixing 解释环境差异。 Explain the mismatch."
+   "extra": "AI 提示词 追问 prompt Python 环境 终端能用，笔记本却找不到 pandas 终端和笔记本看起来都在跑 Python。请先读一遍报错里的两个环境名，暂时不用重装任何东西。 请 AI 先读报错再提建议 Read the error before fixing 解释环境差异。 Explain the mismatch."
   },
   {
    "type": "ai",
-   "title": "给中断的 AI 任务写续接指令",
+   "title": "第六步停了，目录里却有结果",
    "href": "#/ai/long-task-recovery",
-   "summary": "写恢复任务的第一条指令。",
+   "summary": "上周的表还在原处，今天的任务在生成新表之前就失败了。重新打开对话，怎样交代上一次真正完成到哪里？",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 给中断的 AI 任务写续接指令 Resume an interrupted task 写恢复任务的第一条指令。 Write a restart instruction."
+   "extra": "AI 提示词 追问 prompt 任务中断 第六步停了，目录里却有结果 上周的表还在原处，今天的任务在生成新表之前就失败了。重新打开对话，怎样交代上一次真正完成到哪里？ 给中断的 AI 任务写续接指令 Resume an interrupted task 写恢复任务的第一条指令。 Write a restart instruction."
   },
   {
    "type": "ai",
-   "title": "让 AI 审查图表版本",
+   "title": "同一张图，三个人数",
    "href": "#/ai/figure-version-lock",
-   "summary": "核对成图依据。",
+   "summary": "旧图、重跑的脚本和这次核过的分析表各报了一个人数。组会前要换图，先找出哪份输入能重新生成它。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 审查图表版本 Audit figure versions 核对成图依据。 Audit figure provenance."
+   "extra": "AI 提示词 追问 prompt 图表校样 同一张图，三个人数 旧图、重跑的脚本和这次核过的分析表各报了一个人数。组会前要换图，先找出哪份输入能重新生成它。 让 AI 审查图表版本 Audit figure versions 核对成图依据。 Audit figure provenance."
   },
   {
    "type": "ai",
-   "title": "让 AI 写一份能复跑的交接单",
+   "title": "试跑了 26 分钟，卡在哪里？",
    "href": "#/ai/project-handover-memory",
-   "summary": "写交接摘要。",
+   "summary": "接手的同学花了半节课，脚本还是没跑完。把报错留给下一位同学时，写清环境和表头要比只写耗时有用。",
    "meta": "AI 练习",
    "alias": "",
-   "extra": "AI 提示词 追问 prompt 让 AI 写一份能复跑的交接单 Write a reproducible handover 写交接摘要。 Write a handover."
+   "extra": "AI 提示词 追问 prompt 科研交接 试跑了 26 分钟，卡在哪里？ 接手的同学花了半节课，脚本还是没跑完。把报错留给下一位同学时，写清环境和表头要比只写耗时有用。 让 AI 写一份能复跑的交接单 Write a reproducible handover 写交接摘要。 Write a handover."
   },
   {
    "type": "field",
