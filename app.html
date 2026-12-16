@@ -13032,7 +13032,7 @@ function initToolkit(focus) {
       dsCat = "全部"; if (dsSearch) dsSearch.value = "";
       paintDatasets();
       card.classList.add("tk-hit");
-      card.scrollIntoView({ block: "center" });
+      card.setAttribute("tabindex", "-1");
     }
   }
   if (focus && focus.r != null && TOOLKIT_RECIPES[+focus.r]) {
@@ -16730,7 +16730,12 @@ function render() {
   };
   buildToc();
   paintProgress();
-  window.scrollTo(0, 0);
+  // Scroll only after the route has been reset. Otherwise the reset hides a database search hit.
+  const hit = document.querySelector(".toolkit .tk-hit");
+  if (hit) {
+    hit.focus({preventScroll:true});
+    hit.scrollIntoView({block:"center",behavior:"instant"});
+  } else window.scrollTo(0, 0);
   if (mLearn && mLearn[1] === "open" && mLearn[2]) {
     const card = document.getElementById("course-" + mLearn[2]);
     if (card) { card.classList.add("course-selected"); card.focus({preventScroll:true}); card.scrollIntoView({block:"center"}); }

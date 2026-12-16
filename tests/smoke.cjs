@@ -302,6 +302,7 @@ async function main() {
   assert.ok(app.document.getElementById('med-home-search'), '首页保留资源搜索入口');
   go(app, '#/toolkit?d=5');
   assert.equal(app.document.querySelectorAll('.tk-hit').length, 1, '接口命中定位到具体卡片');
+  assert.equal(app.document.querySelector('.tk-hit').getAttribute('tabindex'), '-1', '数据库命中项可接收焦点');
   go(app, '#/agent-guide/sources?item=A012');
   assert.equal(app.document.querySelectorAll('.agent-src-hit').length, 1, '教程命中定位到具体条目');
   go(app, '#/agent-guide/sources');
