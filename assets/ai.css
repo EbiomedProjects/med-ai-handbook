@@ -14,11 +14,8 @@
 #main .journal .ai-fix{color:var(--rust);padding-left:.65em}
 #main .journal .ai-proof small{display:block;font:400 14px/1.7 var(--plain);color:var(--faint);margin-top:12px}
 #main .journal .ai-proof:hover{border-color:var(--rust)}
-#main .journal .ai-tasks{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:18px 0;margin-bottom:40px;border-block:1px solid var(--rule)}
-#main .journal .ai-tasks a{display:inline-flex;gap:8px;font:500 16px/1.7 var(--plain);cursor:pointer;color:var(--ink)}
-#main .journal .ai-tasks a>span[aria-hidden],#main .journal .ai-tasks a:hover{color:var(--rust)}
 #main .journal .j-story img[src$="cover-lung.webp"]{aspect-ratio:1;object-fit:cover}
-#main .journal :is(.ai-start,.ai-tasks) a:hover{text-decoration:underline;text-underline-offset:4px}
+#main .journal :is(.ai-start) a:hover{text-decoration:underline;text-underline-offset:4px}
 /* Task index and reading exercises */
 html body #main .ai-study{width:min(90%,960px);margin:auto;padding:48px 0 80px;color:var(--ink);text-align:left;overflow-wrap:anywhere}
 html body #main .ai-single{max-width:760px}
@@ -56,17 +53,14 @@ html body.static-page .ai-class :is(.ai-actions,.ai-modes){display:none}
  #main .journal .ai-front{grid-template-columns:1fr 1fr;gap:4%;padding:28px 0}
  #main .journal a.ai-proof{padding:18px 20px}
  #main .journal .ai-front p{font-size:15px}
- #main .journal .ai-tasks{justify-content:flex-start;gap:10px 24px}
 }
 @media(max-width:720px){
  #main .journal .ai-front{grid-template-columns:100%;gap:26px;padding:15px 0 24px}
  #main .journal .ai-front h1{font-size:clamp(26px,7.4vw,36px)}
  #main .journal .ai-front p{margin:12px 0}
  #main .journal .ai-start{margin-top:16px;gap:12px 15px}
- #main .journal .ai-start a,#main .journal .ai-tasks a{font-size:14px}
+ #main .journal .ai-start a{font-size:14px}
  #main .journal .ai-start a:first-child{padding:10px 12px}
- #main .journal .ai-tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
- #main .journal .ai-tasks a{gap:3px}
  html body #main .ai-study{padding:22px 0 44px}
  #main .ai-study h1{font-size:30px}
  #main .ai-study .ai-group{display:block;margin-top:24px}

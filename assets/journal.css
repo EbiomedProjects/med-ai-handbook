@@ -1,7 +1,7 @@
 /* Shared publication palette, type and page rhythm */
 html:root {
-  --paper:#fbfaf6; --ink:#172e42; --body-ink:#455260; --faint:#566470;
-  --rule:#d2d4d0; --rust:#974328; --wash:#f0f1ed;
+  --paper:#fffefa;--ink:#202b33;--body-ink:#38444b;--rust:#8c412b;--faint:#56636a;--rule:#d7d9d6;
+  --wash:#f5f4ef;--series0:#1d5961;--series1:#9c4327;
   --book:Georgia,"Noto Serif SC","Songti SC",STSong,SimSun,serif;
   --plain:"Inter","PingFang SC","Microsoft YaHei",sans-serif;
   --os-paper:var(--paper); --os-ink:var(--ink); --os-panel:var(--paper);
@@ -9,8 +9,8 @@ html:root {
   --os-acid:#ffe1b7; --os-coral:var(--rust);
 }
 html:root[data-theme=dark] {
-  --paper:#141d24; --ink:#f3eee4; --body-ink:#cbd3d6; --faint:#afbec7;
-  --rule:#414d54; --rust:#ffb394; --wash:#21303a;
+  --paper:#162027;--ink:#f6f0e8;--body-ink:#dde1e2;--rust:#ffb293;--faint:#b5c1c8;--rule:#495760;
+  --wash:#202d36;--series0:#92d4d7;--series1:#ffb293;
 }
 html body,html body .evidence-home {background:var(--paper);color:var(--ink)}
 html body .site-header,html body .topbar {

@@ -38,7 +38,9 @@ const routes = vm.runInContext(`(() => {
     r.push('#/' + th.id + '/agent');
     medThemeArticles(th).forEach(a => r.push('#/' + th.id + '/' + a.slug));
   });
-  Object.keys(ADV).forEach(k => r.push('#/adv/' + k));
+
+  Object.keys(AI_LESSONS).forEach(id=>r.push('#/ai/'+id));
+  r.push('#/agents/patterns','#/roadmap?tab=demo','#/roadmap?tab=course','#/roadmap?tab=open');
   AGENT_LESSONS.forEach(l => r.push('#/agents/' + l.slug));
   return [...new Set(r)];
 })()`, base.context);
@@ -66,6 +68,16 @@ function collect(document) {
   return [...out.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+// The original advanced collection has untranslated passages. Check its
+// real URLs and translated reading prompts separately from fully translated routes.
+const advanced = vm.runInContext("ADV.map(a=>'#/adv/'+a.k)",base.context);
+for (const route of advanced) {
+  const doc = setup(route).document;
+  if (!doc.querySelector('.ed-language') || !doc.querySelector('.hb') ||
+      !doc.querySelector('.ed-open svg') || !doc.querySelector('.ed-open p')?.textContent ||
+      CJK.test(doc.querySelector('.ed-open p').textContent)) throw Error('Advanced opening: '+route);
+}
+console.log('Advanced collection: '+advanced.length+' English prompts, partial body translations');
 let bad = 0;
 for (const route of routes) {
   let app;

@@ -2473,7 +2473,7 @@
    "title": "把论文摘要读成一张证据表",
    "href": "#/ai/abstract",
    "summary": "帮我为组会整理这段摘要。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把论文摘要读成一张证据表 Turn an abstract into an evidence table 帮我为组会整理这段摘要。 Prepare a journal club summary."
   },
@@ -2482,7 +2482,7 @@
    "title": "从课堂笔记做一组复习卡",
    "href": "#/ai/revision",
    "summary": "把这段笔记做成两张复习卡。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 从课堂笔记做一组复习卡 Make flashcards from lecture notes 把这段笔记做成两张复习卡。 Make two revision cards."
   },
@@ -2491,7 +2491,7 @@
    "title": "为 PubMed 检索准备关键词",
    "href": "#/ai/literature",
    "summary": "把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 为 PubMed 检索准备关键词 Draft keywords for PubMed 把选题拆成英文检索词，写一条可试跑的 PubMed 自由词检索式。 Suggest English keywords and a draft PubMed free-text query."
   },
@@ -2500,7 +2500,7 @@
    "title": "把研究结果讲给同学听",
    "href": "#/ai/journal-club",
    "summary": "给我一份 60 秒组会讲稿提纲。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把研究结果讲给同学听 Explain results at journal club 给我一份 60 秒组会讲稿提纲。 Outline a 60-second journal club talk."
   },
@@ -2509,7 +2509,7 @@
    "title": "让 AI 写一段能核对的 Python",
    "href": "#/ai/code",
    "summary": "写一个最小 Python 示例，计算非空分数的均值。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 写一段能核对的 Python Ask AI for a checkable Python snippet 写一个最小 Python 示例，计算非空分数的均值。 Write a minimal Python example to average nonblank scores."
   },
@@ -2518,7 +2518,7 @@
    "title": "把口头交班里的不确定性留下来",
    "href": "#/ai/sbar",
    "summary": "请按 SBAR 整理这段模拟交班。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把口头交班里的不确定性留下来 Preserve uncertainty in a spoken handover 请按 SBAR 整理这段模拟交班。 Organise these lines as SBAR."
   },
@@ -2527,7 +2527,7 @@
    "title": "用 AI 检查描述表的分母",
    "href": "#/ai/nhanes-description",
    "summary": "整理 NHANES 教学示例中的筛选人数。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 用 AI 检查描述表的分母 Check denominators with AI 整理 NHANES 教学示例中的筛选人数。 Summarise counts by step."
   },
@@ -2536,7 +2536,7 @@
    "title": "让 AI 解释阈值变化",
    "href": "#/ai/lung-nodule-check",
    "summary": "帮我写一段读图说明。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 解释阈值变化 Explain a change in threshold 帮我写一段读图说明。 Write a chart interpretation."
   },
@@ -2545,7 +2545,7 @@
    "title": "让 AI 合并三组均值",
    "href": "#/ai/nhanes-bmi-sbp",
    "summary": "求样本平均值。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 合并三组均值 Combine group means 求样本平均值。 Find the sample mean."
   },
@@ -2554,7 +2554,7 @@
    "title": "请 AI 逐步解释分母",
    "href": "#/ai/ehr-index-creatinine",
    "summary": "写一行检验覆盖率。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 逐步解释分母 Trace the denominator 写一行检验覆盖率。 Report test coverage."
   },
@@ -2563,7 +2563,7 @@
    "title": "让 AI 演示一次错误连表",
    "href": "#/ai/five-patients-three-tables",
    "summary": "把检验接到住院表，保留全部住院。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 演示一次错误连表 Demonstrate a faulty join 把检验接到住院表，保留全部住院。 Attach tests to all stays."
   },
@@ -2572,7 +2572,7 @@
    "title": "把随访时间写进提示词",
    "href": "#/ai/new-user-hospitalization",
    "summary": "比较住院发生率。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把随访时间写进提示词 Specify follow-up time 比较住院发生率。 Compare rates."
   },
@@ -2581,7 +2581,7 @@
    "title": "阻止 AI 把组均值写成个人变化",
    "href": "#/ai/rehab-trial-repeated-measures",
    "summary": "起草结果段。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 阻止 AI 把组均值写成个人变化 Separate group means from personal change 起草结果段。 Draft results."
   },
@@ -2590,7 +2590,7 @@
    "title": "请 AI 对齐三家中心的数据字典",
    "href": "#/ai/multicentre-baseline-creatinine",
    "summary": "生成字段核查表。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 对齐三家中心的数据字典 Align site dictionaries 生成字段核查表。 Audit fields."
   },
@@ -2599,7 +2599,7 @@
    "title": "让 AI 分清样本和视野",
    "href": "#/ai/microscopy-qpcr",
    "summary": "给统计图写图注。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 分清样本和视野 Count samples and fields 给统计图写图注。 Write a caption."
   },
@@ -2608,7 +2608,7 @@
    "title": "让 AI 按编号配对再计算",
    "href": "#/ai/bulk-rnaseq-dex",
    "summary": "按编号比较前后值。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 按编号配对再计算 Match by ID first 按编号比较前后值。 Compare pairs."
   },
@@ -2617,7 +2617,7 @@
    "title": "让 AI 算两种平均比例",
    "href": "#/ai/scrna-donor-level",
    "summary": "比较合并比例与供者平均比例。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 算两种平均比例 Compare two averages 比较合并比例与供者平均比例。 Compare pooled and donor averages."
   },
@@ -2626,7 +2626,7 @@
    "title": "给数据库摘要划定边界",
    "href": "#/ai/clinvar-record-vs-patient",
    "summary": "汇总提交记录。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 给数据库摘要划定边界 Keep database summaries in scope 汇总提交记录。 Summarise records."
   },
@@ -2635,7 +2635,7 @@
    "title": "请 AI 排查未来信息",
    "href": "#/ai/prediction-target-and-timing",
    "summary": "检查候选变量。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 排查未来信息 Find future information 检查候选变量。 Audit features."
   },
@@ -2644,7 +2644,7 @@
    "title": "把模型评价问题问准确",
    "href": "#/ai/lung-nodule-validation",
    "summary": "以专家分级为参照做交叉表。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把模型评价问题问准确 Specify the reference 以专家分级为参照做交叉表。 Cross-tabulate against experts."
   },
@@ -2653,7 +2653,7 @@
    "title": "让 AI 读出森林图里的不确定性",
    "href": "#/ai/systematic-review-forest",
    "summary": "为组会写一句解读。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 读出森林图里的不确定性 Read a forest plot cautiously 为组会写一句解读。 Write one sentence."
   },
@@ -2662,7 +2662,7 @@
    "title": "让 AI 对照论文和注册记录",
    "href": "#/ai/paper-versus-registration",
    "summary": "做一行对照表。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 对照论文和注册记录 Compare registration and paper 做一行对照表。 Make a comparison row."
   },
@@ -2671,7 +2671,7 @@
    "title": "请 AI 追踪一个数字的去向",
    "href": "#/ai/one-number-through-paper",
    "summary": "做一致性检查。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 追踪一个数字的去向 Trace a number across a paper 做一致性检查。 Check consistency."
   },
@@ -2680,7 +2680,7 @@
    "title": "用虚构问题练习写评审意见",
    "href": "#/ai/peer-review-confidentiality",
    "summary": "写一条方法学询问。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 用虚构问题练习写评审意见 Practise review wording 写一条方法学询问。 Write one review question."
   },
@@ -2689,7 +2689,7 @@
    "title": "让 AI 拆分课程评价的分母",
    "href": "#/ai/course-evaluation",
    "summary": "为三种材料列样本量。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 拆分课程评价的分母 Separate course evaluation counts 为三种材料列样本量。 Report sample sizes."
   },
@@ -2698,7 +2698,7 @@
    "title": "请 AI 给交班稿逐句标出处",
    "href": "#/ai/sbar-handover",
    "summary": "给带教老师整理一段 SBAR 草稿。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 给交班稿逐句标出处 Annotate a handover 给带教老师整理一段 SBAR 草稿。 Draft SBAR for a supervisor."
   },
@@ -2707,7 +2707,7 @@
    "title": "让 AI 区分计划和执行",
    "href": "#/ai/record-fact-plan-unknown",
    "summary": "整理一条时间轴。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 区分计划和执行 Separate plans from actions 整理一条时间轴。 Build a timeline."
   },
@@ -2716,7 +2716,7 @@
    "title": "抓住 AI 漏掉的否定词",
    "href": "#/ai/ai-note-errors",
    "summary": "审核草稿是否忠实。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 抓住 AI 漏掉的否定词 Catch a lost negative 审核草稿是否忠实。 Audit fidelity."
   },
@@ -2725,7 +2725,7 @@
    "title": "把通知改成容易听懂的话",
    "href": "#/ai/patient-education-rewrite",
    "summary": "改写给第一次来的人。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 把通知改成容易听懂的话 Simplify a notice 改写给第一次来的人。 Rewrite for a first visit."
   },
@@ -2734,7 +2734,7 @@
    "title": "让 AI 只列清单差异",
    "href": "#/ai/medication-differences",
    "summary": "比对两份清单。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 只列清单差异 Reconcile lists without assumptions 比对两份清单。 Compare lists."
   },
@@ -2743,7 +2743,7 @@
    "title": "让 AI 保留不同人的声音",
    "href": "#/ai/older-adult-function",
    "summary": "整理课堂访谈摘录。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 保留不同人的声音 Preserve multiple voices 整理课堂访谈摘录。 Summarise the interview."
   },
@@ -2752,7 +2752,7 @@
    "title": "让 AI 给目标和测量分栏",
    "href": "#/ai/rehab-goals-measures",
    "summary": "整理一次课堂观察。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 给目标和测量分栏 Separate goals and observations 整理一次课堂观察。 Organise observations."
   },
@@ -2761,7 +2761,7 @@
    "title": "用 AI 排练一次倾听",
    "href": "#/ai/mental-health-communication",
    "summary": "扮演同学回应一句。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 用 AI 排练一次倾听 Rehearse listening 扮演同学回应一句。 Respond as a peer."
   },
@@ -2770,7 +2770,7 @@
    "title": "让 AI 解释模型分数为何变化",
    "href": "#/ai/prediction-project-postmortem",
    "summary": "整理四次评估。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 解释模型分数为何变化 Explain score changes 整理四次评估。 Organise four evaluations."
   },
@@ -2779,7 +2779,7 @@
    "title": "让 AI 把审计意见变成待办",
    "href": "#/ai/audit-into-checklist",
    "summary": "生成状态摘要。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 把审计意见变成待办 Convert an audit into actions 生成状态摘要。 Summarise status."
   },
@@ -2788,7 +2788,7 @@
    "title": "请 AI 先读报错再提建议",
    "href": "#/ai/environment-and-path",
    "summary": "解释环境差异。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 请 AI 先读报错再提建议 Read the error before fixing 解释环境差异。 Explain the mismatch."
   },
@@ -2797,7 +2797,7 @@
    "title": "给中断的 AI 任务写续接指令",
    "href": "#/ai/long-task-recovery",
    "summary": "写恢复任务的第一条指令。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 给中断的 AI 任务写续接指令 Resume an interrupted task 写恢复任务的第一条指令。 Write a restart instruction."
   },
@@ -2806,7 +2806,7 @@
    "title": "让 AI 审查图表版本",
    "href": "#/ai/figure-version-lock",
    "summary": "核对成图依据。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 审查图表版本 Audit figure versions 核对成图依据。 Audit figure provenance."
   },
@@ -2815,7 +2815,7 @@
    "title": "让 AI 写一份能复跑的交接单",
    "href": "#/ai/project-handover-memory",
    "summary": "写交接摘要。",
-   "meta": "AI 实操",
+   "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 写一份能复跑的交接单 Write a reproducible handover 写交接摘要。 Write a handover."
   }

@@ -9,7 +9,7 @@
     "imagePng": "share-sbar.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/sbar.html",
     "bytes": 411789,
-    "gzip": 81497
+    "gzip": 81491
   },
   {
     "route": "#/evidence/systematic-review-forest",
@@ -21,7 +21,7 @@
     "imagePng": "share-forest.png",
     "canonical": "https://ebiomedprojects.github.io/med-ai-handbook/cases/forest.html",
     "bytes": 424111,
-    "gzip": 84945
+    "gzip": 84941
   },
   {
     "route": "#/toolkit?r=r21",

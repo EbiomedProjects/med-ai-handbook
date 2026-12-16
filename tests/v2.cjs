@@ -115,9 +115,20 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
 }
 
 /* 3. Cross-section search and ten acceptance terms. */
-assert.equal(render('#/').document.querySelector('.top-nav a').getAttribute('href'),'#/agent-guide');
-assert.equal(render('#/ai').document.querySelector('.starter a').getAttribute('href'),'#/agent-guide');
-assert.equal(render('#/roadmap').document.querySelector('.starter a').getAttribute('href'),'#/agent-guide');
+const hub=render('#/roadmap').document;
+assert.deepEqual([...hub.querySelectorAll('.top-nav a')].map(a=>a.getAttribute('href')),['#/roadmap','#/map','#/topics','#/library','#/toolkit','#/open']);
+assert.deepEqual([...hub.querySelectorAll('.ed-steps a')].map(a=>a.getAttribute('href')),['#/agent-guide','#/agent-lab','#/ai']);
+assert.equal(hub.querySelectorAll('a[href="#/agent-guide"]').length,1);
+for(const route of ['#/','#/ai','#/topics','#/roadmap?tab=course']) {
+  const doc=render(route).document;
+  assert.equal(doc.querySelectorAll('a[href="#/agent-guide"],.starter,.pr-menu').length,0,route+' does not duplicate the introductory course or projects');
+}
+for(const route of ['#/agent-guide','#/ai','#/agent-lab','#/agents/first-run','#/ai/talk']) {
+  const doc=render(route).document;
+  assert.equal(doc.querySelector('.top-nav .on').dataset.topnav,'learn',route);
+  assert.ok(doc.querySelector('.ed-crumb a[href="#/roadmap"]'));
+}
+assert.equal(render('#/map').document.querySelectorAll('.ed-shelves a svg').length,6);
 assert.equal(render('#/agent-guide').document.querySelectorAll('.agent-reference .blk').length>=19,true);
 assert.equal(render('#/search?type=studio').document.querySelectorAll('.search-result').length,5);
 for(const key of ['papers','sample','score','notes']){
@@ -144,7 +155,7 @@ for(const slug of ['nhanes-description','sbar','lung-nodule-check']){
 
 const courses = ['review','proposal','talk','nhanes'];
 assert.equal(render('#/search?type=project').document.querySelectorAll('.search-result').length,4);
-for(const route of ['#/','#/ai','#/roadmap']) assert.equal(render(route).document.querySelectorAll('.pr-menu a').length,4);
+assert.equal(hub.querySelectorAll('.pr-menu a').length,4);
 for(const id of courses){
   const {document,context}=render('#/ai/'+id);
   const expected=id==='nhanes'?8:7;
@@ -171,6 +182,7 @@ assert.equal(new Set(aiLinks).size, 39);
 assert.equal(render('#/search?type=ai').document.querySelectorAll('.search-result').length, 39);
 for (const href of aiLinks) {
   const lesson = render(href);
+  assert.ok(lesson.document.querySelector('.ed-open figure'), href + ' has an illustrated opening');
   const root = lesson.document.querySelector('.ai-class');
   assert.equal(root.dataset.aiId, href.split('/').pop());
   for (const target of ['.ai-prompt','.ai-error','.ai-check','.ai-example','.ai-follow']) assert.ok(root.querySelector(target).textContent.trim(), href + target);
