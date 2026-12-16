@@ -45,10 +45,11 @@ function renderField(item) {
         ${fieldPrompt(fieldStarter(item))}</section>
         <section><h2><i>02</i>${t("回到原表查错","Check against the source")}</h2>
         <blockquote><small>${t("待纠正的示例草稿","Flawed sample draft")}</small>${tx(item.draft)}</blockquote>
-        <p>${tx(item.why)}</p>
+        ${explorePanel(item)}
         ${item.checks.map(([q,opts],k)=>`<fieldset data-check="${k}"><legend>${tx(q)}</legend>
           ${opts.map((opt,j)=>`<button type="button" aria-pressed="false" data-pick="${j}">${tx(opt)}</button>`).join("")}
           <p role="status"></p></fieldset>`).join("")}
+        <details><summary>${t("展开查错思路","How to spot the error")}</summary><p>${tx(item.why)}</p></details>
         </section>
         <section><h2><i>03</i>${t("在同一对话里追问","Follow up in the same chat")}</h2>
         <p>${t("对比你收到的回复。如果也出现了类似问题，发送这句追问。若回答已经正确，用它检查有没有漏掉限制条件。","Compare your reply. Send this follow-up for a similar error, or use it to check for omitted limits.")}</p>
@@ -62,6 +63,7 @@ function renderField(item) {
     </div></article>`;
 }
 function initFields(){
+  bindWorksheet();
   document.querySelectorAll("[data-field-copy]").forEach(btn=>btn.onclick=async()=>{
     const ok=await copyText(btn.previousElementSibling.textContent);
     btn.nextElementSibling.textContent=ok?t("已复制","Copied"):t("请选中文字复制","Select the text to copy");
@@ -69,6 +71,7 @@ function initFields(){
   const page=document.querySelector(".field-work");
   if(!page)return;
   const item=FIELD_TASKS.find(x=>x.id===page.dataset.task);
+  initExploration(page,item);
   page.querySelectorAll("[data-check]").forEach(box=>{
     const [,options,key,reason]=item.checks[+box.dataset.check];
     const buttons=box.querySelectorAll("[data-pick]");
@@ -89,10 +92,11 @@ function initFields(){
 function returnToCase(a){
   const [name,source,ask,result]=FIELD_NOTES[a.slug].map(sceneText);
   const prompt=[t("仅依据以下教学材料回答，缺少证据的地方留空。","Use only this teaching material. Leave unsupported fields blank."),source,ask].join("\n\n");
-  return `<section id="sec-output" class="blk field-return">
+  return `<section id="sec-output" class="blk field-return" data-slug="${a.slug}">
     <h2><i>↳</i>${name}</h2>
     <p>${t("把下面这段发到新对话里，避免混入前面短练习的条件。先独立写一版，再和参考稿逐项比较。","Use a fresh chat to avoid mixing in the earlier exercise. Draft your answer before comparing.")}</p>
     ${fieldPrompt(prompt)}
+    ${caseWorksheet(a)}
     <details><summary>${t("看参考稿和核对方法","Compare with a worked answer")}</summary><p>${esc(result)}</p></details>
   </section>`;
 }

@@ -13,7 +13,9 @@ const entry = fs.existsSync(path.join(root, 'app.html')) ? 'app.html' : 'index.h
 // Inline the teaching modules so the application also works directly from disk.
 const source = name => fs.readFileSync(path.join(root, 'content', name), 'utf8').trim();
 const notes = JSON.parse(source('article-notes.json'));
-const teaching = [source('tasks.js'), 'const FIELD_NOTES = ' + JSON.stringify(notes, null, 2) + ';', source('teaching.js')].join('\n\n');
+const teaching = [source('tasks.js'), 'const FIELD_NOTES = ' + JSON.stringify(notes, null, 2) + ';', source('teaching.js'),
+  'const CASE_CHECKS = ' + JSON.stringify(JSON.parse(source('worksheet.json')), null, 2) + ';',
+  source('explore.js')].join('\n\n');
 const region = /\/\* teaching:start \*\/[\s\S]*?\/\* teaching:end \*\//;
 const original = fs.readFileSync(path.join(root, entry), 'utf8');
 if (!region.test(original) || /<\/script/i.test(teaching)) throw Error('Invalid teaching module');
@@ -106,6 +108,9 @@ function readingContent(page) {
   // No script in the standalone edition. Print every step, including the answer.
   main.querySelectorAll(".walk-frame").forEach(el=>el.removeAttribute("hidden"));
   main.querySelectorAll(".walk-index,.walk-foot,.walk-bottom,.ai-modes,.walk-copy,.ai-actions").forEach(el=>el.remove());
+  main.querySelectorAll(".review-sheet textarea").forEach(el=>el.remove());
+  main.querySelectorAll(".review-sheet>label").forEach(el=>el.remove());
+  main.querySelectorAll(".xp-jump").forEach(el=>el.setAttribute("href","#sec-output"));
   main.querySelectorAll("button").forEach(button => button.remove());
   main.querySelectorAll("a").forEach(link => {
     const href = link.getAttribute("href") || "";

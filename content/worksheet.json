@@ -1,0 +1,126 @@
+{
+  "nhanes-bmi-sbp": [
+    "三组人数乘各组均值后再求和了吗？~Did you sum group sizes times their means?",
+    "图注明确未用调查权重了吗？~Does the caption disclose the lack of survey weights?"
+  ],
+  "ehr-index-creatinine": [
+    "去掉的是住院次数还是患者？~Did you remove stays or people?",
+    "早期检验覆盖率的分母取自哪一步？~Which step supplies the coverage denominator?"
+  ],
+  "five-patients-three-tables": [
+    "每条检验是否只对应一个住院号？~Does each test map to a single stay?",
+    "能列出只按人连接时多出来的配对吗？~Can you list the extra matches from a person-only join?"
+  ],
+  "new-user-hospitalization": [
+    "每组分子和随访人年能配上吗？~Do events match the right person-years?",
+    "率比有没有被写成风险比或 HR？~Was the rate ratio mislabelled as risk or hazard?"
+  ],
+  "rehab-trial-repeated-measures": [
+    "图注写的是第 12 周实际人数吗？~Does the caption report observed week-12 counts?",
+    "个体变化是否真有配对记录支持？~Are individual changes supported by paired records?"
+  ],
+  "multicentre-baseline-creatinine": [
+    "各中心采样窗口以哪天为起点？~What anchors each site's sampling window?",
+    "单位、检测方法和缺失编码都对过了吗？~Have units, assays and missing codes been checked?"
+  ],
+  "microscopy-qpcr": [
+    "图中一个点代表哪一级重复？~What does one dot represent?",
+    "技术孔是怎样汇总进独立样本的？~How are wells aggregated within each sample?"
+  ],
+  "bulk-rnaseq-dex": [
+    "表达倍数与 log₂ 值是否分开写了？~Are fold change and log₂ ratio distinct?",
+    "是否删去了小表无法支持的显著性判断？~Did you remove unsupported significance claims?"
+  ],
+  "scrna-donor-level": [
+    "每个供者的比例能单独复算吗？~Can you reproduce each donor proportion?",
+    "图题写清了细胞合并还是供者等权吗？~Does the title distinguish cell pooling and donor weighting?"
+  ],
+  "clinvar-record-vs-patient": [
+    "两次提交的疾病语境是否可比？~Are the submission contexts comparable?",
+    "是否把数据库记录和个体判断分开了？~Have database records been kept separate from individual conclusions?"
+  ],
+  "prediction-target-and-timing": [
+    "哪一列在预测时还不可见？~Which field is unavailable at prediction time?",
+    "参考标签的原始定义保留了吗？~Was the reference label preserved?"
+  ],
+  "lung-nodule-validation": [
+    "灵敏度从专家标出的哪组人开始数？~Which reference group is used for sensitivity?",
+    "阳性预测值从模型标出的哪组人开始数？~Which predicted group is used for positive predictive value?"
+  ],
+  "systematic-review-forest": [
+    "R02 的区间上限与 1 的位置关系如何？~Where is the R02 upper limit relative to 1?",
+    "合并菱形和单项研究的区间分开写了吗？~Are pooled and individual intervals reported separately?"
+  ],
+  "paper-versus-registration": [
+    "登记版本、时间点、论文位置能逐项配对吗？~Can you match registration version, timing and paper location?",
+    "没有证据的差异保留为待比较了吗？~Did you leave undocumented discrepancies open?"
+  ],
+  "one-number-through-paper": [
+    "三个样本量各自对应哪个分析集？~Which population underlies each sample count?",
+    "估计值追溯到了哪次模型输出？~Which model output supplied the estimates?"
+  ],
+  "peer-review-confidentiality": [
+    "提问中是否完全没有稿件信息？~Is the prompt free of manuscript information?",
+    "能在本地独立使用这三个问题吗？~Can these questions be applied privately?"
+  ],
+  "course-evaluation": [
+    "测验前后纳入的是同一批学生吗？~Were the same students measured twice?",
+    "后测差与变化差都标明了吗？~Are both final and change contrasts labelled?"
+  ],
+  "sbar-handover": [
+    "空白栏是否保留了不确定性？~Did blank fields remain uncertain?",
+    "每一条请求都写清了向谁核对吗？~Does each request name a verifier?"
+  ],
+  "record-fact-plan-unknown": [
+    "是否保留了“约”的时间精度？~Did approximate timing stay approximate?",
+    "未提及、否认、计划和已完成分清了吗？~Are absence of mention, denial, plan and completion distinct?"
+  ],
+  "ai-note-errors": [
+    "修订能否逐条追到对话轮次？~Can each edit be traced to a turn?",
+    "否定词和未来时间有没有被改掉？~Are negation and future timing preserved?"
+  ],
+  "patient-education-rewrite": [
+    "转诊单的形式和办理地点都还在吗？~Are document format and location preserved?",
+    "对方能用自己的话说出下一步吗？~Can the reader describe the next step in their own words?"
+  ],
+  "medication-differences": [
+    "每条差异都有原清单位置吗？~Can you locate the difference in each list?",
+    "是否把只出现一次的条目误当成停用？~Was a single listing mistaken for discontinuation?"
+  ],
+  "older-adult-function": [
+    "意愿与实际活动能力分开了吗？~Are preferences and function separate?",
+    "夜间情况没有记录时是否明确标出？~Did you mark the missing night observation?"
+  ],
+  "rehab-goals-measures": [
+    "距离、辅助和监护是否都保留了？~Are distance, assistance and supervision all retained?",
+    "是否把希望达成的目标写成了现状？~Was a goal mistaken for a present ability?"
+  ],
+  "mental-health-communication": [
+    "原句里哪个词许下了没有依据的保证？~Which word promised an unknown outcome?",
+    "改写后的问题是否允许对方自由回答？~Does the revised question allow an open response?"
+  ],
+  "prediction-project-postmortem": [
+    "相邻版本分别改了哪一处？~What changed between adjacent runs?",
+    "是否说明了验证范围？~Is the validation setting clear?"
+  ],
+  "audit-into-checklist": [
+    "三类状态合计是否等于审计总数？~Do status counts reconcile to the total?",
+    "接受风险项有复审日期吗？~Does accepted risk have a review date?"
+  ],
+  "environment-and-path": [
+    "安装和运行两个环境都查过了吗？~Were both installation and runtime environments checked?",
+    "记录的是完整解释器路径吗？~Did you record the full interpreter paths?"
+  ],
+  "long-task-recovery": [
+    "旧产物复用前比对过校验值吗？~Did you verify checksums before reuse?",
+    "记录减少的原因有日志支持吗？~Do logs explain the missing rows?"
+  ],
+  "figure-version-lock": [
+    "数据版本和列名映射都锁定了吗？~Were both version and mapping checked?",
+    "重画后的图和正文人数一致吗？~Does the redrawn figure match the text?"
+  ],
+  "project-handover-memory": [
+    "接手人能定位字段字典和运行环境吗？~Can a colleague find the dictionary and runtime?",
+    "最小复跑的输出和剩余疑问记下了吗？~Did you log the output and open questions?"
+  ]
+}

@@ -14,7 +14,8 @@
 - `content/tasks.js` 维护任务课数据。每个任务用固定 ID，`next` 指向已存在的课程或文章。
 - `content/article-notes.json` 按正文 slug 保存任务名、材料、提问、复核稿。中英文用 `~` 分隔。
 - `content/teaching.js` 维护共用页面和交互，`assets/field.css` 维护版式。
-- 运行 `npm run offline` 把这三个内容文件合并到 `app.html` 的 teaching 标记内，并同步轻首页、独立页、搜索和离线包。直接改标记内的内容会被下次构建覆盖。运行 `npm test` 检查入口、案例顺序、反馈、语言与检索。
+- `content/explore.js` 根据任务原表绘制交互图，`content/worksheet.json` 保存每篇的两条复核问题。练习文本只保留在当前页面。
+- 运行 `npm run offline` 把上述内容文件合并到 `app.html` 的 teaching 标记内，并同步轻首页、独立页、搜索和离线包。直接改标记内的内容会被下次构建覆盖。运行 `npm test` 检查入口、案例顺序、反馈、语言与检索。
 
 ## 正文与资料库排版
 

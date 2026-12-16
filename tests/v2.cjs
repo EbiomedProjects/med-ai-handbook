@@ -358,8 +358,21 @@ console.log('V2 OK: topics 3, search 555, articles 31, courses 9, resources 49/1
 {
   const ctx = setup().context;
   const source = name => fs.readFileSync(path.join(root,'content',name),'utf8').trim();
-  for (const file of ['tasks.js','teaching.js']) assert.ok(html.includes(source(file)), file + ' needs a rebuild');
+  for (const file of ['tasks.js','teaching.js','explore.js']) assert.ok(html.includes(source(file)), file + ' needs a rebuild');
   assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(FIELD_NOTES)',ctx)), JSON.parse(source('article-notes.json')));
+  const checks = JSON.parse(source('worksheet.json'));
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(CASE_CHECKS)',ctx)),checks);
+  assert.deepEqual(Object.keys(checks).sort(),Array.from(articles,a=>a.slug).sort());
+  const quiz = render('#/roadmap').document;
+  const ready = quiz.querySelector('.xp-ready');
+  assert.ok(ready.hidden);
+  for(const box of quiz.querySelectorAll('[data-entry]')){
+    box.querySelectorAll('button')[+box.dataset.entry].click();
+    assert.ok(box.querySelector('p').textContent.length > 8);
+  }
+  assert.ok(!ready.hidden);
+  quiz.querySelector('[data-entry] button').click();
+  assert.ok(ready.hidden);
   const tasks = vm.runInContext('FIELD_TASKS', ctx);
   const routes = Array.from(tasks, task=>'#/field/'+task.id);
   assert.equal(new Set(routes).size,6);
@@ -372,6 +385,19 @@ console.log('V2 OK: topics 3, search 555, articles 31, courses 9, resources 49/1
     assert.equal(doc.querySelector('.top-nav .on').dataset.topnav,'learn');
     assert.equal(doc.querySelectorAll('.field-record tbody tr').length,task.rows.length);
     assert.equal(doc.querySelectorAll('[data-field-copy]').length,2);
+    const switches = [...doc.querySelectorAll('[data-xp]')];
+    const outputs = new Set();
+    assert.ok(switches.length>=2,task.id);
+    for(const [i,btn] of switches.entries()){
+      btn.click();
+      assert.equal(doc.querySelectorAll('[data-xp][aria-pressed="true"]').length,1);
+      outputs.add(doc.querySelector('.xp-frame').textContent);
+      if(task.id==='table'){
+        assert.ok(doc.querySelector('.xp-number').textContent.endsWith(['3.50','3.00','4.00'][i]));
+        assert.equal(doc.querySelectorAll('.xp-active').length,[4,4,3][i]);
+      }
+    }
+    assert.equal(outputs.size,switches.length);
     for(const [i,check] of task.checks.entries()){
       const box=doc.querySelector('[data-check="'+i+'"]');
       assert.equal(box.querySelectorAll('button').length,check[1].length);
@@ -397,6 +423,9 @@ console.log('V2 OK: topics 3, search 555, articles 31, courses 9, resources 49/1
     const ids=[...page.querySelectorAll('.reader-flow>.blk')].map(el=>el.id);
     const sequence=ids.filter(id=>['sec-materials','sec-ai','sec-quality','sec-output','sec-sources'].includes(id));
     assert.deepEqual(sequence,['sec-materials','sec-ai','sec-quality','sec-output','sec-sources'],a.slug);
+    assert.equal(page.querySelectorAll('.review-sheet input').length,2);
+    assert.ok(page.querySelector('.review-sheet textarea'));
+    assert.equal(page.querySelector('.xp-jump').getAttribute('href'),'#/'+a.theme+'/'+a.slug+'?sec=output');
     prompts.add(page.querySelector('#sec-output .field-prompt p').textContent);
     assert.ok(page.querySelector('#sec-output details p').textContent.length>12);
   }
