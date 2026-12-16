@@ -95,6 +95,9 @@ function readingContent(page) {
     });
     main.querySelectorAll(".reader-rail-label, .reader-rail-inner>p, .reader-rail-progress, .reader-progress").forEach(el=>el.remove());
   }
+  // No script in the standalone edition. Print every step, including the answer.
+  main.querySelectorAll(".walk-frame").forEach(el=>el.removeAttribute("hidden"));
+  main.querySelectorAll(".walk-index,.walk-foot,.walk-bottom,.ai-modes,.walk-copy,.ai-actions").forEach(el=>el.remove());
   main.querySelectorAll("button").forEach(button => button.remove());
   main.querySelectorAll("a").forEach(link => {
     const href = link.getAttribute("href") || "";
@@ -141,6 +144,7 @@ for (const page of pages) {
 <link rel="stylesheet" href="../assets/journal.css">
 <link rel="stylesheet" href="../assets/reading.css">
 <link rel="stylesheet" href="../assets/ai.css">
+<link rel="stylesheet" href="../assets/lessons.css">
 </head>
 <body class="med-page static-page">
 <header class="static-bar"><a class="static-brand" href="../index.html"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12211c"/><path d="M15 47V18L32 35L49 18V47" fill="none" stroke="#f1eee5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="35" r="4.6" fill="#d6f85a"/><path d="M24 49H40" stroke="#d6f85a" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg><span>← ${esc('医学 AI 分享站')}</span></a><span>${esc(page.kicker)}</span><a href="../app.html#/search?q=${encodeURIComponent(page.kicker.split('·').pop().trim())}">检索相关材料</a></header>
@@ -177,7 +181,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n');
 
 /* Offline manifest; the ZIP itself is produced by build/offline.ps1. */
-const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', 'assets/journal.css', 'assets/reading.css', 'assets/ai.css', 'assets/projects.css', 'assets/studio.css', 'assets/edition.css', 'assets/Gray726.png', 'assets/Gray728.png', 'assets/PurkinjeCell.jpg', 'toolkit/nhanes-bmi.R', 'assets/Gray490.png', 'assets/cover-lung.webp', 'assets/handover.webp', 'assets/sample.svg', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
+const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', 'assets/journal.css', 'assets/reading.css', 'assets/ai.css', 'assets/projects.css', 'assets/studio.css', 'assets/edition.css', 'assets/lessons.css', 'assets/Gray726.png', 'assets/Gray728.png', 'assets/PurkinjeCell.jpg', 'toolkit/nhanes-bmi.R', 'assets/Gray490.png', 'assets/cover-lung.webp', 'assets/handover.webp', 'assets/sample.svg', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
 fs.mkdirSync(path.join(root, 'offline'), { recursive: true });
 fs.writeFileSync(path.join(root, 'offline', 'manifest.json'), JSON.stringify({ generatedAt: buildDate, files: offlineFiles }, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'offline', 'README.txt'), '断网阅读包：解压后打开 index.html。若浏览器限制本地脚本，请用本地静态服务器打开；完整交互见 app.html。\n');

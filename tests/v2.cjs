@@ -297,3 +297,59 @@ assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline mani
 assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
 
 console.log('V2 OK: topics 3, search 313, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
+
+/* 7. All teaching routes must work independently, including linked practice pages. */
+{
+  const routes = vm.runInContext(`[
+    ...Object.values(MED_ARTICLES).map(a => a.theme + '/' + a.slug),
+    ...TOPIC_META.map(m => 'topics/' + m.id),
+    ...Object.keys(AI_LESSONS).map(k => 'ai/' + k),
+    ...Object.keys(PROJECTS).map(k => 'ai/' + k),
+    ...AGENT_LESSONS.map(a => 'agents/' + a.slug),
+    ...MED_THEMES.map(th => th.id + '/agent'),
+    ...ADV.map(a => 'adv/' + a.k), 'agent-guide'
+  ]`, setup().context);
+  const drawings = new Map();
+  let count = 0, steps = 0;
+  for (const route of routes) {
+    const main = render('#/' + route).document.querySelector('#main');
+    const walks = [...main.querySelectorAll('.walk')];
+    assert.ok(walks.length, route + ' needs a walkthrough');
+    for (const plate of main.querySelectorAll('.lesson-plate')) {
+      const drawing = plate.querySelector('svg').innerHTML;
+      assert.ok(!drawings.has(drawing), route + ' repeats the illustration from ' + drawings.get(drawing));
+      drawings.set(drawing, route);
+      assert.ok(plate.querySelector('figcaption').textContent.trim(), route + ' lacks a caption');
+    }
+    for (const note of main.querySelectorAll('.source-note')) {
+      assert.ok(note.querySelector('mark')?.textContent.trim(), route + ' needs a highlighted source excerpt');
+    }
+    for (const walk of walks) {
+      const frames = [...walk.querySelectorAll('.walk-frame')];
+      const tabs = [...walk.querySelectorAll('.walk-index button')];
+      const visible = () => frames.filter(f => !f.hidden);
+      assert.ok(frames.length >= 3, route);
+      assert.equal(tabs.length, frames.length, route);
+      assert.equal(visible().length, 1, route);
+      assert.equal(visible()[0], frames[0], route);
+      for (const [i, tab] of tabs.entries()) {
+        tab.click();
+        assert.equal(visible().length, 1, route);
+        assert.equal(visible()[0], frames[i], route + ' step ' + i);
+        assert.equal(tab.getAttribute('aria-pressed'), 'true', route);
+      }
+      walk.querySelector('[data-unfold]').click();
+      assert.equal(visible().length, frames.length, route + ' expand');
+      walk.querySelector('[data-unfold]').click();
+      assert.equal(visible().length, 1, route + ' collapse');
+      count++;
+      steps += frames.length;
+    }
+  }
+  for (const file of ['cases/sbar.html', 'cases/forest.html']) {
+    const page = parseHTML(fs.readFileSync(path.join(root, file), 'utf8')).document;
+    assert.equal(page.querySelectorAll('.walk-frame').length, 5, file);
+    assert.equal(page.querySelectorAll('.walk-frame[hidden], .walk button').length, 0, file + ' must work without scripts');
+  }
+  console.log('Walkthroughs OK:', routes.length, 'pages,', drawings.size, 'figures,', count, 'walkthroughs,', steps, 'steps');
+}

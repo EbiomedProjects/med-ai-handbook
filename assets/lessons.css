@@ -1,0 +1,125 @@
+/* Captioned teaching figures and the offline conversation viewer */
+html body #main figure.lesson-plate {
+  display:block;min-width:0;width:100%;max-width:490px;margin:0 auto;padding:18px 20px 15px;box-sizing:border-box;
+  color:var(--ink);background:var(--wash);border:0;border-radius:0;box-shadow:none;overflow:visible;text-align:left
+}
+html body #main .lesson-plate .lp-title {font:600 17px/1.55 var(--book);letter-spacing:0;color:var(--ink);text-align:left}
+html body #main .lesson-plate svg {display:block;width:100%;height:auto;max-width:380px;margin:8px auto}
+html body #main .lesson-plate svg text {font-family:var(--plain);font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+html body #main .lesson-plate figcaption {
+  display:block;max-width:none;color:var(--faint);font:400 14px/1.65 var(--plain);margin:8px 0 0;
+  padding:10px 0 0;border-top:1px solid var(--rule);text-align:left;overflow-wrap:anywhere
+}
+html body #main .topic-card .topic-sketch {display:block;max-width:100%;width:150px;aspect-ratio:1;height:auto;background:var(--wash);color:var(--series0)}
+html body #main .ed-open:has(.lesson-plate){grid-template-columns:minmax(0,1fr) minmax(305px,40%);align-items:center}
+html body #main .ed-open .lesson-plate {padding:14px 16px}
+html body #main .theme-hero-question .lesson-plate {margin-bottom:12px}
+html body #main .theme-hero-question .lesson-plate svg {max-width:280px}
+html body #main .walk {
+  --accent:var(--series0);display:block;max-width:780px;margin:22px auto 30px;padding:0;background:var(--paper);
+  border:1px solid var(--rule);border-radius:5px;overflow:clip;text-align:left;scroll-margin-top:82px;min-width:0;
+  color:var(--ink);font:400 16px/1.8 var(--plain);overflow-wrap:anywhere;box-shadow:none
+}
+html body #main .walk :is(span,p,i,strong,button,div){box-sizing:border-box}
+html body #main .walk button{
+  appearance:none;border:0;border-radius:0;margin:0;min-height:40px;min-width:0;background:none;box-shadow:none;
+  padding:6px 0;color:var(--series0);font:500 14px/1.5 var(--plain);cursor:pointer;text-align:center;white-space:normal
+}
+html body #main .walk button:hover{text-decoration:underline;text-underline-offset:4px}
+html body #main .walk button:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+html body #main .walk-top,html body #main .walk-bottom,html body #main .walk-foot {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+}
+html body #main .walk-top{background:var(--ink);color:var(--paper);padding:11px 20px}
+html body #main .walk-top strong{color:inherit;font:600 16px/1.5 var(--book);margin:0}
+html body #main .walk-top span{font-size:13px;color:inherit;opacity:.9}
+html body #main .walk-index{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--wash);border-bottom:1px solid var(--rule)
+}
+html body #main .walk-index button{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:12px 4px;color:var(--faint);min-height:48px}
+html body #main .walk-index button i {font:italic 17px/1.3 Georgia;color:inherit;background:transparent;margin:0;padding:0;width:auto;height:auto}
+html body #main .walk-index button[aria-pressed=true],html body #main .walk .ai-modes button[aria-pressed=true]{
+  background:var(--paper);color:var(--rust);box-shadow:inset 0 -2px var(--rust);font-weight:650
+}
+html body #main .walk-frame {outline:0;padding:22px 24px 16px;scroll-margin-top:125px}
+html body #main .walk-frame[hidden]{display:none}
+html body #main .walk-frame:not([hidden])+.walk-frame:not([hidden]){border-top:1px solid var(--rule)}
+html body #main .walk-caption{color:var(--rust);font:600 14px/1.65 var(--plain);margin:0 0 12px}
+html body #main .walk .lesson-plate{max-width:520px;background:transparent;padding:0 0 12px}
+html body #main .walk .lesson-plate svg{max-width:400px;margin:6px auto}
+html body #main .walk :is(.walk-mode,.walk-tip,.ai-check) {font:400 15px/1.85 var(--plain);color:var(--body-ink);padding:0;margin:12px 0;max-width:none}
+html body #main .walk .ai-check{border-left:3px solid var(--series0);padding-left:16px;color:var(--ink)}
+html body #main .walk .ai-modes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px;border-bottom:1px solid var(--rule)}
+html body #main .walk-compose {border:1px solid var(--series0);padding:16px 18px;border-radius:6px}
+html body #main .walk .ai-prompt,html body #main .walk .ai-example{font:400 16px/1.85 var(--plain);margin:0;white-space:pre-wrap}
+html body #main .walk-msg{margin:0 0 20px;min-width:0}
+html body #main .walk-msg.user {margin-left:7%}
+html body #main .walk-msg.user .walk-by{text-align:right;color:var(--series0)}
+html body #main .walk-msg .walk-by{display:block;margin-bottom:5px;font:600 14px/1.65 var(--plain);color:var(--faint)}
+html body #main .walk-msg .walk-text {white-space:pre-line;line-height:1.85;color:var(--ink);user-select:text}
+html body #main .walk-msg:is(.source,.user) .walk-text{background:var(--wash);padding:12px 16px;border-left:2px solid var(--rule)}
+html body #main .walk-msg.user .walk-text {background:color-mix(in srgb,var(--series0) 8%,var(--paper));border:0;border-radius:9px 0 9px 9px}
+html body #main .walk-msg.error .walk-by {color:var(--rust)}
+html body #main .walk-msg.error .walk-text {border-left:2px solid var(--rust);padding:8px 16px;background:color-mix(in srgb,var(--rust) 6%,var(--paper))}
+html body #main .walk .ai-error {font:600 19px/1.7 var(--book);margin:0}
+html body #main .walk .ai-code,html body #main .walk-text pre{font:400 14px/1.75 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);color:var(--ink);padding:14px}
+html body #main .walk-copy{display:flex;gap:14px;justify-content:flex-end;align-items:center;font-size:13px;color:var(--faint)}
+html body #main .walk-foot{margin-top:18px;gap:6px}
+html body #main .walk-foot .walk-send,html body #main .walk .ai-actions button{border-radius:3px;padding:9px 16px;background:var(--series0);color:var(--paper);font-size:15px}
+html body #main .walk .ai-actions button{background:var(--wash);color:var(--series0)}
+html body #main .walk-bottom{background:var(--wash);padding:0 20px;color:var(--faint);font-variant-numeric:tabular-nums;font-size:13px}
+html body #main .walk .walk-bottom button{font-size:13px}
+html body #main .walk:has([data-unfold][aria-pressed=true]) .walk-foot{display:none}
+html body #main .walk .pr-paste{margin:0}
+html body #main .walk .pr-paste button{color:var(--rust)}
+html body #main .walk .ai-grid{min-width:0}
+html body #main .theme-agent-page>.walk{margin:28px auto}
+html body #main .agent-lesson details summary{cursor:pointer;color:var(--rust)}
+html body #main .walk-frame>.walk-msg:last-child{margin-bottom:0}
+@media(max-width:780px){
+  html body #main .ed-open:has(.lesson-plate){grid-template-columns:1fr}
+  html body #main figure.lesson-plate,html body #main .ed-open .lesson-plate{padding:12px}
+  html body #main .lesson-plate svg{max-width:330px}
+  html body #main .walk-frame{padding:15px 13px 12px}
+  html body #main .walk :is(.walk-top,.walk-bottom){padding-inline:13px;gap:4px 8px}
+  html body #main .walk-index button{font-size:14px;padding:10px 2px;gap:3px}
+  html body #main .walk :is(.ai-prompt,.ai-example,.walk-text){font-size:15px}
+  html body #main .walk .ai-modes{column-gap:11px}
+  html body #main .walk .ai-modes button{font-size:13px}
+  html body #main .walk .walk-compose{padding:12px}
+  html body #main .topic-card .topic-sketch{width:100%}
+}
+@media(max-width:480px){
+  html body #main .walk-index button i{display:none}
+  html body #main .walk .walk-msg.user{margin-left:0}
+  html body #main .walk :is(.ai-grid td,.ai-grid th){word-break:normal;white-space:normal;overflow-wrap:anywhere;padding:6px;font-size:14px}
+}
+@media print{
+ html body #main .walk-frame[hidden]{display:block}
+ html body #main .walk :is(.walk-index,.walk-foot,.walk-bottom,button){display:none}
+ html body #main .walk {overflow:visible}
+}
+html body #main .source-note{
+  background:linear-gradient(to right,transparent 17px,var(--rule) 17px 18px,transparent 18px),var(--wash);
+  padding:17px 17px 17px 32px;margin:0;border:0;border-radius:0;box-shadow:none;min-width:0
+}
+html body #main .source-note>div{font:600 13px/1.6 var(--plain);color:var(--series0)}
+html body #main .source-note blockquote{padding:0;margin:12px 0;border:none;background:none;font:500 16px/1.85 var(--book);color:var(--ink);overflow-wrap:anywhere}
+html body #main .source-note mark{background:color-mix(in srgb,var(--rust) 15%,transparent);border-bottom:1px solid var(--rust);color:var(--ink)}
+html body #main .source-note figcaption{font:400 14px/1.75 var(--plain);border-top:1px solid var(--rule);padding:10px 0 0;margin:0;text-align:left;color:var(--rust)}
+html body #main .ed-open:has(.source-note){grid-template-columns:minmax(0,1fr) minmax(315px,45%)}
+@media(max-width:780px){
+ html body #main .ed-open:has(.source-note){grid-template-columns:1fr}
+}
+
+/* Non-interactive, annotated view of the message composer */
+html body #main .walk-desk {padding:15px 18px;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}
+html body #main .desk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule);font:600 16px/1.6 var(--book)}
+html body #main .desk-head span,html body #main .desk-send{color:var(--faint);font:400 13px/1.6 var(--plain)}
+html body #main .desk-line{display:grid;grid-template-columns:22px 1fr;gap:10px;margin:8px 0;align-items:baseline;font-size:15px}
+html body #main .desk-line b{font:italic 16px Georgia,serif;color:var(--rust)}
+html body #main .desk-send{text-align:right;margin-top:14px}
+html body #main .desk-send span{display:inline-block;text-align:center;font:600 18px/28px var(--plain);width:28px;border-radius:50%;background:var(--ink);color:var(--paper)}
+html body #main .walk-caption{display:none}
+html body #main .walk:has([data-unfold][aria-pressed=true]) .walk-caption,html body.static-page #main .walk-caption{display:block}
+@media print {html body #main .walk .walk-caption{display:block}}
