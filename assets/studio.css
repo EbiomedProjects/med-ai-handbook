@@ -1,0 +1,191 @@
+/* Teaching plates, classroom reading and the research simulator */
+:root{--field-teal:#175761;--field-paper:#f1efe7;--field-line:#d2d6d0}
+html[data-theme=dark]{--field-teal:#91d8cd;--field-paper:#202d36;--field-line:#43565a}
+html body .site-nav{margin-left:8px;gap:1px}
+html body :is(.site-nav,.top-nav) a{white-space:nowrap;padding-inline:8px}
+html body .topbar .top-nav{gap:3px}
+#main .journal .street-intro{color:var(--faint);font:400 14px/1.6 var(--book);letter-spacing:.09em}
+#main .journal .lesson-front{padding:28px 0 38px;grid-template-columns:1.05fr .95fr;gap:6%}
+#main .journal .lesson-front p{line-height:2}
+#main .journal .lesson-front .anatomy{display:block;margin:0;position:relative;color:var(--ink);background:none;box-shadow:none}
+#main .journal .plate-sheet{position:relative;aspect-ratio:1.65;display:grid;place-items:center}
+#main .journal .plate-sheet img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;mix-blend-mode:multiply;transition:opacity .27s}
+html[data-theme=dark] #main .journal .plate-sheet img{mix-blend-mode:normal;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+#main .journal .plate-sheet img+img,#main .journal .anatomy:has(input:checked) img:first-child{opacity:0}
+#main .journal .anatomy:has(input:checked) img+img{opacity:1}
+#main .journal .anatomy figcaption{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:400 14px/1.6 var(--book);color:var(--faint)}
+#main .journal .anatomy label{display:flex;align-items:center;gap:8px;color:var(--rust);cursor:pointer;font:500 14px/1.5 var(--plain)}
+#main .journal .anatomy label input{appearance:auto;accent-color:var(--rust);width:15px;height:15px;margin:0;cursor:pointer}
+#main .journal .anatomy a{display:inline;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#main .journal .lane-title{border-top:1px solid var(--ink)}
+#main .journal .lane-title h2{font-size:24px}
+html body #main .journal .ai-tasks{padding:15px 0 23px;border:0}
+html body #main .journal .pr-menu{margin-bottom:0}
+#main .journal .study-shortcuts{justify-content:flex-start;gap:30px;padding:15px 0 24px;color:var(--rust)}
+#main .journal .pr-menu a:hover i{transform:translateX(3px)}
+#main .journal .pr-menu a i{transition:transform .2s}
+#main :is(.first-agent,.studio,.starter,.pr-sketch,.sim-space,.case-scene){overflow-wrap:anywhere;min-width:0}
+html body #main .first-agent,html body #main .studio{width:min(90%,1110px);padding:32px 0 46px}
+#main .first-agent .intro-scene{display:grid;grid-template-columns:1.55fr 1fr;gap:9%;align-items:center;padding:8px 0 36px;border-bottom:1px solid var(--ink)}
+#main .first-agent .intro-scene figure{margin:0}
+#main .intro-scene figure img{display:block;max-width:100%;width:auto;max-height:438px;height:auto;margin:auto}
+#main .intro-scene figcaption{font:400 14px/1.7 var(--book);text-align:center;margin-top:12px;color:var(--body-ink)}
+#main .first-agent .first-kicker{font:500 16px/1.6 var(--plain);color:var(--rust)}
+#main .first-agent p,#main .first-basics li{font:400 17px/2 var(--plain);color:var(--body-ink);margin:12px 0}
+#main .first-agent a,#main .starter a,#main .studio a,html body #main a.case-sim{color:var(--rust);text-decoration:underline;text-underline-offset:4px;background:none;box-shadow:none;border:0;font:500 15px/1.75 var(--plain)}
+#main .first-agent a.first-link{display:inline-block;font-size:16px;font-weight:600;text-decoration:none;padding:10px 19px;margin-top:15px;background:var(--ink);color:var(--paper);border-radius:2px}
+#main .first-agent a.first-link:hover{background:var(--rust)}
+#main .first-basics{max-width:760px;margin:45px auto 0}
+#main .first-basics h2,#main .starter h2{color:var(--ink);font:600 27px/1.45 var(--book);margin:22px 0 12px;border:none;padding:0}
+#main .first-basics ol{padding-left:26px;margin:22px 0 40px}
+#main .first-basics li{padding:0 0 8px 10px}
+#main .first-basics li b{font-size:19px;color:var(--ink)}
+#main .first-basics li::marker{font:italic 24px Georgia,serif;color:var(--rust)}
+#main .first-agent p.first-note{font-size:15px;color:var(--faint);line-height:1.8;margin-top:24px}
+#main .starter{display:grid;grid-template-columns:1.65fr 1fr;gap:7%;padding:24px 0 26px;align-items:center;border-block:1px solid var(--ink);margin:20px 0 28px;text-align:left}
+#main .starter h2{font-size:25px;margin:0}
+#main .starter p{margin:10px 0 0;text-align:left;font:400 16px/1.8 var(--plain);color:var(--body-ink)}
+#main .starter nav a{display:block;text-decoration:none;padding:6px 0}
+#main .starter nav a:hover{text-decoration:underline}
+#main .agent-reference{max-width:1040px;width:90%;margin:0 auto 72px;border-block:1px solid var(--rule);padding:20px 0}
+#main .agent-reference summary,#main .first-basics summary,html body #main .case-check summary{display:list-item;font:600 16px/1.8 var(--plain);color:var(--rust);cursor:pointer}
+#main .agent-reference>summary{font:600 24px/1.6 var(--book)}
+#main .agent-reference .doc{border:0;background:none;box-shadow:none}
+#main .agent-reference :is(.chip,.ag-loop-step,.card,.callout){border-radius:0;box-shadow:none}
+html body #main .case-scene{padding:0 0 0 19px;margin:16px 0 25px;border-left:2px solid var(--rust)}
+html body #main .case-scene b{font:600 15px/1.8 var(--plain);color:var(--rust)}
+html body #main .case-scene p{margin:3px 0;font:400 17px/1.85 var(--plain)}
+html body #main details.case-check{padding:10px 0;border:0;border-block:1px solid var(--rule);border-radius:0;background:none;box-shadow:none}
+html body #main a.case-sim{display:inline-block;margin:14px 0 8px}
+#main .pr .pr-sketch{margin:14px 0 2px;border-block:1px solid var(--rule);padding:17px 0;background:none}
+#main .pr .pr-sketch figcaption{color:var(--ink);font:600 20px/1.55 var(--book);margin:0 0 13px}
+#main .pr .pr-sketch small{display:block;margin-top:12px}
+.lesson-bar,.lesson-time{display:grid;align-items:center;grid-template-columns:minmax(92px,1fr) 2.7fr 1fr;gap:12px;margin-bottom:8px;font:400 15px/1.55 var(--plain);font-variant-numeric:tabular-nums}
+.lesson-bar i{background:var(--wash)}
+.lesson-bar b{display:block;height:14px;background:var(--field-teal)}
+.lesson-bar:nth-child(3) b{background:var(--rust)}
+.lesson-bar strong{text-align:right}
+.lesson-time{grid-template-columns:1fr 1.6fr 1fr;text-align:center}
+.lesson-time b{display:block;padding:8px;background:var(--wash);color:var(--field-teal);margin:5px 0;border-inline:1px solid}
+.lesson-time b+b{color:var(--rust)}
+/* Two panes share the same example data. */
+#main .studio h1{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}
+#main .studio>p{font:400 15px/1.8 var(--plain);color:var(--faint);margin:0 0 18px}
+#main .sim-tabs{display:flex;gap:3px 30px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+#main .sim-tabs a{font-size:16px;color:var(--faint);padding:10px 0;text-decoration:none}
+#main .sim-tabs a[aria-current]{color:var(--rust);box-shadow:0 2px var(--rust);font-weight:600}
+#main .sim-tabs a:hover{text-decoration:underline}
+#main .sim-space{margin:28px 0;display:grid;grid-template-columns: .83fr 1.25fr;gap:5%;align-items:start;font:400 16px/1.8 var(--plain);color:var(--ink)}
+#main .sim-source h2{font:600 26px/1.5 var(--book);text-wrap:balance;color:var(--ink);margin:0 0 14px;padding:0;border:0}
+#main .sim-space p{margin:9px 0;font:400 16px/1.85 var(--plain);color:var(--body-ink)}
+#main .sim-source small{font:400 14px/1.65 var(--plain);color:var(--faint)}
+#main .sim-source details{padding:8px 0;border:0;border-block:1px solid var(--rule);margin:16px 0 10px;background:none;border-radius:0}
+#main .sim-source summary{cursor:pointer;color:var(--field-teal);font-weight:600;display:list-item}
+#main .sim-source pre{border:0;border-radius:0;background:var(--wash);padding:14px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}
+#main .sim-panel{border:1px solid var(--field-line);background:var(--paper);scroll-margin-top:78px;min-width:0;outline:none}
+#main .sim-caption{display:flex;align-items:center;justify-content:space-between;padding:11px 22px;flex-wrap:wrap;gap:5px 12px;border-bottom:1px solid var(--field-line);background:var(--field-paper);font-size:14px}
+#main .sim-caption strong{font-size:16px}
+#main .sim-chat{padding:22px 26px 18px}
+#main .sim-line{margin:0 0 15px;line-height:1.85}
+#main .sim-line b,#main .sim-finish b{font:600 15px/1.8 var(--plain);color:var(--field-teal)}
+#main .sim-line div,#main .sim-finish p{white-space:pre-line}
+#main .sim-chat p{font-size:15px;margin:0 0 12px}
+#main .sim-space button{background:none;border:0;box-shadow:none;cursor:pointer;border-radius:0;color:var(--rust);padding:6px 0;min-height:36px;font:500 15px/1.6 var(--plain);text-align:left}
+#main .sim-space button:hover{text-decoration:underline;text-underline-offset:4px}
+#main .sim-space .sim-choice{display:block;border:1px solid var(--field-line);margin:10px 0;padding:11px 15px;color:var(--ink);width:100%;font-weight:400}
+#main .sim-space .sim-choice:before{content:'↳ ';color:var(--rust)}
+#main .sim-space .sim-choice:hover{border-color:var(--rust);background:var(--wash);text-decoration:none}
+#main .sim-space :is(button,summary,a):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+#main .sim-space .sim-primary{padding:10px 15px;background:var(--field-teal);color:var(--paper);border-radius:2px}
+#main .sim-space .sim-primary:hover{background:var(--rust);text-decoration:none}
+#main .sim-compose{padding:15px 18px;background:var(--wash);margin:14px 0 0;border-top:2px solid var(--field-teal)}
+#main .sim-compose>div:last-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;margin-top:15px}
+#main .sim-chat p.sim-alert{padding:10px 14px;margin:14px 0;border-left:2px solid var(--rust);color:var(--rust);outline:none}
+#main .sim-log{display:grid;gap:8px;background:var(--wash);border-left:3px solid var(--field-teal);padding:16px 20px;margin-bottom:16px}
+#main .sim-log code{white-space:pre-wrap;word-break:break-word;font:15px/1.65 Consolas,monospace;background:none;color:var(--ink)}
+#main .sim-log small,#main .sim-msg{font-size:14px;color:var(--faint)}
+#main .sim-finish{border-block:1px solid var(--field-line);padding:14px 0;margin-bottom:14px}
+#main .sim-finish p{font:500 18px/1.8 var(--book);color:var(--ink)}
+#main .sim-msg,#main .sim-space [data-sim=back]{display:block;margin-top:7px}
+#main .sim-chat nav,#main .sim-next{display:flex;flex-wrap:wrap;gap:8px 22px}
+#main .sim-next{border-top:1px solid var(--rule);padding-top:18px;justify-content:space-between}
+.sim-fig{margin:21px 0 12px}
+.sim-fig .pr-plot{font:400 14px/1.7 var(--plain);font-variant-numeric:tabular-nums}
+.sim-fig .pr-plot div{display:flex;justify-content:space-between;gap:8px}
+.sim-fig .pr-axis{background:var(--field-paper);margin:3px 0 11px}
+.sim-fig .pr-axis b{height:9px;background:var(--field-teal)}
+.sim-fig .pr-axis:nth-of-type(6) b{background:var(--rust)}
+.sim-cohort{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:0 0 10px}
+.sim-cohort span{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:var(--paper);background:var(--field-teal);font-size:15px}
+.sim-cohort span.out,.sim-cohort span.miss{background:none;color:var(--rust);border:1px dashed}
+.sim-cohort span.out{text-decoration:line-through;border-style:solid}
+.sim-dist>div{position:relative;height:42px;margin-bottom:14px;background:var(--wash)}
+.sim-dist>div:before{content:"";position:absolute;left:50%;width:20%;height:100%;border-inline:1px dashed var(--rust)}
+.sim-dist span{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--field-teal);width:9px;height:9px;border-radius:100%}
+.sim-dist span.moved{background:var(--rust);border-radius:0}
+.sim-lines div{display:flex;gap:15px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.sim-lines b{color:var(--rust);font-family:var(--book)}
+@media(max-width:1190px){html body .site-nav{display:none}html body .nav-toggle{display:grid}}
+@media(max-width:1050px){html body .topbar .top-nav{display:none}html body .topbar #menuBtn{display:grid}}
+@media(max-width:800px){
+ #main .sim-space,#main .starter{grid-template-columns:100%;gap:18px;margin:20px 0}
+ #main .first-agent .intro-scene{gap:5%;grid-template-columns:1.25fr 1fr}
+ #main .sim-source h2{font-size:22px}
+ #main .sim-cohort{max-width:320px}
+ #main .sim-tabs{gap:4px 19px}
+ #main .sim-tabs a{font-size:14px}
+}
+@media(max-width:720px){
+ #main .journal .lesson-front{grid-template-columns:100%;padding:18px 0 22px;gap:22px}
+ #main .journal .street-intro{display:none}
+ #main .journal .plate-sheet{max-height:250px;margin:auto}
+ #main .journal .anatomy figcaption{font-size:13px;margin-top:10px}
+ #main .journal .anatomy label{font-size:13px}
+ #main .journal .study-shortcuts{justify-content:space-between;padding:8px 0 18px}
+ #main .journal .lane-title h2{font-size:21px}
+ #main .first-agent .intro-scene{display:flex;flex-direction:column;gap:22px;padding:0 0 20px}
+ #main .intro-scene figure img{max-height:300px}
+ #main .first-agent p,#main .first-basics li{font-size:16px;line-height:1.85}
+ #main .first-basics h2,#main .starter h2{font-size:23px}
+ #main .first-basics{margin-top:24px}
+ #main .first-basics li{padding-left:4px}
+ #main .sim-caption{padding:9px 12px}
+ #main .sim-chat{padding:14px}
+ #main .sim-compose{padding:14px}
+ #main .sim-space p{font-size:15px}
+ #main .sim-tabs{justify-content:space-between;gap:4px 10px}
+ .lesson-bar{grid-template-columns:minmax(76px,1fr) 1.6fr 75px;gap:7px;font-size:14px}
+ .lesson-time{font-size:14px;gap:6px}
+ html body #main .first-agent,html body #main .studio{padding:22px 0 35px}
+}
+@media(prefers-reduced-motion:reduce){#main .journal .plate-sheet img,#main .journal .pr-menu a i{transition:none}}
+
+
+#main .sim-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#main .sim-select button{border-bottom:2px solid transparent;color:var(--faint);padding:4px 7px}
+#main .sim-select button[aria-pressed=true]{border-color:var(--rust);color:var(--rust);font-weight:600}
+#main .sim-select small{width:100%}
+.sim-dist>div:before{width:var(--zone,20%)}
+html body #main .med-reader.topic-page .reader-hero{display:grid;grid-template-columns:minmax(0,1fr) min(28%,255px);align-items:center;gap:6%}
+html body #main .topic-page .case-cover{padding:0;margin:0;text-align:center}
+html body #main .case-cover img{width:100%;height:175px;object-fit:contain;mix-blend-mode:multiply}
+html[data-theme=dark] body #main .case-cover img{mix-blend-mode:normal}
+html body #main .case-cover figcaption{font:400 13px/1.55 var(--plain);color:var(--faint);margin-top:7px}
+@media(max-width:760px){
+ html body #main .med-reader.topic-page .reader-hero{display:block}
+ html body #main .topic-page .case-cover{display:flex;align-items:center;gap:18px;margin-top:15px}
+ html body #main .case-cover img{width:auto;height:82px}
+}
+@media(max-width:1180px){
+ html:lang(en) body .topbar .top-nav{display:none}
+ html:lang(en) body .topbar #menuBtn{display:grid}
+}
+
+
+#main .threshold-readout{font:500 14px/1.8 var(--plain);color:var(--field-teal);padding:10px 0 0}
+#main .score-row i:is([data-score="0.58"],[data-score="0.66"]){outline:1px solid var(--field-teal);outline-offset:3px}
+#main .score-row i:is([data-score="0.58"],[data-score="0.66"])::after{position:absolute;font:500 12px/1 var(--plain);content:attr(data-score);bottom:calc(100% + 5px);color:var(--field-teal);left:50%;transform:translateX(-50%)}
+#main .score-row i[data-score="0.66"]::after{top:calc(100% + 5px);bottom:auto}
+@media(min-width:901px){
+ html body.home-page:not(.nav) .topbar #menuBtn{display:grid;place-items:center}
+}

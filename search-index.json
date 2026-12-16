@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-15",
- "count": 308,
+ "generatedAt": "2026-12-16",
+ "count": 313,
  "items": [
   {
    "type": "article",
@@ -2386,6 +2386,51 @@
    "meta": "编排 · 9 分钟 · Agent 课",
    "alias": "",
    "extra": "multi-agent 同一份审计要同时核数据与核方法来源。两条支线互不依赖，但最后要合成一份结论，冲突必须显式留下。"
+  },
+  {
+   "type": "studio",
+   "title": "第一课 · 认识 AI Agent",
+   "href": "#/agent-guide",
+   "summary": "从一张历史插图学会看工具、权限和证据。",
+   "meta": "Agent",
+   "alias": "",
+   "extra": "入门 智能体 新手 tutorial"
+  },
+  {
+   "type": "studio",
+   "title": "组会读论文 · 这张图里的 64.4% 是怎么算的？",
+   "href": "#/agent-lab/papers",
+   "summary": "明早轮到你在组会讲这篇论文。学长做的幻灯片上写着“学生通过率提高了 20.4%”。你负责查清这句话。",
+   "meta": "科研模拟室",
+   "alias": "",
+   "extra": "Agent 模拟室 课堂 组会读论文 Journal club"
+  },
+  {
+   "type": "studio",
+   "title": "调查数据 · 表里有 12 人，为什么只有 9 人进了均值？",
+   "href": "#/agent-lab/sample",
+   "summary": "导师要你在描述表下面加一条人数说明。先弄清每一步少了谁，再决定脚注写几人。",
+   "meta": "科研模拟室",
+   "alias": "",
+   "extra": "Agent 模拟室 课堂 调查数据 Survey data"
+  },
+  {
+   "type": "studio",
+   "title": "模型评价 · 阈值调高，哪两类错误变了？",
+   "href": "#/agent-lab/score",
+   "summary": "你要给课程汇报的结果图写一句话。组员只写了误报减少，老师让你查一下有没有遗漏。",
+   "meta": "科研模拟室",
+   "alias": "",
+   "extra": "Agent 模拟室 课堂 模型评价 Model audit"
+  },
+  {
+   "type": "studio",
+   "title": "模拟交班 · 交班里的一句“好像”能删掉吗？",
+   "href": "#/agent-lab/notes",
+   "summary": "见习课上，带教老师给了你一段虚构口述。你要把它整理成四行草稿，让接班同学看得出哪句话有待确认。",
+   "meta": "科研模拟室",
+   "alias": "",
+   "extra": "Agent 模拟室 课堂 模拟交班 Handover"
   },
   {
    "type": "project",

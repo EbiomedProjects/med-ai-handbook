@@ -32,7 +32,7 @@ function setup(hash = '#/') {
 const CJK = /[\u4e00-\u9fff]/;
 const base = setup();
 const routes = vm.runInContext(`(() => {
-  const r = ['#/', '#/ai', '#/ai/review', '#/ai/talk', '#/ai/proposal', '#/ai/nhanes', '#/ai/abstract', '#/ai/code', '#/ai/sbar', '#/topics', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/search', '#/search?q=SBAR', '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/library', '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?q=SBAR', '#/toolkit?r=r21', '#/toolkit?view=cookbook&r=r3', '#/not-a-real-page'];
+  const r = ['#/', '#/agent-lab', '#/agent-lab/sample', '#/agent-lab/score', '#/agent-lab/notes', '#/ai', '#/ai/review', '#/ai/talk', '#/ai/proposal', '#/ai/nhanes', '#/ai/abstract', '#/ai/code', '#/ai/sbar', '#/topics', '#/topics/nhanes-description', '#/topics/sbar', '#/topics/lung-nodule-check', '#/search', '#/search?q=SBAR', '#/agent-guide', '#/agent-guide/sources', '#/agents', '#/adv', '#/library', '#/toolkit', '#/refs', '#/roadmap', '#/map', '#/open', '#/latest', '#/practice/resources', '#/library/sources', '#/library/sources?q=SBAR', '#/toolkit?r=r21', '#/toolkit?view=cookbook&r=r3', '#/not-a-real-page'];
   MED_THEMES.forEach(th => {
     r.push('#/' + th.id);
     r.push('#/' + th.id + '/agent');

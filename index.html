@@ -89,6 +89,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <link rel="stylesheet" href="assets/journal.css">
 <link rel="stylesheet" href="assets/ai.css">
 <link rel="stylesheet" href="assets/projects.css">
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
@@ -105,6 +106,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <span><b data-zh="医学 AI 分享站" data-en="Med AI Hub">医学 AI 分享站</b></span>
   </a>
   <nav class="site-nav" aria-label="主导航">
+    <a href="app.html#/agent-guide" data-zh="认识 Agent" data-en="Meet agents">认识 Agent</a>
+    <a href="app.html#/agent-lab" data-zh="模拟室" data-en="Simulator">模拟室</a>
     <a href="app.html#/ai" data-zh="AI 实操" data-en="AI tutorials">AI 实操</a>
     <a href="app.html#/roadmap" data-zh="学习中心" data-en="Learn">学习中心</a>
     <a href="app.html#/map" data-zh="医学主题" data-en="Themes">医学主题</a>
@@ -119,6 +122,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开主导航" data-zh-aria="打开主导航" data-en-aria="Open main navigation"><span aria-hidden="true">☰</span></button>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="主导航（移动端）" data-zh-aria="主导航（移动端）" data-en-aria="Main navigation (mobile)">
+    <a href="app.html#/agent-guide" data-zh="认识 Agent" data-en="Meet agents">认识 Agent</a>
+    <a href="app.html#/agent-lab" data-zh="模拟室" data-en="Simulator">模拟室</a>
     <a href="app.html#/ai" data-zh="AI 实操" data-en="AI tutorials">AI 实操</a>
     <a href="app.html#/roadmap" data-zh="学习中心" data-en="Learn">学习中心</a>
     <a href="app.html#/map" data-zh="医学主题" data-en="Themes">医学主题</a>
@@ -132,35 +137,30 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <!-- journal:start -->
 <div class="journal" id="top">
     <div class="j-utility">
-      <nav class="task-row">
-        <a href="app.html#/clinical"><span data-zh="临床案例" data-en="Clinical cases">临床案例</span></a>
-        <a href="app.html#/library"><span data-zh="查找资料" data-en="Find sources">查找资料</span></a>
-        <a href="app.html#/toolkit?r=r1"><span data-zh="代码模板" data-en="Code templates">代码模板</span></a>
-      </nav>
+      <div class="street-intro"><span data-zh="从第一堂课到第一次组会" data-en="From a first lesson to journal club">从第一堂课到第一次组会</span></div>
       <form id="med-home-search" role="search">
         <input type="search" name="q" inputmode="search" aria-label="搜索全站" data-zh-aria="搜索全站" data-en-aria="Search the site" placeholder="搜文章、数据库、代码…" data-zh-placeholder="搜文章、数据库、代码…" data-en-placeholder="Articles, databases, code…">
         <button type="submit"><span data-zh="搜索" data-en="Search">搜索</span> <span aria-hidden="true">↗</span></button>
       </form>
     </div>
-    <div class="ai-front">
+    <div class="ai-front lesson-front">
       <div>
         <h1><span data-zh="医学生的 AI 实操手册" data-en="A medical student’s guide to AI">医学生的 AI 实操手册</span></h1>
-        <p><span data-zh="第一次用 AI，可以从读一段摘要开始。想做完一项作业，就跟着教程写综述、准备开题和组会，或用公开数据跑出第一张图。" data-en="Start with an abstract or follow a full project. Write a review, plan a study, present a paper or analyse public data.">第一次用 AI，可以从读一段摘要开始。想做完一项作业，就跟着教程写综述、准备开题和组会，或用公开数据跑出第一张图。</span></p>
+        <p><span data-zh="从一幅神经细胞手稿开始，学会用 Agent 查证图注。再到模拟室练习读论文、核算数据，或整理一段交班记录。" data-en="Check a historic illustration with an agent, then practise reviewing a paper, analysing data or drafting a handover.">从一幅神经细胞手稿开始，学会用 Agent 查证图注。再到模拟室练习读论文、核算数据，或整理一段交班记录。</span></p>
         <nav class="ai-start">
-          <a href="app.html#/ai/abstract"><span data-zh="第一课，和 AI 一起读摘要" data-en="Read an abstract with AI">第一课，和 AI 一起读摘要</span> →</a>
-          <a href="app.html#/ai"><span data-zh="完整项目" data-en="Full projects">完整项目</span> ↗</a>
+          <a href="app.html#/agent-guide"><span data-zh="第一课 · 认识 AI Agent" data-en="First lesson · Meet AI agents">第一课 · 认识 AI Agent</span> →</a>
+          <a href="app.html#/agent-lab"><span data-zh="试用科研模拟室" data-en="Try the simulator">试用科研模拟室</span> ↗</a>
         </nav>
       </div>
-      <a class="ai-proof" href="app.html#/ai/abstract">
-        <div><span data-zh="组会前，改一句 AI 写的结论" data-en="Journal club · Edit an AI draft">组会前，改一句 AI 写的结论</span> <span>↗</span></div>
-        <p><span data-zh="模拟摘要　一次问卷调查中，运动较多组的睡眠评分为 78 分，较少组为 72 分。" data-en="Mock survey · Sleep scores averaged 78 for the more active group and 72 for the less active group.">模拟摘要　一次问卷调查中，运动较多组的睡眠评分为 78 分，较少组为 72 分。</span></p>
-        <div class="ai-mark"><span data-zh="运动" data-en="Exercise ">运动</span><del><span data-zh="让睡眠改善了" data-en="improved sleep by ">让睡眠改善了</span></del><span data-zh=" 6 分。" data-en="six points."> 6 分。</span></div>
-        <div class="ai-fix">↳ <span data-zh="两组平均评分相差 6 分。" data-en="The group means differed by six points.">两组平均评分相差 6 分。</span></div>
-        <small><span data-zh="两组人的差异，能说明同一个人前后有变化吗？" data-en="Can a group comparison show change within a person?">两组人的差异，能说明同一个人前后有变化吗？</span></small>
-      </a>
+      <figure class="anatomy">
+        <div class="plate-sheet" role="img" aria-label="Gray’s Anatomy · 728 / 726"><img src="assets/Gray728.png" alt="" width="500" height="348"><img src="assets/Gray726.png" alt="" width="700" height="405"></div>
+        <figcaption><label><input type="checkbox"><span data-zh="切换到图 726" data-en="Show plate 726">切换到图 726</span></label>
+          <span>Gray’s Anatomy · <a href="https://commons.wikimedia.org/wiki/File:Gray728.png" target="_blank" rel="noopener">728</a> / <a href="https://commons.wikimedia.org/wiki/File:Gray726.png" target="_blank" rel="noopener">726</a></span></figcaption>
+      </figure>
     </div>
+    <div class="j-heading lane-title"><h2><span data-zh="基础练习" data-en="Basic exercises">基础练习</span></h2><a href="app.html#/ai"><span data-zh="全部练习" data-en="All exercises">全部练习</span> →</a></div>
     <nav class="ai-tasks">
-      <a href="app.html#/ai/revision"><span data-zh="用笔记出复习题" data-en="Make flashcards">用笔记出复习题</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/sbar"><span data-zh="整理模拟交班" data-en="Draft a handover">整理模拟交班</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/literature"><span data-zh="写 PubMed 检索式" data-en="Search PubMed">写 PubMed 检索式</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/journal-club"><span data-zh="准备组会发言" data-en="Prepare a talk">准备组会发言</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/code"><span data-zh="检查 Python 代码" data-en="Check Python code">检查 Python 代码</span> <span aria-hidden="true">↗</span></a>
+      <a href="app.html#/ai/abstract"><span data-zh="读一段摘要" data-en="Read an abstract">读一段摘要</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/revision"><span data-zh="用笔记出复习题" data-en="Make flashcards">用笔记出复习题</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/sbar"><span data-zh="整理模拟交班" data-en="Draft a handover">整理模拟交班</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/literature"><span data-zh="写 PubMed 检索式" data-en="Search PubMed">写 PubMed 检索式</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/journal-club"><span data-zh="准备组会发言" data-en="Prepare a talk">准备组会发言</span> <span aria-hidden="true">↗</span></a><a href="app.html#/ai/code"><span data-zh="检查 Python 代码" data-en="Check Python code">检查 Python 代码</span> <span aria-hidden="true">↗</span></a>
     </nav>
     <section class="pr-menu"><h2><span data-zh="跟着做完一个项目" data-en="Complete a project">跟着做完一个项目</span></h2>
     <div><a href="app.html#/ai/review">
@@ -176,9 +176,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <em>04</em><strong><span data-zh="分析公开数据" data-en="Public data">分析公开数据</span></strong>
       <small><span data-zh="8 步 · 带检查的 R 脚本、人数流程表、分组表、结果图" data-en="8 steps · Checked R script, flow counts, group table and figure">8 步 · 带检查的 R 脚本、人数流程表、分组表、结果图</span></small><i aria-hidden="true">→</i>
     </a></div></section>
+    <nav class="task-row study-shortcuts">
+        <a href="app.html#/clinical"><span data-zh="临床案例" data-en="Clinical cases">临床案例</span></a>
+        <a href="app.html#/library"><span data-zh="查找资料" data-en="Find sources">查找资料</span></a>
+        <a href="app.html#/toolkit?r=r1"><span data-zh="代码模板" data-en="Code templates">代码模板</span></a>
+    </nav>
     <div class="j-spread" id="topics">
       <section class="j-stories">
-        <div class="j-heading"><h2><span data-zh="延伸阅读" data-en="Further reading">延伸阅读</span></h2><a href="app.html#/topics"><span data-zh="全部专题" data-en="All studies">全部专题</span> →</a></div>
+        <div class="j-heading"><h2><span data-zh="互动专题" data-en="Interactive cases">互动专题</span></h2><a href="app.html#/topics"><span data-zh="全部专题" data-en="All studies">全部专题</span> →</a></div>
         <a class="topic-card j-story" href="app.html#/topics/lung-nodule-check">
           <img src="assets/cover-lung.webp" width="1200" height="800" alt="">
           <div><span class="j-label"><span data-zh="影像与预测模型" data-en="Imaging and prediction">影像与预测模型</span></span>
@@ -294,6 +299,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   if(form)form.addEventListener("submit",function(event){event.preventDefault();var query=form.querySelector("input").value.trim();location.href="app.html#/search"+(query?"?q="+encodeURIComponent(query):"")});
 
   var COMMANDS=[
+    {icon:"01",zh:"认识 Agent",en:"Meet agents",descZh:"第一课 · 查一张图的出处",descEn:"Verify an illustration",href:"app.html#/agent-guide",keys:"智能体 入门 基础"},
+    {icon:"02",zh:"科研模拟室",en:"Simulator",descZh:"四个场景",descEn:"Four cases",href:"app.html#/agent-lab",keys:"agent 科研 模拟"},
     {icon:"AI",zh:"AI 实操",en:"AI tutorials",descZh:"复习、读论文、交班、写代码",descEn:"Study, read, hand over and code",href:"app.html#/ai",keys:"练习 提示词 prompt"},
     {icon:"L",zh:"统一学习中心",en:"Learning center",descZh:"任务地图 · 动态示范 · 课程",descEn:"Task map · live demos · courses",href:"app.html#/roadmap",keys:"learn 学习 课程 示范 零基础"},
     {icon:"01",zh:"临床与人群研究",en:"Clinical & population",descZh:"三角色 · 四步关卡 · 可复算队列",descEn:"Three roles · four gates · reproducible cohort",href:"app.html#/clinical",keys:"clinical 临床 病例 队列 agent 协作 项目"},

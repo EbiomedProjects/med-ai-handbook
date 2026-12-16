@@ -177,7 +177,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + base + 'sitemap.xml\n');
 
 /* Offline manifest; the ZIP itself is produced by build/offline.ps1. */
-const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', 'assets/journal.css', 'assets/reading.css', 'assets/ai.css', 'assets/projects.css', 'toolkit/nhanes-bmi.R', 'assets/Gray490.png', 'assets/cover-lung.webp', 'assets/handover.webp', 'assets/sample.svg', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
+const offlineFiles = ['index.html', entry, 'search-index.json', 'sitemap.xml', 'assets/en-dict.js', 'assets/journal.css', 'assets/reading.css', 'assets/ai.css', 'assets/projects.css', 'assets/studio.css', 'assets/Gray726.png', 'assets/Gray728.png', 'assets/PurkinjeCell.jpg', 'toolkit/nhanes-bmi.R', 'assets/Gray490.png', 'assets/cover-lung.webp', 'assets/handover.webp', 'assets/sample.svg', ...pages.map(p => p.file), ...sampleFiles, ...fs.readdirSync(path.join(root, 'assets', 'fonts')).map(f => 'assets/fonts/' + f)];
 fs.mkdirSync(path.join(root, 'offline'), { recursive: true });
 fs.writeFileSync(path.join(root, 'offline', 'manifest.json'), JSON.stringify({ generatedAt: buildDate, files: offlineFiles }, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'offline', 'README.txt'), '断网阅读包：解压后打开 index.html。若浏览器限制本地脚本，请用本地静态服务器打开；完整交互见 app.html。\n');

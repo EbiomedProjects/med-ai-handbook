@@ -27,10 +27,11 @@
 | 轻首页 | 封面专题、延伸阅读、六个医学主题、资料核对示例和站内索引。HTML 压缩后约 11 KB，图片和字体另计 | `/` |
 | 完整应用 | 六个主题、31 篇文章、课程、资源、模板与检索 | `app.html#/...` |
 | 医学主题 | 临床与人群、基础实验与组学、影像与预测模型、循证与论文写作、教学与健康沟通、科研协作复盘；每页按“文章目录 → 概览 → Agent 协作现场 → 资源与边界”组织，Agent 项目课独立成页 | `#/clinical` 等；项目课为 `#/clinical/agent` 等 |
+| 入门 | 图注核对、19 节手册、四个浏览器内模拟任务 | `#/agent-guide` · `#/agent-lab` |
 | 完整项目 | 4 个项目、29 步、中英文工作手册、证据表、研究设计、组会演示稿与公开数据分析 | `#/ai/review` · `#/ai/proposal` · `#/ai/talk` · `#/ai/nhanes` |
 | AI 实操 | 5 个入门示例，3 个专题练习，31 个正文练习，均含模拟材料、反例、核对与追问。本站无模型接口 | `#/ai` |
 | 三篇专题 | NHANES 分母与权重、SBAR 逐句核验、肺结节阈值与分组 | `#/topics` |
-| 跨栏目检索 | 308 个条目：完整项目、AI 实操、文章、专题、资源说明、资料入口、模板、公开课、站内课；十个验收词 | `#/search` |
+| 跨栏目检索 | 313 个条目：完整项目、AI 实操、文章、专题、资源说明、资料入口、模板、公开课、站内课；十个验收词 | `#/search` |
 | 统一学习中心 | 3 条任务路线、3 组动态示范、11 节站内课程、9 门公开课；不区分师生，不布置练习；专题含验收卡、官方印证资料与可选教学应用包 | `#/roadmap`（`#/agents` 是同一页） |
 | 认识 Agent | 19 节科普正文，按形态、机制、派活、验收、路线五段推进 | `#/agent-guide` |
 | Agent 教程资料库 | 95 条去重入口：公开课 20、官方文档 27、框架与 SDK 23、产品与平台 14、设计与评估 8、先修 3 | `#/agent-guide/sources` |
@@ -58,7 +59,7 @@ assets/share-*.svg  分享图源文件，由 npm run share 导出 PNG
 assets/en-dict.js   英文词典（英文模式按需加载）
 assets/en-dict.json 英文词典 JSON，只给测试与校验用，不进断网包
 assets/fonts/       站内字体子集与字符集清单
-search-index.json   308 条跨栏目索引
+search-index.json   313 条跨栏目索引
 sitemap.xml         5 条规范链接：首页、完整应用、三篇预生成页
 robots.txt          抓取说明
 offline/            断网包（ZIP + manifest + 说明）
@@ -150,3 +151,7 @@ git add -A && git commit -m "update" && git push
 ## 项目课维护
 
 在 `app.html` 的 `PROJECTS` 中编辑课程，每步包括中英两版的标题、操作、提问、示范、核对和纠错。进度只按项目与步号存入浏览器。若重排步骤，请更新存储版本。下载的 R 脚本由 `PROJECT_R` 提供，需与 `toolkit/nhanes-bmi.R` 一致。按课程入口下载 CDC 的 DEMO_J 与 BMX_J 到同一工作目录，运行 `Rscript --vanilla nhanes-bmi.R`。脚本的模拟开关为 `practice`，两套输出分别保存。仓库不附个体数据。
+
+## 教学图版与模拟
+
+首页与第一课使用 Wikimedia Commons 标注为公有领域的原图，分别为 [Gray 728](https://commons.wikimedia.org/wiki/File:Gray728.png)、[Gray 726](https://commons.wikimedia.org/wiki/File:Gray726.png) 和 [Cajal 1899](https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg)。两张大脑图是不同图版。模拟室使用固定分支和本地数据，不读取本机文件，不调用模型。组会示例引用 Gilson 等论文，其余三个场景使用站内模拟材料。

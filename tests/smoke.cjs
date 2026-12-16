@@ -53,7 +53,7 @@ async function main() {
   assert.equal(app.document.querySelectorAll('[data-console-tab]').length, 3, '证据工作台有来源、抽取、验收三个步骤');
   assert.equal(app.document.querySelectorAll('[data-ledger-group]').length, 6, '资源台账覆盖六类真实内容');
   assert.ok(app.document.getElementById('commandDialog'), '首页有快速搜索命令面板');
-  assert.equal(app.document.querySelectorAll('.top-nav a[data-topnav]').length, 5, '顶部导航含独立 AI 实操入口');
+  assert.equal(app.document.querySelectorAll('.top-nav a[data-topnav]').length, 8, '第一课与模拟室先于实操入口');
   assert.ok(app.document.querySelector('.brand .med-brandmark svg'), '完整应用顶栏使用枢轴 M 原创 Logo');
   assert.match(html, /M15 47V18L32 35L49 18V47/, '完整应用内联枢轴 M 图形');
   assert.match(html, /rel="icon"[^>]+M15 47V18L32 35L49 18V47/, '完整应用 favicon 使用枢轴 M');
@@ -69,7 +69,7 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[data-nav="latest"]').hidden, '无推文时侧栏入口隐藏');
   assert.equal(app.document.querySelectorAll('a[href^="#/cases"], a[href^="#/case/"]').length, 0, '页面不再有实例对照入口');
   assert.match(app.document.querySelector('#main h1').textContent, /医学生的 AI 实操手册/);
-  assert.equal(app.document.querySelector(".ai-start a").getAttribute("href"), "#/ai/abstract");
+  assert.equal(app.document.querySelector(".ai-start a").getAttribute("href"), "#/agent-guide");
   assert.ok(lightHome.includes('href="app.html#/ai/abstract"'));
   assert.equal(app.document.querySelector('.j-story img').getAttribute('src'), 'assets/cover-lung.webp');
   assert.ok(lightHome.includes('肺结节预测模型') && lightHome.includes('href="app.html#/topics/lung-nodule-check"'));

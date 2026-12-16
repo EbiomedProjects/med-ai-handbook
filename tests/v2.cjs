@@ -115,6 +115,33 @@ for (const theme of ['clinical', 'omics', 'imaging', 'evidence', 'communication'
 }
 
 /* 3. Cross-section search and ten acceptance terms. */
+assert.equal(render('#/').document.querySelector('.top-nav a').getAttribute('href'),'#/agent-guide');
+assert.equal(render('#/ai').document.querySelector('.starter a').getAttribute('href'),'#/agent-guide');
+assert.equal(render('#/roadmap').document.querySelector('.starter a').getAttribute('href'),'#/agent-guide');
+assert.equal(render('#/agent-guide').document.querySelectorAll('.agent-reference .blk').length>=19,true);
+assert.equal(render('#/search?type=studio').document.querySelectorAll('.search-result').length,5);
+for(const key of ['papers','sample','score','notes']){
+  const page=render('#/agent-lab/'+key);
+  const panel=page.document.querySelector('.sim-panel');
+  const click=k=>{const btn=panel.querySelector('[data-sim="'+k+'"]');assert.ok(btn,key+' '+k);btn.click()};
+  if(key==='score'){
+    page.document.querySelector('[data-cut="0.9"]').click();
+    assert.match(panel.textContent,/0\.90/);
+    assert.match(vm.runInContext("studioCase('score',.9).result",page.context),/FP 0   FN 7/);
+  }
+  const correct=vm.runInContext('studioCase("'+key+'").right',page.context);
+  click('vague');assert.ok(panel.querySelector('.sim-alert'));click('send');
+  click('scope');assert.ok(panel.querySelector('.sim-alert'));click('allow');
+  click('choose'+(1-correct));assert.ok(panel.querySelector('.sim-alert'));
+  click('choose'+correct);assert.ok(panel.querySelector('.sim-finish'));
+  click('back');click('reset');assert.ok(panel.querySelector('.sim-compose'));
+}
+for(const slug of ['nhanes-description','sbar','lung-nodule-check']){
+  const doc=render('#/topics/'+slug).document;
+  assert.ok(doc.querySelector('.case-scene') && doc.querySelector('.case-sim') && doc.querySelector('.case-check'));
+  assert.ok(doc.querySelector('.reader-flow .blk').querySelector('[data-topic-demo]'));
+}
+
 const courses = ['review','proposal','talk','nhanes'];
 assert.equal(render('#/search?type=project').document.querySelectorAll('.search-result').length,4);
 for(const route of ['#/','#/ai','#/roadmap']) assert.equal(render(route).document.querySelectorAll('.pr-menu a').length,4);
@@ -157,7 +184,7 @@ for (const href of aiLinks) {
 }
 for (const id of ['nhanes-description','sbar','lung-nodule-check']) assert.equal(render('#/topics/'+id).document.querySelector('#sec-ai').dataset.aiId, id);
 app = render('#/search');
-assert.match(text(app), /308/);
+assert.match(text(app), /313/);
 assert.equal(app.document.querySelectorAll('.search-seed a').length, 10, 'ten seed terms');
 const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
 for (const term of terms) {
@@ -252,9 +279,9 @@ assert.equal(app.document.querySelectorAll('.src-reg').length, 135, '135 source 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) assert.ok(sitemap.includes(f), 'sitemap includes ' + f);
 const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'search-index.json'), 'utf8'));
-assert.equal(searchIndex.count, 308);
-assert.equal(searchIndex.items.length, 308);
+assert.equal(searchIndex.count, 313);
+assert.equal(searchIndex.items.length, 313);
 assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline manifest');
 assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
 
-console.log('V2 OK: topics 3, search 308, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
+console.log('V2 OK: topics 3, search 313, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');

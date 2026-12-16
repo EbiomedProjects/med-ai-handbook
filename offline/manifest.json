@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "files": [
     "index.html",
     "app.html",
@@ -10,6 +10,10 @@
     "assets/reading.css",
     "assets/ai.css",
     "assets/projects.css",
+    "assets/studio.css",
+    "assets/Gray726.png",
+    "assets/Gray728.png",
+    "assets/PurkinjeCell.jpg",
     "toolkit/nhanes-bmi.R",
     "assets/Gray490.png",
     "assets/cover-lung.webp",

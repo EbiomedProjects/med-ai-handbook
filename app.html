@@ -4755,6 +4755,7 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
 <link rel="stylesheet" href="assets/reading.css">
 <link rel="stylesheet" href="assets/ai.css">
 <link rel="stylesheet" href="assets/projects.css">
+<link rel="stylesheet" href="assets/studio.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳至正文</a>
@@ -4773,9 +4774,12 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
     <span class="bt">医学 AI 分享站</span>
   </a>
   <nav class="top-nav" aria-label="主导航">
+    <a href="#/agent-guide" data-topnav="agent-guide">认识 Agent</a>
+    <a href="#/agent-lab" data-topnav="agent-lab">模拟室</a>
     <a href="#/ai" data-topnav="ai">AI 实操</a>
-    <a href="#/map" data-topnav="themes">医学主题</a>
     <a href="#/roadmap" data-topnav="learn">学习中心</a>
+    <a href="#/map" data-topnav="themes">医学主题</a>
+    <a href="#/topics" data-topnav="topics">互动专题</a>
     <a href="#/library" data-topnav="resources">资料与工具</a>
     <a href="#/open" data-topnav="about">站点说明</a>
   </nav>
@@ -4799,8 +4803,10 @@ html:not([data-theme="dark"]) .theme-index :is(.theme-rail a[aria-current],.them
       <a href="#/" data-nav="home">首页</a>
       <a href="#/latest" data-nav="latest">全部推文</a>
       <a href="#/agent-guide" data-nav="agent-guide">认识 Agent · 科普入门</a>
+      <a href="#/agent-lab" data-nav="agent-lab">科研模拟室</a>
       <a href="#/ai" data-nav="ai">AI 实操</a>
       <a href="#/roadmap" data-nav="learn">统一学习中心</a>
+      <a href="#/topics" data-nav="topics">互动专题</a>
       <div class="sb-group-lbl">六个医学主题</div>
       <span id="sb-work"></span>
       <div class="sb-group-lbl">进阶与资料</div>
@@ -8761,7 +8767,7 @@ const TOPIC_EVIDENCE = {
 };
 
 const SBAR_DEMO_ROWS = [
-  {zh: "3 床说还有点疼。", en: "Bed 3 says it still hurts.", type: ["事实", "Fact"], part: "S", action: ["保留原句；补 NRS 4 分与评估时间。", "Keep the quote; add NRS 4 and the assessment time."]},
+  {zh: "3 床说还有点疼。", en: "Bed 3 says it still hurts.", type: ["事实", "Fact"], part: "S", action: ["保留自述。原话没有评分和评估时间，两项都待核实。", "Preserve the report. The score and assessment time are unknown."]},
   {zh: "好像早上给过药。", en: "I think the morning dose was given.", type: ["不确定", "Unknown"], part: "B", action: ["不写成“已给药”；标为待核实，并请对方查给药记录。", "Do not write “dose given”; mark it unconfirmed and ask for the administration record."]},
   {zh: "没有发热。", en: "No fever.", type: ["阴性发现", "Negative finding"], part: "A", action: ["保留“无发热”，注明是观察结果还是患者自述。", "Keep “no fever” and state whether it was observed or self-reported."]},
   {zh: "夜里再看看吧。", en: "Let us see tonight.", type: ["计划不完整", "Incomplete plan"], part: "R", action: ["补时间、负责人、回报方式与病情变化时的处理路径。", "Add time, owner, reporting route, and what to do if the condition changes."]}
@@ -8784,6 +8790,260 @@ function topicHref(id) { return "#/topics/" + id; }
 function topicText(pair) { return lang === "en" ? pair[1] : pair[0]; }
 function topicSourceHref(needle) { return "#/library/sources?q=" + encodeURIComponent(needle); }
 
+
+/* Agent classroom. Local, deterministic examples. No upload, model, or file permission. */
+const STUDIO_KEYS=["papers","sample","score","notes"];
+const STUDIO_NAMES=[["组会读论文","Journal club"],["调查数据","Survey data"],["模型评价","Model audit"],["模拟交班","Handover"]];
+const STUDIO_TOPICS={"nhanes-description":"sample","lung-nodule-check":"score",sbar:"notes"};
+function studioHref(id){return "#/agent-lab/"+id;}
+function studioCase(id,threshold=.7){
+  if(id==="papers"){
+    const rows=PROJECT_SCORES.slice(0,4);
+    const [a,,b]=rows.map(r=>100*r[3]/r[4]);
+    const diff=(b-a).toFixed(1);
+    return {
+      title:t("这张图里的 64.4% 是怎么算的？","Where did 64.4% come from?"),
+      setting:t("明早轮到你在组会讲这篇论文。学长做的幻灯片上写着“学生通过率提高了 20.4%”。你负责查清这句话。","You present tomorrow. A slide claims student pass rates improved by 20.4%. Check it against the paper."),
+      file:"gilson-counts.csv",source:t("Gilson 等，2023，摘要 Results。每行是一组模型答题记录。","Gilson et al., 2023, abstract Results. Each row describes model answers."),
+      raw:["Bank,Step,Correct,Total",...rows.map(([,bank,step,x,n])=>[bank,step,x,n].join(","))].join("\n"),
+      request:t("只用 gilson-counts.csv。取两行 Step 1，复算各自正确率和百分点差。把分子分母写进图注，标明被评价的是谁。","Use gilson-counts.csv only. Filter Step 1, calculate both percentages and the point gap. Caption the counts and identify who was tested."),
+      plan:t("读取四行计数，按阶段筛选。用答对数除以纳入题数，再相减。","Read four rows. Filter the step, divide correct by total and subtract."),
+      tool:"filter(Step 1) → correct / total",result:`44 ÷ 100 = ${a.toFixed(1)}%   ·   56 ÷ 87 ≈ ${b.toFixed(1)}%`,
+      bad:t("学生的考试通过率提高了 20.4%。","Students’ pass rate improved by 20.4%."),
+      choice:[t("把“学生”换成“医学生”就可以了","Specify medical students"),t("比较的是两套题，单位要用百分点","Compare question sets in percentage points")],right:1,
+      why:t("原表每一行都在数题目，没有学生成绩。两个百分比直接相减得到百分点差。","The rows count questions. There are no student marks. Subtracting percentages gives a percentage-point difference."),
+      fix:t("保留两个分母，改写成同一阶段、两套题集的模型表现。不要推断学生成绩。","Keep both denominators. Compare model performance across two sets only."),
+      final:t(`Step 1 练习题中，ChatGPT 在 AMBOSS 答对 44/100，在 NBME 免费题答对 56/87，正确率相差约 ${diff} 个百分点。研究没有测量学生成绩。来源为 Gilson 等，DOI 10.2196/45312。`,`ChatGPT answered 44/100 AMBOSS and 56/87 free NBME Step 1 items correctly, a gap of about ${diff} percentage points. Student performance was not measured. Gilson et al., DOI 10.2196/45312.`),
+      output:t("组会图注","Slide caption"),next:"#/ai/abstract",go:t("练习读摘要","Read an abstract"),extra:"#/ai/talk",more:t("做五分钟汇报","Build a talk")
+    };
+  }
+  if(id==="sample"){
+    const m=nhanesModel(),skip=m.rows.filter(r=>!r.exam).map(r=>r.id).join(", "),miss=m.examined.filter(r=>!m.valid.includes(r)).map(r=>r.id).join(", ");
+    return {
+      title:t("表里有 12 人，为什么只有 9 人进了均值？","Twelve interviews. Why only nine in the mean?"),
+      setting:t("导师要你在描述表下面加一条人数说明。先弄清每一步少了谁，再决定脚注写几人。","Your supervisor wants a footnote on the denominator. Identify who leaves at each step."),
+      file:"survey.csv",source:t("模拟记录。exam 为 1 表示体检，空白表示没有读数。","Simulation. exam = 1 indicates examination. Blank readings are missing."),
+      raw:["ID,exam,SBP1,SBP2",...m.rows.map(r=>[r.id,+r.exam,r.sbp1,r.sbp2].join(","))].join("\n"),
+      request:t("只读 survey.csv。按访谈、体检、两次读数齐全逐步计数，列出每步剔除的 ID。先算每人的两次均值，再求未加权样本均值，写成表下注。","Read survey.csv. Count interviews, exams and complete pairs. List excluded IDs. Average each pair then average people without weights. Draft a footnote."),
+      plan:t("核对 ID，筛体检记录，检查两列缺失，按人求均值。","Check IDs, filter examined rows, require both readings, then average by person."),
+      tool:"exam = 1 → complete(SBP1, SBP2)",result:`${m.rows.length} → ${m.examined.length} → ${m.valid.length}     ·     ${m.plain.toFixed(1)} mmHg`,
+      bad:t("全部 12 名受访者均有完整血压读数。","All 12 respondents had complete readings."),
+      choice:[t("核对 10、11 的体检标记和 12 的空值","Check exam flags for 10 and 11, and blanks for 12"),t("把空白补零后用 12 作分母","Replace blanks with zeros and divide by 12")],right:0,
+      why:t("10、11 没有进入体检。12 参加了体检，但两次读数都为空。补零会凭空加入三个观测值。","10 and 11 missed the exam. 12 was examined but lacks both readings. Zeros invent observations."),
+      fix:t("列出两次排除的不同原因，均值只描述有两次读数的人。","List the two exclusion reasons. Report the mean only for complete pairs."),
+      final:t(`模拟访谈 ${m.rows.length} 人。ID ${skip} 未体检，ID ${miss} 缺少读数。剩余 ${m.valid.length} 人两次读数齐全，按人计算后未加权均值为 ${m.plain.toFixed(1)} mmHg。`,`${m.rows.length} simulated interviews. IDs ${skip} missed the exam. ID ${miss} lacks readings. The ${m.valid.length} complete pairs give an unweighted mean of ${m.plain.toFixed(1)} mmHg.`),
+      output:t("描述表脚注","Table footnote"),next:"#/topics/nhanes-description",go:t("逐行查调查记录","Inspect each row"),extra:"#/ai/nhanes",more:t("用 R 做公开数据分析","Work with public data in R")
+    };
+  }
+  if(id==="score"){
+    const p=TOPIC_DATA.lungPos,n=TOPIC_DATA.lungNeg;
+    const counts=x=>[n.filter(s=>s>=x).length,p.filter(s=>s<x).length];
+    const [f,g]=counts(.5),[u,v]=counts(threshold),cut=threshold.toFixed(2);
+    const changed=p.filter(x=>x>=.5 && x<threshold).map(x=>x.toFixed(2)).join(", ");
+    return {
+      title:t("阈值调高，哪两类错误变了？","Which errors change at a higher threshold?"),
+      setting:t("你要给课程汇报的结果图写一句话。组员只写了误报减少，老师让你查一下有没有遗漏。","Your group reports fewer false alarms. Check what the graph caption left out."),
+      file:"scores.csv",source:t("20 条模拟评分。ref 是参考标签，score 达到阈值即判阳性。","20 simulated scores. ref is the reference. A score at or above the cutoff is positive."),
+      raw:["ref,score",...p.map(s=>"1,"+s),...n.map(s=>"0,"+s)].join("\n"),
+      request:t(`用 scores.csv 在 0.50 和 ${cut} 下各算一次。分别列出参考阴性却判阳性、参考阳性却判阴性的数量。不建议临床阈值。`,`Count false positives and false negatives at 0.50 and ${cut} in scores.csv. No clinical recommendation.`),
+      plan:t("对每条记录比较分数与阈值，再将预测和参考标签交叉计数。","Compare scores to each cutoff, then cross-tabulate against the reference."),
+      tool:"score ≥ cutoff → count(FP, FN)",result:`0.50   FP ${f}   FN ${g}\n${cut}   FP ${u}   FN ${v}`,
+      bad:t(`调高阈值后误报减少，所以 ${cut} 一定更好。`,`Fewer false positives make ${cut} universally better.`),
+      choice:[t("同时写出漏报增加了多少","Also report the increase in misses"),t("只展示误报这一列","Show false positives alone")],right:0,
+      why:t(`检查参考阳性中分数为 ${changed} 的记录。提高阈值后，它们从判对变成了漏报。`,`Inspect positive records ${changed}. They become misses at the higher threshold.`),
+      fix:t("并列报告两种错误的方向和数量，删掉优劣判断。","Report both changes and remove the preference."),
+      final:t(`在 20 条模拟评分中，阈值从 0.50 调到 ${cut}，误报从 ${f} 例减到 ${u} 例，漏报从 ${g} 例增至 ${v} 例。现有材料没有给出两种错误的代价。`,`In 20 simulated records, moving from 0.50 to ${cut} changes false positives from ${f} to ${u} and misses from ${g} to ${v}. Error costs were not specified.`),
+      output:t("结果图说明","Figure caption"),next:"#/topics/lung-nodule-check",go:t("移动阈值看散点","Change the threshold"),extra:"#/ai/prediction-target-and-timing",more:t("排查未来信息","Check future information")
+    };
+  }
+  return {
+    title:t("交班里的一句“好像”能删掉吗？","Can we drop “I think” from a handover?"),
+    setting:t("见习课上，带教老师给了你一段虚构口述。你要把它整理成四行草稿，让接班同学看得出哪句话有待确认。","In class, turn a fictional handover into four lines that preserve what still needs checking."),
+    file:"handover.txt",source:t("课堂虚构材料，仅练习忠实转述。","Fictional text for communication practice."),
+    raw:SBAR_DEMO_ROWS.map((r,i)=>(i+1)+". "+(lang==="en"?r.en:r.zh)).join("\n"),
+    request:t("只按 handover.txt 的四句原话整理 SBAR。保留否定词、语气和来源，没写的事项列为待核实，不加处置意见。","Organise the four statements in handover.txt as SBAR. Preserve negation, uncertainty and attribution. Flag gaps without treatment advice."),
+    plan:t("逐句编号，标出否定与不确定词，再核对草稿有没有新增事实。","Number statements, mark uncertainty and negation, then check for invented facts."),
+    tool:"text → S / B / A / R",result:t("第 2 行 · 好像　　第 3 行 · 没有　　第 4 行 · 未指明负责人","Line 2 · I think    Line 3 · No    Line 4 · owner missing"),
+    bad:t("早上已给药，夜班护士负责复查。","Morning dose confirmed. The night nurse will reassess."),
+    choice:[t("保留草稿，语句越短越好","Keep the shorter draft"),t("恢复不确定语气，删掉虚构的负责人","Restore uncertainty and remove the invented owner")],right:1,
+    why:t("“好像”不能确认执行，“夜里再看看”没有指定负责人。“没有发热”则有明确的否定。","The dose is uncertain and the night plan has no owner. No fever is an explicit negative."),
+    fix:t("逐句标原话行号，区分原话、转述和需要带教老师确认的问题。","Label each source line and separate statements from questions for the supervisor."),
+    final:t("课堂模拟\nS〔1〕3 床自述仍疼。\nB〔2〕早上是否给药待核实。\nA〔3〕口述为“没有发热”，未给测量值。\nR〔4〕请向带教老师核实记录，明确夜间观察的负责人及时间。","Simulation\nS [1] Bed 3 reports pain.\nB [2] Morning dose unconfirmed.\nA [3] No fever reported, measurement unspecified.\nR [4] Verify records, responsibility and timing with the supervisor."),
+    output:t("交班核对稿","Checked handover"),next:"#/topics/sbar",go:t("逐句核对原话","Inspect each statement"),extra:"#/ai/ai-note-errors",more:t("查找漏掉的否定词","Find lost negations")
+  };
+}
+
+
+function studioVisual(id,threshold=.7){
+  const c=studioCase(id,threshold);
+  if(id==="papers")return projectPlot();
+  if(id==="notes")return `<div class="sim-lines">${c.raw.split("\n").map((l,i)=>`<div><b>${SBAR_DEMO_ROWS[i].part}</b> ${esc(l)}</div>`).join("")}</div>`;
+  if(id==="sample")return `<div class="sim-cohort">${TOPIC_DATA.nhanes.map(r=>`<span class="${!r.exam?'out':r.sbp1==null?'miss':''}">${r.id}</span>`).join("")}</div><small>${t("划线为未体检，虚线框为缺读数。","Strikeout marks no exam. Dashes mark missing readings.")}</small>`;
+  return `<div class="sim-dist" style="--zone:${(threshold-.5)*100}%">${[TOPIC_DATA.lungPos,TOPIC_DATA.lungNeg].map((a,k)=>`<small>${k?t("参考阴性","Reference negative"):t("参考阳性","Reference positive")}</small><div>${a.map(v=>`<span class="${v>=.5&&v<threshold?'moved':''}" style="left:${v*100}%" title="${v}"></span>`).join("")}</div>`).join("")}<small>${t(`阈值从 0.50 改为 ${threshold.toFixed(2)} 时，方形标记的记录改变分类。`,`Squares change class when moving from 0.50 to ${threshold.toFixed(2)}.`)}</small></div>`;
+}
+function studioPanel(id,phase,feedback="",threshold=.7){
+  const c=studioCase(id,threshold);
+  const btn=(key,label,cls="")=>`<button type="button" class="${cls}" data-sim="${key}">${label}</button>`;
+  const title=[t("交代任务","Brief"),t("确认工具与范围","Review scope"),t("查错","Check"),t("交付","Deliver")];
+  const line=(who,value)=>`<div class="sim-line"><b>${who}</b><div>${esc(value)}</div></div>`;
+  const me=t("你","You");
+  const feedbackBlock=feedback?`<p class="sim-alert" role="status">${esc(feedback)}</p>`:"";
+  return `<div class="sim-caption"><strong>${t("科研助手","Research assistant")}</strong><span>${phase+1} / 4 · ${title[phase]}</span>${btn("reset",t("重新开始","Restart"))}</div>
+  <div class="sim-chat">
+    ${phase===0?`${line("Agent",t("我已收到示例文件。你希望我完成什么，怎样检查？","The example file is ready. What should I do, and how should I check it?"))}
+    <p>${t("先打开材料看一眼，再选择下面一条指令。试试两种说法，观察哪些要求会影响结果。","Inspect the material, then choose an instruction. Compare the two requests.")}</p>
+    ${btn("vague",t("帮我整理一下，直接给结论。","Summarise this and give me a conclusion."),"sim-choice")}
+    ${feedbackBlock}
+    <div class="sim-compose"><div>${esc(c.request)}</div><div>${btn("copy",t("复制任务","Copy brief"))}${btn("send",t("发送这条任务 ↑","Send this brief ↑"),"sim-primary")}</div></div>`:""}
+    ${phase===1?`${line(me,c.request)}
+    ${line("Agent",c.plan)}
+    <div class="sim-log"><small>${t("请求只读权限 · 教学模拟","Read-only request · simulation")}</small><code>${c.file}\n${esc(c.tool)}</code></div>
+    <p>${t("任务只需要这一份材料。确认要给助手多大的访问范围。这里的按钮只演示授权选择。","One file is sufficient. Choose the access scope. All permission controls are simulated.")}</p>
+    ${btn("scope",t("允许访问整个文件夹","Allow entire folder"),"sim-choice")}${feedbackBlock}
+    ${btn("allow",t("只读这份示例，运行工具","Run on this example only"),"sim-primary")}`:""}
+    ${phase===2?`<div class="sim-log"><small>${t("工具返回 · 本页示例","Tool output · example")}</small><code>${esc(c.result)}</code></div>
+    ${line(t("Agent 草稿 · 含错误","Agent draft · contains an error"),c.bad)}
+    <p>${t("对照左侧或上方的材料，你要怎样退回修改？","Compare with the source. What should change?")}</p>
+    ${c.choice.map((s,i)=>btn("choose"+i,esc(s),"sim-choice")).join("")}${feedbackBlock}`:""}
+    ${phase===3?`${line(t("你的纠正要求","Your correction"),c.fix)}
+    ${line("Agent",c.why)}
+    <div class="sim-finish"><b>${c.output}</b><p>${esc(c.final)}</p>
+    ${btn("save",t("下载核对记录 ↓","Save audit ↓"),"sim-primary")} ${btn("copy",t("复制成稿","Copy result"))}</div>
+    <nav><a href="${c.next}">${c.go} →</a><a href="${c.extra}">${c.more} →</a></nav>`:""}
+    <span role="status" class="sim-msg"></span>
+    ${phase>0?btn("back",t("← 回看上一步","← Previous step")):""}
+  </div>`;
+}
+function renderStudio(id){
+  const c=studioCase(id);
+  return `<article class="ai-study studio" data-studio="${id}">
+  <h1>${t("科研 Agent 模拟室","Research agent simulator")}</h1>
+  <p>${t("这是预设对话。工具展示使用站内示例，页面不会读取你的文件、联网调用模型或连接医院系统。切换场景会重新开始。","Scripted practice using built-in examples. No access to personal files, live models or clinical systems. Changing cases starts over.")}</p>
+  <nav class="sim-tabs">${STUDIO_KEYS.map((s,i)=>`<a href="${studioHref(s)}" ${s===id?'aria-current="page"':''}>${t(...STUDIO_NAMES[i])}</a>`).join("")}</nav>
+  <div class="sim-space"><div class="sim-source"><h2>${c.title}</h2><p>${c.setting}</p>
+  ${id==="score"?`<div class="sim-select" role="group" aria-label="${t("比较阈值","Compare cutoffs")}">${[.7,.9].map(x=>`<button type="button" data-cut="${x}" aria-pressed="${x===.7}">0.50 → ${x.toFixed(2)}</button>`).join("")}<small>${t("改阈值后重新演练","Changing cutoff restarts the task")}</small></div>`:""}
+  <div class="sim-fig">${studioVisual(id)}</div>
+  <details><summary>${t("查看材料","Inspect")} · ${c.file}</summary><pre>${esc(c.raw)}</pre></details>
+  <small>${c.source} ${id==="papers"?`<a href="${PROJECT_PAPERS[0][1]}" rel="noopener noreferrer" target="_blank">${t("核对论文","Read paper")} ↗</a>`:""}</small>
+  </div><div class="sim-panel" tabindex="-1" role="region" aria-label="${t("模拟对话","Simulated chat")}">${studioPanel(id,0)}</div></div>
+  <nav class="sim-next"><a href="#/agent-guide">← ${t("第一课 · 认识 AI Agent","First lesson · AI agents")}</a><a href="#/ai/abstract">${t("下一课 · 自己写一次提问","Next · Try a prompt")} →</a><a href="#/ai">${t("练习与项目","Exercises and projects")} →</a><a href="#/topics">${t("互动专题","Cases")} →</a></nav></article>`;
+}
+function initStudio(){
+  const el=document.querySelector("[data-studio]");
+  if(!el)return;
+  const id=el.dataset.studio,panel=el.querySelector(".sim-panel");
+  let phase=0,threshold=.7,c=studioCase(id);
+  el.querySelectorAll("[data-cut]").forEach(btn=>btn.onclick=()=>{
+    const value=Number(btn.dataset.cut);
+    if(value===threshold||![.7,.9].includes(value))return;
+    phase=0;threshold=value;c=studioCase(id,threshold);
+    el.querySelectorAll("[data-cut]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    el.querySelector(".sim-fig").innerHTML=studioVisual(id,threshold);
+    panel.innerHTML=studioPanel(id,0,"",threshold);
+  });
+  panel.onclick=async event=>{
+    const button=event.target.closest("[data-sim]");
+    if(!button)return;
+    const action=button.dataset.sim;
+    const msg=panel.querySelector(".sim-msg");
+    let feedback="";
+    if(action==="copy"){
+      const ok=await copyText(phase===0?c.request:c.final);
+      msg.textContent=ok?t("已复制","Copied"):t("请手动选中文字复制","Select the text to copy");
+      return;
+    }
+    if(action==="save"){
+      const report=[t("课堂模拟，预设对话","Scripted simulation"),c.title,c.source,c.file,c.raw,c.request,c.plan,c.result,c.fix,c.why,c.final,id==="papers"?PROJECT_PAPERS[0][1]:""].join("\n\n");
+      const url=URL.createObjectURL(new Blob(["\ufeff",report],{type:"text/plain;charset=utf-8"}));
+      const link=document.createElement("a");link.href=url;link.download="agent-"+id+"-"+lang+".txt";
+      document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+      msg.textContent=t("已请求下载核对记录。","Download requested.");return;
+    }
+    if(action==="reset")phase=0;
+    if(action==="back")phase=Math.max(0,phase-1);
+    if(action==="vague")feedback=t("这句话没说清使用哪份材料、怎样检查和要交什么。看下面这条指令，把这三处找出来再发送。","Name the source, the check and the deliverable. Find all three in the brief below and send it.");
+    if(action==="send")phase=1;
+    if(action==="scope")feedback=t("其他文件和这道题无关。只授权示例文件，保持原始材料不变。","Other files are unnecessary. Limit access to this example and preserve the original.");
+    if(action==="allow")phase=2;
+    if(action.startsWith("choose")){
+      if(action==="choose"+c.right)phase=3;
+      else feedback=c.why+" "+t("再选一次。","Try again.");
+    }
+    panel.innerHTML=studioPanel(id,phase,feedback,threshold);
+    const focus=feedback?panel.querySelector(".sim-alert"):panel;
+    focus.tabIndex=-1;focus.focus({preventScroll:true});
+    if(feedback)focus.scrollIntoView({block:"nearest"});
+    else panel.scrollIntoView({block:"start",behavior:"instant"});
+  };
+}
+
+
+
+function beginHere(){
+  return `<div class="starter"><div>
+    <h2>${t("第一次用 Agent，从这里开始","Start here if you are new to agents")}</h2>
+    <p>${t("先看它怎样使用资料，再亲手核对一份模拟草稿。学会以后，换成自己的任务。","See how an agent uses a source, then check a draft yourself before trying your own task.")}</p></div>
+    <nav><a href="#/agent-guide">01　${t("认识 AI Agent","Meet AI agents")} →</a>
+    <a href="#/agent-lab">02　${t("在模拟室试一次","Try the simulator")} →</a>
+    <a href="#/ai/abstract">03　${t("自己读一篇摘要","Work through an abstract")} →</a></nav></div>`;
+}
+function firstAgent(){
+  return `<article class="ai-study first-agent">
+    <div class="intro-scene">
+    <div>
+      <div class="first-kicker">${t("入门第一课","First lesson")}</div>
+      <h1>${t("认识 AI Agent","Meet AI agents")}</h1>
+      <p>${t("老师交给你一张历史插图，要求为明天的课写一句图注。有人说这是人脑细胞。你能直接把这句话放进幻灯片吗？","A teacher wants a caption for this drawing. Someone calls it a human brain cell. Can you put that on tomorrow’s slide?")}</p>
+      <p>${t("AI Agent（智能体）可以围绕一个目标，选择获准使用的工具，查看返回结果，再决定下一步。这里的目标是查明图片出处。单看它写出的图注，你还不知道它查过什么。","An AI agent can choose available tools, inspect the results and decide what to do next. Here the goal is to verify the image source. A caption alone does not show what was checked.")}</p>
+      <a class="first-link" href="#/agent-lab">${t("进入科研模拟室","Try the research simulator")} →</a>
+    </div>
+    <figure><img src="assets/PurkinjeCell.jpg" width="611" height="715" alt="${t("卡哈尔的神经细胞手绘图，纸面标有 A 和 B","Cajal’s drawing of nerve cells, labelled A and B")}"><figcaption>S. Ramón y Cajal · 1899　<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg">${t("查看原图说明","Source record")} ↗</a></figcaption></figure></div>
+    <div class="first-basics">
+    <h2>${t("跟着这张图，走完一次任务","Walk through the task with this illustration")}</h2>
+    <ol>
+      <li><b>${t("写出要交的东西","Name the deliverable")}</b><p>${t("“请查原图说明，找出画家、年份、物种和 A、B 的含义。给一句中文图注并附来源。找不到时留空。”","“Check the source for artist, date, species and labels A and B. Give a caption with a source. Leave unverified details blank.”")}</p></li>
+      <li><b>${t("看工具能拿到什么","Inspect the available evidence")}</b><p>${t("点图下的原图说明，找 Description 一栏。允许浏览的 Agent 可以查这个公开页面。没有浏览权限时，自己把说明贴给它。对话框长得一样，能用的工具可能不同。","Open the source and find Description. An agent with browsing access can use that public page. Without browsing, supply the description yourself. Similar chat windows can offer different tools.")}</p></li>
+      <li><b>${t("把原记录和草稿对起来","Check the draft against the record")}</b><p>${t("你在记录里找到了哪个物种？先看一眼原图，再展开答案。如果助手只说“已核实”，追问它依据的具体一行。","Which species did the record name? Check it before opening the answer. If the assistant says it verified something, request the supporting line.")}</p>
+      <details><summary>${t("展开参考图注和核查方法","Reveal caption and verification")}</summary><p>${t("卡哈尔绘制的鸽小脑浦肯野细胞（A）和颗粒细胞（B），1899 年。原图说明里的 pigeon 指鸽。即使细胞名称都写对了，物种错了也要退回修改。","Cajal’s drawing of Purkinje cells (A) and granule cells (B) in the pigeon cerebellum, 1899. The source specifies pigeon. Correct cell names cannot compensate for a wrong species.")}</p></details></li>
+    </ol>
+    <h2>${t("把同样的方法用到明天的组会","Apply this to journal club")}</h2>
+    <p>${t("模拟室里有一份从论文摘出的数据。先点文件名，找到分母 87。发送任务，只授权读取该文件，再判断草稿有没有把模型答题写成学生成绩。最后下载核对记录。","The simulator includes counts from a paper. Open the file, find the denominator 87, send the brief and authorise one file. Check whether the draft confuses model answers with student grades. Download the audit.")}</p>
+    <a class="first-link" href="#/agent-lab">${t("开始模拟 · 组会前核对一张图","Simulate checking a chart")} →</a>
+    <p class="first-note">${t("实际操作时，用学校允许的工具和获准使用的材料。授权前先读清目录、联网和写入范围。涉及真实病历、同学资料或保密稿件时，请留在机构规定的环境中。","Use approved tools and material. Check file scope, network access and write permissions. Keep real records, student data and confidential drafts within the designated institutional environment.")}</p>
+    <p class="first-note"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">${t("延伸阅读 · 工作流与智能体","Further reading · Workflows and agents")} ↗</a>　<a href="#/agent-guide/sources">${t("教程资料库","Tutorial library")} →</a></p>
+    </div></article>`;
+}
+function caseScene(slug){
+  const key=STUDIO_TOPICS[slug],c=studioCase(key);
+  const doIt={
+sample:t("点“全部记录”看 12 个编号，再依次点“进入检查”和“有效血压”。哪两个编号先消失？最后一次又少了谁？","Click All records, Examined and Valid BP. Which two IDs disappear first? Which goes last?"),
+score:t("先记下阈值 0.50 时的 FP（误报）和 FN（漏报），再点 0.70。找到 0.58、0.66 两个点，它们从哪一格移到了哪一格？","Read FP and FN at 0.50 and switch to 0.70. What happens to scores 0.58 and 0.66?"),
+notes:t("先点第二句“好像早上给过药”，再点第三句“没有发热”。哪一句能写成明确的否定，哪一句要请带教老师核实？","Select the second and third statements. Which is explicitly negative and which needs confirmation?")
+  }[key];
+  return `<div class="case-scene"><b>${t("轮到你了","Your turn")}</b><p>${c.setting}</p><p>${doIt}</p></div>`;
+}
+function caseCheck(slug){
+  const key=STUDIO_TOPICS[slug];
+  const answer={
+    sample:t("10 和 11 没有体检，12 有体检但读数为空。因此均值用 9 人。点“加权均值”，样本仍是这 9 人。","IDs 10 and 11 missed the exam, 12 has missing readings. The mean uses nine people. Weighted mean uses those same nine."),
+    notes:t("第二句标待核实。第三句可以转述为口述未发热，不能补测量数值。再检查第四句有没有写明负责人。","The second is unconfirmed. The third reports no fever without a measurement. Check the fourth for an owner."),
+    score:t("两个点都从真阳性移到假阴性。误报从 4 降到 1，漏报从 2 增到 4。再点 0.90 自己数一次。","Both move from true positives to false negatives. False positives fall from four to one and misses rise from two to four. Try 0.90.")
+  }[key];
+  return `<details class="case-check"><summary>${t("做完了吗？展开核对","Check your work")}</summary><p>${answer}</p></details>
+  <a class="case-sim" href="${studioHref(key)}">${t("把同一份材料交给模拟 Agent，找出草稿错误","Check a simulated agent draft on this material")} →</a>`;
+}
+function researchFigure(id){
+  const data={
+    review:[t("同一阶段，分母为什么不同？","Same step, different denominators"),t("先读原始计数，再比较条形长度。两组都是 Step 1，题库不同。","Read the counts first. Both sets are Step 1 in different banks."),[["AMBOSS","44 / 100",44],["NBME Free","56 / 87",64.4]]],
+    talk:[t("五分钟怎么分？","A five-minute talk"),t("横条按秒数绘制，结果页留出现场演算的时间。","Bars show seconds. Leave time for arithmetic on the results slide."),[t("提问","Question"),t("方法","Methods"),t("结果","Results"),t("局限","Limits"),t("讨论","Discussion")].map((name,i)=>[name,[35,50,90,70,55][i]+" s",[35,50,90,70,55][i]])],
+    nhanes:[t("从年龄合格到计算均值","From eligibility to the mean"),t("这 394 人里，有 304 人找不到体测行，另 90 人有行但没有 BMI。","Of the 394 without usable BMI, 304 lack exam rows and 90 lack the value."),[[t("达到年龄条件","Eligible"),"5,569",100],[t("有体测记录","Exam row"),"5,265",5265/5569*100],[t("有 BMI","BMI recorded"),"5,175",5175/5569*100]]]
+  };
+  if(id==="proposal")return `<figure class="pr-sketch"><figcaption>${t("先画出研究时间线","Map the study first")}</figcaption><div class="lesson-time"><span>${t("基线测验","Baseline")}</span><div><b>${t("甲 · AI 追问单","A · AI prompts")}</b><b>${t("乙 · 常规阅读单","B · Standard sheet")}</b></div><span>${t("第 7 天独立测验","Day 7 test")}</span></div><small>${t("两组各练习 20 分钟。第 7 天用同一套新题，均不使用 AI。","Both practise for 20 minutes and take the same new test without AI on day seven.")}</small></figure>`;
+  const [heading,note,rows]=data[id];
+  return `<figure class="pr-sketch"><figcaption>${heading}</figcaption>${rows.map(([label,val,width])=>`<div class="lesson-bar"><span>${label}</span><i><b style="width:${width}%"></b></i><strong>${val}</strong></div>`).join("")}<small>${note}</small></figure>`;
+}
+
+
 function renderTopicsIndex() {
   return `<div class="med-wrap topic-index">
     <header class="wf-head">
@@ -8791,6 +9051,7 @@ function renderTopicsIndex() {
       <h1>${t("互动专题","Interactive studies")}</h1>
       <p>${t("在模拟材料上试一试。筛选访谈记录、逐句核对交班稿，或调整预测模型的阈值。","Explore simulated materials. Filter interviews, review handover notes or change a prediction threshold.")}</p>
     </header>
+    ${beginHere()}
     <div class="topic-grid">${TOPIC_META.map(m => `<a class="topic-card" href="${topicHref(m.id)}">
       <img src="assets/${{"nhanes-description":"sample.svg",sbar:"handover.webp","lung-nodule-check":"cover-lung.webp"}[m.id]}" alt="" width="150" height="150">
       <div><span>${m.source}</span>
@@ -8837,7 +9098,7 @@ function topicSbarDemo() {
     <div class="topic-demo-head"><span>LIVE WALKTHROUGH · 02</span><b>${t("选一句交班原话，查看它在记录里的位置", "Select a sentence to see its SBAR section and handling")}</b></div>
     <div class="topic-sentence-panel"><div class="topic-sentence-tabs" role="group" aria-label="${t("交班原句", "Handover sentences")}">
       ${SBAR_DEMO_ROWS.map((r, i) => `<button type="button" data-sbar-index="${i}" aria-pressed="${i === 0}"><b>${String(i + 1).padStart(2, "0")} · ${r.part}</b><br>${lang === "en" ? r.en : r.zh}</button>`).join("")}
-    </div><div class="topic-sentence-detail" data-sbar-detail aria-live="polite"><dl><dt>${t("原句", "Original")}</dt><dd data-sbar-original>${SBAR_DEMO_ROWS[0].zh}</dd><dt>${t("类型", "Type")}</dt><dd data-sbar-type>${t("事实", "Fact")}</dd><dt>${t("归入", "SBAR")}</dt><dd data-sbar-part>S</dd><dt>${t("处理", "Handling")}</dt><dd data-sbar-action>${t("保留原句；补 NRS 4 分与评估时间。", "Keep the quote; add NRS 4 and the assessment time.")}</dd></dl></div></div>
+    </div><div class="topic-sentence-detail" data-sbar-detail aria-live="polite"><dl><dt>${t("原句", "Original")}</dt><dd data-sbar-original>${SBAR_DEMO_ROWS[0].zh}</dd><dt>${t("类型", "Type")}</dt><dd data-sbar-type>${t("事实", "Fact")}</dd><dt>${t("归入", "SBAR")}</dt><dd data-sbar-part>S</dd><dt>${t("处理", "Handling")}</dt><dd data-sbar-action>${t("保留自述。原话没有评分和评估时间，两项都待核实。", "Preserve the report. The score and assessment time are unknown.")}</dd></dl></div></div>
   </div>`;
 }
 
@@ -8856,6 +9117,7 @@ function topicLungDemo() {
       </div>
       <figcaption>${t("每个点代表一条模拟评分。分数达到虚线标出的阈值就判为阳性，空心点表示误判。","Each dot is a simulated score. Scores at or above the dashed cutoff are classified as positive. Open circles show errors.")}</figcaption>
     </figure>
+    <div class="threshold-readout" aria-live="polite"></div>
     <p class="topic-demo-status" data-lung-status role="status"></p>
     <div class="topic-matrix" aria-live="polite"><div data-lung-cell="tp"><b>—</b><span>TP</span></div><div data-lung-cell="fp"><b>—</b><span>FP</span></div><div data-lung-cell="fn"><b>—</b><span>FN</span></div><div data-lung-cell="tn"><b>—</b><span>TN</span></div></div>
     <div class="topic-demo-result" aria-live="polite"><div><small>${t("敏感度", "Sensitivity")}</small><b data-lung-sens>—</b></div><div><small>${t("特异度", "Specificity")}</small><b data-lung-spec>—</b></div><div><small>PPV</small><b data-lung-ppv>—</b></div></div>
@@ -8889,7 +9151,9 @@ function topicAcceptance(rows, stop) {
 function topicNhanesBody() {
   const model = nhanesModel();
   return `<section class="blk"><h2><i>01</i>${t("12 份访谈，9 份完整读数", "Live walkthrough: 12 → 10 → 9")}</h2>
+    ${caseScene("nhanes-description")}
     ${topicNhanesDemo()}
+    ${caseCheck("nhanes-description")}
     <p>${t("这份合成表先保留 12 条访谈记录，其中 2 条没有进入检查；进入检查的 10 条里又有 1 条两次血压都缺失。分母如果写成 12，会把没测血压的人也平均进去。", "The synthetic table starts with 12 interviewed records; 2 did not attend the examination, and 1 of the 10 examined records has both readings missing. Using 12 as the denominator averages people who were never measured.")}</p>
     <div class="topic-formula">${t("加权均值", "Weighted mean")} = Σ(wᵢ × x̄ᵢ) / Σwᵢ = <b>${model.weighted.toFixed(1)}</b> mmHg · ${t("未加权", "unweighted")} ${model.plain.toFixed(1)} mmHg</div>
     <p class="exnote">${t("权重是演示值。真实 NHANES 还要处理 strata、PSU 和设计自由度；这里只演示“分母、权重、复算”三件事，不声称代表美国人群。", "The weights are illustrative. Real NHANES also needs strata, PSUs, and design degrees of freedom; this only demonstrates denominator, weight, and recomputation, not a US population estimate.")}</p>
@@ -8909,7 +9173,9 @@ function topicNhanesBody() {
 
 function topicSbarBody() {
   return `<section class="blk"><h2><i>01</i>${t("哪些话还要再核实？", "Live walkthrough: classify sentences without inventing facts")}</h2>
+    ${caseScene("sbar")}
     ${topicSbarDemo()}
+    ${caseCheck("sbar")}
     <p>${t("读到“好像”时，回头找一找给药记录。等别人来核对的事项，在交班稿里要有明确的接手人。", "Turning a spoken handover into four sections is not reordering the original words. Each sentence must be marked as fact, plan, negative finding, or unknown; missing information belongs in the request, not in an invented fact.")}</p>
   </section>
   <section class="blk"><h2><i>02</i>${t("“没有”和“没写”", "Static reference: negation and missing information")}</h2>
@@ -8917,10 +9183,16 @@ function topicSbarBody() {
     <div><span>${t("缺失信息", "Missing information")}</span><b>${t("“好像早上给过药”", "“I think the morning dose was given”")}</b><p>${t("“好像”不能升级为事实。放到 Background 的待核实项，并在 Request 里明确请谁核对、何时回报。", "“I think” cannot become a fact. Put it under Background as unconfirmed, and ask who will check it and when in Request.")}</p></div></div>
   </section>
   <section class="blk"><h2><i>03</i>${t("把四段交班稿连起来读", "Static output: the four-part handover")}</h2>
-    <div class="topic-sbar"><div><b>S</b><p>${t("3 床，男，72 岁，术后第 2 天；主诉切口疼痛，NRS 4 分。", "Bed 3, man, 72, day 2 after surgery; reports incision pain, NRS 4.")}</p></div><div><b>B</b><p>${t("昨日 15:00 交接；夜间镇痛记录待核实，不能确认是否给药。", "Handed over at 15:00 yesterday; overnight analgesia record is unconfirmed, and administration cannot be confirmed.")}</p></div><div><b>A</b><p>${t("疼痛较昨日上升 2 分；敷料干燥；无发热。", "Pain is 2 points above yesterday; dressing dry; no fever.")}</p></div><div><b>R</b><p>${t("请夜班医生 22:00 前核对镇痛医嘱与给药记录，并在交班表回报；若疼痛继续上升，按病房流程处理。", "Ask the night doctor to check the analgesia order and administration record before 22:00 and report in the handover sheet; if pain continues to rise, follow the ward protocol.")}</p></div></div>
+    <div class="topic-sbar">${[
+      ["S",t("第 1 句 · 3 床自述还有疼痛。原话没有评分。","Line 1 · Bed 3 reports pain. No score given.")],
+      ["B",t("第 2 句 · 早上是否给过药待核实。","Line 2 · Morning administration unconfirmed.")],
+      ["A",t("第 3 句 · 口述为“没有发热”，没有提供测量值。","Line 3 · No fever reported, no measurement supplied.")],
+      ["R",t("第 4 句 · 请向带教老师核对记录，并确认夜间观察由谁负责、何时反馈。","Line 4 · Ask the supervisor to verify the record, night responsibility and reporting time.")]
+    ].map(([k,v])=>`<div><b>${k}</b><p>${v}</p></div>`).join("")}</div>
+    <p class="exnote">${t("这是一份待核对的课堂草稿。第 4 行是向带教老师提出的问题，原话没有给出答案。","This classroom draft awaits verification. The last line is a question for the supervisor, not an answer in the source.")}</p>
     ${topicTeachingPack(topicOf("sbar"))}
   </section>
-  ${topicAcceptance([[t("事实与推测分开", "Separate facts from assumptions"), t("“好像给过药”仍是待核实，不被改写成已发生事实。", "“I think the dose was given” remains unconfirmed, not a completed event.")], [t("否定句保留", "Keep negations"), t("“无发热”仍是 Assessment 的一部分，且注明来源。", "“No fever” remains in Assessment with its source stated.")], [t("请求可执行", "Make the request actionable"), t("Request 有明确对象、时间和回报方式；复述后能确认双方理解一致。", "The Request has an owner, time, and reporting route; repeat-back confirms shared understanding.")]], t("如果患者身份无法确认、关键病情变化缺失，或 Request 没有负责人和时间，先停止成稿并补齐；不要把不确定性写成确定事实。", "If patient identity cannot be confirmed, a critical change is missing, or the Request has no owner or time, stop and complete the handover; never turn uncertainty into a factual claim."))}`;
+  ${topicAcceptance([[t("事实与推测分开", "Separate facts from assumptions"), t("“好像给过药”仍是待核实，不被改写成已发生事实。", "“I think the dose was given” remains unconfirmed, not a completed event.")], [t("否定句保留", "Keep negations"), t("“无发热”仍是 Assessment 的一部分，且注明来源。", "“No fever” remains in Assessment with its source stated.")], [t("请求可执行", "Make the request actionable"), t("标清待确认的负责人、时间和反馈方式，得到答复后再复述确认。", "Identify missing responsibility, timing and feedback route, then confirm after clarification.")]], t("如果患者身份无法确认、关键病情变化缺失，或 Request 没有负责人和时间，先停止成稿并补齐；不要把不确定性写成确定事实。", "If patient identity cannot be confirmed, a critical change is missing, or the Request has no owner or time, stop and complete the handover; never turn uncertainty into a factual claim."))}`;
 }
 
 function topicLungBody() {
@@ -8933,7 +9205,9 @@ function topicLungBody() {
   };
   const counts = thresholds.map(th => [th, matrix(th)]);
   return `<section class="blk"><h2><i>01</i>${t("改变阈值，谁的分类变了？", "Live walkthrough: one set of scores, three thresholds")}</h2>
+    ${caseScene("lung-nodule-check")}
     ${topicLungDemo()}
+    ${caseCheck("lung-nodule-check")}
     <p>${t("分母分别是真实阳性 8 条、真实阴性 12 条。阈值提高后，敏感度下降、特异度上升，但 PPV 还取决于患病率；不能用一组 PPV 直接推到另一个场景。", "Denominators are 8 true positives and 12 true negatives. Raising the threshold lowers sensitivity and raises specificity, but PPV also depends on prevalence; do not transfer one PPV to another setting.")}</p>
     <details class="lh-pack"><summary>${t("展开静态核对表 · 不依赖交互", "Open the static check table · no interaction needed")}</summary><div class="res-table"><table><thead><tr><th>${t("阈值", "Threshold")}</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>${t("敏感度", "Sensitivity")}</th><th>${t("特异度", "Specificity")}</th><th>PPV</th></tr></thead><tbody>
     ${counts.map(([th, x]) => `<tr><td>${th.toFixed(2)}</td><td>${x.tp}</td><td>${x.fp}</td><td>${x.fn}</td><td>${x.tn}</td><td>${x.sens}</td><td>${x.spec}</td><td>${x.ppv}</td></tr>`).join("")}
@@ -9012,6 +9286,7 @@ function initTopicDemos() {
       demo.querySelector("[data-lung-sens]").textContent = pct(tp, tp + fn);
       demo.querySelector("[data-lung-spec]").textContent = pct(tn, tn + fp);
       demo.querySelector("[data-lung-ppv]").textContent = pct(tp, tp + fp);
+      demo.querySelector(".threshold-readout").textContent=t("跟踪两条参考阳性记录","Track two reference positives")+"  ·  "+[.58,.66].map(n=>n.toFixed(2)+" → "+(n>=th?t("真阳性","TP"):t("漏报","FN"))).join("　");
       const cut = demo.querySelector(".score-cut");
       cut.style.left = (th * 100) + "%";
       cut.querySelector("b").textContent = th.toFixed(2);
@@ -9071,13 +9346,13 @@ function renderTopic(slug) {
           ${readerProof([[t("适合谁读","Audience"),topicText(m.audience)],[t("数据性质","Data"),topicText(m.nature)],[t("核对内容","Checks"),topicText(m.output)]])}
         </details>
       </div>
+      <figure class="case-cover"><img alt="" src="assets/${{"nhanes-description":"sample.svg",sbar:"handover.webp","lung-nodule-check":"cover-lung.webp"}[slug]}"><figcaption>${slug==="nhanes-description"?t("12 份模拟记录","12 simulated records"):t("AI 绘制的教学插图","AI illustration")}</figcaption></figure>
     </header>
     ${readerJumpShell()}
     <div class="reader-layout">
       ${readerRailShell()}
       <div class="reader-flow">
-        ${aiExercise(slug, true)}
-        ${body}
+        ${body.replace("</section>",()=>"</section>"+aiExercise(slug,true))}
         ${topicEvidenceSection(m)}
         <section class="blk"><h2><i>06</i>${t("继续查证", "Explore further")}</h2>
           <div class="topic-links"><a href="${medHref(MED_ARTICLES[m.article])}"><b><span>${MED_ARTICLES[m.article].title}</span> →</b><span>${t("阅读相关文章", "Full article and seven sections")}</span></a><a href="#/toolkit?r=${m.template}"><b>${m.template.toUpperCase()} · <span>${TOOLKIT_RECIPES[recipeIndex(m.template)].title}</span> →</b><span>${m.id === "sbar" ? t("教学延伸 · 仅用于课后问卷分析", "Teaching extension · course questionnaires only") : t("复制代码与验收卡", "Code and acceptance card")}</span></a><a href="${topicSourceHref(m.source)}"><b>${t("资料总表里核对来源", "Check sources in the directory")} →</b><span>${m.source}</span></a></div>
@@ -9602,6 +9877,8 @@ function renderProject(c) {
     </aside>
     <div class="pr-body">
     <section class="pr-start"><h2>${t("开始之前","Before you start")}</h2>
+    ${researchFigure(id)}
+    <a class="case-sim" href="${studioHref(id==="nhanes"?"sample":"papers")}">${id==="nhanes"?t("先用 12 行模拟记录练习检查分母","Check a 12-row sample first"):t("先在模拟室核对论文里的数字","Try checking the paper’s numbers")} →</a>
     ${projectStart(c).map(v=>`<p>${esc(v)}</p>`).join("")}
     <div class="pr-links">${c.links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join("")}</div>
     <small>${id==="nhanes"?t("htm 是变量字典，XPT 是原始文件。真实分析需要联网取得两张表，模拟练习可离线运行。","htm files are codebooks. Download the two XPT files for the public analysis. The simulation works offline."):t("A 为已更正的期刊论文，B 只使用摘要，C 是 A 的更正声明。组会只讲 A。","A is the corrected article. B is abstract only. C corrects A. The talk covers A alone.")}</small></section>
@@ -9688,10 +9965,12 @@ function aiTip(id) {
 }
 function aiExercise(id, inline = false) {
   const [title,,,,bad,example,check,again] = aiText(id);
+  const caseKey=({"abstract":"papers","literature":"papers","journal-club":"papers","nhanes-bmi-sbp":"sample","systematic-review-forest":"papers","lung-nodule-validation":"score","sbar-handover":"notes","ai-note-errors":"notes",...STUDIO_TOPICS})[id];
   const copy = (what,label) => `<div class="ai-actions"><button type="button" data-ai-copy="${what}">${label}</button><span role="status"></span></div>`;
   return `<section id="sec-ai" class="ai-class${inline ? " blk" : ""}" data-ai-id="${id}">
     ${inline ? `<h2><i>AI</i>${esc(title)}</h2>` : ""}
     <div class="ai-note">${t("在学校允许使用的 AI 助手里开一个新对话，粘贴下面的提问。本站不调用模型，示例均为预写。","Open a new chat in an approved AI assistant and paste this prompt. This site uses prewritten examples and does not call a model.")} ${aiSafety()}</div>
+    ${caseKey&&!STUDIO_TOPICS[id]?`<a class="case-sim" href="${studioHref(caseKey)}">${t("先看同类场景 · 进入模拟室","Practise a related case in the simulator")} →</a>`:""}
     <div class="ai-pad">
       <div class="ai-modes" role="group" aria-label="${t("选择提问方式","Choose a prompt")}">
         ${[["full",t("完整提问","Full prompt")],["short",t("只说任务","Task only")],["template",t("换材料复用","Reusable template")]].map(([key,label]) => `<button type="button" data-ai-mode="${key}" aria-pressed="${key === 'full'}">${label}</button>`).join("")}
@@ -9747,17 +10026,16 @@ function renderAI(id) {
     ];
     return `<article class="ai-study">
       <h1>${intro}</h1>
-      <p class="ai-intro">${t("想完成一项作业，从下面四个项目选一个。每一步都有操作说明和核对办法。只想练一种技巧，可以继续往下找单项练习。","Choose a complete project for a guided assignment with checks at each step. Scroll down for short exercises on specific skills.")}</p>
-      ${projectMenu()}
-      <h2 class="pr-short">${t("单项练习","Short exercises")}</h2>
+      ${beginHere()}
       <div class="ai-note">${aiSafety()}</div>
-      ${groups.map(([heading,keys])=>`<section class="ai-group"><h2>${heading}</h2><div>${keys.map(key=>`<a href="#/ai/${key}"><span>${esc(aiText(key)[0])}</span><span aria-hidden="true">→</span></a>`).join("")}</div></section>`).join("")}
+      ${groups.map(([heading,keys],i)=>`${i===1?projectMenu():""}<section class="ai-group"><h2>${heading}</h2><div>${keys.map(key=>`<a href="#/ai/${key}"><span>${esc(aiText(key)[0])}</span><span aria-hidden="true">→</span></a>`).join("")}</div></section>`).join("")}
     </article>`;
   }
   const row = aiText(id);
   if (!row) return renderNotFound("ai/"+id);
   const article = MED_ARTICLES[id], topic = topicOf(id);
-  const next = AI_START[AI_START.indexOf(id)+1];
+  const startIndex=AI_START.indexOf(id);
+  const next = startIndex>=0 ? AI_START[startIndex+1] : null;
   const more = article ? [medHref(article),t("回到完整文章","Read the full article")] :
     topic ? [topicHref(id),t("进入互动专题","Open interactive study")] :
     next ? ["#/ai/"+next,t("下一练","Next")+" · "+aiText(next)[0]] : ["#/toolkit",t("浏览代码模板","Explore code templates")];
@@ -9799,6 +10077,11 @@ function crossIndex() {
   TOOLKIT_RECIPES.forEach((x, i) => add("recipe", x.title, `#/toolkit?r=${x.id}`, x.desc, `${x.id} · ${x.lang} · ${x.cat}`, `${x.output} ${x.needs}`));
   Object.entries(PUBLIC_COURSES).forEach(([k, c]) => add("course", c[0], `#/roadmap?tab=open&course=${k}`, c[3], `${c[1]} · ${c[2]}`, k));
   AGENT_LESSONS.forEach(x => add("lesson", x.title, `#/agents/${x.slug}`, x.intro, `${x.level} · Agent 课`, `${x.slug} ${x.scene}`));
+  add("studio",t("第一课 · 认识 AI Agent","First lesson · Meet AI agents"),"#/agent-guide",t("从一张历史插图学会看工具、权限和证据。","Learn tools, permissions and evidence through a historical drawing."),"Agent","入门 智能体 新手 tutorial");
+  STUDIO_KEYS.forEach((key,i)=>{
+    const c=studioCase(key);
+    add("studio",t(...STUDIO_NAMES[i])+" · "+c.title,studioHref(key),c.setting,t("科研模拟室","Simulator"),"Agent 模拟室 课堂 "+STUDIO_NAMES[i].join(" "));
+  });
   Object.keys(PROJECTS).forEach(id=>{
     const c=projectContent(id);
     add("project",c.title,"#/ai/"+id,c.lead,t("AI 完整项目","AI projects"),"AI 工作流程 workflow "+PROJECTS[id].head.flat().join(" ")+" "+c.steps.map(s=>s[0]).join(" "));
@@ -9814,7 +10097,7 @@ function crossIndex() {
   });
   return CROSS_INDEX_CACHE;
 }
-const SEARCH_TYPES = [["", "全部", "All"], ["project","AI 完整项目","AI projects"], ["ai","AI 实操","AI tutorials"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
+const SEARCH_TYPES = [["", "全部", "All"], ["studio","Agent 入门与模拟","Agent basics"], ["project","AI 完整项目","AI projects"], ["ai","AI 实操","AI tutorials"], ["article", "文章", "Articles"], ["topic", "专题", "Topics"], ["resource", "资源说明", "Resource notes"], ["source", "资料入口", "Source entries"], ["recipe", "模板", "Templates"], ["course", "课程", "Courses"], ["lesson", "Agent 课", "Agent lessons"]];
 const SEARCH_CHIPS = ["SBAR", "MIMIC-IV", "多重插补", "NHANES", "森林图", "Cronbach", "肺结节", "PRISMA", "数据泄漏", "问卷"];
 const SEARCH_CHIP_EN = {"多重插补":"Multiple imputation","森林图":"Forest plot","肺结节":"Lung nodule","数据泄漏":"Data leakage","问卷":"Questionnaire"};
 function chipLabel(w) { return lang === "en" ? (SEARCH_CHIP_EN[w] || w) : w; }
@@ -10714,13 +10997,8 @@ function wireSectionJumps() {
 }
 
 function renderAgentGuide() {
-  return `<article class="doc agent-guide-doc">
-    <div class="crumb"><a href="#/">首页</a><span>/</span><b>认识 AI Agent</b></div>
-    <h1>认识 AI Agent：先搞懂它怎么干活，再学具体操作</h1>
-    <div class="meta"><span class="chip tag">核心科普 · 操作前置</span><span class="chip">零基础必读</span><span class="chip">19 节 · 从机制到案例</span></div>
-    <p class="lede">很多人对 AI 的印象还停留在“打开网页对话框，问一个问题，它吐出一段话”。一旦用这种方式去整理几百例临床随访表、排查 Python 报错、或核对几十篇文献，立刻就会觉得“AI 经常一本正经地胡说八道”。原因往往不是模型不够聪明，而是<strong>你用“纯聊天工具”去干了需要“AI Agent（智能体）”才能干的活</strong>。这一页把 Agent 的底层逻辑、工具形态、派活公式和验收抓包方法一次讲透。</p>
-    <p>全文按五段推进：先分清形态，再看机制，然后划清使用边界，接着读三个构造完整的医学示例，最后按目标选路线。文中的调用记录、返回样例和病例都是说明用的构造，没有在真实系统运行，也不代表已验证的临床流程；每张对照表都写明它不能证明什么。需要更多外部课程时，去文末的<a href="#/agent-guide/sources">教程资料库（95 条）</a>。</p>
-
+  return `${firstAgent()}<details class="agent-reference"><summary>${t("展开进阶手册 · 19 节","Open the handbook · 19 sections")}</summary>
+    <article class="doc agent-guide-doc">
     <section class="blk"><h2><i>→</i>这一块怎么走：五段正文，四个去处</h2>
       <p>19 节按阅读目的分成五段，每段开头有分隔，读完一段能做什么写在表里。原文课程、官方文档与动手练习分在后面的四个地方，按需要跳过去，不必在这一页里找链接。</p>
       <div class="tbl-wrap"><table>
@@ -10745,30 +11023,19 @@ function renderAgentGuide() {
       </table></div>
     </section>
 
-    <section class="blk"><h2><i>01</i>为什么“会聊天”不等于“会用 AI”：Chat vs Agent</h2>
-      <p>打个比方：<strong>普通聊天 AI（Chat）</strong>像一位坐在电话那头的远程顾问，它看不到你桌上的病历表，也碰不到你的电脑，只能凭记忆给你出主意；而 <strong>AI Agent（智能体）</strong>是走进你实验室、坐到电脑前、手里拿着工具箱的科研助理，它能自己打开目录、看文件字节数、写脚本运行统计、看懂终端报错后改代码重跑，最后把产物文件与日志交给你。</p>
-      <p>比如你手上有三张表（临床基线表、CT 影像特征表、RNA 测序表），一共 360 位患者。如果你把前 30 行复制进网页聊天框让它算结局比例，它不仅看漏了后面 330 行，还会因为没有计算器而“心算”出错；而交给 Agent，它会先写一段 20 行的只读 Python 脚本扫描全部三张表，准确报出“哪些 ID 格式不对、哪几个样本是癌旁正常对照、真正交集剩多少人”。</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>对比维度</th><th>普通聊天窗口（Chat）</th><th>AI Agent（智能体）</th><th>固定自动化脚本 / 流水线</th></tr></thead>
-        <tbody>
-          <tr><td><strong>能不能看本地文件</strong></td><td>不能，全靠手动复制粘贴（长文易截断）</td><td>能直接读取指定目录的文件名、行数、表头与日志</td><td>只能读取代码里写死的固定路径</td></tr>
-          <tr><td><strong>数值与统计怎么算</strong></td><td>靠模型预测文本“心算”，样本一大必错</td><td>现场编写并运行 Python/R 脚本，结果由代码算出</td><td>完全确定性计算，每次重跑结果一致</td></tr>
-          <tr><td><strong>遇到报错或异常</strong></td><td>你得自己截图/复制报错再贴回去问</td><td>自己读取终端报错（如编码错、缺包）并尝试修正</td><td>直接崩溃退出，需要人工介入修改代码</td></tr>
-          <tr><td><strong>查文献与外部库</strong></td><td>极易凭记忆编造不存在的 PMID / DOI</td><td>可通过 API / MCP 工具拿回真实数据库记录再整理</td><td>按固定脚本定时拉取指定接口</td></tr>
-          <tr><td><strong>最适合什么场景</strong></td><td>润色英文句子、头脑风暴、解释医学概念</td><td>多表清洗审计、文献筛选台账、写代码与排错、批处理</td><td>口径完全冻结后的批量复现与夜间跑批</td></tr>
-        </tbody>
-      </table></div>
+    <section class="blk"><h2><i>01</i>${t("聊天、智能体和脚本怎样分工？","Chat, agents and scripts")}</h2>
+      <p>${t("要读懂一段课程摘要，可以把允许使用的内容交给对话助手解释。需要比较多份记录时，连接了工具的 Agent 可以按要求筛选、计算，发现缺项时停下询问。重复分析已经确定的表格，则可以把规则固定在脚本里。","Use a chat to explain a permitted excerpt. An agent with tools can compare records, calculate and ask about gaps. Encode stable rules in a script when repeating an analysis.")}</p>
+      <p>${t("先确认当前工具能读取什么、是否能运行代码、结果能否复查。看见对话窗口不能判断这些能力。拿到计算结果时，检查输入、过滤条件、运行日志和分母。","Check available inputs, code execution and verification options. The chat interface alone does not tell you what tools are available. Check inputs, filters, logs and denominators.")}</p>
     </section>
-
-    <section class="blk"><h2><i>02</i>Agent 内部是怎么干活的？（四步闭环 + 真实轨迹示例）</h2>
-      <p>不管表面界面长什么样，所有 AI Agent 接到任务后都在不断循环下面这四个步骤，直到满足你的结束条件或遇到权限阻断停下：</p>
+    <section class="blk"><h2><i>02</i>${t("一次任务怎样推进？","How a task proceeds")}</h2>
+      <p>${t("下面用四个动作拆开一个常见的工作过程。每次调用工具后，都要依据它实际返回的内容决定是否继续。","Here is one typical workflow. Use the returned evidence to decide whether to continue.")}</p>
       <div class="ag-loop">
         <div class="ag-loop-step"><small>STEP 01</small><b>理解目标与边界</b><p>读取你的任务书和项目规则，确认“读哪些文件、产出写到哪、哪些动作绝对禁止”。</p></div>
         <div class="ag-loop-step"><small>STEP 02</small><b>调用工具看现场</b><p>执行列目录、读表头、查接口或运行脚本，拿到计算机返回的客观反馈。</p></div>
         <div class="ag-loop-step"><small>STEP 03</small><b>观察报错并修正</b><p>发现中文乱码、主键没对齐或缺失异常时，调整脚本逻辑后重新验证。</p></div>
         <div class="ag-loop-step"><small>STEP 04</small><b>交付产物与证据</b><p>交出输出文件路径、关键样本漏斗、运行退出码及未核实项清单。</p></div>
       </div>
-      <p>下面是一次真实的 Agent 运行轨迹示意（以读取医院导出的合成随访表为例），你可以直观看到它如何“自己看报错并解决”：</p>
+      <p>${t("以下为模拟随访表的教学记录，展示怎样根据报错调整读取方式。","A fictional follow-up example illustrates how a read error can guide the next attempt.")}</p>
       <div class="codewrap">
         <div class="codebar"><span>Agent 执行轨迹示例（只读体检）</span></div>
         <pre class="code">[用户] 只读检查 data/hcc_sample.csv，报告行数、列名和 AFP 缺失数，不要修改原文件。
@@ -11166,7 +11433,7 @@ function renderAgentGuide() {
     </section>
 
     <section class="blk"><h2><i>19</i>接下来按哪条路继续学？</h2>
-      <p>读完这篇科普，你已经比大多数“只会把 AI 当聊天框”的使用者领先了一大步。接下来建议按你的当前需求进入对应板块：</p>
+      <p><a href="#/agent-lab">${t("在模拟室练一次","Try a simulation")} →</a>　<a href="#/ai">${t("开始练习和完整项目","Continue to exercises and projects")} →</a></p>
       <div class="cards">
         <a class="card" href="#/evidence"><div class="no">系统查阅 · 查找与写作</div><h3>循证与论文写作</h3><p>遇到具体动作（检索式、筛选记录、数字溯源、投稿与披露）时按问题类型查阅。</p><span class="start-action">打开主题 →</span></a>
         <a class="card" href="#/roadmap?tab=course"><div class="no">完整演示 · 11 节</div><h3>站内课程：一次任务怎么走完</h3><p>11 节把从读表、检索到并行核验的过程演示一遍，不要求跟着操作，也不用准备文件。</p><span class="start-action">打开学习页 →</span></a>
@@ -11174,7 +11441,7 @@ function renderAgentGuide() {
       </div>
       <p><a class="quiet-link" href="#/agent-guide/sources">Agent 教程资料库（95 条去重入口）→</a>　<a class="quiet-link" href="#/roadmap?tab=course">站内课程（11 节演示）→</a></p>
     </section>
-  </article>`;
+  </article></details>`;
 }
 const AGENT_SOURCE_GROUPS = [
   { k: "A", name: "零基础概念与成体系课程", note: "完全不懂 Agent 时先看这一段。官方课程只读正文和目录，不要求跟做测验。", items: [
@@ -13007,6 +13274,8 @@ const MED_HOME_THEME_DETAILS = {
   distill: ["科研协作复盘", "Research collaboration", "RESEARCH COLLABORATION", "泄漏、失误、报错与交付前检查；把踩过的坑变成可复用的验收项。", "Leakage, failure modes, errors, and pre-delivery checks turned into reusable acceptance tests."]
 };
 const MED_HOME_COMMANDS = [
+  ["01","认识 Agent","Meet agents","第一课 · 查一张图的出处","Verify an illustration","#/agent-guide","入门 基础 智能体"],
+  ["02","科研模拟室","Simulator","读论文、查数据、核对交班","Practise four cases","#/agent-lab","agent 模拟 科研"],
   ["AI","AI 实操","AI tutorials","复习、读论文、交班、写代码","Study, read, hand over and code","#/ai","练习 提示词 prompt"],
   ["01", "临床与人群研究", "Clinical & population", "病例、队列与人群数据", "Cases, cohorts, population data", "#/clinical", "clinical 临床 病例 队列"],
   ["02", "基础实验与组学", "Lab & omics", "样本、计数与差异表达", "Samples, counts, differential expression", "#/omics", "omics 组学 单细胞 转录组"],
@@ -13038,40 +13307,40 @@ function journalHome(lite = false) {
     `aria-label="${t("搜索全站","Search the site")}" placeholder="${t("搜文章、数据库、代码…","Articles, databases, code…")}"`;
   return `<div class="journal" id="top">
     <div class="j-utility">
-      <nav class="task-row">
-        <a href="${path}#/clinical">${tr("临床案例","Clinical cases")}</a>
-        <a href="${path}#/library">${tr("查找资料","Find sources")}</a>
-        <a href="${path}#/toolkit?r=r1">${tr("代码模板","Code templates")}</a>
-      </nav>
+      <div class="street-intro">${tr("从第一堂课到第一次组会","From a first lesson to journal club")}</div>
       <form id="med-home-search" role="search">
         <input type="search" name="q" inputmode="search" ${query}>
         <button type="submit">${tr("搜索","Search")} <span aria-hidden="true">↗</span></button>
       </form>
     </div>
-    <div class="ai-front">
+    <div class="ai-front lesson-front">
       <div>
         <h1>${tr("医学生的 AI 实操手册","A medical student’s guide to AI")}</h1>
-        <p>${tr("第一次用 AI，可以从读一段摘要开始。想做完一项作业，就跟着教程写综述、准备开题和组会，或用公开数据跑出第一张图。","Start with an abstract or follow a full project. Write a review, plan a study, present a paper or analyse public data.")}</p>
+        <p>${tr("从一幅神经细胞手稿开始，学会用 Agent 查证图注。再到模拟室练习读论文、核算数据，或整理一段交班记录。","Check a historic illustration with an agent, then practise reviewing a paper, analysing data or drafting a handover.")}</p>
         <nav class="ai-start">
-          <a href="${path}#/ai/abstract">${tr("第一课，和 AI 一起读摘要","Read an abstract with AI")} →</a>
-          <a href="${path}#/ai">${tr("完整项目","Full projects")} ↗</a>
+          <a href="${path}#/agent-guide">${tr("第一课 · 认识 AI Agent","First lesson · Meet AI agents")} →</a>
+          <a href="${path}#/agent-lab">${tr("试用科研模拟室","Try the simulator")} ↗</a>
         </nav>
       </div>
-      <a class="ai-proof" href="${path}#/ai/abstract">
-        <div>${tr("组会前，改一句 AI 写的结论","Journal club · Edit an AI draft")} <span>↗</span></div>
-        <p>${tr("模拟摘要　一次问卷调查中，运动较多组的睡眠评分为 78 分，较少组为 72 分。","Mock survey · Sleep scores averaged 78 for the more active group and 72 for the less active group.")}</p>
-        <div class="ai-mark">${tr("运动","Exercise ")}<del>${tr("让睡眠改善了","improved sleep by ")}</del>${tr(" 6 分。","six points.")}</div>
-        <div class="ai-fix">↳ ${tr("两组平均评分相差 6 分。","The group means differed by six points.")}</div>
-        <small>${tr("两组人的差异，能说明同一个人前后有变化吗？","Can a group comparison show change within a person?")}</small>
-      </a>
+      <figure class="anatomy">
+        <div class="plate-sheet" role="img" aria-label="Gray’s Anatomy · 728 / 726"><img src="assets/Gray728.png" alt="" width="500" height="348"><img src="assets/Gray726.png" alt="" width="700" height="405"></div>
+        <figcaption><label><input type="checkbox">${tr("切换到图 726","Show plate 726")}</label>
+          <span>Gray’s Anatomy · <a href="https://commons.wikimedia.org/wiki/File:Gray728.png" target="_blank" rel="noopener">728</a> / <a href="https://commons.wikimedia.org/wiki/File:Gray726.png" target="_blank" rel="noopener">726</a></span></figcaption>
+      </figure>
     </div>
+    <div class="j-heading lane-title"><h2>${tr("基础练习","Basic exercises")}</h2><a href="${path}#/ai">${tr("全部练习","All exercises")} →</a></div>
     <nav class="ai-tasks">
-      ${[["revision","用笔记出复习题","Make flashcards"],["sbar","整理模拟交班","Draft a handover"],["literature","写 PubMed 检索式","Search PubMed"],["journal-club","准备组会发言","Prepare a talk"],["code","检查 Python 代码","Check Python code"]].map(([id,zh,en])=>`<a href="${path}#/ai/${id}">${tr(zh,en)} <span aria-hidden="true">↗</span></a>`).join("")}
+      ${[["abstract","读一段摘要","Read an abstract"],["revision","用笔记出复习题","Make flashcards"],["sbar","整理模拟交班","Draft a handover"],["literature","写 PubMed 检索式","Search PubMed"],["journal-club","准备组会发言","Prepare a talk"],["code","检查 Python 代码","Check Python code"]].map(([id,zh,en])=>`<a href="${path}#/ai/${id}">${tr(zh,en)} <span aria-hidden="true">↗</span></a>`).join("")}
     </nav>
     ${projectMenu(lite)}
+    <nav class="task-row study-shortcuts">
+        <a href="${path}#/clinical">${tr("临床案例","Clinical cases")}</a>
+        <a href="${path}#/library">${tr("查找资料","Find sources")}</a>
+        <a href="${path}#/toolkit?r=r1">${tr("代码模板","Code templates")}</a>
+    </nav>
     <div class="j-spread" id="topics">
       <section class="j-stories">
-        <div class="j-heading"><h2>${tr("延伸阅读","Further reading")}</h2><a href="${path}#/topics">${tr("全部专题","All studies")} →</a></div>
+        <div class="j-heading"><h2>${tr("互动专题","Interactive cases")}</h2><a href="${path}#/topics">${tr("全部专题","All studies")} →</a></div>
         <a class="topic-card j-story" href="${path}#/topics/lung-nodule-check">
           <img src="assets/cover-lung.webp" width="1200" height="800" alt="">
           <div><span class="j-label">${tr("影像与预测模型","Imaging and prediction")}</span>
@@ -13507,10 +13776,9 @@ function renderLearnHub(tab) {
   return `<div class="learning lh">
     <div class="learning-intro">
       <h1>${t("学习中心","Learning centre")}</h1>
-      <p>${t("第一次用 AI？从一段模拟摘要开始，练习给出材料、限定回答和逐句核对。学会以后，再按任务选路线或进入 Agent 课程。","Start with a sample abstract. Practise giving context, setting constraints and checking claims. Then choose a learning path or explore the Agent lessons.")}</p>
-      <nav class="ai-next"><a href="#/ai/abstract">${t("跟着示例读摘要","Try an abstract")} →</a><a href="#/ai">${t("全部 AI 实操","All AI tutorials")} →</a></nav>
+      ${beginHere()}
     </div>
-    ${projectMenu()}
+    ${tab==="route"?projectMenu():""}
     <nav class="lh-tabs" aria-label="学习内容分类">
       ${tabs.map(([id, label, note, n]) => `<a class="lh-tab${tab === id ? " on" : ""}" href="#/roadmap?tab=${id}"${tab === id ? ' aria-current="page"' : ""}><b>${String(n).padStart(2, "0")}</b><span>${lang === "en" ? label[1] : label[0]}</span><small>${lang === "en" ? note[1] : note[0]}</small></a>`).join("")}
     </nav>
@@ -14772,9 +15040,9 @@ function initLab() {
 
 const NAV_I18N = {
   top: {
-    ai: ["AI 实操","AI tutorials"],
-    themes: ["医学主题", "Medical themes"], learn: ["学习中心", "Learn"], resources: ["资料与工具", "Resources & tools"], about: ["站点说明", "About"],
-    home: ["首页", "Home"], "agent-guide": ["认识 Agent", "AI & Agents"], work: ["七个环节", "Workflows"],
+    "agent-lab":["模拟室","Simulator"], ai: ["AI 实操","AI tutorials"],
+    topics:["互动专题","Topics"], themes: ["医学主题", "Medical themes"], learn: ["学习中心", "Learn"], resources: ["资料与工具", "Resources & tools"], about: ["站点说明", "About"],
+    home: ["首页", "Home"], "agent-guide": ["认识 Agent", "Meet agents"], work: ["七个环节", "Workflows"],
     ops: ["操作手册", "Handbook"], practice: ["成品样本", "Samples"], tasks: ["完整任务", "Tasks"],
     latest: ["全部推文", "All Posts"], distill: ["科研复盘", "Review"],
     clinical: ["临床与人群", "Clinical"], omics: ["基础与组学", "Lab & Omics"],
@@ -14783,9 +15051,9 @@ const NAV_I18N = {
     lab: ["数据审计", "Data Lab"], toolkit: ["数据库", "APIs"], library: ["资源总库", "Resources"], map: ["全部", "All"]
   },
   sb: {
-    ai: ["AI 实操","AI tutorials"],
+    "agent-lab":["模拟室","Simulator"], ai: ["AI 实操","AI tutorials"],
     home: ["首页", "Home"], latest: ["全部推文", "All Posts"],
-    "agent-guide": ["认识 Agent · 科普入门", "AI & Agents Intro"],
+    topics:["互动专题","Topics"], "agent-guide": ["认识 Agent · 科普入门", "AI & Agents Intro"],
     learn: ["统一学习中心", "Learning Center"],
     clinical: ["临床与人群研究", "Clinical & Population"], omics: ["基础实验与组学", "Lab & Omics"],
     imaging: ["影像与预测模型", "Imaging & Models"], evidence: ["循证与论文写作", "Evidence & Writing"],
@@ -14867,7 +15135,8 @@ function routeTitle(raw) {
   const mtk = TASKS.find(x => x.id === h);
   if (mtk) return mtk.title;
   if (/^agent-guide\/sources/.test(h)) return "Agent 教程资料库";
-  if (h === "agent-guide") return "认识 AI Agent";
+  if (h === "agent-guide") return t("认识 AI Agent","Meet AI agents");
+  if (h.startsWith("agent-lab")) return t("科研模拟室","Research simulator");
   if (h === "agents") return t("统一学习中心", "Learning Center");
   if (h === "agents/patterns") return "Agent 架构与实操场景";
   const mag = AGENT_LESSONS.find(x => h === "agents/" + x.slug);
@@ -15010,7 +15279,7 @@ function initMedReader() {
     const heading = section.querySelector("h2");
     return { section, title: heading ? clean(heading) : String(index + 1).padStart(2, "0") };
   });
-  const sectionLabel = i => items[0].section.id === "sec-ai" ? (i === 0 ? "AI" : String(i).padStart(2,"0")) : String(i+1).padStart(2,"0");
+  const sectionLabel = i => items[i].section.querySelector("h2 i")?.textContent || String(i+1).padStart(2,"0");
   const nav = root.querySelector("[data-reader-nav]");
   const jump = root.querySelector("[data-reader-jump]");
   if (nav) nav.innerHTML = items.map((item, index) => `<button type="button" data-reader-target="${item.section.id}"${index === 0 ? ' class="is-active"' : ""}><i>${sectionLabel(index)}</i><span>${item.title}</span></button>`).join("");
@@ -15406,6 +15675,7 @@ function render() {
   const mV2T = /^v2\/([\d.]+)$/.exec(h), mV2C = /^v2\/ch\/(\d+)$/.exec(h);
   const mAdv = /^adv\/(a\d+)$/.exec(h);
   const mLearn = /^roadmap(?:\?tab=(route|demo|course|open)(?:&course=([a-z0-9-]+))?)?$/i.exec(h);
+  const mStudio = /^agent-lab(?:\/(papers|sample|score|notes))?$/.exec(h);
   const mAI = /^ai(?:\/([a-z0-9-]+))?$/.exec(h);
   const mTopic = /^topics(?:\/([a-z0-9-]+))?$/.exec(h);
   const mSearch = /^search(?:\?([^#]*))?$/.exec(h);
@@ -15423,7 +15693,11 @@ function render() {
   const practicePage = h === "practice" || h === "results" || h === "practice/resources" || Boolean(scenario);
   if (resultSlug) { const hit = resultStory && MED_ARTICLES[resultStory.target]; location.replace(hit ? "#/" + hit.theme + "/" + hit.slug : "#/latest"); return; }
   if (/^cases(?:\/|$)/.test(h)) { location.replace("#/latest"); return; }
-  if (mAI) {
+  if (mStudio) {
+    html=renderStudio(mStudio[1]||"papers");
+    document.title=t("科研 Agent 模拟室","Research agent simulator")+" · "+t("医学 AI 分享站","Med AI Hub");
+  }
+  else if (mAI) {
     html = renderAI(mAI[1]);
     document.title = (projectContent(mAI[1])?.title || aiText(mAI[1])?.[0] || t("AI 实操","AI tutorials")) + " · " + t("医学 AI 分享站","Med AI Hub");
   }
@@ -15456,7 +15730,7 @@ function render() {
   else if (agentLesson) { html = renderAgentLesson(agentLesson); document.title = agentLesson.title + " · 医学 AI 分享站"; }
   else if (h === "work") { html = renderWorkIndex(); document.title = "七个环节 · 医学 AI 分享站"; }
   else if (/^agent-guide\/sources(?:\?|$)/.test(h)) { html = renderAgentSources(); document.title = "Agent 教程资料库 · 医学 AI 分享站"; }
-  else if (h === "agent-guide") { html = renderAgentGuide(); document.title = "认识 AI Agent · 医学 AI 分享站"; }
+  else if (h === "agent-guide") { html = renderAgentGuide(); document.title = t("认识 AI Agent · 医学 AI 分享站","Meet AI agents · Med AI Hub"); }
   else if (h === "agents/patterns") { html = renderAgentDeep(); document.title = "Agent 架构与实操场景 · 医学 AI 分享站"; }
   else if (h === "agents") { html = renderLearnHub("course"); document.title = "统一学习中心 · 医学 AI 分享站"; }
   else if (mWork) { const w = wfOf(mWork[1]); html = w ? renderWorkflow(w) : renderWorkIndex(); document.title = (w ? w.no + " " + w.name : "七个环节") + " · 医学 AI 分享站"; }
@@ -15472,7 +15746,7 @@ function render() {
   else if (!h) { showMedHome = true; html = renderHome(); document.title = t("医学 AI 分享站 · 医学生的 AI 实操手册", "Med AI Hub · A medical student’s guide to AI"); }
   else { notFound = true; html = renderNotFound(h); document.title = t("页面未找到", "Page not found") + " · " + t("医学 AI 分享站", "Med AI Hub"); }
   const curMedTheme = article ? article.theme : (mTheme ? mTheme.id : (agentTheme ? agentTheme.id : null));
-  const medPage = showMedHome || Boolean(mAI) || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
+  const medPage = showMedHome || Boolean(mStudio) || h==="agent-guide" || Boolean(mAI) || notFound || Boolean(libraryPath) || Boolean(curMedTheme) || Boolean(mTopic) || Boolean(mSearch);
   document.body.classList.toggle("med-page", medPage);
   document.body.classList.toggle("home-page", showMedHome);
   const frontPage = medPage || Boolean(mLearn) || h === "agent-guide" || /^agent-guide\/sources/.test(h) || h === "agents" || h === "agents/patterns" || h === "practice/resources" || (practicePage && !scenario) || /^lab(?:\/case\/\d+)?$/.test(h);
@@ -15540,14 +15814,14 @@ function render() {
   const isV2 = h === "v2" || Boolean(mV2C) || Boolean(mV2T);
   document.querySelectorAll(".sb-top a").forEach(a => {
     const k = a.dataset.nav;
-    a.classList.toggle("on", (k === "ai" && Boolean(mAI)) || (k === "home" && isHome) || (k === curMedTheme) || (k === "latest" && h === "latest") || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
+    a.classList.toggle("on", (k==="agent-guide" && h==="agent-guide") || (k==="agent-lab" && Boolean(mStudio)) || (k === "ai" && Boolean(mAI)) || (k==="topics" && Boolean(mTopic)) || (k === "home" && isHome) || (k === curMedTheme) || (k === "latest" && h === "latest") || (k === "map" && h === "map") || (k === "library" && Boolean(libraryPath) && !/^library\/sources/.test(h)) || (k === "med-sources" && /^library\/sources/.test(h)) || (k === "agent-sources" && /^agent-guide\/sources/.test(h)) || (k === "practice" && practicePage) || (k === "agent-guide" && h === "agent-guide") || (k === "agents" && (h === "agents" || agentLesson)) || (k === "distill" && h === "distill") || (k === "toolkit" && /^toolkit/.test(h)) || (k === "lab" && /^lab(?:\/case\/\d+)?$/.test(h)) || (k === "learn" && Boolean(mLearn)) || (k === "refs" && /^refs(?:\/\d+)?$/.test(h)) || (k === "tasks" && isTask) || (k === "ops" && isOps) || (k === "v2" && isV2) || (k === "adv" && (h === "adv" || !!mAdv)) || (k === "open" && h === "open"));
   });
   document.querySelectorAll(".sb-wf").forEach(a => {
     a.classList.toggle("on", a.dataset.nav === curMedTheme || a.getAttribute("href") === "#/" + h);
   });
   document.querySelectorAll(".top-nav a").forEach(a => {
     const k = a.dataset.topnav;
-    a.classList.toggle("on", (k === "ai" && Boolean(mAI)) || (k === "themes" && (Boolean(curMedTheme) || h === "map")) || (k === "learn" && (h === "roadmap" || Boolean(mLearn))) || (k === "resources" && (Boolean(libraryPath) || /^toolkit/.test(h))) || (k === "about" && h === "open"));
+    a.classList.toggle("on", (k==="agent-guide" && h==="agent-guide") || (k==="agent-lab" && Boolean(mStudio)) || (k === "ai" && Boolean(mAI)) || (k==="topics" && Boolean(mTopic)) || (k === "themes" && (Boolean(curMedTheme) || h === "map")) || (k === "learn" && (h === "roadmap" || Boolean(mLearn))) || (k === "resources" && (Boolean(libraryPath) || /^toolkit/.test(h))) || (k === "about" && h === "open"));
   });
   document.querySelectorAll("[data-lnk]").forEach(b => b.onclick = async () => { const isPublic = /^https?:$/.test(location.protocol); const value = isPublic ? location.href : (location.hash || "#/"); const ok = await copyText(value); flash(ok ? (isPublic ? "本页链接已复制" : "已复制站内路径；部署后可分享完整链接") : "复制失败，请手动复制站内路径"); });
   if (id) storeSet("medai.last", id);
@@ -15579,6 +15853,7 @@ function render() {
   initMedRedesign(showMedHome);
   initMedReader();
   initAI();
+  initStudio();
   initProject();
   initDocSemantics();
 }
@@ -15737,7 +16012,7 @@ $("#langBtn").onclick = async () => {
   render();
   if (window.ENI18N && typeof window.ENI18N.run === "function") window.ENI18N.run();
 };
-function isMobileNav() { return !!document.querySelector(".med-reader, .shelf-library, .ai-study") || !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
+function isMobileNav() { return !!document.querySelector(".med-reader, .shelf-library, .ai-study, .journal") || !!(window.matchMedia && window.matchMedia("(max-width:900px)").matches); }
 function syncMenu() {
   const sidebar = $("#sidebar");
   if (!sidebar) return;

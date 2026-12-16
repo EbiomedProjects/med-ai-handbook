@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T12:20:54.481Z",
+  "generatedAt": "2026-12-16T03:56:21.211Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2297667,
-    "gzip": 773011,
-    "kbGzip": 754.9
+    "raw": 2328147,
+    "gzip": 785639,
+    "kbGzip": 767.2
   },
   "counts": {
     "themes": 6,
@@ -14,7 +14,7 @@
     "courses": 9,
     "sources": 135,
     "library": 49,
-    "search": 308,
+    "search": 313,
     "projectScenes": 6
   },
   "termHits": [
@@ -202,9 +202,9 @@
       "detail": "[[\"P001\",[\"train\",\"validation\"]]]"
     },
     {
-      "name": "cross index has 308 rows",
+      "name": "cross index has 313 rows",
       "ok": true,
-      "detail": "308"
+      "detail": "313"
     },
     {
       "name": "ten acceptance terms all hit",
