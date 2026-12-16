@@ -196,7 +196,7 @@ for (const href of aiLinks) {
 }
 for (const id of ['nhanes-description','sbar','lung-nodule-check']) assert.equal(render('#/topics/'+id).document.querySelector('#sec-ai').dataset.aiId, id);
 app = render('#/search');
-assert.match(text(app), /313/);
+assert.match(text(app), /555/);
 assert.equal(app.document.querySelectorAll('.search-seed a').length, 10, 'ten seed terms');
 const terms = ['SBAR', 'MIMIC-IV', '多重插补', 'NHANES', '森林图', 'Cronbach', '肺结节', 'PRISMA', '数据泄漏', '问卷'];
 for (const term of terms) {
@@ -291,12 +291,12 @@ assert.equal(app.document.querySelectorAll('.src-reg').length, 135, '135 source 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const f of ['cases/sbar.html', 'cases/forest.html', 'toolkit/r21.html']) assert.ok(sitemap.includes(f), 'sitemap includes ' + f);
 const searchIndex = JSON.parse(fs.readFileSync(path.join(root, 'search-index.json'), 'utf8'));
-assert.equal(searchIndex.count, 313);
-assert.equal(searchIndex.items.length, 313);
+assert.equal(searchIndex.count, 555);
+assert.equal(searchIndex.items.length, 555);
 assert.ok(fs.existsSync(path.join(root, 'offline/manifest.json')), 'offline manifest');
 assert.ok(!/\$\{/.test(text(render('#/search?q=SBAR'))), 'no template placeholders leak');
 
-console.log('V2 OK: topics 3, search 313, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
+console.log('V2 OK: topics 3, search 555, articles 31, courses 9, resources 49/135, static pages 3, lite ' + (gz(index) / 1024).toFixed(1) + ' KB gzip');
 
 /* 7. All teaching routes must work independently, including linked practice pages. */
 {
@@ -352,4 +352,54 @@ console.log('V2 OK: topics 3, search 313, articles 31, courses 9, resources 49/1
     assert.equal(page.querySelectorAll('.walk-frame[hidden], .walk button').length, 0, file + ' must work without scripts');
   }
   console.log('Walkthroughs OK:', routes.length, 'pages,', drawings.size, 'figures,', count, 'walkthroughs,', steps, 'steps');
+}
+
+/* Teaching modules are editable separately but also shipped inline for offline use. */
+{
+  const ctx = setup().context;
+  const source = name => fs.readFileSync(path.join(root,'content',name),'utf8').trim();
+  for (const file of ['tasks.js','teaching.js']) assert.ok(html.includes(source(file)), file + ' needs a rebuild');
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(FIELD_NOTES)',ctx)), JSON.parse(source('article-notes.json')));
+  const tasks = vm.runInContext('FIELD_TASKS', ctx);
+  const routes = Array.from(tasks, task=>'#/field/'+task.id);
+  assert.equal(new Set(routes).size,6);
+  for (const doc of [render('#/').document,render('#/roadmap?tab=tasks').document,parseHTML(index.toString()).document]) {
+    const urls = [...doc.querySelectorAll('.field-list a')].map(a=>a.getAttribute('href').replace(/^app\.html/,''));
+    assert.deepEqual(urls,routes);
+  }
+  for (const task of tasks) {
+    const doc=render('#/field/'+task.id).document;
+    assert.equal(doc.querySelector('.top-nav .on').dataset.topnav,'learn');
+    assert.equal(doc.querySelectorAll('.field-record tbody tr').length,task.rows.length);
+    assert.equal(doc.querySelectorAll('[data-field-copy]').length,2);
+    for(const [i,check] of task.checks.entries()){
+      const box=doc.querySelector('[data-check="'+i+'"]');
+      assert.equal(box.querySelectorAll('button').length,check[1].length);
+      for(const [j,button] of [...box.querySelectorAll('button')].entries()){
+        button.click();
+        assert.equal(box.dataset.correct,String(j===check[2]));
+        assert.ok(box.querySelector('[role=status]').textContent.trim());
+        assert.equal(box.querySelectorAll('[aria-pressed=true]').length,1);
+      }
+    }
+    const report=vm.runInContext("fieldExport(FIELD_TASKS.find(t=>t.id==='"+task.id+"'))",ctx);
+    assert.ok(report.includes(doc.querySelector('.field-result').textContent));
+    for(const [href] of task.next) assert.ok(searchIndex.items.some(x=>x.href==='#/'+href),'Next route: '+href);
+  }
+  for(const [type,count] of Object.entries({field:6,advanced:26,playbook:6,database:109,agentSource:95})){
+    const links=searchIndex.items.filter(x=>x.type===type).map(x=>x.href);
+    assert.equal(new Set(links).size,count,type);
+    assert.equal(render('#/search?type='+type).document.querySelectorAll('.search-result').length,count);
+  }
+  const prompts=new Set();
+  for(const a of articles){
+    const page=render('#/'+a.theme+'/'+a.slug).document;
+    const ids=[...page.querySelectorAll('.reader-flow>.blk')].map(el=>el.id);
+    const sequence=ids.filter(id=>['sec-materials','sec-ai','sec-quality','sec-output','sec-sources'].includes(id));
+    assert.deepEqual(sequence,['sec-materials','sec-ai','sec-quality','sec-output','sec-sources'],a.slug);
+    prompts.add(page.querySelector('#sec-output .field-prompt p').textContent);
+    assert.ok(page.querySelector('#sec-output details p').textContent.length>12);
+  }
+  assert.equal(prompts.size,articles.length);
+  console.log('Task guide OK: 6 tasks, 31 article follow-ups, expanded search and lesson links');
 }

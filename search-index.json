@@ -1,6 +1,6 @@
 {
  "generatedAt": "2026-12-16",
- "count": 313,
+ "count": 555,
  "items": [
   {
    "type": "article",
@@ -9,7 +9,7 @@
    "summary": "文件清单与字段作用表、七步流转人数、构造描述表（700 人）、三幅图的编排与图注要求。",
    "meta": "场景 01 · 公共数据库横断面研究 · 横断面 · 复杂抽样 · 构造算例 · 约 12 分钟",
    "alias": "",
-   "extra": "nhanes-bmi-sbp 在一个公开人群调查里，成年人的 BMI 与体检收缩压如何共同变化。 选周期与文件 → 三表按参与者编号连接 → 定义血压均值与排除规则 → 复杂抽样描述与调整模型 → 读图与限定解释。"
+   "extra": "nhanes-bmi-sbp 在一个公开人群调查里，成年人的 BMI 与体检收缩压如何共同变化。 选周期与文件 → 三表按参与者编号连接 → 定义血压均值与排除规则 → 复杂抽样描述与调整模型 → 读图与限定解释。 重算合计行~Rebuild the total"
   },
   {
    "type": "article",
@@ -18,7 +18,7 @@
    "summary": "表关系、180→178→175→174→118→100 的流转、构造年龄组描述表、清洗日志与疑问清单。",
    "meta": "场景 02 · 电子病历回顾性队列 · 电子病历 · 三表关联 · 构造算例 · 约 13 分钟",
    "alias": "",
-   "extra": "ehr-index-creatinine 不同年龄住院者在入院早期的肌酐分布如何，分母该取哪些人。 三表主键核查 → 住院与检验关联 → 日期逻辑与索引住院 → 单位映射与 24 小时窗 → 左连接标缺失 → 描述分析。"
+   "extra": "ehr-index-creatinine 不同年龄住院者在入院早期的肌酐分布如何，分母该取哪些人。 三表主键核查 → 住院与检验关联 → 日期逻辑与索引住院 → 单位映射与 24 小时窗 → 左连接标缺失 → 描述分析。 把记录数还原为人数~Separate stays from people"
   },
   {
    "type": "article",
@@ -27,7 +27,7 @@
    "summary": "两张原始明细表、一张异常发现表、六行与三行的计数对比。",
    "meta": "完整小样例 A · 关联与异常 · 小样例 · 可逐行验算 · 构造数据 · 约 6 分钟",
    "alias": "",
-   "extra": "five-patients-three-tables 患者、住院、检验三张表关联时，哪些行会掉出去，哪些会悄悄变多。 核对三表主键 → 按住院编号关联检验 → 逐条解释异常 → 对比“按患者配对”与“按住院关联”的行数。"
+   "extra": "five-patients-three-tables 患者、住院、检验三张表关联时，哪些行会掉出去，哪些会悄悄变多。 核对三表主键 → 按住院编号关联检验 → 逐条解释异常 → 对比“按患者配对”与“按住院关联”的行数。 定位错配的检验~Locate false matches"
   },
   {
    "type": "article",
@@ -36,7 +36,7 @@
    "summary": "设计要素表、2,000→1,200 的筛选流程、时间区间片段、构造人年与粗发生率表。",
    "meta": "场景 03 · 新用药者随访 · 药物流行病学 · 竞争风险 · 构造算例 · 约 14 分钟",
    "alias": "",
-   "extra": "new-user-hospitalization 在共同适应证人群中，新开始 A 与新开始 B 后一年内首次全因住院的累积发生差多少。 定义资格与新用药 → 设共同起点 → 排入排 → 建随访区间 → 人年发生率与竞争风险 → 调整与稳健性。"
+   "extra": "new-user-hospitalization 在共同适应证人群中，新开始 A 与新开始 B 后一年内首次全因住院的累积发生差多少。 定义资格与新用药 → 设共同起点 → 排入排 → 建随访区间 → 人年发生率与竞争风险 → 调整与稳健性。 给发生率补上单位~Label the rate"
   },
   {
    "type": "article",
@@ -45,7 +45,7 @@
    "summary": "四类文件表、150→120 与 337/360 的流转、构造三时点均值表、三幅图安排。",
    "meta": "场景 04 · 两组平行随机试验 · 随机试验 · 重复测量 · 构造算例 · 约 13 分钟",
    "alias": "",
-   "extra": "rehab-trial-repeated-measures 结构化随访能否改善 12 周步行能力，重复测量与缺失该怎么处理。 预设主要结局与时点 → 随机与盲法安排 → 访视长表与缺失原因 → 基线调整模型 → 轨迹与效应图。"
+   "extra": "rehab-trial-repeated-measures 结构化随访能否改善 12 周步行能力，重复测量与缺失该怎么处理。 预设主要结局与时点 → 随机与盲法安排 → 访视长表与缺失原因 → 基线调整模型 → 轨迹与效应图。 给第 12 周图加脚注~Footnote week 12"
   },
   {
    "type": "article",
@@ -54,7 +54,7 @@
    "summary": "跨中心映射表、原始值追溯、例外清单、每一步患者数。",
    "meta": "补充专题 06 · 字段映射 · 多中心 · 字段映射 · 方法专题 · 约 7 分钟",
    "alias": "",
-   "extra": "multicentre-baseline-creatinine 三个中心都提供 baseline_creatinine，能不能直接合成一列。 逐中心收集字段定义 → 比对采样窗口、单位、方法、缺失编码 → 建立统一研究定义 → 记录可映射/需转换/不可比 → 汇总损耗。"
+   "extra": "multicentre-baseline-creatinine 三个中心都提供 baseline_creatinine，能不能直接合成一列。 逐中心收集字段定义 → 比对采样窗口、单位、方法、缺失编码 → 建立统一研究定义 → 记录可映射/需转换/不可比 → 汇总损耗。 写一封字段确认邮件~Draft a field query"
   },
   {
    "type": "article",
@@ -63,7 +63,7 @@
    "summary": "四类材料表、六个生物重复的层级、分割与汇总规则、ΔΔCq 算例与散点图安排。",
    "meta": "场景 09 · 基础实验数据整理 · 湿实验 · 图像分割 · qPCR · 构造算例",
    "alias": "",
-   "extra": "microscopy-qpcr 处理组与对照组相比，细胞表型和目标转录本有没有变化，独立重复是谁。 设计重复层级 → 原图与仪器导出归档 → 盲法编号与分割参数 → 面积汇总到孔与批次 → qPCR 质控与 ΔΔCq → 三类图。"
+   "extra": "microscopy-qpcr 处理组与对照组相比，细胞表型和目标转录本有没有变化，独立重复是谁。 设计重复层级 → 原图与仪器导出归档 → 盲法编号与分割参数 → 面积汇总到孔与批次 → qPCR 质控与 ΔΔCq → 三类图。 把重复数写进图注~Document replicates"
   },
   {
    "type": "article",
@@ -72,7 +72,7 @@
    "summary": "两个获取起点、六项核查、配对设计代码骨架、四行倍数变化算例、五幅图的证据线。",
    "meta": "场景 06 · bulk RNA-seq · 转录组 · 配对设计 · 构造算例 · 约 13 分钟",
    "alias": "",
-   "extra": "bulk-rnaseq-dex 在考虑细胞系差异后，药物处理相对于未处理的基因表达变化是什么。 确认独立重复 → 计数与元数据对齐 → 过滤与质控 → 设计矩阵 → 差异检验 → 富集与图表。"
+   "extra": "bulk-rnaseq-dex 在考虑细胞系差异后，药物处理相对于未处理的基因表达变化是什么。 确认独立重复 → 计数与元数据对齐 → 过滤与质控 → 设计矩阵 → 差异检验 → 富集与图表。 核对倍数与对数~Compare ratios and logs"
   },
   {
    "type": "article",
@@ -81,7 +81,7 @@
    "summary": "四层映射表、10,000→8,200 的质控流转、六名供者的比例算例、两种汇总口径的差别。",
    "meta": "场景 07 · 多样本单细胞 · 单细胞 · 供者层级 · 构造算例 · 约 13 分钟",
    "alias": "",
-   "extra": "scrna-donor-level 疾病组与对照组的外周免疫细胞组成和细胞内表达状态是否不同，重复是谁。 建立供者—样本—细胞映射 → 逐样本质控 → 聚类与注释 → 组成分析或 pseudobulk → 供者层图表。"
+   "extra": "scrna-donor-level 疾病组与对照组的外周免疫细胞组成和细胞内表达状态是否不同，重复是谁。 建立供者—样本—细胞映射 → 逐样本质控 → 聚类与注释 → 组成分析或 pseudobulk → 供者层图表。 解释同一张表里的两个比例~Explain two proportions"
   },
   {
    "type": "article",
@@ -90,7 +90,7 @@
    "summary": "数据库记录对照表的字段清单、分类分歧的处理方式、不能从记录直接推出的结论。",
    "meta": "补充专题 11 · 变异解读边界 · 变异解读 · 数据库记录 · 方法专题 · 约 6 分钟",
    "alias": "",
-   "extra": "clinvar-record-vs-patient 公开数据库里一个变异有多条分类，能不能把其中一条写成某位患者的诊断。 锁定变异与转录本 → 查分类、提交方、日期与证据 → 标出提交间冲突 → 交遗传专业人员结合个体情况解释。"
+   "extra": "clinvar-record-vs-patient 公开数据库里一个变异有多条分类，能不能把其中一条写成某位患者的诊断。 锁定变异与转录本 → 查分类、提交方、日期与证据 → 标出提交间冲突 → 交遗传专业人员结合个体情况解释。 保留记录分歧~Preserve disagreement"
   },
   {
    "type": "article",
@@ -99,7 +99,7 @@
    "summary": "目标定义对照、变量可得性清单、划分检查项、泄漏自查表。",
    "meta": "方法说明 · 建模前的三个决定 · 方法说明 · 标签泄漏 · 患者划分 · 约 10 分钟",
    "alias": "",
-   "extra": "prediction-target-and-timing 要预测的到底是什么，预测发生在哪个时点，训练与测试按什么单位分开。 写清标签来源与用途 → 列出每个变量的可得时点 → 按患者划分并冻结 → 在训练集内完成预处理与调参 → 只评估一次锁定测试集。"
+   "extra": "prediction-target-and-timing 要预测的到底是什么，预测发生在哪个时点，训练与测试按什么单位分开。 写清标签来源与用途 → 列出每个变量的可得时点 → 按患者划分并冻结 → 在训练集内完成预处理与调参 → 只评估一次锁定测试集。 查出时间穿越~Detect future information"
   },
   {
    "type": "article",
@@ -108,7 +108,7 @@
    "summary": "五层标识表、240→200 的纳入流程、120/40/40 划分、构造混淆矩阵与五项指标、五幅图安排。",
    "meta": "场景 08 · 影像与模型验证 · 医学影像 · 患者划分 · 构造算例 · 约 14 分钟",
    "alias": "",
-   "extra": "lung-nodule-validation 怎样区分专家高怀疑与低怀疑评级的结节，并说明这个模型能用到哪。 定标签来源 → 集合下载与文件层级 → 影像与标签两条清洗线 → 按患者划分 → 锁定测试集评估 → 报告适用边界。"
+   "extra": "lung-nodule-validation 怎样区分专家高怀疑与低怀疑评级的结节，并说明这个模型能用到哪。 定标签来源 → 集合下载与文件层级 → 影像与标签两条清洗线 → 按患者划分 → 锁定测试集评估 → 报告适用边界。 拆开两个分母~Separate two denominators"
   },
   {
    "type": "article",
@@ -117,7 +117,7 @@
    "summary": "检索流转 240→6 篇报告/4 项研究、提取字段表、RR 0.647（近似区间 0.500–0.839）的算例、森林图与 PRISMA 图安排。",
    "meta": "场景 05 · 系统评价与 Meta 分析 · 系统评价 · 合并算例 · 构造研究 · 约 15 分钟",
    "alias": "森林图 forest plot",
-   "extra": "systematic-review-forest 出院后结构化随访能否减少再入院，四项研究能不能合并，合并出来的数字是什么。 写方案 → 逐库检索并留日志 → 去重与双人筛选 → 提取与偏倚评价 → 合并算例 → 森林图与解释。"
+   "extra": "systematic-review-forest 出院后结构化随访能否减少再入院，四项研究能不能合并，合并出来的数字是什么。 写方案 → 逐库检索并留日志 → 去重与双人筛选 → 提取与偏倚评价 → 合并算例 → 森林图与解释。 写一条森林图图注~Caption the forest plot"
   },
   {
    "type": "article",
@@ -126,7 +126,7 @@
    "summary": "论文—注册方案对照表（字段、来源位置、日期、差异、待确认问题）。",
    "meta": "补充专题 03 · 证据解读 · 证据解读 · 试验注册 · 方法专题 · 约 7 分钟",
    "alias": "",
-   "extra": "paper-versus-registration 论文报告的主要结局和分析时间点，是否与试验登记记录一致。 记录 DOI 与注册号 → 找到登记的实际记录与版本 → 对照目的、对象、干预、主要结局与测量时点 → 标日期与变更 → 只写观察到的事实。"
+   "extra": "paper-versus-registration 论文报告的主要结局和分析时间点，是否与试验登记记录一致。 记录 DOI 与注册号 → 找到登记的实际记录与版本 → 对照目的、对象、干预、主要结局与测量时点 → 标日期与变更 → 只写观察到的事实。 设计差异记录表~Log discrepancies"
   },
   {
    "type": "article",
@@ -135,7 +135,7 @@
    "summary": "数字追溯表、差异清单、复算记录、待作者确认事项。",
    "meta": "补充专题 05 · 写作与投稿 · 写作 · 数字闭合 · 方法专题 · 约 6 分钟",
    "alias": "",
-   "extra": "one-number-through-paper 返修后主文、摘要和图中的样本量与效应估计不一致，先查什么。 列出关键值与版本 → 独立复算可复算项 → 对照每处出现位置 → 解释口径差异 → 更新后再核对。"
+   "extra": "one-number-through-paper 返修后主文、摘要和图中的样本量与效应估计不一致，先查什么。 列出关键值与版本 → 独立复算可复算项 → 对照每处出现位置 → 解释口径差异 → 更新后再核对。 交给作者的核对单~Query the author"
   },
   {
    "type": "article",
@@ -144,7 +144,7 @@
    "summary": "政策核对表、允许/禁止/待确认的资料清单、通用审稿问题框架。",
    "meta": "补充专题 07 · 审稿与保密 · 审稿 · 保密 · 方法专题 · 约 6 分钟",
    "alias": "",
-   "extra": "peer-review-confidentiality 收到一份未发表稿件，能不能让在线工具生成审稿摘要。 查期刊与机构政策 → 确认工具的数据处理条款 → 未获许可则改用不上传稿件的方式 → 独立形成判断 → 记录使用。"
+   "extra": "peer-review-confidentiality 收到一份未发表稿件，能不能让在线工具生成审稿摘要。 查期刊与机构政策 → 确认工具的数据处理条款 → 未获许可则改用不上传稿件的方式 → 独立形成判断 → 记录使用。 在空白对话中提问~Ask without a manuscript"
   },
   {
    "type": "article",
@@ -153,7 +153,7 @@
    "summary": "五类文件表、120→100→92/84/12 的参与流转、反向计分算例、构造前后测表、联合展示表。",
    "meta": "场景 10 · 医学教育研究 · 医学教育 · 问卷与访谈 · 构造算例 · 约 13 分钟",
    "alias": "",
-   "extra": "course-evaluation 一门临床证据解读课程，学生的知识、感受与实施体验分别怎样，能说到哪一步。 分开三类结局 → 两班设计与其限制 → 五类文件与关联规则 → 计分与缺失 → 前后测与访谈联合展示。"
+   "extra": "course-evaluation 一门临床证据解读课程，学生的知识、感受与实施体验分别怎样，能说到哪一步。 分开三类结局 → 两班设计与其限制 → 五类文件与关联规则 → 计分与缺失 → 前后测与访谈联合展示。 把前后测写成组会口播~Present paired results"
   },
   {
    "type": "article",
@@ -162,7 +162,7 @@
    "summary": "四段交班稿、原文定位表、未确认事项清单。",
    "meta": "补充专题 01 · 病例与交班 · 交班 · SBAR · 虚构案例 · 约 7 分钟",
    "alias": "",
-   "extra": "sbar-handover 面对一份混杂着既往史、正常指标、变更医嘱和未核实信息的记录，怎样交出一个能接着干的班。 按时间梳理来源 → 分现状、背景、评估、请求 → 把未提供的药物、过敏、生命体征列为缺口 → 拟定要确认的问题。"
+   "extra": "sbar-handover 面对一份混杂着既往史、正常指标、变更医嘱和未核实信息的记录，怎样交出一个能接着干的班。 按时间梳理来源 → 分现状、背景、评估、请求 → 把未提供的药物、过敏、生命体征列为缺口 → 拟定要确认的问题。 写交班末尾的核对请求~Close with a request"
   },
   {
    "type": "article",
@@ -171,7 +171,7 @@
    "summary": "五行结构化表、每条信息的时间与类型、不能推出的结论。",
    "meta": "完整小样例 B · 结构化 · 小样例 · 结构化 · 构造数据 · 约 4 分钟",
    "alias": "",
-   "extra": "record-fact-plan-unknown 一段门诊记录里，哪些是已发生的事实，哪些只是计划，哪些根本没写。 逐句标注时间、主语与信息来源 → 区分自述、计划、未知 → 生成结构化表 → 保留原文定位。"
+   "extra": "record-fact-plan-unknown 一段门诊记录里，哪些是已发生的事实，哪些只是计划，哪些根本没写。 逐句标注时间、主语与信息来源 → 区分自述、计划、未知 → 生成结构化表 → 保留原文定位。 给时间线保留空格~Leave unknowns open"
   },
   {
    "type": "article",
@@ -180,7 +180,7 @@
    "summary": "原文—字段—证据—错误类型表、人工修订稿、复核优先级。",
    "meta": "补充专题 04 · 记录核对 · 临床记录 · 错误分类 · 虚构案例 · 约 8 分钟",
    "alias": "",
-   "extra": "ai-note-errors 系统生成的病历草稿，怎样逐项定位错在哪里，而不是只看“读起来顺”。 人工建参考事实清单 → 逐项定位原句 → 标注遗漏、多写、时间错误、归属错误、剂量与否定词错误 → 按严重度定复核流程。"
+   "extra": "ai-note-errors 系统生成的病历草稿，怎样逐项定位错在哪里，而不是只看“读起来顺”。 人工建参考事实清单 → 逐项定位原句 → 标注遗漏、多写、时间错误、归属错误、剂量与否定词错误 → 按严重度定复核流程。 按对话轮次返修~Trace a correction"
   },
   {
    "type": "article",
@@ -189,7 +189,7 @@
    "summary": "原文/改写/审校三栏表、回述问题、版本记录。",
    "meta": "补充专题 02 · 患者材料 · 患教 · 健康素养 · 方法专题 · 约 7 分钟",
    "alias": "",
-   "extra": "patient-education-rewrite 面向低健康素养读者改写已审核的检查准备材料，怎样做到更简单但不丢信息。 划出必须知道的内容 → 逐句对应改写 → 按条件核对 → 设计回述问题 → 请专业人员和目标读者复核。"
+   "extra": "patient-education-rewrite 面向低健康素养读者改写已审核的检查准备材料，怎样做到更简单但不丢信息。 划出必须知道的内容 → 逐句对应改写 → 按条件核对 → 设计回述问题 → 请专业人员和目标读者复核。 把地点和物品说清楚~Retain location and items"
   },
   {
    "type": "article",
@@ -198,7 +198,7 @@
    "summary": "三阶段清单、差异表（药物 A、B）、需确认事项、来源记录。",
    "meta": "补充专题 08 · 完整小样例 D · 用药核对 · 构造案例 · 约 5 分钟",
    "alias": "",
-   "extra": "medication-differences 比较虚构患者入院前、住院期间和出院时三份药物记录，差异能说明什么。 三阶段列药名、剂量、途径、频率、起止 → 标不一致、缺失、待确认 → 记来源与时间 → 交临床人员审阅。"
+   "extra": "medication-differences 比较虚构患者入院前、住院期间和出院时三份药物记录，差异能说明什么。 三阶段列药名、剂量、途径、频率、起止 → 标不一致、缺失、待确认 → 记来源与时间 → 交临床人员审阅。 逐项保留来源~Keep list provenance"
   },
   {
    "type": "article",
@@ -207,7 +207,7 @@
    "summary": "功能与照护需求表、来源时间线、待核问题清单。",
    "meta": "补充专题 09 · 照护沟通 · 老年照护 · 功能评估 · 虚构案例 · 约 7 分钟",
    "alias": "",
-   "extra": "older-adult-function 交班只记疾病名称，会漏掉哪些决定照护安排的信息。 区分本人陈述、照护者补充与客观评估 → 按日期整理活动能力、用药、认知沟通与环境 → 标缺失 → 生成待核问题。"
+   "extra": "older-adult-function 交班只记疾病名称，会漏掉哪些决定照护安排的信息。 区分本人陈述、照护者补充与客观评估 → 按日期整理活动能力、用药、认知沟通与环境 → 标缺失 → 生成待核问题。 分开意愿与现状~Separate goals and status"
   },
   {
    "type": "article",
@@ -216,7 +216,7 @@
    "summary": "目标—测量—干预—随访四栏表、信息缺口、专业人员决定实际计划。",
    "meta": "补充专题 10 · 康复记录 · 康复 · 记录类型 · 虚构案例 · 约 6 分钟",
    "alias": "",
-   "extra": "rehab-goals-measures AI 把患者自述目标写成已经完成的功能改善，怎样纠正这类混写。 给每条记录标类型（目标/测量/计划/实际完成）→ 写日期、量表名与来源 → 缺基线或随访不算改善。"
+   "extra": "rehab-goals-measures AI 把患者自述目标写成已经完成的功能改善，怎样纠正这类混写。 给每条记录标类型（目标/测量/计划/实际完成）→ 写日期、量表名与来源 → 缺基线或随访不算改善。 让目标和观察并列~Compare goals and observations"
   },
   {
    "type": "article",
@@ -225,7 +225,7 @@
    "summary": "模拟对话、沟通观察记录、教师反馈、知识来源。",
    "meta": "补充专题 12 · 沟通教学 · 沟通教学 · 转介边界 · 虚构脚本 · 约 6 分钟",
    "alias": "",
-   "extra": "mental-health-communication 用虚构角色练习倾听、澄清与转介，边界在哪里。 教师定义角色与目标 → 设定服务场景与转介边界 → 模型按虚构角色回应 → 教师核对评判性语言、无依据诊断与越权建议。"
+   "extra": "mental-health-communication 用虚构角色练习倾听、澄清与转介，边界在哪里。 教师定义角色与目标 → 设定服务场景与转介边界 → 模型按虚构角色回应 → 教师核对评判性语言、无依据诊断与越权建议。 改掉无依据的保证~Remove unsupported reassurance"
   },
   {
    "type": "article",
@@ -234,7 +234,7 @@
    "summary": "一张版本对照表、一条可复跑的验证流程、三句能对外的结论与三句不能说的话。",
    "meta": "复盘 01 · 预测模型项目 · 预测模型 · 数据泄漏 · 构造复盘 · 约 14 分钟",
    "alias": "数据泄漏 数据泄露 data leakage",
-   "extra": "prediction-project-postmortem 同一个项目，为什么先报 0.91、后来只剩 0.63；差额里有多少来自泄漏，多少来自评估口径。 还原划分与预处理顺序 → 核对患者重叠与事件数 → 重跑嵌套验证 → 比较校准与区间 → 写清适用边界。"
+   "extra": "prediction-project-postmortem 同一个项目，为什么先报 0.91、后来只剩 0.63；差额里有多少来自泄漏，多少来自评估口径。 还原划分与预处理顺序 → 核对患者重叠与事件数 → 重跑嵌套验证 → 比较校准与区间 → 写清适用边界。 给三个版本写旁注~Annotate three runs"
   },
   {
    "type": "article",
@@ -243,7 +243,7 @@
    "summary": "一张 12 项审计表、一份抽样记录、一条分歧升级路径，以及可对外说明的审计边界。",
    "meta": "复盘 02 · 审计分工 · 审计 · 分工 · 构造示例 · 约 13 分钟",
    "alias": "",
-   "extra": "audit-into-checklist 一个人能看出问题，换一个人就漏；怎样把“会看”拆成角色、证据和签核动作。 列出失败类型 → 为每类定义证据 → 分配初检与复核 → 设抽样比例 → 记录分歧与关闭条件。"
+   "extra": "audit-into-checklist 一个人能看出问题，换一个人就漏；怎样把“会看”拆成角色、证据和签核动作。 列出失败类型 → 为每类定义证据 → 分配初检与复核 → 设抽样比例 → 记录分歧与关闭条件。 给未关闭项留位置~Track open items"
   },
   {
    "type": "article",
@@ -252,7 +252,7 @@
    "summary": "一张环境对照表、一条最小验证命令、一段可交给别人的启动脚本。",
    "meta": "复盘 03 · 环境与路径 · 环境 · 解释器 · 构造排错 · 约 12 分钟",
    "alias": "",
-   "extra": "environment-and-path 包明明装好了，运行时还是 ModuleNotFoundError；怎样一次定位到解释器、环境与路径。 记录安装与运行的解释器 → 比对 sys.executable 与 PATH → 做最小导入测试 → 固定绝对路径 → 留下可复跑命令。"
+   "extra": "environment-and-path 包明明装好了，运行时还是 ModuleNotFoundError；怎样一次定位到解释器、环境与路径。 记录安装与运行的解释器 → 比对 sys.executable 与 PATH → 做最小导入测试 → 固定绝对路径 → 留下可复跑命令。 核对安装与运行位置~Compare runtimes"
   },
   {
    "type": "article",
@@ -261,7 +261,7 @@
    "summary": "一份运行状态页、一条断点命令、一份“哪些能复用、哪些必须重算”的清单。",
    "meta": "复盘 04 · 长任务与状态 · 长任务 · 日志 · 构造复盘 · 约 13 分钟",
    "alias": "",
-   "extra": "long-task-recovery 流水线跑到第 6 步失败，日志只有最后一行；怎样找到断点、保住已完成产物、只补失败段。 先看退出码与最后成功节点 → 核对产物完整性 → 写状态文件 → 从断点续跑 → 用幂等检查防止重复写入。"
+   "extra": "long-task-recovery 流水线跑到第 6 步失败，日志只有最后一行；怎样找到断点、保住已完成产物、只补失败段。 先看退出码与最后成功节点 → 核对产物完整性 → 写状态文件 → 从断点续跑 → 用幂等检查防止重复写入。 画出必须重跑的边界~Decide where to resume"
   },
   {
    "type": "article",
@@ -270,7 +270,7 @@
    "summary": "一张版本矩阵、一份图表核对表、一条“从数据到图”的重跑命令。",
    "meta": "复盘 05 · 图表与版本 · 图表 · 版本 · 构造复盘 · 约 12 分钟",
    "alias": "",
-   "extra": "figure-version-lock 数据已到 v4，图还是 v2；怎样让图、脚本、结果表和正文引用对得上。 给数据与脚本打版本 → 重跑出图 → 核对图中数字与结果表 → 检查尺寸与字体 → 锁定交付目录。"
+   "extra": "figure-version-lock 数据已到 v4，图还是 v2；怎样让图、脚本、结果表和正文引用对得上。 给数据与脚本打版本 → 重跑出图 → 核对图中数字与结果表 → 检查尺寸与字体 → 锁定交付目录。 拒绝只修改图注~Recreate the figure"
   },
   {
    "type": "article",
@@ -279,7 +279,7 @@
    "summary": "一页状态说明、一张目录地图、一份未决清单，以及一次 30 分钟接手演练。",
    "meta": "复盘 06 · 交接与记忆 · 交接 · 状态页 · 构造示例 · 约 12 分钟",
    "alias": "",
-   "extra": "project-handover-memory 换人接手时，哪些信息必须写在纸上，哪些只存在前任脑子里。 列文件与版本 → 写目标与口径 → 记录已确认事实与证据 → 列未决问题 → 给一条可复跑命令。"
+   "extra": "project-handover-memory 换人接手时，哪些信息必须写在纸上，哪些只存在前任脑子里。 列文件与版本 → 写目标与口径 → 记录已确认事实与证据 → 列未决问题 → 给一条可复跑命令。 把卡点写成交接说明~Document handover blockers"
   },
   {
    "type": "topic",
@@ -2818,6 +2818,2184 @@
    "meta": "AI 练习",
    "alias": "",
    "extra": "AI 提示词 追问 prompt 让 AI 写一份能复跑的交接单 Write a reproducible handover 写交接摘要。 Write a handover."
+  },
+  {
+   "type": "field",
+   "title": "读懂一段结果",
+   "href": "#/field/abstract",
+   "summary": "老师问你，使用错题本的人真的学得更好吗？你有一段摘要，只有一分钟发言。",
+   "meta": "课堂读书卡",
+   "alias": "",
+   "extra": "读懂一段结果~Read a results paragraph 课堂读书卡~Reading note 按研究设计、比较对象、结果、局限各写一行。列出差值的计算过程，区分组间差和个人变化，最后给我一句可在课堂上读的话。~Write one line each on design, comparison, result and limitation. Show the difference and distinguish groups from individual change. End with a sentence for class."
+  },
+  {
+   "type": "field",
+   "title": "筛第一批文献",
+   "href": "#/field/screen",
+   "summary": "小组想查模拟交班教学是否改善医学生的交班表现。你需要把首轮筛选表交给同学复核。",
+   "meta": "纳入与排除记录",
+   "alias": "",
+   "extra": "筛第一批文献~Screen papers 纳入与排除记录~Screening log 逐条按人群、结局两项筛选。输出编号、原文证据、初筛决定和一条理由。分成进入全文、排除、信息不清三类。不要替我查找或编造题名。~Screen population and outcome. Return ID, exact evidence, decision and one reason. Use advance, exclude or unclear. Do not invent titles."
+  },
+  {
+   "type": "field",
+   "title": "把选题写成方案",
+   "href": "#/field/plan",
+   "summary": "导师希望在第 2 周结束时预测谁会缺交第 4 周作业。先把能用的字段写清楚，再请 AI 帮忙起草开题方法。",
+   "meta": "一页变量定义",
+   "alias": "",
+   "extra": "把选题写成方案~Draft a proposal 一页变量定义~Variable sheet 写研究对象、预测时点和结局定义。逐列说明何时可得、扮演什么角色。不可用的列要给理由，缺失规则不明就列为待定。不要训练模型。~Define cohort, prediction time and outcome. Classify each variable by availability and role. Explain exclusions and flag unknown missing-data rules. No model fitting."
+  },
+  {
+   "type": "field",
+   "title": "整理第一张数据表",
+   "href": "#/field/table",
+   "summary": "课程问卷导出了五行。师兄把五行都算进了均值，你要在发给课题组前写清实际有几人、几份有效记录。",
+   "meta": "去重与缺失日志",
+   "alias": "",
+   "extra": "整理第一张数据表~Clean a data table 去重与缺失日志~Cleaning log 先标记原来的五行，逐行注明保留或不计入均值的原因，再给人数流转和均值算式。不要改写原始表。~Annotate all five rows with keep or exclusion reasons. Return the count flow and mean formula. Preserve the source."
+  },
+  {
+   "type": "field",
+   "title": "整理模拟交班",
+   "href": "#/field/handover",
+   "summary": "带教老师给了三段课堂口述，要求你只整理信息。哪些事情已经完成，哪些还需要有人去问？",
+   "meta": "原话与待核事项",
+   "alias": "",
+   "extra": "整理模拟交班~Organise a handover 原话与待核事项~Verification list 按时间逐行提取谁说了什么，标为自述、计划或待核实。输出一句交接话和两项核对问题，逐项标来源。不补诊断和处置。~Extract time, source and exact words. Mark self-report, plan or unverified. Write a handover sentence and two checks with sources. No diagnosis or treatment."
+  },
+  {
+   "type": "field",
+   "title": "准备组会汇报",
+   "href": "#/field/slides",
+   "summary": "周五组会只给你一页展示课程评估。导师最关心前后测是不是同一批人，以及标题能不能写“课程有效”。",
+   "meta": "一页幻灯片与讲稿",
+   "alias": "",
+   "extra": "准备组会汇报~Prepare a journal club slide 一页幻灯片与讲稿~Slide and speaker notes 用一页幻灯片报告。写一个有数字的标题、两条正文和一句口头解释。展示每班变化及变化之差。为导师准备一个关于分析人群的追问和答复。~Draft a numerical title, two bullets and one spoken line. Show changes and their difference. Anticipate one question about the analysis set."
+  },
+  {
+   "type": "advanced",
+   "title": "一 · 一个项目的完整生命线",
+   "href": "#/adv/a1",
+   "summary": "模型的结果变好了，怎样查清测试集有没有提前参与训练？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a1 模型的结果变好了，怎样查清测试集有没有提前参与训练？ How can you check whether a better result came from using the test set too early?"
+  },
+  {
+   "type": "advanced",
+   "title": "二 · 把模糊需求写成任务书",
+   "href": "#/adv/a2",
+   "summary": "老师只说“分析一下这批数据”，开工前还缺哪几项约定？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a2 老师只说“分析一下这批数据”，开工前还缺哪几项约定？ What needs to be agreed before you start analysing a dataset?"
+  },
+  {
+   "type": "advanced",
+   "title": "三 · AI 骗你的七种方式（附验证命令）",
+   "href": "#/adv/a3",
+   "summary": "AI 给了一组很精确的数字，第一步该回到哪里查？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a3 AI 给了一组很精确的数字，第一步该回到哪里查？ Where should you look first when an AI reports precise figures?"
+  },
+  {
+   "type": "advanced",
+   "title": "四 · 统一口径：让每个结果有出处",
+   "href": "#/adv/a4",
+   "summary": "两份脚本算出不同的样本量，先对比哪些定义？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a4 两份脚本算出不同的样本量，先对比哪些定义？ Two scripts give different sample sizes. Which definitions should you compare?"
+  },
+  {
+   "type": "advanced",
+   "title": "五 · 独立复核：让第二条路径说话",
+   "href": "#/adv/a5",
+   "summary": "第二次计算和第一次一致，怎样判断它们有没有犯同一个错？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a5 第二次计算和第一次一致，怎样判断它们有没有犯同一个错？ If two calculations agree, how can you tell whether they share a mistake?"
+  },
+  {
+   "type": "advanced",
+   "title": "六 · 审计编制：从一个人看到一支队伍",
+   "href": "#/adv/a6",
+   "summary": "多人一起查数据，如何让每个人都知道该核对哪一部分？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a6 多人一起查数据，如何让每个人都知道该核对哪一部分？ How can a team divide the review and keep track of each person’s checks?"
+  },
+  {
+   "type": "advanced",
+   "title": "七 · 图表：从数据到最终文件",
+   "href": "#/adv/a7",
+   "summary": "投稿前，如何从图里的一根横线查回原始数值？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a7 投稿前，如何从图里的一根横线查回原始数值？ Can you trace a line in the submitted figure to its source values?"
+  },
+  {
+   "type": "advanced",
+   "title": "八 · 写作：十二条硬规矩",
+   "href": "#/adv/a8",
+   "summary": "让 AI 润色结果段时，哪些词会改变结论的强度？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a8 让 AI 润色结果段时，哪些词会改变结论的强度？ Which edits could change the strength of a conclusion?"
+  },
+  {
+   "type": "advanced",
+   "title": "九 · 投稿与返修：把意见变成清单",
+   "href": "#/adv/a9",
+   "summary": "一条审稿意见牵涉正文和附表，怎样避免漏改？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a9 一条审稿意见牵涉正文和附表，怎样避免漏改？ How do you track a reviewer request across text and supplements?"
+  },
+  {
+   "type": "advanced",
+   "title": "十 · 医学生八个高频场景，具体怎么打",
+   "href": "#/adv/a10",
+   "summary": "读文献、做课件、核数字，各自需要给 AI 哪些材料？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a10 读文献、做课件、核数字，各自需要给 AI 哪些材料？ What material should you supply for reading, presenting and checking numbers?"
+  },
+  {
+   "type": "advanced",
+   "title": "十一 · 环境与工具：十五个我踩过的坑",
+   "href": "#/adv/a11",
+   "summary": "同一段代码换了电脑就报错，从哪里开始排查？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a11 同一段代码换了电脑就报错，从哪里开始排查？ Where should you start if the same code fails on a new computer?"
+  },
+  {
+   "type": "advanced",
+   "title": "十二 · 保存方法与项目交接",
+   "href": "#/adv/a12",
+   "summary": "明天换人接手，今天要保存哪些文件和说明？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a12 明天换人接手，今天要保存哪些文件和说明？ What files and notes will a colleague need to continue tomorrow?"
+  },
+  {
+   "type": "advanced",
+   "title": "十三 · 多 agent：什么时候值得，什么时候是自欺",
+   "href": "#/adv/a13",
+   "summary": "两个 Agent 都同意一个结论，算独立复核吗？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a13 两个 Agent 都同意一个结论，算独立复核吗？ Does agreement between two agents count as independent verification?"
+  },
+  {
+   "type": "advanced",
+   "title": "十四 · 任务成本：不仅是运行时间",
+   "href": "#/adv/a14",
+   "summary": "批量处理前，怎样估计运行、返工和人工复核的时间？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a14 批量处理前，怎样估计运行、返工和人工复核的时间？ How do you budget for runs, corrections and manual checks?"
+  },
+  {
+   "type": "advanced",
+   "title": "十五 · 投稿前核查清单",
+   "href": "#/adv/a15",
+   "summary": "提交前最后一次核对，怎样让摘要、表格和附件的数字一致？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a15 提交前最后一次核对，怎样让摘要、表格和附件的数字一致？ How do you reconcile the abstract, tables and supplements before submission?"
+  },
+  {
+   "type": "advanced",
+   "title": "十六 · 八个可以直接抄的模板",
+   "href": "#/adv/a16",
+   "summary": "选好模板后，哪些字段必须改成自己项目里的约定？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a16 选好模板后，哪些字段必须改成自己项目里的约定？ Which template fields need your own project definitions?"
+  },
+  {
+   "type": "advanced",
+   "title": "十七 · 案例拆解：如何审查消融实验",
+   "href": "#/adv/a17",
+   "summary": "去掉一个模块后模型表现变了，其他条件真的相同吗？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a17 去掉一个模块后模型表现变了，其他条件真的相同吗？ When one component is removed, did the rest of the comparison stay fixed?"
+  },
+  {
+   "type": "advanced",
+   "title": "十八 · 数据下载失败：如何保留来源与停止规则",
+   "href": "#/adv/a18",
+   "summary": "下载中途失败，怎样留下出处和未完成的记录？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a18 下载中途失败，怎样留下出处和未完成的记录？ How do you keep the source and failure record for an interrupted download?"
+  },
+  {
+   "type": "advanced",
+   "title": "十九 · 文献工作流：88 篇是怎么读完的",
+   "href": "#/adv/a19",
+   "summary": "面对一批论文，怎样知道哪些读了全文，哪些只看了摘要？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a19 面对一批论文，怎样知道哪些读了全文，哪些只看了摘要？ How can you distinguish papers read in full from abstracts alone?"
+  },
+  {
+   "type": "advanced",
+   "title": "二十 · 口径表、目录结构与冻结",
+   "href": "#/adv/a20",
+   "summary": "分析版本已经确认，怎样让下一次重跑仍用同一套定义？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a20 分析版本已经确认，怎样让下一次重跑仍用同一套定义？ How do you preserve the same definitions for the next run?"
+  },
+  {
+   "type": "advanced",
+   "title": "二十一 · 医学生常问的问题",
+   "href": "#/adv/a21",
+   "summary": "手里的任务能交给 AI 做到哪一步，什么时候应该停下来问老师？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a21 手里的任务能交给 AI 做到哪一步，什么时候应该停下来问老师？ Which parts of your task can you delegate, and when should you ask a supervisor?"
+  },
+  {
+   "type": "advanced",
+   "title": "二十二 · 三十天路线图（给想动手的人）",
+   "href": "#/adv/a22",
+   "summary": "一个月里，怎样从小任务练到一次可以交给同学复核的项目？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a22 一个月里，怎样从小任务练到一次可以交给同学复核的项目？ How can a month of short tasks build towards a project a classmate can check?"
+  },
+  {
+   "type": "advanced",
+   "title": "二十三 · 术语速查",
+   "href": "#/adv/a23",
+   "summary": "遇到不懂的术语，怎样把它放回正在做的任务里理解？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a23 遇到不懂的术语，怎样把它放回正在做的任务里理解？ How does an unfamiliar term relate to your current task?"
+  },
+  {
+   "type": "advanced",
+   "title": "二十四 · 一句话",
+   "href": "#/adv/a24",
+   "summary": "在把 AI 的回答交出去以前，最重要的一次检查是什么？",
+   "meta": "工作流",
+   "alias": "",
+   "extra": "a24 在把 AI 的回答交出去以前，最重要的一次检查是什么？ What matters most before you hand over an AI response?"
+  },
+  {
+   "type": "advanced",
+   "title": "排错字典：从症状到验证",
+   "href": "#/adv/a25",
+   "summary": "遇到报错，怎样从症状找到可以验证的原因？",
+   "meta": "蒸馏总集",
+   "alias": "",
+   "extra": "a25 遇到报错，怎样从症状找到可以验证的原因？ How do you turn a symptom into a testable explanation?"
+  },
+  {
+   "type": "advanced",
+   "title": "记忆与交接",
+   "href": "#/adv/a26",
+   "summary": "隔了一周重启项目，哪些记录仍然有效，哪些需要重新确认？",
+   "meta": "蒸馏总集",
+   "alias": "",
+   "extra": "a26 隔了一周重启项目，哪些记录仍然有效，哪些需要重新确认？ After a week away, which notes can you rely on and which need a fresh check?"
+  },
+  {
+   "type": "playbook",
+   "title": "把一次队列分析拆成三个可交接角色",
+   "href": "#/clinical/agent",
+   "summary": "不要把“分析 NHANES”直接交给一个 Agent。负责人先锁定研究问题、分析单位、分母和权限；执行 Agent 只做盘点与确定性计算；独立复核 Agent 用另一条路径复算关键数字。任何一环缺证据，就停在待确认。",
+   "meta": "临床与人群研究",
+   "alias": "",
+   "extra": "把一次队列分析拆成三个可交接角色 Run a cohort analysis as three handoff-ready roles"
+  },
+  {
+   "type": "playbook",
+   "title": "让组学项目按样本、批次与供者分层协作",
+   "href": "#/omics/agent",
+   "summary": "组学项目最容易被“跑出显著结果”带走。负责人先确认生物学问题与独立重复，执行 Agent 核对样本表和设计矩阵，复核 Agent 检查层级、对照与结论边界。这样分工不是为了多几个角色，而是让每一层错误都有独立证据。",
+   "meta": "基础实验与组学",
+   "alias": "",
+   "extra": "让组学项目按样本、批次与供者分层协作 Coordinate omics work by sample, batch, and donor"
+  },
+  {
+   "type": "playbook",
+   "title": "把影像建模项目管成一条防泄漏流水线",
+   "href": "#/imaging/agent",
+   "summary": "影像模型的项目管理不是“谁训练得更好”，而是谁能证明数据没有跨界。负责人锁定预测目标与时间点，执行 Agent 建立患者级清单和流水线，独立复核 Agent 检查划分、阈值、校准与外部验证。任何一次越界都先停止，再看 AUC。",
+   "meta": "影像与预测模型",
+   "alias": "",
+   "extra": "把影像建模项目管成一条防泄漏流水线 Manage imaging models as a leakage-safe pipeline"
+  },
+  {
+   "type": "playbook",
+   "title": "把循证写作管成可追溯的检索—筛选—写作流水线",
+   "href": "#/evidence/agent",
+   "summary": "综述与投稿项目最怕“文字很完整，证据找不到”。负责人锁定方案与写作边界，执行 Agent 留下检索、筛选和提取台账，写作只消费已核验条目，独立复核 Agent 逐条检查引用、PRISMA 数字、主要结局与保密要求。",
+   "meta": "循证与论文写作",
+   "alias": "",
+   "extra": "把循证写作管成可追溯的检索—筛选—写作流水线 Manage evidence writing as a traceable search-screen-write pipeline"
+  },
+  {
+   "type": "playbook",
+   "title": "把健康沟通做成“事实—计划—未知—请求”的协作流程",
+   "href": "#/communication/agent",
+   "summary": "沟通稿不是文学改写，而是信息状态管理。负责人确认受众、用途和临床事实，执行 Agent 逐句改写但不补造，独立复核 Agent 对照原文检查否定句、缺失信息、明确请求与隐私。这样交班、患教和教学材料才能共用一套可验收流程。",
+   "meta": "教学与健康沟通",
+   "alias": "",
+   "extra": "把健康沟通做成“事实—计划—未知—请求”的协作流程 Coordinate health communication as fact-plan-unknown-request"
+  },
+  {
+   "type": "playbook",
+   "title": "用复盘 Agent 管版本、断点与交接",
+   "href": "#/distill/agent",
+   "summary": "项目复盘不是写一篇感想，而是让另一个人能沿着证据恢复现场。负责人定义当前目标与禁止事项，执行 Agent 重建版本、日志和断点，独立复核 Agent 在全新上下文里复跑最小步骤。能复跑、能解释、能交接，才算闭环。",
+   "meta": "科研协作复盘",
+   "alias": "",
+   "extra": "用复盘 Agent 管版本、断点与交接 Use review agents to manage versions, checkpoints, and handover"
+  },
+  {
+   "type": "database",
+   "title": "PubMed / NCBI E-utilities",
+   "href": "#/toolkit?d=0",
+   "summary": "生物医学核心检索与摘要接口（esearch / esummary / efetch），支持 MeSH 主题词、字段标签与批量 XML/JSON 拉取。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "PubMed / NCBI E-utilities 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "Europe PMC REST API",
+   "href": "#/toolkit?d=1",
+   "summary": "涵盖 PubMed、PMC 全文、专利与预印本，支持直接抓取开放获取全文 XML、施引文献列表与文本挖掘实体（基因/疾病/药物）。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "Europe PMC REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "OpenAlex REST API",
+   "href": "#/toolkit?d=2",
+   "summary": "索引 2.5 亿+ 全球学术论文、作者、机构、基金与引文关系，适合做学科趋势分析、文献计量与开放获取 PDF 定位。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "OpenAlex REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "Crossref REST API",
+   "href": "#/toolkit?d=3",
+   "summary": "全球权威 DOI 元数据登记接口，可用题名或 DOI 精确反查出版年份、期刊、作者列表与参考文献数量，专治 AI 编造引文。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "Crossref REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "Semantic Scholar Academic Graph API",
+   "href": "#/toolkit?d=4",
+   "summary": "提供语义引文关系、TLDR 自动摘要、Influential Citations 重要引用判定与批量论文元数据检索。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "Semantic Scholar Academic Graph API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "bioRxiv / medRxiv API",
+   "href": "#/toolkit?d=5",
+   "summary": "按日期区间或 DOI 获取生命科学（bioRxiv）与临床医学（medRxiv）最新预印本元数据、摘要、版本历史与已发表期刊关联。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "bioRxiv / medRxiv API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "arXiv Export API",
+   "href": "#/toolkit?d=6",
+   "summary": "获取医学影像 AI、生物信息算法与大模型方法学最新预印本（cs.CV / q-bio / stat.ML），返回标准 Atom XML。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "arXiv Export API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "ClinicalTrials.gov API v2",
+   "href": "#/toolkit?d=7",
+   "summary": "美国 NLM 全球临床试验注册接口，支持按疾病、干预措施、试验阶段、招募状态、入排标准与预设主要终点做结构化检索。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "ClinicalTrials.gov API v2 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "openFDA API",
+   "href": "#/toolkit?d=8",
+   "summary": "覆盖药品不良事件（FAERS）、说明书、召回、短缺、医疗器械 510(k) 审批与 NDC 编码等 28 个官方监管端点。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "openFDA API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "PubChem PUG REST API",
+   "href": "#/toolkit?d=9",
+   "summary": "NCBI 化学与药物分子结构库接口，可按药名/CID 批量查询 SMILES、InChIKey、分子量、LogP 及生物活性筛选记录。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "PubChem PUG REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "ChEMBL REST API",
+   "href": "#/toolkit?d=10",
+   "summary": "EMBL-EBI 药物活性与靶点数据库，提供化合物–靶点结合亲和力（IC50/Ki）、作用机制与临床开发最高阶段。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "ChEMBL REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "NLM RxNav / RxNorm REST API",
+   "href": "#/toolkit?d=11",
+   "summary": "美国 NLM 官方药品标准化命名（RxNorm）、成分归并、商品名映射与 NDC/SNOMED CT 编码对照接口。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "NLM RxNav / RxNorm REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "NCBI ClinVar (E-utilities)",
+   "href": "#/toolkit?d=12",
+   "summary": "临床基因组变异致病性分级权威库，可查询变异位点、ACMG 临床意义、评审星级（Review Status）与关联表型。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "NCBI ClinVar (E-utilities) 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "gnomAD GraphQL API",
+   "href": "#/toolkit?d=13",
+   "summary": "查询人群等位基因频率、基因约束指标（pLI / LOEUF）与外显子/全基因组变异覆盖度的 GraphQL 接口。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "gnomAD GraphQL API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "GWAS Catalog REST API",
+   "href": "#/toolkit?d=14",
+   "summary": "NHGRI-EBI 全基因组关联研究汇总目录，检索 SNP–性状关联、P 值、效应值（OR/Beta）、祖先背景与 Summary Statistics。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "GWAS Catalog REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "Ensembl REST API",
+   "href": "#/toolkit?d=15",
+   "summary": "EMBL-EBI 基因组注释与跨物种同源映射接口，支持基因坐标转换、VEP 变异功能效应预测与 LD 连锁不平衡查询。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "Ensembl REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "Open Targets Platform GraphQL API",
+   "href": "#/toolkit?d=16",
+   "summary": "整合遗传学、体细胞突变、已知药物与动物模型的多维度“靶点–疾病”证据评分及可成药性（Tractability）评估接口。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "Open Targets Platform GraphQL API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "NCI GDC (TCGA) REST API",
+   "href": "#/toolkit?d=17",
+   "summary": "美国国家癌症研究所 33 种癌种多组学统一接口（RNA-seq、体细胞突变、甲基化、WSI 切片与临床随访），支持复杂 JSON 过滤。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "NCI GDC (TCGA) REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "cBioPortal REST API",
+   "href": "#/toolkit?d=18",
+   "summary": "整合 TCGA、MSK-IMPACT 等数百项肿瘤基因组与临床队列，可直接按基因/研究 ID 查询突变频谱、拷贝数与生存数据。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "cBioPortal REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "NCBI GEO",
+   "href": "#/toolkit?d=19",
+   "summary": "海量芯片、Bulk RNA-seq 与单细胞测序公开队列档案馆，生信研究“发现队列 + 独立外部验证集”的常用数据来源。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "NCBI GEO 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "CZ CELLxGENE Census",
+   "href": "#/toolkit?d=20",
+   "summary": "数千万人类与小鼠标准化单细胞转录组图谱，按组织、细胞类型与疾病条件切片读取 AnnData / Seurat 数据。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "CZ CELLxGENE Census 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "Human Protein Atlas (HPA) API",
+   "href": "#/toolkit?d=21",
+   "summary": "查询人类蛋白在正常组织、病理切片（IHC）、单细胞与亚细胞器中的表达水平及预后显著性标注。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "Human Protein Atlas (HPA) API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "UniProt REST API",
+   "href": "#/toolkit?d=22",
+   "summary": "权威蛋白质序列、功能域、亚细胞定位与 GO/疾病关联接口，支持精确查询与高效 TSV/JSON 流式导出。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "UniProt REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "RCSB PDB Data & Search API",
+   "href": "#/toolkit?d=23",
+   "summary": "蛋白质与复合物三维结构库接口（含实验测定 PDB 与 AlphaFold/计算模型索引），支持按分辨率、配体与序列结构检索。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "RCSB PDB Data & Search API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "KEGG REST API",
+   "href": "#/toolkit?d=24",
+   "summary": "经典信号转导与代谢通路数据库纯文本接口（list / get / link / conv），可快速映射 hsa 人类通路与基因集。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "KEGG REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "Reactome ContentService API",
+   "href": "#/toolkit?d=25",
+   "summary": "同行评审的人类生物反应通路与调控网络数据库，提供层级通路查询、基因映射到通路（AnalysisService）及 SBML 导出。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "Reactome ContentService API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "STRING-db REST API",
+   "href": "#/toolkit?d=26",
+   "summary": "蛋白质–蛋白质互作网络（PPI）与功能富集分析接口，可直接输出互作置信度边表、网络图与 GO/KEGG 富集结果。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "STRING-db REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "EMBL-EBI OLS4 Ontology API",
+   "href": "#/toolkit?d=27",
+   "summary": "统一检索 HPO（人类表型）、MONDO（疾病）、GO、DOID、CHEBI 等 200+ 生物医学受控词表与上下位本体关系。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "EMBL-EBI OLS4 Ontology API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "PhysioNet / MIMIC-IV",
+   "href": "#/toolkit?d=28",
+   "summary": "全球最常用的重症监护与急诊 EHR 数据库（生命体征、检验、医嘱、ICD 与随访结局），以及生理波形开放仓库。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "PhysioNet / MIMIC-IV 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "TCIA 肿瘤影像归档 REST API",
+   "href": "#/toolkit?d=29",
+   "summary": "美国 NCI 资助的公开医学影像库（CT、MRI、PET、数字病理 DICOM），多队列配套临床结局与分割标注。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "TCIA 肿瘤影像归档 REST API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "CDC NHANES",
+   "href": "#/toolkit?d=30",
+   "summary": "美国全国代表性横断面健康与营养调查，涵盖体格检查、实验室生化、问卷与 NDI 死亡随访联动。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "CDC NHANES 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "WHO GHO OData API",
+   "href": "#/toolkit?d=31",
+   "summary": "世界卫生组织全球健康观察站（GHO）开放接口，覆盖 194 个国家/地区的疾病负担、期望寿命、疫苗与卫生资源指标。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "WHO GHO OData API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "UK Biobank (UKB-RAP)",
+   "href": "#/toolkit?d=32",
+   "summary": "50 万人超大前瞻性队列（基因芯片/WGS、脑与心脏 MRI、蛋白组学 Olink、住院与死亡联动），通过 UKB-RAP 平台受控分析。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "UK Biobank (UKB-RAP) 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "SEER · 癌症登记与生存数据",
+   "href": "#/toolkit?d=33",
+   "summary": "NCI 的癌症登记研究数据入口，提供不同层级的数据产品、文档和访问说明。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "SEER · 癌症登记与生存数据 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "Zenodo Open Research API",
+   "href": "#/toolkit?d=34",
+   "summary": "CERN 运营的开放科学数据与代码归档库，大量医学影像竞赛数据集、补充表格与可复现论文脚本在此托管。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "Zenodo Open Research API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "ORCID Public API v3.0",
+   "href": "#/toolkit?d=35",
+   "summary": "全球学者唯一持久标识符与公开著作、基金及机构履历接口，用于消除同名作者歧义与核验发表记录。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "ORCID Public API v3.0 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "Unpaywall REST API",
+   "href": "#/toolkit?d=36",
+   "summary": "按 DOI 批量查询论文是否具备合法开放获取（OA）版本、最佳全文 PDF 链接、期刊 OA 类型及许可协议。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "Unpaywall REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "DailyMed REST API (NLM)",
+   "href": "#/toolkit?d=37",
+   "summary": "美国国家医学图书馆维护的 FDA 上市药品最新结构化产品说明书（SPL）接口，可查黑框警告、适应症、禁忌症与 NDC 编码。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "DailyMed REST API (NLM) 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "PharmGKB REST API",
+   "href": "#/toolkit?d=38",
+   "summary": "药物基因组学知识库接口，提供基因-药物相互作用、CPIC/DPWG 临床用药指南建议及临床注释证据等级。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "PharmGKB REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "NCBI Variation Services (dbSNP) API",
+   "href": "#/toolkit?d=39",
+   "summary": "基于规范化 SPDI 坐标的变异查询接口，可按 rsID 检索参考基因组映射、等位基因合并历史与人群频率聚合。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "NCBI Variation Services (dbSNP) API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "UCSC Genome Browser REST API",
+   "href": "#/toolkit?d=40",
+   "summary": "提供参考基因组（hg38/hg19 等）指定区间序列、基因注释轨道、保守性评分与调控区数据的直接 JSON 提取。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "UCSC Genome Browser REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "EMBL-EBI Expression Atlas API",
+   "href": "#/toolkit?d=41",
+   "summary": "汇集经统一重处理与质控的常规转录组（Bulk）与单细胞（Single Cell）基因表达矩阵、细胞类型注释及差异表达结果。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "EMBL-EBI Expression Atlas API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "DepMap Portal API (Broad)",
+   "href": "#/toolkit?d=42",
+   "summary": "Broad 研究所肿瘤依赖性图谱接口，收录千余株肿瘤细胞系的 CRISPR/RNAi 基因敲除效应（Chronos 评分）、突变谱与药物敏感性。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "DepMap Portal API (Broad) 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "AlphaFold Protein Structure DB API",
+   "href": "#/toolkit?d=43",
+   "summary": "按 UniProt 登录号获取 AlphaFold 预测的三维蛋白结构文件（PDB / mmCIF）、PAE 误差矩阵及逐残基 pLDDT 置信度。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "AlphaFold Protein Structure DB API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "CDC Open Data (SODA API)",
+   "href": "#/toolkit?d=44",
+   "summary": "美国疾控中心公开监测与流行病学数据平台机器接口，支持类 SQL（SoQL）条件过滤、分组聚合与分页拉取。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "CDC Open Data (SODA API) 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "DOAJ REST API",
+   "href": "#/toolkit?d=45",
+   "summary": "开放获取期刊目录（DOAJ）官方检索接口，支持按期刊 ISSN、学科分类、OA 许可协议（CC BY 等）筛选高质量开放获取论文。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "DOAJ REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "The Lens Scholarly API",
+   "href": "#/toolkit?d=46",
+   "summary": "聚合学术论文、专利与引文关联的大型开放知识图谱接口，特别适合医学成果转化、专利-论文双向追踪分析。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "The Lens Scholarly API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "CORE Aggregator API v3",
+   "href": "#/toolkit?d=47",
+   "summary": "全球机构知识库与开放学术全文聚合平台接口，可检索上亿篇开放获取论文元数据并直接获取全文文本。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "CORE Aggregator API v3 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "OpenCitations REST API",
+   "href": "#/toolkit?d=48",
+   "summary": "开放引文索引接口，可按 DOI 查询某篇论文的施引文献（Citations）与参考文献（References）关系网络。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "OpenCitations REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "DataCite REST API",
+   "href": "#/toolkit?d=49",
+   "summary": "科研数据集、代码仓库（如 Zenodo/Figshare）与临床补充材料 DOI 的权威元信息接口，支持版本追踪与关联论文查询。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "DataCite REST API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "NCBI PMC OA Web Service",
+   "href": "#/toolkit?d=50",
+   "summary": "PubMed Central 开放获取子集全文下载服务，输入 PMCID 可获取开放全文 XML 与 PDF 的 FTP/HTTPS 直链。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "NCBI PMC OA Web Service 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "NCBI BioC REST API (PMC)",
+   "href": "#/toolkit?d=51",
+   "summary": "将 PMC 开放获取全文解析为按章节（Abstract / Methods / Results / Table）切分的结构化 BioC JSON，极适合自动化全文证据抽取。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "NCBI BioC REST API (PMC) 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "PubTator 3.0 API (NCBI)",
+   "href": "#/toolkit?d=52",
+   "summary": "NCBI 生物医学文本挖掘与实体识别接口，自动标注 PubMed/PMC 文献中的基因、疾病、化合物、变异与物种关系。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "PubTator 3.0 API (NCBI) 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "BASE Academic Search API",
+   "href": "#/toolkit?d=53",
+   "summary": "比勒费尔德学术搜索引擎接口，涵盖全球上万个大学仓储、灰色文献与硕博士学位论文。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "BASE Academic Search API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "ROR (Research Organization Registry) API",
+   "href": "#/toolkit?d=54",
+   "summary": "全球高校、医院与科研机构唯一标准标识符接口，用于清洗作者单位拼写差异与多中心合作网络消歧。",
+   "meta": "文献与预印本",
+   "alias": "",
+   "extra": "ROR (Research Organization Registry) API 文献与预印本"
+  },
+  {
+   "type": "database",
+   "title": "NLM RxClass REST API",
+   "href": "#/toolkit?d=55",
+   "summary": "按 RxCUI 查询药物在 WHO ATC、MeSH 药理分类、FDA Established Pharmacologic Class 等多种分类体系中的归属。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "NLM RxClass REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "EU CTIS Clinical Trials API",
+   "href": "#/toolkit?d=56",
+   "summary": "欧洲药品管理局（EMA）临床试验信息系统公共检索接口，覆盖欧盟与欧洲经济区新注册临床试验方案与结果摘要。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "EU CTIS Clinical Trials API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "ISRCTN Registry API",
+   "href": "#/toolkit?d=57",
+   "summary": "英国及国际临床试验注册库官方查询接口，包含干预方案、样本量、主要结局与公开结果链接。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "ISRCTN Registry API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "DGIdb GraphQL API",
+   "href": "#/toolkit?d=58",
+   "summary": "药物-基因相互作用数据库接口，整合多源药物靶点关系与基因可成药性（Druggable Genome）分类。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "DGIdb GraphQL API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "GtoPdb (IUPHAR) REST API",
+   "href": "#/toolkit?d=59",
+   "summary": "国际药理学会官方靶点与配体数据库接口，提供人工审编的受体、离子通道、酶及定量亲和力常数（pKi/pIC50）。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "GtoPdb (IUPHAR) REST API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "NCATS Inxight Drugs API",
+   "href": "#/toolkit?d=60",
+   "summary": "NIH 转化科学中心维护的全球药物物质知识库接口，涵盖化学结构、UNII 编码、开发阶段、适应症与靶点机制。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "NCATS Inxight Drugs API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "UniChem REST API (EMBL-EBI)",
+   "href": "#/toolkit?d=61",
+   "summary": "利用标准 InChIKey 在 ChEMBL、PubChem、DrugBank、PDB、ZINC 等 40 余个化学数据库间自动映射化合物 ID。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "UniChem REST API (EMBL-EBI) 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "BindingDB Web Service",
+   "href": "#/toolkit?d=62",
+   "summary": "实验测定的蛋白质-小分子结合亲和力（Ki、Kd、IC50、EC50）开放数据库接口，用于虚拟筛选与构效关系建模。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "BindingDB Web Service 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "STITCH Chemical-Protein API",
+   "href": "#/toolkit?d=63",
+   "summary": "探索小分子化合物与蛋白质互作网络（整合实验数据、通路库与文本共现评分）的接口。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "STITCH Chemical-Protein API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "COCONUT Natural Products API",
+   "href": "#/toolkit?d=64",
+   "summary": "全球最大开放天然产物化学结构集合接口，收录中药与植物来源小分子的 SMILES、理化性质与文献出处。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "COCONUT Natural Products API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "EPA CompTox Chemicals API",
+   "href": "#/toolkit?d=65",
+   "summary": "美国环保署计算毒理学平台接口，提供百万级化学物的暴露预测、体外高通量毒理（ToxCast）与安全阈值数据。",
+   "meta": "临床试验与药物",
+   "alias": "",
+   "extra": "EPA CompTox Chemicals API 临床试验与药物"
+  },
+  {
+   "type": "database",
+   "title": "MyVariant.info REST API",
+   "href": "#/toolkit?d=66",
+   "summary": "BioThings 维护的高速变异注释聚合接口，一次请求即可同时获取 ClinVar、gnomAD、dbNSFP、CADD 等十余个库注释。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "MyVariant.info REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "MyGene.info REST API",
+   "href": "#/toolkit?d=67",
+   "summary": "高速基因注释聚合接口，自动打通 Entrez Gene ID、Ensembl ID、HGNC Symbol、UniProt 与 GO 注释映射。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "MyGene.info REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "NCBI Datasets v2 REST API",
+   "href": "#/toolkit?d=68",
+   "summary": "NCBI 新一代统一生物数据接口，可按基因、基因组或病毒分类拉取最新参考序列、外显子结构与元数据。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "NCBI Datasets v2 REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "CIViC GraphQL API",
+   "href": "#/toolkit?d=69",
+   "summary": "肿瘤体细胞变异临床解读知识库（Washington Univ.），提供按证据等级（Level A–E）分级的治疗、预后与诊断依据。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "CIViC GraphQL API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "OncoKB Web API (MSK)",
+   "href": "#/toolkit?d=70",
+   "summary": "MSKCC 肿瘤精准医学知识库接口，按 Level 1–4 注释体细胞突变与融合基因的 FDA/指南靶向用药可行动性。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "OncoKB Web API (MSK) 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "GTEx Portal REST API v2",
+   "href": "#/toolkit?d=71",
+   "summary": "查询正常人体 54 种非病变组织的基因表达分布（TPM）与组织特异性表达数量性状位点（eQTL）。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "GTEx Portal REST API v2 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "OMIM REST API",
+   "href": "#/toolkit?d=72",
+   "summary": "人类孟德尔遗传病在线数据库官方接口，提供单基因遗传病表型、致病基因映射与临床特征权威综述。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "OMIM REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "Orphadata Rare Disease API",
+   "href": "#/toolkit?d=73",
+   "summary": "Orphanet 罕见病开放数据接口，支持 Orphacode 编码、罕见病流行病学患病率、基因关联与 HPO 表型映射。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "Orphadata Rare Disease API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "HPO (Human Phenotype Ontology) API",
+   "href": "#/toolkit?d=74",
+   "summary": "人类表型本体（JAX）官方接口，用于将临床表型文本标准化为 HP 编码，并辅助遗传病基因-表型优先排序。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "HPO (Human Phenotype Ontology) API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "LOVD REST API",
+   "href": "#/toolkit?d=75",
+   "summary": "莱顿开放变异数据库接口，汇聚全球遗传实验室提交的基因特异性变异与致病性人工审编记录。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "LOVD REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "PharmVar REST API",
+   "href": "#/toolkit?d=76",
+   "summary": "国际药物基因组学星号等位基因（Star Allele，如 CYP2D6*4）权威命名与核心定义变异查询接口。",
+   "meta": "遗传变异与靶点",
+   "alias": "",
+   "extra": "PharmVar REST API 遗传变异与靶点"
+  },
+  {
+   "type": "database",
+   "title": "EMBL-EBI BioStudies API",
+   "href": "#/toolkit?d=77",
+   "summary": "整合 ArrayExpress 功能基因组与多模态生物研究数据归档，支持按疾病、技术平台与开放数据文件直链检索。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "EMBL-EBI BioStudies API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "iLINCS Connectivity Map API",
+   "href": "#/toolkit?d=78",
+   "summary": "NIH LINCS 药物扰动转录组特征接口，支持用疾病差异基因特征反向检索潜在老药新用（Drug Repurposing）候选分子。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "iLINCS Connectivity Map API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "ENCODE Project REST API",
+   "href": "#/toolkit?d=79",
+   "summary": "人类与模式生物表观基因组计划官方接口，获取 ChIP-seq、ATAC-seq、DNA 甲基化等标准化质控实验与峰值文件。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "ENCODE Project REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "4D Nucleome Data Portal API",
+   "href": "#/toolkit?d=80",
+   "summary": "NIH 4D 核组计划三维基因组（Hi-C、Micro-C、单细胞核成像）实验元数据与标准化处理产物检索接口。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "4D Nucleome Data Portal API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "MetaboLights REST API (EMBL-EBI)",
+   "href": "#/toolkit?d=81",
+   "summary": "欧洲生物信息学研究所公开代谢组学研究接口，提供 LC-MS/NMR 原始谱图、样本表型元数据与代谢物鉴定表。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "MetaboLights REST API (EMBL-EBI) 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "Metabolomics Workbench REST API",
+   "href": "#/toolkit?d=82",
+   "summary": "NIH 共同基金代谢组学工作台接口，支持按研究号、疾病或 RefMet 标准代谢物名称直接获取临床代谢组数据。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "Metabolomics Workbench REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "PRIDE Archive REST API",
+   "href": "#/toolkit?d=83",
+   "summary": "全球最大蛋白质组学质谱数据归档库接口，可按疾病、肿瘤组织或物种检索公开质谱项目与原始文件列表。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "PRIDE Archive REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "MGnify Microbiome API",
+   "href": "#/toolkit?d=84",
+   "summary": "EMBL-EBI 宏基因组与人类肠道菌群标准化分析库接口，提供 16S 与全宏基因组物种分类丰度及功能通路输出。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "MGnify Microbiome API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "Broad Single Cell Portal API",
+   "href": "#/toolkit?d=85",
+   "summary": "Broad 研究所单细胞图谱门户接口，可检索公开发表肿瘤与免疫单细胞研究、细胞类型注释与表达矩阵。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "Broad Single Cell Portal API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "UCSC Xena Data Hubs",
+   "href": "#/toolkit?d=86",
+   "summary": "提供 TCGA、TARGET 与 GTEx 统一重算（Toil RSEM/TPM）泛癌多组学与临床生存表矩阵的切片查询接口。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "UCSC Xena Data Hubs 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "ProteomicsDB REST API",
+   "href": "#/toolkit?d=87",
+   "summary": "人类蛋白质表达图谱、组织特异性蛋白丰度及激酶抑制剂剂量-反应亲和力组学（Drug-Target）接口。",
+   "meta": "肿瘤、单细胞与多组学",
+   "alias": "",
+   "extra": "ProteomicsDB REST API 肿瘤、单细胞与多组学"
+  },
+  {
+   "type": "database",
+   "title": "InterPro REST API (EMBL-EBI)",
+   "href": "#/toolkit?d=88",
+   "summary": "整合 Pfam、SMART、PROSITE 等十余个蛋白家族库，按 UniProt 编号查询蛋白功能结构域与保守基序边界。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "InterPro REST API (EMBL-EBI) 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "CATH Protein Structure API",
+   "href": "#/toolkit?d=89",
+   "summary": "按 Class-Architecture-Topology-Homology 层级查询蛋白质三维结构域分类与功能家族（FunFam）注释。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "CATH Protein Structure API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "EMBL-EBI QuickGO REST API",
+   "href": "#/toolkit?d=90",
+   "summary": "Gene Ontology (GO) 官方高速查询接口，检索生物过程/分子功能/细胞组分术语层级及实验证据代码（Evidence Code）。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "EMBL-EBI QuickGO REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "WikiPathways REST API",
+   "href": "#/toolkit?d=91",
+   "summary": "开放科学社区协作维护的生物学与疾病信号通路接口，支持直接导出基因列表、GMT 富集文件与通路矢量图。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "WikiPathways REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "BioGRID REST API",
+   "href": "#/toolkit?d=92",
+   "summary": "人工从文献提取的实验验证蛋白-蛋白、基因-基因与药物-靶点相互作用数据库，提供详细实验系统标签。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "BioGRID REST API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "IntAct Molecular Interaction API",
+   "href": "#/toolkit?d=93",
+   "summary": "EMBL-EBI 分子相互作用开放数据库接口，遵循 HUPO PSI-MI 标准，含互作置信度评分（MIscore）。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "IntAct Molecular Interaction API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "MSigDB (GSEA) Gene Sets",
+   "href": "#/toolkit?d=94",
+   "summary": "GSEA 官方分子特征基因集库（Hallmark、C2 经典通路、C5 GO、C7 免疫特征），富集分析事实标准。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "MSigDB (GSEA) Gene Sets 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "BioModels REST API (EMBL-EBI)",
+   "href": "#/toolkit?d=95",
+   "summary": "系统生物学与定量药代动力学/生理药动学（PBPK/SBML）已发表数学模型库，支持直接检索并下载可运行模型文件。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "BioModels REST API (EMBL-EBI) 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "NLM UMLS Terminology (UTS) API",
+   "href": "#/toolkit?d=96",
+   "summary": "美国国家医学图书馆统一医学语言系统接口，打通 ICD-10-CM、SNOMED CT、RxNorm、LOINC 与 MeSH 概念（CUI）映射。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "NLM UMLS Terminology (UTS) API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "SNOMED CT Snowstorm API",
+   "href": "#/toolkit?d=97",
+   "summary": "国际临床医学术语标准（SNOMED CT）官方开源术语服务器接口，支持概念树检索、上下位关系推理与同义词查询。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "SNOMED CT Snowstorm API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "LOINC FHIR Terminology API",
+   "href": "#/toolkit?d=98",
+   "summary": "国际检验医学与临床观测编码（LOINC）官方 FHIR 接口，按编码或名称查询精确的组分、标本、时间与标尺属性。",
+   "meta": "蛋白结构、通路与本体",
+   "alias": "",
+   "extra": "LOINC FHIR Terminology API 蛋白结构、通路与本体"
+  },
+  {
+   "type": "database",
+   "title": "OpenNeuro GraphQL API",
+   "href": "#/toolkit?d=99",
+   "summary": "BIDS 标准化神经影像（MRI / fMRI / EEG / MEG）开放共享平台官方接口，可检索脑科学队列并追踪数据集快照版本。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "OpenNeuro GraphQL API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "NCI Imaging Data Commons (IDC) API",
+   "href": "#/toolkit?d=100",
+   "summary": "NCI 癌症研究数据共享云端影像平台接口，汇集 TCGA/TCIA 肿瘤 DICOM 影像、数字病理切片（WSI）及标准分割标注。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "NCI Imaging Data Commons (IDC) API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "HAPI FHIR R4 Public Test Server",
+   "href": "#/toolkit?d=101",
+   "summary": "全球最常用的 HL7 FHIR R4 标准开源测试服务器，用于学习电子病历 JSON 资源解析、条件查询与互联互通脚本调试。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "HAPI FHIR R4 Public Test Server 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "HealthData.gov (SODA API)",
+   "href": "#/toolkit?d=102",
+   "summary": "美国卫生与公众服务部（HHS）开放数据门户机器接口，涵盖医院床位负载、医保支付质量、医疗机构与公卫监测表。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "HealthData.gov (SODA API) 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "World Bank Health Indicators API",
+   "href": "#/toolkit?d=103",
+   "summary": "世界银行全球卫生与人口指标接口，拉取各国人均卫生支出、预期寿命、孕产妇与婴儿死亡率等宏观面板数据。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "World Bank Health Indicators API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "OECD Health Statistics SDMX API",
+   "href": "#/toolkit?d=104",
+   "summary": "经合组织（OECD）医疗资源与卫生系统表现统计接口，涵盖每千人口床位数、医师密度、癌症筛查覆盖率与药费占比。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "OECD Health Statistics SDMX API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "Our World in Data CSV/Grapher API",
+   "href": "#/toolkit?d=105",
+   "summary": "牛津大学背景团队维护的全球公共卫生与疾病负担精选清洗数据集，任何图表 URL 末尾加 `.csv` 即可直接程序化拉取。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "Our World in Data CSV/Grapher API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "UKHSA Public Health Data API",
+   "href": "#/toolkit?d=106",
+   "summary": "英国卫生安全局官方公共卫生监测仪表盘接口，提供流感、RSV、COVID-19 等呼吸道传染病住院率与监测周报数据。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "UKHSA Public Health Data API 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "eICU Collaborative Research DB",
+   "href": "#/toolkit?d=107",
+   "summary": "覆盖美国两百余家医院、超 20 万次 ICU 住院的多中心危重症公开临床队列，极其适合做跨医院外部泛化验证。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "eICU Collaborative Research DB 临床队列、公卫与影像"
+  },
+  {
+   "type": "database",
+   "title": "BioImage Archive REST API (EMBL-EBI)",
+   "href": "#/toolkit?d=108",
+   "summary": "欧洲生物信息学研究所公开生物医学显微图像、细胞表型成像与数字病理基准数据集检索与下载接口。",
+   "meta": "临床队列、公卫与影像",
+   "alias": "",
+   "extra": "BioImage Archive REST API (EMBL-EBI) 临床队列、公卫与影像"
+  },
+  {
+   "type": "agentSource",
+   "title": "Hugging Face Agents Course 总入口",
+   "href": "#/agent-guide/sources?item=A001",
+   "summary": "课程路线、Agent 基本组成与后续框架；先看概念，不必跟做测验。",
+   "meta": "入门 · 英语",
+   "alias": "",
+   "extra": "A001"
+  },
+  {
+   "type": "agentSource",
+   "title": "Hugging Face Agents Course 简体中文",
+   "href": "#/agent-guide/sources?item=A002",
+   "summary": "中文读者的课程入口；译文与英文更新可能不同步。",
+   "meta": "入门 · 中文",
+   "alias": "",
+   "extra": "A002"
+  },
+  {
+   "type": "agentSource",
+   "title": "What is an Agent?",
+   "href": "#/agent-guide/sources?item=A003",
+   "summary": "理解模型、行动与环境的关系，适合改写成科普。",
+   "meta": "入门 · 英语",
+   "alias": "",
+   "extra": "A003"
+  },
+  {
+   "type": "agentSource",
+   "title": "What are Tools?",
+   "href": "#/agent-guide/sources?item=A004",
+   "summary": "工具的定义、描述与调用；讲清“生成调用”与“执行函数”的区别。",
+   "meta": "入门 · 英语",
+   "alias": "",
+   "extra": "A004"
+  },
+  {
+   "type": "agentSource",
+   "title": "Agent 的行动与观察循环",
+   "href": "#/agent-guide/sources?item=A005",
+   "summary": "用决策、行动、结果反馈解释多步过程；不要求公开模型内部思维。",
+   "meta": "入门 · 英语",
+   "alias": "",
+   "extra": "A005"
+  },
+  {
+   "type": "agentSource",
+   "title": "Microsoft AI Agents for Beginners",
+   "href": "#/agent-guide/sources?item=A006",
+   "summary": "以课程方式组织工具、设计模式、记忆与可靠性。",
+   "meta": "入门至开发 · 英语",
+   "alias": "",
+   "extra": "A006"
+  },
+  {
+   "type": "agentSource",
+   "title": "Microsoft 初学者课程简体中文",
+   "href": "#/agent-guide/sources?item=A007",
+   "summary": "官方仓库里的中文译本；与主文及当前框架文档交叉阅读。",
+   "meta": "入门至开发 · 中文",
+   "alias": "",
+   "extra": "A007"
+  },
+  {
+   "type": "agentSource",
+   "title": "Datawhale Hello Agents",
+   "href": "#/agent-guide/sources?item=A008",
+   "summary": "作者维护的中文教程，涵盖原理与构建，适合补充中文解释。",
+   "meta": "入门至开发 · 中文",
+   "alias": "",
+   "extra": "A008"
+  },
+  {
+   "type": "agentSource",
+   "title": "Building effective agents（Anthropic）",
+   "href": "#/agent-guide/sources?item=A009",
+   "summary": "区分固定工作流与动态 Agent，理解常用编排方式。",
+   "meta": "入门至设计 · 英语",
+   "alias": "",
+   "extra": "A009"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Practical guide to building agents",
+   "href": "#/agent-guide/sources?item=A010",
+   "summary": "模型、工具、指令、编排和防护的概览；代码以当前 SDK 为准。",
+   "meta": "入门至设计 · 英语",
+   "alias": "",
+   "extra": "A010"
+  },
+  {
+   "type": "agentSource",
+   "title": "DeepLearning.AI Agentic AI",
+   "href": "#/agent-guide/sources?item=A011",
+   "summary": "有体系地了解工具使用、规划、反思和协作；供课程导读使用。",
+   "meta": "入门至开发 · 英语",
+   "alias": "",
+   "extra": "A011"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Academy Introduction to LangGraph",
+   "href": "#/agent-guide/sources?item=A012",
+   "summary": "从图、路由到记忆、状态与人工介入。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A012"
+  },
+  {
+   "type": "agentSource",
+   "title": "DeepLearning.AI AI Agents in LangGraph",
+   "href": "#/agent-guide/sources?item=A013",
+   "summary": "比较从头构建与框架实现，适合有 Python 基础者。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A013"
+  },
+  {
+   "type": "agentSource",
+   "title": "Introduction to Agent Skills（Agent 技能入门）",
+   "href": "#/agent-guide/sources?item=A089",
+   "summary": "看 Skill 怎样写成可复用文件、按需加载并限定工具；只读目录与示例，不必跟做。",
+   "meta": "进阶 · 英语",
+   "alias": "",
+   "extra": "A089"
+  },
+  {
+   "type": "agentSource",
+   "title": "Introduction to Subagents（子 Agent 入门）",
+   "href": "#/agent-guide/sources?item=A090",
+   "summary": "看子 Agent 怎样在独立上下文里干活、只回传摘要；分工有用，但不是越多越好。",
+   "meta": "进阶 · 英语",
+   "alias": "",
+   "extra": "A090"
+  },
+  {
+   "type": "agentSource",
+   "title": "Building with the Claude API（Claude API 开发）",
+   "href": "#/agent-guide/sources?item=A091",
+   "summary": "从 API、工具调用到 RAG、缓存与评估的完整目录；偏开发，非技术读者可跳过。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A091"
+  },
+  {
+   "type": "agentSource",
+   "title": "Develop AI Agents on Azure（在 Azure 上开发 Agent）",
+   "href": "#/agent-guide/sources?item=A092",
+   "summary": "用 Foundry 与 Agent Framework 走构建、工具、多 Agent 编排；需要 Azure 基础。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A092"
+  },
+  {
+   "type": "agentSource",
+   "title": "Introduction to Building AI Agents（构建 Agent 入门）",
+   "href": "#/agent-guide/sources?item=A093",
+   "summary": "先判断该用 Copilot Studio、Foundry 还是 Agents Toolkit，再谈怎么搭；偏方案设计。",
+   "meta": "入门至设计 · 英语",
+   "alias": "",
+   "extra": "A093"
+  },
+  {
+   "type": "agentSource",
+   "title": "Multi AI Agent Systems with crewAI（crewAI 多 Agent 系统）",
+   "href": "#/agent-guide/sources?item=A094",
+   "summary": "角色、记忆、工具、护栏与协作的最小组合；短课，可只看前两节。",
+   "meta": "入门至开发 · 英语",
+   "alias": "",
+   "extra": "A094"
+  },
+  {
+   "type": "agentSource",
+   "title": "AI Agentic Design Patterns with AutoGen（AutoGen 设计模式）",
+   "href": "#/agent-guide/sources?item=A095",
+   "summary": "反思、工具、规划、多 Agent 协作四种模式；AutoGen 已进维护期，读思路即可。",
+   "meta": "入门至设计 · 英语",
+   "alias": "",
+   "extra": "A095"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Overview",
+   "href": "#/agent-guide/sources?item=A014",
+   "summary": "框架定位与当前文档入口；不建议只按旧博客安装。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A014"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Agents",
+   "href": "#/agent-guide/sources?item=A015",
+   "summary": "模型、工具与 Agent 运行机制的实现入口。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A015"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Tools",
+   "href": "#/agent-guide/sources?item=A016",
+   "summary": "工具参数、描述和运行上下文。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A016"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Short-term memory",
+   "href": "#/agent-guide/sources?item=A017",
+   "summary": "会话内状态；用于解释长任务为什么需要管理上下文。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A017"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Long-term memory",
+   "href": "#/agent-guide/sources?item=A018",
+   "summary": "跨会话保存与检索；记忆内容仍需核实、仍需权限管理。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A018"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Retrieval 当前入口",
+   "href": "#/agent-guide/sources?item=A019",
+   "summary": "检索与上下文组织；原 langchain/retrieval 路径已转向此处。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A019"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Structured output",
+   "href": "#/agent-guide/sources?item=A020",
+   "summary": "按结构返回结果；结构合法不等于医学内容准确。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A020"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangChain Human-in-the-loop",
+   "href": "#/agent-guide/sources?item=A021",
+   "summary": "在具体行动前审核、编辑或拒绝；不是让人每一步都重复批准。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A021"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents 开发指南",
+   "href": "#/agent-guide/sources?item=A022",
+   "summary": "Agent 应用的官方开发入口，属于 API 开发资料。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A022"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Function calling",
+   "href": "#/agent-guide/sources?item=A023",
+   "summary": "工具定义、参数、执行和结果回传，适合对照机制图阅读。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A023"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Quickstart",
+   "href": "#/agent-guide/sources?item=A024",
+   "summary": "最小 Agent、工具与运行的示例；示例所需服务与版本独立核对。",
+   "meta": "开发 · 英语；有中文入口",
+   "alias": "",
+   "extra": "A024"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Tools",
+   "href": "#/agent-guide/sources?item=A025",
+   "summary": "函数工具及其他工具的封装与调用。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A025"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Sessions",
+   "href": "#/agent-guide/sources?item=A026",
+   "summary": "会话历史与持久保存；不等同已经记住全部项目事实。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A026"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Handoffs",
+   "href": "#/agent-guide/sources?item=A027",
+   "summary": "Agent 之间的控制权交接；不是入门必须配置。",
+   "meta": "进阶 · 英语",
+   "alias": "",
+   "extra": "A027"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Tracing",
+   "href": "#/agent-guide/sources?item=A028",
+   "summary": "查看调用过程与结果；日志可能包含输入输出等敏感资料。",
+   "meta": "开发与质控 · 英语",
+   "alias": "",
+   "extra": "A028"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agents SDK Guardrails",
+   "href": "#/agent-guide/sources?item=A029",
+   "summary": "输入输出或工具层检查；防护机制不等于临床正确性保证。",
+   "meta": "开发与质控 · 英语",
+   "alias": "",
+   "extra": "A029"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Agent evals",
+   "href": "#/agent-guide/sources?item=A030",
+   "summary": "设计 Agent 工作流评估与追踪相关检查。",
+   "meta": "评估 · 英语",
+   "alias": "",
+   "extra": "A030"
+  },
+  {
+   "type": "agentSource",
+   "title": "MCP 是什么",
+   "href": "#/agent-guide/sources?item=A031",
+   "summary": "理解应用如何通过统一接口连接工具和资料。",
+   "meta": "基础 · 英语",
+   "alias": "",
+   "extra": "A031"
+  },
+  {
+   "type": "agentSource",
+   "title": "MCP Architecture",
+   "href": "#/agent-guide/sources?item=A032",
+   "summary": "区分 host、client 与 server，不把 server 等同于模型。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A032"
+  },
+  {
+   "type": "agentSource",
+   "title": "Build an MCP server",
+   "href": "#/agent-guide/sources?item=A033",
+   "summary": "把外部能力作为服务暴露；先看清输入输出和权限。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A033"
+  },
+  {
+   "type": "agentSource",
+   "title": "Build an MCP client",
+   "href": "#/agent-guide/sources?item=A034",
+   "summary": "理解宿主如何发现和调用服务。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A034"
+  },
+  {
+   "type": "agentSource",
+   "title": "MCP Security best practices",
+   "href": "#/agent-guide/sources?item=A035",
+   "summary": "认证与令牌等安全问题；当前链接属于 draft 路径，使用时核对版本。",
+   "meta": "进阶与安全 · 英语",
+   "alias": "",
+   "extra": "A035"
+  },
+  {
+   "type": "agentSource",
+   "title": "Hugging Face MCP Course",
+   "href": "#/agent-guide/sources?item=A036",
+   "summary": "有体系的 MCP 概念与实现导读。",
+   "meta": "基础至开发 · 英语",
+   "alias": "",
+   "extra": "A036"
+  },
+  {
+   "type": "agentSource",
+   "title": "Agent Skills Overview",
+   "href": "#/agent-guide/sources?item=A037",
+   "summary": "Skill 的组织方式与渐进加载；旧 what-are-skills 路径转到该页。",
+   "meta": "基础 · 英语",
+   "alias": "",
+   "extra": "A037"
+  },
+  {
+   "type": "agentSource",
+   "title": "Agent Skills Specification",
+   "href": "#/agent-guide/sources?item=A038",
+   "summary": "SKILL.md、附属脚本与资料的格式；格式合规不代表安全。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A038"
+  },
+  {
+   "type": "agentSource",
+   "title": "A2A Protocol",
+   "href": "#/agent-guide/sources?item=A039",
+   "summary": "Agent 之间互联的协议；与“连接工具”的 MCP 分开理解。",
+   "meta": "进阶 · 英语",
+   "alias": "",
+   "extra": "A039"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangGraph Overview",
+   "href": "#/agent-guide/sources?item=A040",
+   "summary": "图与状态的编排定位。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A040"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangGraph Workflows and agents",
+   "href": "#/agent-guide/sources?item=A041",
+   "summary": "串联、路由、并行等模式，以及它们与动态 Agent 的区别。",
+   "meta": "设计与开发 · 英语",
+   "alias": "",
+   "extra": "A041"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangGraph Persistence",
+   "href": "#/agent-guide/sources?item=A042",
+   "summary": "保存状态和恢复背景；旧 durable-execution 路径转向此处。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A042"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangGraph Interrupts",
+   "href": "#/agent-guide/sources?item=A043",
+   "summary": "暂停和恢复执行；恢复时仍要考虑先前的副作用。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A043"
+  },
+  {
+   "type": "agentSource",
+   "title": "Thinking in the Graph API",
+   "href": "#/agent-guide/sources?item=A044",
+   "summary": "把业务步骤与状态建模，承接原 thinking-in-langgraph 路径。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A044"
+  },
+  {
+   "type": "agentSource",
+   "title": "Google ADK Get started",
+   "href": "#/agent-guide/sources?item=A045",
+   "summary": "ADK 当前入门入口；旧 github.io quickstart 已转向。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A045"
+  },
+  {
+   "type": "agentSource",
+   "title": "Google ADK Workflow agents",
+   "href": "#/agent-guide/sources?item=A046",
+   "summary": "顺序、并行或循环等预设编排。",
+   "meta": "设计与开发 · 英语",
+   "alias": "",
+   "extra": "A046"
+  },
+  {
+   "type": "agentSource",
+   "title": "Google ADK Custom tools",
+   "href": "#/agent-guide/sources?item=A047",
+   "summary": "自定义工具与结果返回。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A047"
+  },
+  {
+   "type": "agentSource",
+   "title": "Google ADK Sessions",
+   "href": "#/agent-guide/sources?item=A048",
+   "summary": "会话、状态与上下文的管理。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A048"
+  },
+  {
+   "type": "agentSource",
+   "title": "Google ADK Evaluation",
+   "href": "#/agent-guide/sources?item=A049",
+   "summary": "评估 Agent 的行为与结果。",
+   "meta": "评估 · 英语",
+   "alias": "",
+   "extra": "A049"
+  },
+  {
+   "type": "agentSource",
+   "title": "Pydantic AI Overview",
+   "href": "#/agent-guide/sources?item=A050",
+   "summary": "类型约束、依赖与工具的框架入口。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A050"
+  },
+  {
+   "type": "agentSource",
+   "title": "Pydantic AI Function tools",
+   "href": "#/agent-guide/sources?item=A051",
+   "summary": "函数工具、参数与依赖传递。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A051"
+  },
+  {
+   "type": "agentSource",
+   "title": "Pydantic AI Output",
+   "href": "#/agent-guide/sources?item=A052",
+   "summary": "输出类型与验证；数据含义仍需单独审查。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A052"
+  },
+  {
+   "type": "agentSource",
+   "title": "Pydantic AI Testing",
+   "href": "#/agent-guide/sources?item=A053",
+   "summary": "受控测试和替代模型、替代工具的实现思路。",
+   "meta": "开发与评估 · 英语",
+   "alias": "",
+   "extra": "A053"
+  },
+  {
+   "type": "agentSource",
+   "title": "smolagents Guided tour",
+   "href": "#/agent-guide/sources?item=A054",
+   "summary": "轻量 Agent 的组成与代码式执行；代码执行必须放在受控环境。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A054"
+  },
+  {
+   "type": "agentSource",
+   "title": "smolagents Tools",
+   "href": "#/agent-guide/sources?item=A055",
+   "summary": "定义和组织工具。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A055"
+  },
+  {
+   "type": "agentSource",
+   "title": "LlamaIndex Building an agent",
+   "href": "#/agent-guide/sources?item=A056",
+   "summary": "面向资料与工具的 Agent 例子。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A056"
+  },
+  {
+   "type": "agentSource",
+   "title": "CrewAI Quickstart",
+   "href": "#/agent-guide/sources?item=A057",
+   "summary": "角色、任务与协作的实现；多角色不等于必然更准。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A057"
+  },
+  {
+   "type": "agentSource",
+   "title": "CrewAI Flows",
+   "href": "#/agent-guide/sources?item=A058",
+   "summary": "事件和状态驱动的工作流；与自由协作分开理解。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A058"
+  },
+  {
+   "type": "agentSource",
+   "title": "Microsoft Agent Framework Overview",
+   "href": "#/agent-guide/sources?item=A059",
+   "summary": "微软当前框架入口，以及与旧框架的迁移背景。",
+   "meta": "开发 · 英语；可切换语言",
+   "alias": "",
+   "extra": "A059"
+  },
+  {
+   "type": "agentSource",
+   "title": "Qwen-Agent",
+   "href": "#/agent-guide/sources?item=A060",
+   "summary": "工具调用及应用示例；模型与执行环境按仓库核对。",
+   "meta": "开发 · 中英材料",
+   "alias": "",
+   "extra": "A060"
+  },
+  {
+   "type": "agentSource",
+   "title": "AgentScope 文档",
+   "href": "#/agent-guide/sources?item=A061",
+   "summary": "消息、工具、记忆和协作的教程目录。",
+   "meta": "开发 · 英语入口",
+   "alias": "",
+   "extra": "A061"
+  },
+  {
+   "type": "agentSource",
+   "title": "AutoGen 历史与维护说明",
+   "href": "#/agent-guide/sources?item=A062",
+   "summary": "旧教程的兼容与迁移线索；README 写明处于维护模式，新特性指向 Agent Framework。",
+   "meta": "迁移参考 · 英语",
+   "alias": "",
+   "extra": "A062"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Code Overview",
+   "href": "#/agent-guide/sources?item=A063",
+   "summary": "理解可操作项目的 Agent 产品；与自己开发 SDK 应用区分开。",
+   "meta": "使用入门 · 英语",
+   "alias": "",
+   "extra": "A063"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Code Common workflows",
+   "href": "#/agent-guide/sources?item=A064",
+   "summary": "项目理解、修改与检查等完整工作方式。",
+   "meta": "使用入门 · 英语",
+   "alias": "",
+   "extra": "A064"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Code Skills",
+   "href": "#/agent-guide/sources?item=A065",
+   "summary": "该产品如何发现和使用 Skill；不能泛化成所有产品的规则。",
+   "meta": "使用与配置 · 英语",
+   "alias": "",
+   "extra": "A065"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Code MCP",
+   "href": "#/agent-guide/sources?item=A066",
+   "summary": "该产品连接 MCP 服务的配置与边界。",
+   "meta": "使用与配置 · 英语",
+   "alias": "",
+   "extra": "A066"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Code Security",
+   "href": "#/agent-guide/sources?item=A067",
+   "summary": "权限、信任与操作边界。",
+   "meta": "使用与安全 · 英语",
+   "alias": "",
+   "extra": "A067"
+  },
+  {
+   "type": "agentSource",
+   "title": "Claude Agent SDK Overview",
+   "href": "#/agent-guide/sources?item=A068",
+   "summary": "把相关运行能力集成到应用里的入口，不是纯聊天使用教程。",
+   "meta": "开发 · 英语",
+   "alias": "",
+   "extra": "A068"
+  },
+  {
+   "type": "agentSource",
+   "title": "OpenAI Codex / ChatGPT Learn Quickstart",
+   "href": "#/agent-guide/sources?item=A069",
+   "summary": "原 Codex quickstart 转向当前官方入门页；界面按当前产品核对。",
+   "meta": "使用入门 · 英语",
+   "alias": "",
+   "extra": "A069"
+  },
+  {
+   "type": "agentSource",
+   "title": "AGENTS.md 指令文件",
+   "href": "#/agent-guide/sources?item=A070",
+   "summary": "项目级说明的作用与适用范围；它不是工具授权文件。",
+   "meta": "使用与配置 · 英语",
+   "alias": "",
+   "extra": "A070"
+  },
+  {
+   "type": "agentSource",
+   "title": "Build skills 官方教程",
+   "href": "#/agent-guide/sources?item=A071",
+   "summary": "该产品中 Skill 的组织与发现方式。",
+   "meta": "使用与配置 · 英语",
+   "alias": "",
+   "extra": "A071"
+  },
+  {
+   "type": "agentSource",
+   "title": "Codex / ChatGPT Learn Security",
+   "href": "#/agent-guide/sources?item=A072",
+   "summary": "当前官方安全说明；具体权限以会话和设置为准。",
+   "meta": "使用与安全 · 英语",
+   "alias": "",
+   "extra": "A072"
+  },
+  {
+   "type": "agentSource",
+   "title": "Context engineering（Anthropic）",
+   "href": "#/agent-guide/sources?item=A073",
+   "summary": "信息选择、检索与上下文组织，解释长对话并非无限记忆。",
+   "meta": "基础至设计 · 英语",
+   "alias": "",
+   "extra": "A073"
+  },
+  {
+   "type": "agentSource",
+   "title": "Writing tools for agents（Anthropic）",
+   "href": "#/agent-guide/sources?item=A074",
+   "summary": "工具命名、参数和返回值怎样影响行为。",
+   "meta": "设计与开发 · 英语",
+   "alias": "",
+   "extra": "A074"
+  },
+  {
+   "type": "agentSource",
+   "title": "Demystifying evals（Anthropic）",
+   "href": "#/agent-guide/sources?item=A075",
+   "summary": "同时观察行为轨迹与结果，建立有代表性的评估。",
+   "meta": "评估 · 英语",
+   "alias": "",
+   "extra": "A075"
+  },
+  {
+   "type": "agentSource",
+   "title": "Multi-agent research system（Anthropic）",
+   "href": "#/agent-guide/sources?item=A076",
+   "summary": "具体系统的架构与权衡；其效果和开销不能直接外推到医学工作。",
+   "meta": "进阶 · 英语",
+   "alias": "",
+   "extra": "A076"
+  },
+  {
+   "type": "agentSource",
+   "title": "Dify Agent 节点",
+   "href": "#/agent-guide/sources?item=A077",
+   "summary": "通过节点理解模型、工具和循环；另有英文文档。",
+   "meta": "基础至搭建 · 中文",
+   "alias": "",
+   "extra": "A077"
+  },
+  {
+   "type": "agentSource",
+   "title": "Dify Workflow and Chatflow",
+   "href": "#/agent-guide/sources?item=A078",
+   "summary": "确定流程与会话流的组织；画布不等于无需质量检查。",
+   "meta": "基础至搭建 · 英语",
+   "alias": "",
+   "extra": "A078"
+  },
+  {
+   "type": "agentSource",
+   "title": "n8n Academy",
+   "href": "#/agent-guide/sources?item=A079",
+   "summary": "当前课程入口；原 AI intro-tutorial 转到该学院。",
+   "meta": "基础至搭建 · 英语",
+   "alias": "",
+   "extra": "A079"
+  },
+  {
+   "type": "agentSource",
+   "title": "n8n AI Agent 节点",
+   "href": "#/agent-guide/sources?item=A080",
+   "summary": "理解 Agent 节点与周围工作流的关系。",
+   "meta": "搭建 · 英语",
+   "alias": "",
+   "extra": "A080"
+  },
+  {
+   "type": "agentSource",
+   "title": "Flowise Agentflow V2",
+   "href": "#/agent-guide/sources?item=A081",
+   "summary": "可视化节点、分支和状态组织。",
+   "meta": "搭建 · 英语",
+   "alias": "",
+   "extra": "A081"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangSmith Tracing quickstart",
+   "href": "#/agent-guide/sources?item=A082",
+   "summary": "调用轨迹与调试入口；日志内容和保留位置需要审查。",
+   "meta": "开发与质控 · 英语",
+   "alias": "",
+   "extra": "A082"
+  },
+  {
+   "type": "agentSource",
+   "title": "LangSmith Evaluation quickstart",
+   "href": "#/agent-guide/sources?item=A083",
+   "summary": "数据集、运行与评估的组织；与医学有效性验证区分。",
+   "meta": "评估 · 英语",
+   "alias": "",
+   "extra": "A083"
+  },
+  {
+   "type": "agentSource",
+   "title": "Promptfoo Getting started",
+   "href": "#/agent-guide/sources?item=A084",
+   "summary": "把多种输出放进可重复检查；本次未运行。",
+   "meta": "开发与评估 · 英语",
+   "alias": "",
+   "extra": "A084"
+  },
+  {
+   "type": "agentSource",
+   "title": "OWASP Agentic Applications 2026",
+   "href": "#/agent-guide/sources?item=A085",
+   "summary": "目标劫持、工具滥用、权限与记忆污染等风险；是风险资料，不是产品认证。",
+   "meta": "安全导读 · 英语",
+   "alias": "",
+   "extra": "A085"
+  },
+  {
+   "type": "agentSource",
+   "title": "Python 官方教程",
+   "href": "#/agent-guide/sources?item=A086",
+   "summary": "为已有编程基础、初学 Python 的人准备；不是所有读者的必读。",
+   "meta": "先修 · 英语",
+   "alias": "",
+   "extra": "A086"
+  },
+  {
+   "type": "agentSource",
+   "title": "Python venv",
+   "href": "#/agent-guide/sources?item=A087",
+   "summary": "解释为什么项目依赖需要隔离；虚拟环境不等于安全沙箱。",
+   "meta": "先修 · 英语",
+   "alias": "",
+   "extra": "A087"
+  },
+  {
+   "type": "agentSource",
+   "title": "Pro Git 版本控制入门",
+   "href": "#/agent-guide/sources?item=A088",
+   "summary": "版本、差异与恢复；版本控制不能代替全部数据备份。",
+   "meta": "先修 · 英语；有中文",
+   "alias": "",
+   "extra": "A088"
   }
  ]
 }

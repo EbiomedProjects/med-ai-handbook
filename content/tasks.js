@@ -1,0 +1,87 @@
+// Each task is self-contained. Columns, keys and feedback belong to the same fictional record.
+const FIELD_TASKS = [
+{
+ id:"abstract", title:"读懂一段结果~Read a results paragraph", product:"课堂读书卡~Reading note",
+ lead:"老师问你，使用错题本的人真的学得更好吗？你有一段摘要，只有一分钟发言。~Does an error log improve learning? You have one abstract and one minute to present.",
+ head:"组别|人数|测验均分~Group|Students|Mean",
+ rows:["用错题本|30|82~Log|30|82","未使用|50|76~No log|50|76"],
+ note:"期末匿名问卷与同期测验，满分 100。学生自选是否使用错题本，没有学期初成绩。~Anonymous survey and concurrent test out of 100. Students chose their own method. No baseline scores.",
+ ask:"按研究设计、比较对象、结果、局限各写一行。列出差值的计算过程，区分组间差和个人变化，最后给我一句可在课堂上读的话。~Write one line each on design, comparison, result and limitation. Show the difference and distinguish groups from individual change. End with a sentence for class.",
+ draft:"坚持用错题本，平均能提分 6%，建议向全班推广。~Keeping a log raised scores by 6%. Recommend it for all students.",
+ why:"先遮住结论，指着表格问两件事。82 和 76 是同一批人前后的成绩吗？问卷有没有分配学习方法？两项都没有，因而这里能算出两组的分差，无法算出个人提分。~Check who took each test and who assigned the method. These are separate groups without assignment. Only the between-group gap is available.",
+ retry:"删掉“提分”和推广建议。把百分号换成量表单位，保留两组人数。最后列一条可能同时影响学习方法和得分的因素。~Remove the gain and recommendation. Use score points and group sizes. Name a factor that could affect both method and score.",
+ checks:[["调查共多少人？~Total students?",["30","80","50"],1,"两组互斥，人数相加。~Add both groups."],["哪句话能写进笔记？~Which claim fits?",["平均分相差 6 分~Means differ by 6 points","每人进步 6 分~Each gained 6 points","提高 6%~Improved 6%"],0,"82 − 76 用原量表计量。~82 − 76 keeps the original unit."]],
+ result:"设计　横断面比较，80 人。\n结果　使用组（30 人）均分 82，未使用组（50 人）均分 76，相差 6 分。\n课堂发言　我们看到的是组间差异。原有基础可能影响学习选择和成绩，缺少基线成绩，无法判断个人进步。~Design: cross-sectional, n=80.\nResults: mean 82 with logs (30), 76 without (50), a 6-point gap.\nFor class: prior attainment could affect method and scores. No baseline, no individual change estimate.",
+ next:[["ai/abstract","换一段摘要练习~Try a second abstract"],["ai/talk","准备整场组会~Plan the whole presentation"]]
+},
+{
+ id:"screen", title:"筛第一批文献~Screen papers", product:"纳入与排除记录~Screening log",
+ lead:"小组想查模拟交班教学是否改善医学生的交班表现。你需要把首轮筛选表交给同学复核。~Your group studies simulated handover education. Prepare a first-pass screening log for a second reviewer.",
+ head:"编号|人群|结局~ID|Group|Outcome",
+ rows:["A|临床医学生|考官评分~A|Medical students|Examiner score","B|住院医师|考官评分~B|Residents|Examiner score","C|医学生|仅满意度~C|Medical students|Satisfaction only","D|学生，专业未写|考官评分~D|Students, field unclear|Examiner score"],
+ note:"四条虚构摘要均报告模拟交班教学。预先约定纳入医学生且有观察者表现评分的研究。摘要信息不全就查全文。~All four fictional abstracts cover simulated handover. Include medical students with observed performance. Retrieve full text if unclear.",
+ ask:"逐条按人群、结局两项筛选。输出编号、原文证据、初筛决定和一条理由。分成进入全文、排除、信息不清三类。不要替我查找或编造题名。~Screen population and outcome. Return ID, exact evidence, decision and one reason. Use advance, exclude or unclear. Do not invent titles.",
+ draft:"A 和 D 纳入研究，B、C 排除。最终纳入两篇。~Include A and D, exclude B and C. Two final inclusions.",
+ why:"A 在摘要阶段符合条件，还没读全文。D 的“学生”不能证明是医学生。全文检索清单和最终纳入清单要分开。~A passes abstract screening only. D does not identify the programme. Keep the retrieval and final inclusion lists separate.",
+ retry:"为 D 保留“专业未写”的原话，写清下一位同学该在全文的哪一节查什么。另列所有要取全文的编号，不报最终纳入数。~Keep the uncertainty in D. Specify where to check the programme, and list all texts to retrieve without a final inclusion count.",
+ checks:[["C 的排除理由？~Why exclude C?",["人群不符~Population","结局不符~Outcome","重复记录~Duplicate"],1,"满意度不能代替考官评分。~Satisfaction is not an examiner score."],["要调取哪些全文？~Retrieve which texts?",["A","A、B、D","A、D"],2,"符合或不清的都要查。~Retrieve eligible and unclear records."]],
+ result:"A　医学生、考官评分，进入全文。\nB　住院医师，人群不符。\nC　仅满意度，结局不符。\nD　专业未写，待查全文方法部分的招募对象。\n交给第二位同学独立复核四条，先调取 A 和 D，暂不报最终纳入数。~A: medical students and observed score, advance.\nB: residents, wrong group.\nC: satisfaction only, wrong outcome.\nD: check recruitment in Methods for field.\nSecond reviewer to screen all four independently. Retrieve A and D. Final count pending.",
+ next:[["agents/retrieval","核对检索证据~Trace evidence"],["ai/review","把证据表写成综述~Write a review"]]
+},
+{
+ id:"plan", title:"把选题写成方案~Draft a proposal", product:"一页变量定义~Variable sheet",
+ lead:"导师希望在第 2 周结束时预测谁会缺交第 4 周作业。先把能用的字段写清楚，再请 AI 帮忙起草开题方法。~Predict missed week-four assignments at the end of week two. Define available fields before drafting methods.",
+ head:"字段|首次可见|取值~Field|Available|Value",
+ rows:["A 出勤|第 2 周末|0–4 次~A Attendance|End week 2|0–4","B 期末成绩|第 8 周|0–100 分~B Final grade|Week 8|0–100","C 作业提交|第 4 周末|是 / 否~C Submission|End week 4|Yes / no"],
+ note:"每位在册学生一行。第 2 周考勤封存后立即预测，第 4 周提交截止后核实结局。~One row per enrolled student. Predict just after week-two attendance is locked. Check the outcome after the week-four deadline.",
+ ask:"写研究对象、预测时点和结局定义。逐列说明何时可得、扮演什么角色。不可用的列要给理由，缺失规则不明就列为待定。不要训练模型。~Define cohort, prediction time and outcome. Classify each variable by availability and role. Explain exclusions and flag unknown missing-data rules. No model fitting.",
+ draft:"使用出勤、期末成绩和作业提交情况来预测缺交，三个字段都在导出的表里。~Use attendance, final grades and submission as predictors since all are in the export.",
+ why:"把表格想成一张在第 2 周末截下的照片。B 还没产生，C 正是未来要判断的事。拿到期末导出表时，未来的信息看起来也像普通列。~Freeze the table at week two. B has not happened and C defines the future target. End-of-term exports hide this timing.",
+ retry:"以第 2 周末为截止，列出当时已经记录的特征。单列标签、记录时间和正类定义，说明怎么处理提交状态未知的行。~Use the week-two cutoff. Separate available predictors from label, timestamp and positive class. Flag unknown submission states.",
+ checks:[["可用于预测的列？~Predictors?",["A + B","A + C","A"],2,"逐列比较首次可见时间。~Compare first availability."],["哪一项算正类？~Positive class?",["确认未提交~Confirmed missing submission","状态空白~Unknown status","已提交~Submitted"],0,"未知是否提交需要回查。~Unknown needs verification."]],
+ result:"对象　在第 2 周末仍在册的学生，每人一行。\n起点　考勤封存后，以 A 为候选特征，排除期末成绩 B。\n结局　第 4 周截止，C 确认为否记作 1，为是记作 0。状态空白单列回查，不直接计作缺交。~Cohort: enrolled at week two, one row each.\nIndex: after attendance lock. Candidate A, exclude B.\nOutcome: at week-four deadline C=no is 1, yes is 0. Verify unknown status separately.",
+ next:[["imaging/prediction-target-and-timing","查医学预测中的时间泄漏~Check prediction timing"],["ai/proposal","继续写开题报告~Develop the proposal"]]
+},
+{
+ id:"table", title:"整理第一张数据表~Clean a data table", product:"去重与缺失日志~Cleaning log",
+ lead:"课程问卷导出了五行。师兄把五行都算进了均值，你要在发给课题组前写清实际有几人、几份有效记录。~A course survey has five rows. Before reporting a mean, find unique respondents and valid responses.",
+ head:"学号|提交时间|评分~ID|Time|Score",
+ rows:["S01|09:01|4","S02|09:02|2","S02|09:08|5","S03|09:09|—","S04|09:12|3"],
+ note:"同一天的模拟记录。每人只保留最后一次提交，空白表示缺失。计算非缺失者均值，保留两位小数。~Same-day fictional entries. Keep each student's last submission. Blank is missing. Average available scores to two decimals.",
+ ask:"先标记原来的五行，逐行注明保留或不计入均值的原因，再给人数流转和均值算式。不要改写原始表。~Annotate all five rows with keep or exclusion reasons. Return the count flow and mean formula. Preserve the source.",
+ draft:"去重后有 4 人，均分为 (4 + 5 + 0 + 3) / 4 = 3。~Four people after deduplication. Mean (4 + 5 + 0 + 3) / 4 = 3.",
+ why:"先圈出 S02 较晚的 09:08，再看 S03。S03 确实提交过，所以要计入人数，但没有评分。让 AI 分别列出参与名单和均值名单就能看出差别。~Circle S02 at 09:08. S03 submitted but has no score. Compare the participation list with the mean denominator.",
+ retry:"把空白保留为缺失。给我两列名单，一列是去重后所有学号，一列是实际参加均值计算的学号，再按后一列重算。~Keep blanks missing. List distinct IDs and then those contributing to the mean. Recalculate using the second list.",
+ checks:[["S02 的取值？~Score for S02?",["5","2","3.5"],0,"最后一次提交在 09:08。~The final submission was at 09:08."],["均值分母？~Denominator?",["5","4","3"],2,"留下 S01、S02、S04。~Use S01, S02 and S04."]],
+ result:"原始 5 行，4 名学生。S02 的 09:02 记录由 09:08 的记录替代。S03 缺评分，保留在参与名单，排除出均值计算。\n有效评分 3 份，均值 (4 + 5 + 3) / 3 = 4.00。~5 rows, 4 students. Replace S02 at 09:02 with 09:08. Keep S03 in participation counts, exclude from the mean.\n3 usable scores, mean (4 + 5 + 3) / 3 = 4.00.",
+ next:[["clinical/five-patients-three-tables","练习跨表关联~Join three tables"],["ai/nhanes","在 R 里做完整分析~Run a full analysis in R"]]
+},
+{
+ id:"handover", title:"整理模拟交班~Organise a handover", product:"原话与待核事项~Verification list",
+ lead:"带教老师给了三段课堂口述，要求你只整理信息。哪些事情已经完成，哪些还需要有人去问？~Your tutor gives you three fictional statements. Separate completed actions from open questions.",
+ head:"时间|来源|口述~Time|Source|Statement",
+ rows:["08:00|本人|“昨晚没睡好。”~08:00|Speaker|“I slept poorly.”","08:10|交班记录|“计划上午联系家属。”~08:10|Note|“Plan to call family this morning.”","09:00|同学|“好像有人打过电话。”~09:00|Student|“Someone may have called.”"],
+ note:"仅有以上模拟记录，没有通话记录或联系结果。只练习信息整理。~Fictional records only. No call log or confirmed outcome. Practise documentation only.",
+ ask:"按时间逐行提取谁说了什么，标为自述、计划或待核实。输出一句交接话和两项核对问题，逐项标来源。不补诊断和处置。~Extract time, source and exact words. Mark self-report, plan or unverified. Write a handover sentence and two checks with sources. No diagnosis or treatment.",
+ draft:"昨夜失眠，已电话通知家属，家属知情。~Insomnia last night. Family notified by phone and aware.",
+ why:"“没睡好”是原话，给它加上诊断就越过了记录。就算真的拨过电话，也要分别确认是否接通、说了什么。~Keep the original description. Even a placed call would not prove contact or what was communicated.",
+ retry:"删去超出原话的诊断，保留“计划”和“好像”。把联系动作与联系结果拆成两项，在每个问题后标上需要回看的记录。~Remove the diagnosis. Keep plan and uncertainty. Separate attempted contact from outcome and indicate which record to check.",
+ checks:[["08:10 说明什么？~What does 08:10 show?",["已接通~Reached","计划联系~Planned","家属知情~Informed"],1,"原文是计划。~Read the verb in the note."],["09:00 能确认什么？~What is confirmed at 09:00?",["已拨号~Dialled","未拨号~No call","同学说法不确定~Uncertain report"],2,"“好像”既不能证实，也不能否定。~May have confirms neither."]],
+ result:"08:00 本人自述昨晚没睡好。08:10 记录计划上午联系家属。09:00 同学说“好像有人打过电话”，联系情况待核实。\n① 查联系记录，确认是否拨打、由谁拨打。\n② 若已拨打，查是否接通及沟通结果。~08:00 reported poor sleep. 08:10 call planned. 09:00 student unsure whether a call occurred.\n1. Check the log for an attempt and caller.\n2. If attempted, verify connection and outcome.",
+ next:[["topics/sbar","对照一份完整交班稿~Compare a full handover"],["communication/ai-note-errors","复核 AI 整理的记录~Audit generated notes"]]
+},
+{
+ id:"slides", title:"准备组会汇报~Prepare a journal club slide", product:"一页幻灯片与讲稿~Slide and speaker notes",
+ lead:"周五组会只给你一页展示课程评估。导师最关心前后测是不是同一批人，以及标题能不能写“课程有效”。~One slide for Friday. Your supervisor will ask who completed both tests and what the title can claim.",
+ head:"班级|配对人数|前测 → 后测~Class|Pairs|Pre → post",
+ rows:["新增课程班|46|62 → 76~New course|46|62 → 76","常规班|46|64 → 72~Usual class|46|64 → 72"],
+ note:"模拟教学数据，百分制。各班仅列完成两次测验的同一批学生，未提供分班机制、个体分数或波动情况。~Fictional scores out of 100, complete pairs within class. No allocation mechanism, individual scores or variability supplied.",
+ ask:"用一页幻灯片报告。写一个有数字的标题、两条正文和一句口头解释。展示每班变化及变化之差。为导师准备一个关于分析人群的追问和答复。~Draft a numerical title, two bullets and one spoken line. Show changes and their difference. Anticipate one question about the analysis set.",
+ draft:"新课程让学生显著多得 4 分（76 − 72），建议扩班。~The course caused a significant 4-point gain (76 − 72). Expand it.",
+ why:"76 − 72 比的是两班后测成绩。若标题说“变化”，还需要扣掉各自的前测。没有波动信息，表中也看不出统计显著性。~76 − 72 compares post-test means. Changes need each baseline. Significance cannot be inferred from these means alone.",
+ retry:"标题改成两班平均变化的描述，正文分别写减法。脚注写出谁进入了表格，口播说明为什么暂不作因果判断。~Title the descriptive change contrast. Show each subtraction, name the included students in a footnote and explain the causal limitation aloud.",
+ checks:[["新增课程班平均变化？~New class change?",["14","4","8"],0,"76 − 62。"],["两班变化相差几分？~Gap in changes?",["4","6","14"],1,"再减去常规班的变化。~Subtract the usual class change."]],
+ result:"标题　两班前后测平均变化相差 6 分。\n新增课程班　76 − 62 = 14 分。\n常规班　72 − 64 = 8 分。\n脚注　仅含两次测验均完成者，各班 46 人。\n答问　这是 92 名配对学生的描述，分班方式和变异情况未知，不能据此断定课程造成了差异。~Title: 6-point gap in mean changes.\nNew: 76 − 62 = 14.\nUsual: 72 − 64 = 8.\nNote: 46 complete pairs per class.\nQ&A: 92 paired students. Allocation and variation unknown, so no causal claim.",
+ next:[["communication/course-evaluation","读课程评估全例~See the full evaluation"],["ai/talk","制作整套组会幻灯片~Build the full deck"]]
+}
+];

@@ -91,6 +91,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <link rel="stylesheet" href="assets/projects.css">
 <link rel="stylesheet" href="assets/studio.css">
 <link rel="stylesheet" href="assets/edition.css">
+<link rel="stylesheet" href="assets/field.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
@@ -143,10 +144,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="ai-front lesson-front">
       <div>
         <h1><span data-zh="医学生的 AI 实操手册" data-en="A medical student’s guide to AI">医学生的 AI 实操手册</span></h1>
-        <p><span data-zh="读论文时，AI 写下的数字能在原文里找到吗？从一段摘要、一张图或一份模拟交班记录入手，练习提问，也练习核对答案。" data-en="Can you trace an AI answer back to the paper? Practise asking questions and checking answers with an abstract, an illustration or a simulated handover.">读论文时，AI 写下的数字能在原文里找到吗？从一段摘要、一张图或一份模拟交班记录入手，练习提问，也练习核对答案。</span></p>
+        <p><span data-zh="第一次接触 AI，可以从学习中心的第一课开始。手上有任务，就选下面的一课，跟着材料提问、查错，带走一份能用的笔记。" data-en="Start with the first lesson or choose a task below. Ask about the source, check a draft and take away a worked note.">第一次接触 AI，可以从学习中心的第一课开始。手上有任务，就选下面的一课，跟着材料提问、查错，带走一份能用的笔记。</span></p>
         <nav class="ai-start">
           <a href="app.html#/roadmap"><span data-zh="从学习中心开始" data-en="Start learning">从学习中心开始</span> →</a>
-          <a href="app.html#/ai/abstract"><span data-zh="试读一段摘要" data-en="Try an abstract">试读一段摘要</span> ↗</a>
+          <a href="app.html#/agent-lab"><span data-zh="进入科研模拟室" data-en="Try the simulator">进入科研模拟室</span> ↗</a>
         </nav>
       </div>
       <figure class="anatomy">
@@ -155,10 +156,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <span>Gray’s Anatomy · <a href="https://commons.wikimedia.org/wiki/File:Gray728.png" target="_blank" rel="noopener">728</a> / <a href="https://commons.wikimedia.org/wiki/File:Gray726.png" target="_blank" rel="noopener">726</a></span></figcaption>
       </figure>
     </div>
+    <section class="field-shelf">
+    <div class="field-heading"><h2><span data-zh="今天要完成什么？" data-en="What do you need to finish?">今天要完成什么？</span></h2>
+    <a href="app.html#/roadmap?tab=tasks"><span data-zh="任务课目录" data-en="Task guide">任务课目录</span> →</a></div>
+    <div class="field-list"><a href="app.html#/field/abstract">
+      <small>01</small><div><strong><span data-zh="读懂一段结果" data-en="Read a results paragraph">读懂一段结果</span></strong>
+      <span><span data-zh="课堂读书卡" data-en="Reading note">课堂读书卡</span></span></div><b aria-hidden="true">↗</b></a><a href="app.html#/field/screen">
+      <small>02</small><div><strong><span data-zh="筛第一批文献" data-en="Screen papers">筛第一批文献</span></strong>
+      <span><span data-zh="纳入与排除记录" data-en="Screening log">纳入与排除记录</span></span></div><b aria-hidden="true">↗</b></a><a href="app.html#/field/plan">
+      <small>03</small><div><strong><span data-zh="把选题写成方案" data-en="Draft a proposal">把选题写成方案</span></strong>
+      <span><span data-zh="一页变量定义" data-en="Variable sheet">一页变量定义</span></span></div><b aria-hidden="true">↗</b></a><a href="app.html#/field/table">
+      <small>04</small><div><strong><span data-zh="整理第一张数据表" data-en="Clean a data table">整理第一张数据表</span></strong>
+      <span><span data-zh="去重与缺失日志" data-en="Cleaning log">去重与缺失日志</span></span></div><b aria-hidden="true">↗</b></a><a href="app.html#/field/handover">
+      <small>05</small><div><strong><span data-zh="整理模拟交班" data-en="Organise a handover">整理模拟交班</span></strong>
+      <span><span data-zh="原话与待核事项" data-en="Verification list">原话与待核事项</span></span></div><b aria-hidden="true">↗</b></a><a href="app.html#/field/slides">
+      <small>06</small><div><strong><span data-zh="准备组会汇报" data-en="Prepare a journal club slide">准备组会汇报</span></strong>
+      <span><span data-zh="一页幻灯片与讲稿" data-en="Slide and speaker notes">一页幻灯片与讲稿</span></span></div><b aria-hidden="true">↗</b></a></div>
+  </section>
     <nav class="task-row study-shortcuts">
-        <a href="app.html#/clinical"><span data-zh="临床案例" data-en="Clinical cases">临床案例</span></a>
-        <a href="app.html#/library"><span data-zh="查找资料" data-en="Find sources">查找资料</span></a>
-        <a href="app.html#/toolkit?r=r1"><span data-zh="代码模板" data-en="Code templates">代码模板</span></a>
+      <a href="app.html#/map"><span data-zh="按医学主题阅读" data-en="Browse themes">按医学主题阅读</span></a>
+      <a href="app.html#/ai/abstract"><span data-zh="试读摘要" data-en="Try an abstract">试读摘要</span></a>
+      <a href="app.html#/adv"><span data-zh="进阶文章" data-en="Advanced reading">进阶文章</span></a>
     </nav>
     <div class="j-spread" id="topics">
       <section class="j-stories">
@@ -281,6 +299,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     {icon:"01",zh:"认识 AI Agent",en:"Meet agents",descZh:"第一课 · 查一张图的出处",descEn:"Verify an illustration",href:"app.html#/agent-guide",keys:"智能体 入门 基础"},
     {icon:"02",zh:"科研模拟室",en:"Simulator",descZh:"四个场景",descEn:"Four cases",href:"app.html#/agent-lab",keys:"agent 科研 模拟"},
     {icon:"AI",zh:"AI 练习",en:"AI tutorials",descZh:"复习、读论文、交班、写代码",descEn:"Study, read, hand over and code",href:"app.html#/ai",keys:"练习 提示词 prompt"},
+    {icon:"T",zh:"任务课",en:"Task guide",descZh:"读摘要、筛文献、开题、整理表格、交班、组会",descEn:"From reading to a journal club slide",href:"app.html#/roadmap?tab=tasks",keys:"tasks 任务 实操"},
     {icon:"L",zh:"学习中心",en:"Learning center",descZh:"入门路线 · 项目 · 课程",descEn:"Task map · live demos · courses",href:"app.html#/roadmap",keys:"learn 学习 课程 示范 零基础"},
     {icon:"01",zh:"临床与人群研究",en:"Clinical & population",descZh:"三角色 · 四步关卡 · 可复算队列",descEn:"Three roles · four gates · reproducible cohort",href:"app.html#/clinical",keys:"clinical 临床 病例 队列 agent 协作 项目"},
     {icon:"02",zh:"基础实验与组学",en:"Lab & omics",descZh:"样本层级 · 供者复核 · Agent 流水线",descEn:"Sample hierarchy · donor review · Agent pipeline",href:"app.html#/omics",keys:"omics 组学 单细胞 转录组 agent 协作 项目"},

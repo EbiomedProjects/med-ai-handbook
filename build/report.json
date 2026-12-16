@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T08:48:15.630Z",
+  "generatedAt": "2026-12-16T09:10:55.827Z",
   "entry": "app.html",
   "bytes": {
-    "raw": 2400941,
-    "gzip": 818997,
-    "kbGzip": 799.8
+    "raw": 2447470,
+    "gzip": 840235,
+    "kbGzip": 820.5
   },
   "counts": {
     "themes": 6,
@@ -14,7 +14,7 @@
     "courses": 9,
     "sources": 135,
     "library": 49,
-    "search": 313,
+    "search": 555,
     "projectScenes": 6
   },
   "termHits": [
@@ -30,10 +30,11 @@
     },
     {
       "term": "MIMIC-IV",
-      "hits": 2,
+      "hits": 3,
       "types": [
         "resource",
-        "source"
+        "source",
+        "database"
       ]
     },
     {
@@ -45,13 +46,15 @@
     },
     {
       "term": "NHANES",
-      "hits": 9,
+      "hits": 11,
       "types": [
         "article",
         "topic",
         "resource",
         "source",
-        "ai"
+        "ai",
+        "playbook",
+        "database"
       ]
     },
     {
@@ -80,12 +83,13 @@
     },
     {
       "term": "PRISMA",
-      "hits": 7,
+      "hits": 8,
       "types": [
         "article",
         "resource",
         "source",
-        "recipe"
+        "recipe",
+        "playbook"
       ]
     },
     {
@@ -97,11 +101,13 @@
     },
     {
       "term": "问卷",
-      "hits": 3,
+      "hits": 5,
       "types": [
         "article",
         "source",
-        "recipe"
+        "recipe",
+        "field",
+        "database"
       ]
     }
   ],
@@ -202,19 +208,19 @@
       "detail": "[[\"P001\",[\"train\",\"validation\"]]]"
     },
     {
-      "name": "cross index has 313 rows",
+      "name": "cross index has 555 rows",
       "ok": true,
-      "detail": "313"
+      "detail": "555"
     },
     {
       "name": "ten acceptance terms all hit",
       "ok": true,
-      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":9,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":3,\"types\":[\"resource\",\"source\",\"database\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":11,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\",\"playbook\",\"database\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":8,\"types\":[\"article\",\"resource\",\"source\",\"recipe\",\"playbook\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":5,\"types\":[\"article\",\"source\",\"recipe\",\"field\",\"database\"]}]"
     },
     {
       "name": "search spans more than one section",
       "ok": true,
-      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":2,\"types\":[\"resource\",\"source\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":9,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":7,\"types\":[\"article\",\"resource\",\"source\",\"recipe\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":3,\"types\":[\"article\",\"source\",\"recipe\"]}]"
+      "detail": "[{\"term\":\"SBAR\",\"hits\":5,\"types\":[\"article\",\"topic\",\"source\",\"ai\"]},{\"term\":\"MIMIC-IV\",\"hits\":3,\"types\":[\"resource\",\"source\",\"database\"]},{\"term\":\"多重插补\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"NHANES\",\"hits\":11,\"types\":[\"article\",\"topic\",\"resource\",\"source\",\"ai\",\"playbook\",\"database\"]},{\"term\":\"森林图\",\"hits\":2,\"types\":[\"article\",\"ai\"]},{\"term\":\"Cronbach\",\"hits\":1,\"types\":[\"recipe\"]},{\"term\":\"肺结节\",\"hits\":3,\"types\":[\"article\",\"topic\",\"source\"]},{\"term\":\"PRISMA\",\"hits\":8,\"types\":[\"article\",\"resource\",\"source\",\"recipe\",\"playbook\"]},{\"term\":\"数据泄漏\",\"hits\":1,\"types\":[\"article\"]},{\"term\":\"问卷\",\"hits\":5,\"types\":[\"article\",\"source\",\"recipe\",\"field\",\"database\"]}]"
     }
   ]
 }

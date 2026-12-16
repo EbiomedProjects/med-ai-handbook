@@ -48,11 +48,15 @@ assert.equal(search.value, '" onfocus="alert(1)');
 assert.equal(search.getAttribute('onfocus'), null);
 assert.equal(search.getAttribute('aria-label'), '按名称或用途检索');
 
-/* Home offers three task entries plus three directly verifiable topics. */
+/* Home offers six tasks, three reading shortcuts and three interactive topics. */
 go(app, '#/');
 const actions = [...app.document.querySelectorAll('.task-row a')];
 assert.equal(actions.length, 3);
-assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/clinical', '#/library', '#/toolkit?r=r1']);
+assert.deepEqual(actions.map(a => a.getAttribute('href')), ['#/map', '#/ai/abstract', '#/adv']);
+assert.equal(app.document.querySelectorAll('.field-list a').length, 6);
+for (const href of ['#/clinical', '#/library', '#/toolkit?r=r1']) {
+  assert.ok(app.document.querySelector('.journal a[href="'+href+'"], .top-nav a[href="'+href+'"]'), 'Retain access to '+href);
+}
 const topics = [...app.document.querySelectorAll('.topic-card')];
 assert.equal(topics.length, 3);
 assert.deepEqual(topics.map(a => a.getAttribute('href')), ['#/topics/lung-nodule-check', '#/topics/nhanes-description', '#/topics/sbar']);

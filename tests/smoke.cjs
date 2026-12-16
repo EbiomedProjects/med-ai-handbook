@@ -90,7 +90,7 @@ async function main() {
   assert.ok(app.document.querySelector('.sb-top a[href="#/library/sources"]'), '侧栏直达 135 条资料入口');
   go(app, '#/roadmap');
   assert.equal(app.document.querySelectorAll('.lh-path').length, 3, '学习中心列出三步入门路线');
-  assert.equal(app.document.querySelectorAll('.lh-tab').length, 4, '合并页有任务、示范、课程、公开课四个分组');
+  assert.equal(app.document.querySelectorAll('.lh-tab').length, 5, '学习中心有入门、任务、示范、课程、公开课五个分组');
   assert.ok(app.document.querySelector('.lh-tab[href="#/roadmap?tab=demo"]'), '合并页有动态示范入口');
   assert.doesNotMatch(app.document.querySelector('#main').textContent, /完成练习|布置练习|提交作业|打卡任务/, '统一学习页不布置练习');
   go(app, '#/roadmap?tab=course');

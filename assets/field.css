@@ -1,0 +1,81 @@
+/* A catalogue and a two-column reading desk. */
+html body #main .field-shelf{color:var(--ink);margin:10px 0 18px;border-top:2px solid var(--ink);padding:0}
+#main .field-heading,#main .field-links,#main .field-bridge{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#main .field-heading{padding:19px 0 14px}
+html body #main .field-heading h2,#main .field-overview>h2{margin:0;font:600 23px/1.45 var(--book)}
+#main .field-heading a,#main .field-links a,#main .field-overview>a{color:var(--rust);font:500 15px/1.6 var(--plain)}
+#main .field-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
+html body #main .field-list a{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--rule);padding:15px 0;color:var(--ink);text-decoration:none;line-height:1.55}
+#main .field-list a small,#main .field-steps i{color:var(--rust);font:400 17px/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+#main .field-list a strong{display:block;font:600 18px/1.6 var(--book)}
+#main .field-list a div>span{color:var(--faint);font:400 14px/1.65 var(--plain)}
+#main .field-list a b{margin-left:auto;font-weight:400;color:var(--faint)}
+#main .field-list a:is(:hover,:focus-visible) :is(strong,b),#main .field-bridge:hover{color:var(--rust);text-decoration:underline;text-underline-offset:5px}
+#main .field-bridge{padding:18px 0;margin:12px 0 22px;border-block:1px solid var(--rule);font:600 20px/1.6 var(--book)}
+#main .field-bridge span{color:var(--rust);font:400 15px/1.8 var(--plain)}
+html body #main .ed-head .lh-tabs{flex-wrap:wrap;justify-content:flex-start;column-gap:clamp(14px,2.25vw,30px)}
+#main .field-overview>p{max-width:47em;margin:18px 0 24px}
+#main .field-work{box-sizing:border-box;width:min(90%,1040px);margin:0 auto;padding:28px 0 72px;color:var(--ink);font:400 16px/1.85 var(--plain);overflow-wrap:anywhere}
+#main .field-work h1{font:600 clamp(29px,4vw,42px)/1.35 var(--book);margin:24px 0 12px}
+#main .field-work p{margin:10px 0 16px;color:var(--body-ink,var(--ink))}
+#main .field-work .field-lead{font:400 18px/1.85 var(--book);max-width:43em;margin-bottom:30px}
+#main .field-paper{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,56fr);gap:7%;align-items:start;border-top:2px solid var(--ink);padding-top:26px}
+#main .field-record{position:sticky;top:88px;font-size:15px;line-height:1.8;min-width:0}
+#main .field-record table{display:table;width:100%;table-layout:auto;color:var(--ink);background:transparent;border:0;border-collapse:collapse;font:400 15px/1.6 var(--plain);font-variant-numeric:tabular-nums}
+#main .field-record table caption{display:table-caption;text-align:left;font:600 19px/1.7 var(--book);margin:0 0 12px}
+#main .field-record table :is(th,td){text-align:left;border:0;border-bottom:1px solid var(--rule);padding:10px 8px 10px 0;vertical-align:top;white-space:normal}
+#main .field-record table th{background:none;color:var(--faint);border-block:1px solid var(--ink);font-size:14px}
+#main .field-record table tr{background:none}
+#main .field-record small,#main .field-steps small{display:block;color:var(--rust);font:500 14px/1.6 var(--plain);margin-bottom:6px}
+#main .field-steps section{margin:0 0 28px}
+#main .field-steps section+section,#main .field-links{border-top:1px solid var(--rule);padding-top:24px}
+#main .field-steps h2{display:flex;align-items:baseline;gap:15px;margin:0 0 12px;font:600 23px/1.55 var(--book)}
+#main .field-steps blockquote{background:transparent;color:var(--ink);font:500 18px/1.8 var(--book);border-left:3px solid var(--rust);margin:18px 0;padding:0 0 0 18px}
+#main .field-prompt{background:var(--wash);padding:18px 20px;margin:16px 0}
+html body #main .field-prompt p,#main .field-work .field-result{white-space:pre-wrap;margin:0 0 14px;font:400 16px/1.85 var(--plain);overflow-wrap:anywhere}
+#main .field-work .field-result{border-block:1px solid var(--rule);padding:16px 0}
+#main :is(.field-prompt,.field-work) button{cursor:pointer;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:3px;padding:8px 13px;min-height:42px;font:500 15px/1.5 var(--plain);max-width:100%;white-space:normal}
+#main :is(.field-prompt,.field-work) button:is(:hover,[aria-pressed="true"]){background:var(--ink);color:var(--paper)}
+#main :is(.field-prompt,.field-work) span[role="status"]{color:var(--faint);font:400 14px/1.5 var(--plain);margin-left:10px}
+#main .field-steps fieldset{padding:0;border:none;margin:18px 0;min-width:0}
+#main .field-steps fieldset legend{font-weight:600;padding:0;margin-bottom:8px}
+#main .field-steps fieldset button{margin:0 8px 6px 0;border-color:var(--rule)}
+#main .field-steps fieldset p{font-size:15px;color:var(--rust);margin:4px 0}
+#main .field-steps fieldset[data-correct="true"] p{color:var(--ink)}
+#main .field-return details{border-left:2px solid var(--series0);padding-left:15px}
+#main .field-return summary{color:var(--rust);cursor:pointer}
+html body #main .feature-opening p.field-byline{color:var(--rust);font:500 15px/1.7 var(--plain);margin:12px 0}
+@media(max-width:880px){
+ #main .field-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .field-paper{display:block}
+ #main .field-record{position:static;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--rule)}
+}
+@media(max-height:640px){#main .field-record{position:static}}
+@media(max-width:600px){
+ #main .field-heading{padding:15px 0 10px}
+ html body #main .field-heading h2{font-size:19px}
+ html body #main .field-list a{padding:11px 0;gap:6px;flex-direction:column}
+ #main .field-list a :is(small,b){display:none}
+ #main .field-list a strong{font-size:16px}
+ #main .field-list a div>span{font-size:13px}
+ #main .field-work .field-lead{font-size:17px}
+ #main .field-prompt{padding:14px}
+ #main .field-steps h2{font-size:20px;gap:10px}
+ #main .field-record table{font-size:14px}
+}
+@media print{
+ #main .field-paper{display:block}
+ #main .field-record{position:static}
+ #main .field-work button,#main .field-prompt button,#main .field-steps fieldset{display:none}
+}
+
+#main .field-overview .field-list a p{font:400 15px/1.75 var(--plain);margin:8px 0 0;color:var(--body-ink)}
+@media(max-width:600px){
+ html body #main .ed-head .lh-tabs{justify-content:space-between;column-gap:5px}
+ html body #main .ed-head a.lh-tab span{font-size:14px}
+ html body #main .ed-head a.lh-tab{padding-block:9px}
+ #main .field-overview .field-list{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ html:lang(en) body #main .ed-head .lh-tabs{justify-content:flex-start;gap:4px 24px}
+}

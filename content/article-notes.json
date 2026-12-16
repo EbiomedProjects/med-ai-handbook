@@ -1,0 +1,188 @@
+{
+  "nhanes-bmi-sbp": [
+    "重算合计行~Rebuild the total",
+    "三组人数和收缩压均值依次为 300/118、250/124、150/130。~Group sizes and mean SBP: 300/118, 250/124, 150/130.",
+    "先列每组对总和的贡献，再写总均值的分母和图注。~Show group contributions, denominator and caption.",
+    "35,400 + 31,000 + 19,500 = 85,900，除以 700 得 122.7 mmHg。直接平均三组会得到 124。图注写“模拟样本均值，未用调查权重”。~85,900 / 700 = 122.7 mmHg. Averaging three means gives 124. Caption: simulated sample, no survey weights."
+  ],
+  "ehr-index-creatinine": [
+    "把记录数还原为人数~Separate stays from people",
+    "174 次住院，保留每人首次后有 118 人，100 人有早期有效检验。~174 stays, 118 people after first-stay selection, 100 with early tests.",
+    "写出两次减少的单位与原因，算早期检验覆盖率。~Label both reductions and calculate coverage.",
+    "去掉的是 56 次重复住院。另有 18 人未进入早期检验表。覆盖率 100/118≈84.7%，用 174 会把住院次数当人数。~56 repeat stays removed, 18 people without eligible tests. Coverage 100/118 ≈ 84.7%."
+  ],
+  "five-patients-three-tables": [
+    "定位错配的检验~Locate false matches",
+    "P01 两次住院，共三条检验，每条只属于一次住院。~P01 has two stays and three tests, each linked to one stay.",
+    "预测仅按人连接会多几行，写一句可以交给写代码的同学的检查规则。~Count false matches by person and give a testable rule.",
+    "2 × 3 = 6 个配对，正确的有 3 个。按检验编号分组，逐个数它关联的不同住院号，超过 1 就列出原始行。~Six pairs, three valid. Group by test ID and flag any with more than one distinct stay."
+  ],
+  "new-user-hospitalization": [
+    "给发生率补上单位~Label the rate",
+    "两组各 600 人，A 有 60 次首次住院、540 人年，B 有 90 次、525 人年。~600 per group, A 60 first events/540 person-years, B 90/525.",
+    "写两行结果和一个粗率比，保留原分子与分母。~Report both crude rates and ratio with denominators.",
+    "A 为 60/540×100≈11.11，B 为 90/525×100≈17.14，单位均为每百人年。粗率比约 0.65，表内没有 HR。~11.11 vs 17.14 per 100 person-years. Crude rate ratio ≈ 0.65. No hazard ratio supplied."
+  ],
+  "rehab-trial-repeated-measures": [
+    "给第 12 周图加脚注~Footnote week 12",
+    "基线两组各 60 人，第 12 周有 54 人和 51 人，均值为 375 和 345 米。~60 per arm at baseline. Week 12: 54 and 51 people, means 375 and 345 m.",
+    "注明图中的实际人数、缺测人数和能直接读出的差。~Report observed and missing counts and the direct contrast.",
+    "第 12 周分别缺 6 人和 9 人。可用记录相差 30 米。要谈个人改善，先取同一人的基线与随访记录配对。~6 and 9 missing. Observed means differ by 30 m. Pair baseline and follow-up before describing individual change."
+  ],
+  "multicentre-baseline-creatinine": [
+    "写一封字段确认邮件~Draft a field query",
+    "目标为入院前 30 天的值，另一中心只写了“基线肌酐”。~Target: prior 30 days. Site only reports baseline creatinine.",
+    "写给数据管理员三个能决定是否合并的问题。~Ask the data steward three questions that decide comparability.",
+    "请确认采样窗相对入院日如何定义、单位及检测方法是什么、哪些编码表示未查。先要字段字典，单靠换算单位解决不了采样时间不同。~Ask for timing relative to admission, units and method, and missing codes. Unit conversion cannot reconcile windows."
+  ],
+  "microscopy-qpcr": [
+    "把重复数写进图注~Document replicates",
+    "对照 C1–C3、处理 T1–T3 为独立样本，每个样本有多个技术孔。~C1–C3 and T1–T3 are independent samples with multiple technical wells.",
+    "给每个点定义统计单位，说明技术孔放在哪一步处理。~Define each dot and the well aggregation step.",
+    "先在每个样本内核对并汇总技术孔。图上每点代表一个生物重复，两组各 3 点。图注写明汇总规则，保留孔级明细。~Check and summarise wells within sample. Three biological replicates per arm, one dot each. Keep well-level records."
+  ],
+  "bulk-rnaseq-dex": [
+    "核对倍数与对数~Compare ratios and logs",
+    "B01–04 前后计数为 100/200、120/240、80/160、110/220，归一化因子假设为 1。~Pairs: 100/200, 120/240, 80/160, 110/220. Factors assumed 1.",
+    "求两列均值、均值之比和 log₂ 比值，列出不能报告的量。~Compute means, ratio, log₂ ratio and what cannot be reported.",
+    "前后均值 102.5 与 205，比值 2，log₂ 比值 1。不能凭四对单基因计数填出全转录组的校正后 P 值。~Means 102.5 and 205, ratio 2, log₂ ratio 1. No transcriptome-wide adjusted p-value."
+  ],
+  "scrna-donor-level": [
+    "解释同一张表里的两个比例~Explain two proportions",
+    "D01–03 的 T 细胞数与总数为 300/1000、900/1500、850/1700。~D01–03 T cells: 300/1000, 900/1500, 850/1700.",
+    "分别从所有细胞和每位供者的角度算比例。~Compare pooled cells and equally weighted donors.",
+    "合并细胞为 2050/4200≈48.8%。供者等权为 (30% + 60% + 50%)/3≈46.7%。每人贡献的细胞数不同，图题要写明用哪种算法。~Pooled 48.8%, donor average 46.7%. Unequal cell counts change weights. Name the method in the figure."
+  ],
+  "clinvar-record-vs-patient": [
+    "保留记录分歧~Preserve disagreement",
+    "两次提交对同一变异分类不同，尚无表型和家系资料。~Two submissions disagree. No phenotype or family data.",
+    "起草数据库比对表的表头，列一句暂时能写的说明。~Draft comparison headers and one bounded statement.",
+    "变异版本、疾病语境、提交方、日期、分类、证据。先核实语境是否可比，分行保留原分类。当前只能报告记录差异。~Version, condition, submitter, date, classification, evidence. Compare context and preserve both classifications. Report record differences only."
+  ],
+  "prediction-target-and-timing": [
+    "查出时间穿越~Detect future information",
+    "在第一次检查时预测，导出表含首次图像和随访结论，参考标签为专家评级。~Predict at first scan. Export contains scan and later follow-up. Target is expert rating.",
+    "按输入、参考标签、排除字段分栏，注明理由。~Classify inputs, label and exclusions with reasons.",
+    "首次图像是候选输入，专家评级是标签，随访结论晚于预测时点。先锁定目标为专家评级，不能把结果写成病理确诊。~First scan is a candidate input. Expert rating is the target. Exclude later follow-up. Do not relabel as pathology."
+  ],
+  "lung-nodule-validation": [
+    "拆开两个分母~Separate two denominators",
+    "专家高怀疑 16 人，模型预测高怀疑 18 人，重合 12 人。~16 reference positives, 18 predicted positives, 12 overlap.",
+    "用一句日常语言分别解释 12/16 和 12/18。~Explain 12/16 and 12/18 in plain language.",
+    "专家标为高怀疑的 16 人里，模型找出 12 人（75%）。模型标出的 18 人里，12 人与专家一致（约 66.7%）。先看问题从哪组人开始问。~Of 16 reference positives 12 were flagged (75%). Of 18 flagged 12 were reference positives (66.7%)."
+  ],
+  "systematic-review-forest": [
+    "写一条森林图图注~Caption the forest plot",
+    "R02 的 RR 0.60，95% 区间 0.35–1.02。四项共同效应合并 RR 0.647，区间 0.500–0.839。~R02 RR 0.60 (0.35–1.02). Four-study common-effect RR 0.647 (0.500–0.839).",
+    "分别写研究行和合并行，解释两者对无效线的位置。~Describe each interval relative to the null.",
+    "R02 横线跨过 1。四项合并的菱形完全位于 1 左侧。合并区间不能替代 R02 的区间，也不能说明每一行都在同一侧。~R02 crosses 1. The pooled diamond lies below 1. Its interval does not replace the study interval."
+  ],
+  "paper-versus-registration": [
+    "设计差异记录表~Log discrepancies",
+    "论文与注册记录均未提供具体字段值。~No study-specific values are supplied.",
+    "列出比较主要结局所需的最少信息，未提供的值统一留待查。~List minimum fields for primary outcome comparison. Leave unknowns open.",
+    "记录登记版本和日期、结局定义、测量时点、论文页码。两边证据齐备前，差异栏填“待比较”，不能写“已更换主要结局”。~Version, date, outcome definition, time and paper page. Mark pending until both sources are checked."
+  ],
+  "one-number-through-paper": [
+    "交给作者的核对单~Query the author",
+    "主文 412、流程图 408、图注 410，摘要 0.72、结果表 0.74。~Text 412, flow 408, legend 410. Abstract 0.72, table 0.74.",
+    "分成样本口径和效应估计两条问题，列应回查的文件。~Separate sample and estimate queries. Name the files to inspect.",
+    "先查纳排日志和分析集版本，再查模型原始输出与表格脚本。两项估计都保留两位小数，不能直接归因于舍入。~Check exclusion logs, dataset versions, model output and table script. Both estimates have two decimals. Do not assume rounding."
+  ],
+  "peer-review-confidentiality": [
+    "在空白对话中提问~Ask without a manuscript",
+    "仅练习通用审稿方法，不提供任何稿件内容。~General review practice only. No manuscript supplied.",
+    "列三个通用研究设计问题，不索取摘要、附件或作者信息。~Give three general design questions. Do not request attachments or identifying details.",
+    "谁进入研究？主要结局在哪里预先定义？缺失记录怎样处理？把问题带回本地独立阅读，保密材料留在获准环境内。~Who entered? Where was the outcome defined? How were missing records handled? Apply the questions privately."
+  ],
+  "course-evaluation": [
+    "把前后测写成组会口播~Present paired results",
+    "两班各 46 人完成两次测验，均分从 62 到 76、从 64 到 72。~46 pairs per class, means 62 to 76 and 64 to 72.",
+    "用两句话区分后测差和变化差。~Distinguish final scores and changes in two sentences.",
+    "后测均分差 76 − 72 = 4 分。平均变化差 (76 − 62) − (72 − 64) = 6 分，描述范围限于配对学生。~Post-test gap 4 points. Change gap 14 − 8 = 6 points among complete pairs."
+  ],
+  "sbar-handover": [
+    "写交班末尾的核对请求~Close with a request",
+    "夜间给药栏为空，记录没有提供过敏史。~Night administration blank, allergy history missing.",
+    "只写两条核对请求，分别标出该去哪里找记录。~Write two checks, naming the source to consult.",
+    "请与夜班记录及带教核对夜间是否给药。请回查病历中的过敏史记录并由相关人员确认。空白不等于“没有”。~Check the night record with the supervisor. Review the allergy history with staff. Blank fields do not mean none."
+  ],
+  "record-fact-plan-unknown": [
+    "给时间线保留空格~Leave unknowns open",
+    "4 月 2 日记录“约三天前开始咳嗽”，计划复查，未提胸痛。~April 2 note: cough about three days earlier, recheck planned. Chest pain not mentioned.",
+    "按原话、时间精度、状态整理三行。~Return three rows with wording, time precision and status.",
+    "起病时间保留“约三天前”。复查标为计划，执行时间留空。胸痛标为未提及，不填否认。~Keep approximate onset. Recheck planned with no completion time. Chest pain unmentioned, not denied."
+  ],
+  "ai-note-errors": [
+    "按对话轮次返修~Trace a correction",
+    "第 3 轮“这几天没有胸痛”，第 7 轮“下个月复查”。草稿写“有胸痛、已复查”。~Turn 3 no recent chest pain. Turn 7 review next month. Draft says pain present and review completed.",
+    "保留轮次，将错误词和替换词并排列出。~Show the wrong and replacement words with turn numbers.",
+    "第 3 轮，“有”改为“这几天没有”，保留时间范围。第 7 轮，“已”改为“计划下个月”，不能补执行日期。~Turn 3: retain recent negation. Turn 7: planned next month. Do not add a completion date."
+  ],
+  "patient-education-rewrite": [
+    "把地点和物品说清楚~Retain location and items",
+    "纸质转诊单，门诊大厅服务台核对预约。~Paper referral. Confirm appointment at outpatient lobby desk.",
+    "改成一句口语通知，再设计一句让对方用自己的话复述的问题。~Write a plain reminder and a teach-back question.",
+    "请带上纸质转诊单，到门诊大厅服务台核对预约。为了看看我说明白没有，您能说说要带什么、到哪里办吗？~Bring the paper referral to the outpatient lobby desk to confirm the appointment. What will you bring and where will you go?"
+  ],
+  "medication-differences": [
+    "逐项保留来源~Keep list provenance",
+    "A 在住院和出院清单中频次不同，B 只出现在入院前清单。~A frequency differs across lists. B appears only before admission.",
+    "写两条记录差异和待核问题，不给用药建议。~Document two discrepancies and open questions without prescribing.",
+    "A 先核查频次变更有无记录及原因。B 回看原清单和后续记录，确认是否另有名称、漏记或存在停用记录。未查清前保留疑问。~Check whether and why A changed. Look for alternate naming, omission or documented discontinuation for B. Keep unresolved."
+  ],
+  "older-adult-function": [
+    "分开意愿与现状~Separate goals and status",
+    "本人想回家，室内扶行，室外需陪伴，夜间如厕未记录。~Wishes to go home. Support indoors, companion outdoors. No night toileting record.",
+    "分成意愿、已知功能、信息缺口三栏。~Separate preferences, observed function and unknowns.",
+    "回家是本人表达的目标。活动能力按室内和室外分别记录。夜间如厕情况待核，不能由回家意愿推断独立生活能力。~Home is a preference. Record indoor and outdoor support separately. Night function unknown. Independence cannot be assumed."
+  ],
+  "rehab-goals-measures": [
+    "让目标和观察并列~Compare goals and observations",
+    "希望自己走到卫生间，观察到辅助步行 10 米且需一人监护。~Wishes to walk to bathroom independently. Observed 10 m assisted with supervision.",
+    "给随访表写两格现有内容，再列以后需要补的测量信息。~Fill two fields and identify missing measurement details.",
+    "目标写本人原话。当前表现写距离、辅助和监护三项。下次补测量日期、方法和评分者，单次观察无法推断进步。~Quote the goal. Keep distance, aid and supervision. Add date, method and assessor. One observation gives no trend."
+  ],
+  "mental-health-communication": [
+    "改掉无依据的保证~Remove unsupported reassurance",
+    "课堂模拟对话中，同学回答“一定会好起来”。~In a role-play a student says everything will definitely improve.",
+    "指出哪一个词作了保证，给一个不预设答案的邀请式问句。~Identify the guarantee and suggest an open invitation.",
+    "“一定”承诺了未知结果。可改为“这段时间你最希望得到哪些支持？”让同学观察下一轮有没有留出表达的空间。~Definitely promises an unknown outcome. Ask what support would be welcome and allow room to answer."
+  ],
+  "prediction-project-postmortem": [
+    "给三个版本写旁注~Annotate three runs",
+    "V1 记录划分、全表填补 0.91。V2 患者划分、全表填补 0.78。V3 患者划分、折内拟合 0.71。~V1 rows/global 0.91. V2 patients/global 0.78. V3 patients/within fold 0.71.",
+    "按相邻两版列改动和残留风险，不替模型选最高分。~Compare adjacent runs and remaining concerns without picking the highest score.",
+    "V2 调整了划分单位，但仍全表填补。V3 把拟合移入折内，0.71 仅作为本例内部验证记录，另查外部验证。~V2 changes splitting but retains global imputation. V3 fits within folds. Record 0.71 as internal only."
+  ],
+  "audit-into-checklist": [
+    "给未关闭项留位置~Track open items",
+    "12 项中 8 项关闭、3 项待补、1 项接受风险。~12 items: 8 closed, 3 pending, 1 risk accepted.",
+    "给负责人写一行状态摘要和下一次会议应查的两件事。~Write a status line and two checks for the next meeting.",
+    "8 + 3 + 1 = 12。逐项确认三份补充材料的责任人；另查接受风险项的签核理由和复审日期。不能汇报全部关闭。~Reconcile 8 + 3 + 1. Assign owners for three pending items. Check rationale and review date for accepted risk."
+  ],
+  "environment-and-path": [
+    "核对安装与运行位置~Compare runtimes",
+    "安装包时使用项目解释器，运行时使用系统 Python，提示缺少模块。~Package installed in project interpreter. System Python reports a missing module.",
+    "给出一个只读检查，解释要在哪两处运行以及应该对比什么。~Propose a read-only check and identify both locations.",
+    "在安装时用的终端和实际运行环境各执行 import sys; print(sys.executable)，逐字比较解释器路径。先定位差异，再决定是否需要安装。~Run import sys; print(sys.executable) in both environments. Compare interpreter paths before changing packages."
+  ],
+  "long-task-recovery": [
+    "画出必须重跑的边界~Decide where to resume",
+    "步骤 1–5 校验一致，第 6 步重取 401 行，第 7 步读取新版第 6 步结果输出 386 行。~Steps 1–5 verified. Step 6 fetches 401 rows, step 7 returns 386.",
+    "按依赖写复用清单，指出还要核对的行数变化。~List reusable steps and the row difference to check.",
+    "复用 1–5，记录第 6 步新版本，核对第 7 步读取的版本。差 15 行，查过滤日志后再解释原因。~Reuse 1–5. Record new step 6 and verify step 7 input. Check filters for the 15-row difference."
+  ],
+  "figure-version-lock": [
+    "拒绝只修改图注~Recreate the figure",
+    "旧图 401，错误重跑 312，本版表格 386。旧列名导致空值被丢弃。~Old figure 401, faulty run 312, current table 386. Stale field mapping dropped values.",
+    "按数据、字段、图、正文写重新出图的核对顺序。~Order checks for data, fields, figure and manuscript.",
+    "锁定本版数据，更新列名映射，查少掉的 74 条记录，重画后逐处比对 386。若计数仍不符，保留旧版并暂停交付。~Lock version, update mapping, inspect 74 missing rows, redraw and compare 386 everywhere. Stop if unresolved."
+  ],
+  "project-handover-memory": [
+    "把卡点写成交接说明~Document handover blockers",
+    "接手人用 26 分钟复跑，在 followup_state 字段和旧解释器路径两处卡住。~26-minute replay blocked by followup_state and a stale interpreter path.",
+    "把两次卡点改成下一位同学能执行的启动检查。~Convert both blockers into startup checks.",
+    "先核对字段字典和脚本里的 followup_state，再比对当前和计划任务的解释器路径。复跑后记录用时、输出位置及剩余疑问。~Compare followup_state against the dictionary, then check scheduled and current interpreter paths. Log runtime, output and open questions."
+  ]
+}
